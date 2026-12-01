@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Haloalkanes, Explained — Aufthority</title>
+<script defer src="https://cloud.umami.is/script.js"
+  data-website-id="f79c60f1-f9e7-4170-a979-f357ba756a18"></script>
+<meta name="description" content="Haloalkanes for pharmacy students: naming, 1°/2°/3°, substitution, elimination and the Wurtz reaction, and reactivity trends, with a three-station virtual lab.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type"         content="article">
+<meta property="og:site_name"    content="Aufthority">
+<meta property="og:title"        content="Haloalkanes, Explained">
+<meta property="og:description"  content="One small molecule, five halogens. Name it, react it, rank it: haloalkanes for pharmacy students.">
+<meta property="og:url"          content="https://kompassemester.aufthority.com/labs/haloalkanes/">
+<meta property="og:image"        content="https://www.aufthority.com/preview_v2.png">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale"       content="en_MY">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:site"        content="@theaufthority">
+<meta name="twitter:title"       content="Haloalkanes, Explained">
+<meta name="twitter:description" content="Naming, reactions and reactivity trends of haloalkanes for pharmacy students.">
+<meta name="twitter:image"       content="https://www.aufthority.com/preview_v2.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script src="../shared/periodic-table.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<style>
+:root{
+  --ink:#1c2620;--body:#3f4742;--muted:#6f7771;--accent:#2d6a4f;--accent-dark:#1f4d39;
+  --eyebrow:#9a6a1c;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;
+  --red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--o-bg:#fdf3e6;--blue:#3a6bd1;--b-bg:#e8effc;
+  --radius:10px;--k:1;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff}
+body{color:var(--body);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;overflow:hidden;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+b,strong{color:var(--ink);font-weight:700}
+
+#shell{height:100vh;height:var(--app-h,100dvh);max-width:1120px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.back-kompas{text-decoration:none;color:var(--accent-dark);border-color:var(--g-line);background:var(--g-bg)}
+@media (max-width:420px){.bk-long{display:none}.logo span{display:none}}
+.icon-btn{background:#fff;border:1px solid var(--rule);color:var(--body);font:600 .78rem 'DM Sans',sans-serif;padding:5px 10px;border-radius:100px;cursor:pointer}
+#progress-label{font-size:.78rem;color:var(--muted);min-width:44px;text-align:right}
+#progress-track{flex:0 0 3px;background:var(--rule);border-radius:3px}
+#progress-fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+
+#stage{flex:1 1 auto;min-height:0;position:relative}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;font-size:calc(var(--k) * 16px)}
+.slide.active{display:block}
+.si{height:100%;display:flex;flex-direction:column;justify-content:center;gap:.7em;padding:.8em 0 .4em;max-width:720px;margin:0 auto}
+.si.has-ill{max-width:none}
+.ill{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0}
+.ill svg{width:100%;height:calc(var(--k) * 29vh);height:calc(var(--k) * 29dvh);display:block}
+.ill figcaption{font-size:.72em;color:var(--muted);text-align:center;margin-top:.25em}
+.txt{flex:0 0 auto;min-width:0}
+@media (min-width:760px) and (orientation:landscape){
+  .slide{font-size:calc(var(--k) * 17px)}
+  .si.has-ill{flex-direction:row;align-items:center;gap:2.4em;padding:1em 0}
+  .si.has-ill .ill{flex:0 0 46%}
+  .si.has-ill .ill svg{height:auto;max-height:calc(var(--k) * 64vh);max-height:calc(var(--k) * 64dvh)}
+  .si.has-ill .txt{flex:1 1 auto}
+}
+
+.eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin-bottom:.45em}
+h1,h2{color:var(--ink);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:.45em}
+h1{font-size:2.05em}
+h2{font-size:1.65em}
+@media (min-width:760px){h1{font-size:2.4em}h2{font-size:1.9em}}
+h1 .ac,h2 .ac{color:var(--accent)}
+p{margin-bottom:.6em;font-size:.97em}
+.small{font-size:.82em;color:var(--muted)}
+.cite{font-size:.78em;color:var(--muted);white-space:nowrap}
+.cite a{color:var(--muted)}
+.callout{border-left:3px solid var(--accent);background:var(--g-bg);padding:.5em .85em;margin:.55em 0;font-size:.92em;border-radius:0 8px 8px 0}
+.callout.warn{border-color:var(--red);background:var(--r-bg)}
+.callout.note{border-color:var(--orange);background:var(--o-bg)}
+.pill-list{display:flex;flex-wrap:wrap;gap:.4em;margin:.55em 0}
+.pill{background:var(--g-bg);color:var(--accent-dark);padding:.3em .8em;font-size:.82em;font-weight:500;border-radius:100px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.55em 0}
+.tile{border:1px solid var(--rule);border-radius:var(--radius);padding:.55em .75em}
+.tile .n{font-size:1.3em;font-weight:800;color:var(--accent);line-height:1.15;letter-spacing:-.02em;margin-bottom:.15em}
+.tile .l{font-size:.84em;color:var(--body)}
+.steps{list-style:none;margin:.55em 0;display:flex;flex-direction:column;gap:.45em}
+.steps li{display:flex;gap:.65em;align-items:flex-start;font-size:.92em}
+.steps .n{flex:0 0 1.65em;height:1.65em;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82em;margin-top:.05em}
+.data-table{width:100%;border-collapse:collapse;font-size:.84em;margin:.45em 0}
+.data-table th,.data-table td{border-bottom:1px solid var(--rule);padding:.4em .55em;text-align:left;vertical-align:top}
+.data-table th{font-weight:700;color:var(--muted);font-size:.8em;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--rule)}
+.data-table td:first-child{color:var(--ink);font-weight:500}
+.data-table tr.hl td{background:var(--g-bg)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.55em 0}
+.box{border:1px solid var(--rule);border-radius:var(--radius);padding:.6em .75em;font-size:.86em}
+.box h3{font-size:1.1em;font-weight:800;color:var(--accent);margin-bottom:.15em}
+.box .q{font-size:.9em;color:var(--muted);margin-bottom:.3em}
+.box ul{padding-left:1.1em}
+
+/* HTML diagrams */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.6em 0}
+.node{border:1.5px solid var(--ink);border-radius:8px;padding:.35em .65em;font-size:.84em;font-weight:500;color:var(--ink);background:#fff;text-align:center}
+.node small{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+.node.g{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.node.o{border-color:var(--orange);background:var(--o-bg)}
+.node.r{border-color:var(--red);background:var(--r-bg)}
+.node.ghost{border-style:dashed;color:var(--muted)}
+.arr{color:var(--orange);font-weight:800;font-size:1em}
+.node-group{display:flex;align-items:center;gap:.35em}
+.node-group .or{color:var(--muted);font-size:.84em}
+/* flows: one straight row when it fits, otherwise a snake (→ row, turn down, ← row, turn down …) */
+.flow.row{flex-wrap:nowrap}
+.flow.row > *{flex:0 0 auto}
+.flow.snake{display:grid;align-items:stretch;gap:0}
+.flow.snake .cell{display:flex;min-width:0}
+.flow.snake .cell > .node{flex:1;display:flex;flex-direction:column;justify-content:center}
+.flow.snake .cell > .node-group{flex:1}
+.flow.snake .cell > .node-group > .node{flex:1}
+.flow.snake .arr{align-self:center;text-align:center;line-height:1}
+.flow.snake .arr.down{padding:.2em 0}
+.lane{display:grid;grid-template-columns:8.5em 1fr;gap:.6em;align-items:center;padding:.45em 0;border-bottom:1px solid var(--rule)}
+.lane:last-of-type{border-bottom:none}
+.lane .lname{font-weight:800;color:var(--ink);font-size:.9em;line-height:1.2}
+.lane .lname small{display:block;font-weight:500;color:var(--muted);font-size:.8em}
+.lane .flow{margin:0}
+.stack{display:flex;flex-direction:column;gap:.4em;margin:.6em 0}
+.layer{display:grid;grid-template-columns:2.2em 1fr;gap:.6em;align-items:center;border:1px solid var(--g-line);background:var(--g-bg);border-radius:var(--radius);padding:.5em .7em;font-size:.88em}
+.layer .ln{width:2.2em;height:2.2em;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.layer > div > b:first-child{display:block;margin-bottom:.1em}
+.htl{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;margin:.6em 0}
+.htl .ev{border-top:3px solid var(--accent);padding-top:.4em;font-size:.86em}
+.htl .yr{font-weight:800;color:var(--accent);font-size:1.25em;letter-spacing:-.02em;display:block}
+@media (max-width:520px){.htl{grid-template-columns:1fr 1fr}.map3{grid-template-columns:1fr}.lane{grid-template-columns:1fr;gap:.25em}}
+.eq{display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;margin:.6em 0}
+.eq .term{text-align:center;font-size:.82em;color:var(--ink);font-weight:500}
+.eq .term svg{width:5.2em;height:auto;display:block;margin:0 auto .25em}
+.eq .op{font-size:1.6em;font-weight:800;color:var(--orange)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.6em 0}
+.form{border:1px solid var(--rule);border-radius:var(--radius);padding:.6em .7em;font-size:.86em}
+.form svg{width:100%;height:3.4em;display:block;margin-bottom:.3em}
+.form h3{font-size:1.05em;font-weight:800;color:var(--ink);margin-bottom:.1em}
+@media (max-width:520px){.forms{grid-template-columns:1fr}.form{display:grid;grid-template-columns:4.5em 1fr;gap:.6em;align-items:center}.form svg{height:2.6em;margin:0}}
+
+/* interactions */
+.toggle-wrap{border:1px solid var(--rule);border-radius:var(--radius);margin:.45em 0;overflow:hidden}
+.toggle-btn{width:100%;background:#fff;border:none;color:var(--ink);font:600 .92em 'DM Sans',sans-serif;text-align:left;padding:.6em .85em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.6em}
+.toggle-btn .hint{font-weight:600;color:var(--accent);font-size:.8em;white-space:nowrap}
+.toggle-btn .hint::after{content:" +"}
+.toggle-wrap.open .toggle-btn .hint::after{content:" −"}
+.toggle-wrap.seen{border-color:var(--g-line)}
+.toggle-body{display:none;padding:0 .85em .7em;font-size:.9em}
+.toggle-wrap.open .toggle-body{display:block}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.45em;margin:.55em 0}
+.rcard{border:1px solid var(--rule);border-radius:var(--radius);background:#fff;text-align:left;padding:.55em .7em;cursor:pointer;font:400 .84em 'DM Sans',sans-serif;color:var(--body);display:block}
+.rcard .rt{font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:.4em}
+.rcard .rt::after{content:"Tap";font-weight:600;font-size:.8em;color:var(--accent)}
+.rcard .rb{display:none;margin-top:.3em}
+.rcard.seen{border-color:var(--accent);background:var(--g-bg)}
+.rcard.seen .rt::after{content:""}
+.rcard.seen .rb{display:block}
+.rcard svg{width:100%;height:3.2em;display:block;margin:.2em 0}
+.choice-q{font-weight:700;color:var(--ink);font-size:.95em;margin-bottom:.45em}
+.choices{display:flex;flex-wrap:wrap;gap:.4em}
+.choice{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:500 .88em 'DM Sans',sans-serif;padding:.45em .85em;border-radius:100px;cursor:pointer}
+.choice:hover{border-color:var(--ink)}
+.choice.right{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.choice.wrong{border-color:var(--red);background:var(--r-bg);color:var(--red);text-decoration:line-through}
+.feedback{display:none;font-size:.88em;margin-top:.5em;padding:.45em .75em;border-left:3px solid var(--accent);background:var(--g-bg);border-radius:0 8px 8px 0}
+.feedback.show{display:block}
+.stepper .choice-set{display:none}
+.stepper .choice-set.cur{display:block}
+.step-count{font-size:.75em;font-weight:700;color:var(--eyebrow);letter-spacing:.08em;margin-bottom:.3em}
+.next-q{margin-top:.55em;background:#fff;border:1.5px solid var(--ink);border-radius:100px;font:600 .84em 'DM Sans',sans-serif;padding:.38em .9em;cursor:pointer;display:none}
+.choice-set.done .next-q{display:inline-block}
+.calc{border:1px solid var(--rule);border-radius:var(--radius);padding:.65em .75em;margin:.55em 0}
+.calc-row{display:flex;gap:.6em;margin-bottom:.5em;flex-wrap:wrap}
+.calc label{font-size:.76em;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:.2em;flex:1;min-width:8em}
+.calc input,.calc select{font:500 1.05em 'DM Sans',sans-serif;padding:.32em .45em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.calc-out{font-size:.9em;padding:.45em .75em;border-left:3px solid var(--accent);background:var(--g-bg);border-radius:0 8px 8px 0}
+.calc-out.fail{border-color:var(--red);background:var(--r-bg)}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:600 .84em 'DM Sans',sans-serif;padding:.4em .95em;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.range{width:100%;accent-color:var(--accent);margin:.4em 0}
+.scale-lbl{display:flex;justify-content:space-between;font-size:.74em;color:var(--muted);font-weight:600}
+.coa{display:flex;flex-direction:column;gap:.3em;margin:.45em 0}
+.coa-row{display:grid;grid-template-columns:1fr 1.3fr 4.8em;gap:.5em;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:8px;color:var(--ink);font:400 .82em 'DM Sans',sans-serif;text-align:left;padding:.42em .65em;cursor:pointer}
+.coa-row b{font-weight:700}
+.coa-row .v{text-align:right;font-weight:700;color:var(--muted)}
+.coa-row.pass{border-color:var(--accent)}.coa-row.pass .v{color:var(--accent)}
+.coa-row.fail{border-color:var(--red);background:var(--r-bg)}.coa-row.fail .v{color:var(--red)}
+.coa-row.next{border-color:var(--orange);background:var(--o-bg)}.coa-row.next .v{color:var(--orange)}
+#coa-exp{min-height:2.7em;font-size:.86em;border-left:3px solid var(--rule);padding:.35em .65em}
+.coa-decision{display:none;margin-top:.5em}
+.coa-decision.show{display:block}
+.cards{display:flex;flex-direction:column;gap:.4em;margin:.55em 0}
+.card{display:flex;gap:.75em;border:1px solid var(--rule);border-radius:var(--radius);padding:.5em .75em;font-size:.88em}
+.card .cn{font-size:1.35em;font-weight:800;color:var(--accent);line-height:1}
+.madeby{border-top:1px solid var(--rule);padding-top:.6em;margin-top:.3em}
+.madeby p{font-size:.82em;color:var(--muted);margin-bottom:.45em}
+.madeby p b,.madeby p b a{color:var(--ink)}
+.socials{display:flex;flex-wrap:wrap;gap:.35em}
+.socials a{font-size:.8em;font-weight:600;color:var(--accent-dark);background:var(--g-bg);padding:.28em .75em;border-radius:100px;text-decoration:none}
+.socials a:hover{background:var(--g-line)}
+.score{font-size:1.25em;font-weight:800;color:var(--accent);margin-top:.5em}
+.pulse{animation:pulse 1s ease 2}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,31,0)}50%{box-shadow:0 0 0 4px rgba(217,130,31,.45)}}
+
+#bottom{flex:0 0 auto;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#gate-hint{font-size:.78rem;color:var(--muted);text-align:center;min-height:1.2em;margin-bottom:5px}
+#gate-hint.alert{color:var(--orange);font-weight:600}
+#gate-hint button{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;padding:0}
+#nav-wrap{display:flex;justify-content:space-between;gap:10px}
+.nav-btn{flex:1;max-width:200px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);font:700 .92rem 'DM Sans',sans-serif;padding:10px 14px;border-radius:100px;cursor:pointer}
+#btn-next{background:var(--ink);color:#fff;margin-left:auto}
+#btn-next.locked{background:#fff;color:var(--muted);border-color:var(--rule)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
+
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.35);padding:16px;overflow-y:auto}
+.overlay.open{display:block}
+.panel{max-width:620px;margin:16px auto;background:#fff;border-radius:14px;padding:18px 20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.vid-row{margin:.55em 0 .2em}
+.vid-btn{display:inline-flex;align-items:center;gap:.45em}
+.vid-btn span{font-size:.8em}
+#video-overlay .panel{max-width:880px}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-note{margin:.6em 0 0;font-size:.85em;color:var(--muted,#5b6660)}
+.panel-head h3{font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.02em}
+.toc-note{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.toc{list-style:none}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc button{background:none;border:none;color:var(--ink);font:400 .9rem 'DM Sans',sans-serif;padding:7px 0;width:100%;text-align:left;cursor:pointer;display:flex;gap:10px}
+.toc button span{color:var(--muted);min-width:22px}
+.toc button.cur{color:var(--accent);font-weight:700}
+.toc .sec{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;padding:12px 0 3px;border:none}
+.refs{padding-left:20px;font-size:.82rem;color:var(--body)}
+.refs li{margin-bottom:7px;word-break:break-word}
+
+/* ---------- SVG diagram + chart styling ---------- */
+.ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ln.thin{stroke-width:1.2}
+.ln.g{stroke:var(--accent)}.ln.r{stroke:var(--red)}.ln.o{stroke:var(--orange)}.ln.b{stroke:var(--blue)}.ln.m{stroke:#a3aaa5}
+.dash{stroke-dasharray:4 4}
+.fg{fill:var(--g-bg)}.fgs{fill:var(--accent)}.fb{fill:var(--b-bg)}.fr{fill:var(--r-bg)}.frs{fill:var(--red)}.fo{fill:var(--o-bg)}.fos{fill:var(--orange)}.fw{fill:#fff}.fk{fill:var(--ink)}.fgr{fill:#eef0ee}.fpow{fill:#d9d4c7}
+.tx{font-family:'DM Sans',sans-serif;font-size:12px;fill:var(--body)}
+.tx.s{font-size:10.5px;fill:var(--muted)}
+.tx.b{font-weight:700;fill:var(--ink)}
+.tx.g{fill:var(--accent-dark);font-weight:700}.tx.r{fill:var(--red);font-weight:700}.tx.o{fill:#a85f10;font-weight:700}.tx.bl{fill:var(--blue);font-weight:700}
+.tx.mid{text-anchor:middle}.tx.end{text-anchor:end}
+.bar{fill:var(--accent)}.bar.hl{fill:var(--red)}
+.axis{stroke:#c9cdca;stroke-width:1;fill:none}
+.grid{stroke:#eceeec;stroke-width:1}
+
+/* animations run only on the active slide, restart on every visit */
+.slide.active .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards;animation-delay:var(--d,0s)}
+.slide.active .fade{opacity:0;animation:fadeup .5s ease-out forwards;animation-delay:var(--d,.3s)}
+.slide.active .stagger > *{opacity:0;animation:fadeup .45s ease-out forwards;animation-delay:var(--d,0s)}
+.slide.active .grow-x{transform-box:fill-box;transform-origin:left center;animation:growx .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.1s)}
+.slide.active .grow-y{transform-box:fill-box;transform-origin:center bottom;animation:growy .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.1s)}
+.slide.active .updown{animation:updown 2s ease-in-out infinite}
+.slide.active .spin{transform-box:view-box;animation:spin 6s linear infinite}
+.slide.active .spin-r{transform-box:view-box;animation:spin 6s linear infinite reverse}
+.slide.active .drop{animation:drop 2.4s ease-in infinite}
+.slide.active .bounce{animation:bounce 1.2s ease-in-out infinite}
+.slide.active .cyc{animation:cyc 6s infinite;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes updown{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cyc{0%,22%{opacity:1}26%,100%{opacity:.28}}
+
+/* last resort when a page cannot fit at a readable size: the page body scrolls,
+   the Back/Next bar stays pinned, and a fade hints at more below */
+.slide.scrolly{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.slide.scrolly .si{height:auto;min-height:100%;justify-content:flex-start}
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff);opacity:0;transition:opacity .2s}
+#stage.more::after{opacity:1}
+.ph-step.scrolly{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ph-step.scrolly .ph-in{height:auto;min-height:100%;justify-content:flex-start}
+@media (max-height:700px){footer{display:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.active *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}
+}
+
+
+/* ---------- additions for this explainer ---------- */
+.pt-open{display:inline-flex;align-items:center;gap:.45em;background:#fff;border:1.5px solid var(--accent);color:var(--accent-dark);font:700 .84rem 'DM Sans',sans-serif;padding:.42em .95em;border-radius:100px;cursor:pointer;margin:.1em 0 .5em}
+.pt-open svg{width:1.05em;height:1.05em}
+.toggle-wrap.opt .toggle-btn .tag{font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow);margin-right:.5em}
+.toggle-wrap.opt{border-style:dashed}
+.clo{display:inline-block;font-size:.72em;font-weight:700;color:var(--accent-dark);background:var(--g-bg);border-radius:100px;padding:.1em .55em;margin-left:.3em;vertical-align:.1em}
+.sim{border:1px solid var(--rule);border-radius:var(--radius);padding:.55em .75em;margin:.5em 0}
+.sim .range{margin:.2em 0}
+.sim-out{font-size:.88em;margin-top:.3em}
+.sim svg{width:100%;height:auto;display:block}
+.chips2{display:flex;flex-wrap:wrap;gap:.3em;margin:.3em 0}
+.chip2{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .8em 'DM Sans',sans-serif;padding:.3em .7em;border-radius:100px;cursor:pointer}
+.chip2.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.plates{display:flex;gap:.6em;justify-content:center;margin:.3em 0}
+.plates svg{width:7.5em;height:auto}
+.cmp td:first-child{white-space:nowrap}
+/* locked contents rows and certificate */
+.toc button.lockd{color:var(--muted);opacity:.45;cursor:default}
+.cert-img{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--rule);border-radius:8px;margin:.5em 0}
+.cert-dl{display:inline-block;text-decoration:none}
+/* animations */
+.anim{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.a-tabs{display:flex;flex-wrap:wrap;gap:.3em;justify-content:center}
+.a-ui{display:flex;align-items:center;gap:.4em}
+.a-ui button{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:700 .78em 'DM Sans',sans-serif;padding:.32em .85em;cursor:pointer;white-space:nowrap}
+.a-ui .a-play{background:var(--ink);color:#fff;min-width:7.2em}
+.a-bar{flex:1;height:4px;background:var(--rule);border-radius:4px;overflow:hidden}
+.a-fill{height:100%;width:0;background:var(--accent)}
+.anim-cap{font-size:.82em;min-height:4.1em;margin:0;line-height:1.4;color:var(--ink)}
+.ill .anim-svg{background:#fbfcfb;border-radius:12px}
+@media (max-height:700px){.anim-cap{min-height:3em}}
+/* embedded lab */
+.si.lab-si{justify-content:flex-start;gap:.35em;max-width:860px}
+.lab-head{flex:0 0 auto}
+.lab-head h2{margin-bottom:.15em}
+.lab-head p{margin-bottom:.2em}
+.lab-frame{flex:1 1 auto;min-height:300px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.lab-frame iframe{width:100%;height:100%;border:0;display:block}
+.lab-launch{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:.6em;padding:1em;text-align:center;font-size:.92em}
+.lab-frame.launch iframe{display:none}
+.lab-frame.launch .lab-launch{display:flex}
+.lab-launch a{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.6em 1.3em;border-radius:100px}
+
+/* ---------- additions for the QC practice explainer ---------- */
+.feedback.miss{border-color:var(--orange);background:var(--o-bg)}
+.choice.wrong{cursor:default}
+.given-box{background:#f6f7f5;border-radius:8px;padding:.4em .7em;margin:.2em 0 .5em;line-height:1.55}
+.given-box b{white-space:nowrap}
+.forms2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:520px){.forms2{grid-template-columns:1fr}.forms2 .form{display:block}}
+.sim .chips2{justify-content:center}
+.choice-set + .choice-set{margin-top:0}
+.lab-status{font-size:.82em;font-weight:700;color:#a85f10;margin:.15em 0 0}
+.lab-status.ok{color:var(--accent-dark)}
+.rgrid.ghs{grid-template-columns:repeat(auto-fit,minmax(8em,1fr))}
+.rgrid.ghs .rcard svg{height:3.4em}
+.layer .clo{margin-left:.2em}
+
+/* ---- shared additions (from the Arenes explainer) ---- */
+.eq-box{text-align:center;font-weight:800;color:var(--ink);font-size:1.12em;background:#f6f7f5;border-radius:8px;padding:.35em .6em;margin:.45em 0}
+.eq-box.big{font-size:1.9em;color:var(--accent);letter-spacing:.02em}
+.eq-box .small{font-weight:400;font-size:.7em}
+.ticks{list-style:none;margin:.45em 0;display:flex;flex-direction:column;gap:.35em}
+.ticks li{position:relative;padding-left:1.15em;font-size:.92em}
+.ticks li::before{content:"";position:absolute;left:.15em;top:.52em;width:.45em;height:.45em;border-radius:50%;background:var(--accent)}
+.poll{border:1px dashed var(--g-line);background:#fbfdfc;border-radius:var(--radius);padding:.5em .7em;margin:.5em 0}
+.poll .calc-out{margin-top:.35em}
+.ill .chips2{justify-content:center}
+.rcard .mini{display:block;width:100%;height:auto;max-height:calc(var(--k) * 4.6em);margin:0 0 .4em;pointer-events:none}
+.rgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:420px){.rgrid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.task.ok{color:var(--accent-dark,#1f5139);font-weight:700}
+.chip2:disabled{opacity:.45;cursor:default}
+.steps-ol{margin:.35em 0 .35em 1.25em;padding:0;font-size:.92em}.steps-ol li{margin:.2em 0}
+/* ---- haloalkanes additions ---- */
+.condpic{display:inline-block;vertical-align:middle}
+.condpic svg.condimg{display:block;height:auto;width:auto;max-width:100%;max-height:calc(var(--k) * 4.2em)}
+.choice-q .condpic.inl{display:block;margin:.3em 0 .1em}
+.choice-q .condpic.inl svg.condimg{max-height:calc(var(--k) * 4.6em)}
+.choice .condpic svg.condimg{max-height:calc(var(--k) * 3.6em)}
+.sort{margin:.35em 0 .5em}
+.sort-q{font-size:.9em;margin-bottom:.2em}
+.cmp th{text-align:left;padding-right:.6em}
+#bp-svg{max-height:calc(var(--k) * 15em)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#c0392b"/></marker>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#d9821f"/></marker>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5a2a08" stroke-width="1.6" stroke-opacity=".6"/></pattern>
+  </defs>
+</svg>
+<script>
+/* Size the page to the visible screen. 100vh/100dvh are unreliable on many
+   Android and in-app browsers (they include the area behind the toolbar). */
+(function(){
+  function setH(){ document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH);
+  window.addEventListener('orientationchange', function(){ setTimeout(setH, 250); });
+  window.addEventListener('pageshow', setH);
+})();
+</script>
+<div id="shell">
+  <nav>
+    <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+    <div class="nav-right">
+      <a class="icon-btn back-kompas" id="btn-kompas" href="../../index.html#labs" data-umami-event="back-to-kompas">← <span class="bk-long">Back to </span>Kompas</a>
+      <button class="icon-btn" id="btn-toc" data-umami-event="open-contents">Contents</button>
+      <span id="progress-label">1 / 33</span>
+    </div>
+  </nav>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <div id="stage">
+
+<!-- ================= INTRODUCTION ================= -->
+
+<section class="slide active" data-sec="intro" data-title="Start here">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="molfig" viewBox="0 0 400 230" role="img" aria-label="Halothane drawn as a condensed formula: a carbon with three fluorines joined to a carbon with one bromine and one chlorine" data-mols='[{"sp":{"c":[["F","F"],["Br","Cl"]],"L":"F"},"cap":"halothane, CF₃CHBrCl","fs":22}]'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Start here</div>
+   <h1>One small molecule, <span class="ac">five halogens.</span></h1>
+   <p>In 1956, surgeons in Manchester began trials of a new anaesthetic, <b>halothane</b>. Unlike ether it did not catch fire, and it was safer for the heart than chloroform. <span class="cite">(Museum of Medicine and Health)</span></p>
+   <div class="poll" id="poll-hook">
+    <p class="small" style="margin:0 0 .25em"><b>Your guess:</b> what makes halothane a haloalkane?</p>
+    <div class="chips2"><button type="button" class="chip2" data-v="h">Halogen atoms on an alkane</button><button type="button" class="chip2" data-v="o">An oxygen atom</button><button type="button" class="chip2" data-v="u">I can’t tell</button></div>
+    <p class="calc-out" id="poll-out" hidden></p>
+   </div>
+   <p class="small">Halothane was later linked to liver damage, and newer anaesthetics have mostly replaced it. Use Next to move through the pages. A periodic table is in Contents.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="intro" data-title="What you will learn">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Map of this chapter</div>
+   <h2>Name it, react it, <span class="ac">rank it.</span></h2>
+   <div class="stack stagger">
+    <div class="layer"><div class="ln">1</div><div><b>Meet haloalkanes <span class="clo">C1</span></b>What R–X means, what you can see, and 1°, 2° or 3°.</div></div>
+    <div class="layer"><div class="ln">2</div><div><b>Naming <span class="clo">C1</span></b>State the name of a haloalkane from its structure, and draw the structure from its name.</div></div>
+    <div class="layer"><div class="ln">3</div><div><b>Reactions <span class="clo">C2</span></b>Apply substitution, elimination and the Wurtz reaction to predict products.</div></div>
+    <div class="layer"><div class="ln">4</div><div><b>Reactivity trends <span class="clo">C3</span></b>Analyse boiling points and reaction speed down group 17.</div></div>
+    <div class="layer"><div class="ln">5</div><div><b>Haloalkanes in pharmacy</b>Where they are used, and how much may stay in a medicine.</div></div>
+   </div>
+   <p class="small">One virtual lab, <b>Halo Bench</b>, puts it all together. Main reference: PHCH 4123 Unit 6 notes, with Bruice, <i>Organic Chemistry</i> (4th ed.).</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 1 · MEET HALOALKANES ================= -->
+
+<section class="slide" data-sec="meet" data-title="What is a haloalkane?">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg viewBox="0 0 400 230" role="img" aria-label="The general formula R–X. R is the alkyl group, X the halogen. Carbon carries a small positive charge and the halogen a small negative charge">
+    <rect x="0" y="0" width="400" height="230" rx="12" fill="#f4f7f5"/>
+    <g class="fade" style="--d:.2s"><circle cx="140" cy="100" r="44" fill="#e9f4ee" stroke="#2d6a4f" stroke-width="2"/><text class="tx b mid" x="140" y="112" style="font-size:34px">R</text><text class="tx s mid" x="140" y="168">alkyl group</text></g>
+    <line x1="184" y1="100" x2="216" y2="100" stroke="#1c2620" stroke-width="4"/>
+    <g class="fade" style="--d:.5s"><circle cx="260" cy="100" r="44" fill="#fbecea" stroke="#c0392b" stroke-width="2"/><text class="tx b mid" x="260" y="112" style="font-size:34px;fill:#c0392b">X</text><text class="tx s mid" x="260" y="168">halogen: F, Cl, Br, I</text></g>
+    <g class="fade" style="--d:.9s"><text class="tx b mid" x="172" y="54" style="fill:#3a6bd1;font-size:18px">δ+</text><text class="tx b mid" x="232" y="54" style="fill:#c0392b;font-size:18px">δ−</text></g>
+    <text class="tx s mid" x="200" y="205">X pulls the shared electrons: the C–X bond is polar</text>
+   </svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Meet haloalkanes</div>
+   <h2>An alkane with <span class="ac">a halogen on it.</span></h2>
+   <p>“Halo” is short for halogen. A <b>haloalkane</b> is an alkane in which one or more H atoms have been replaced by a halogen.</p>
+   <div class="eq-box">R–X</div>
+   <p>R is the alkyl part; X is the halogen. Its name goes in front: F <b>fluoro</b>, Cl <b>chloro</b>, Br <b>bromo</b>, I <b>iodo</b>.</p>
+   <p class="small">The halogen is more electronegative than carbon, so the C–X bond is polar. <span class="cite">(Unit 6 notes; Bruice, Ch. 2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="meet" data-title="What you can see">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Meet haloalkanes · tap each card</div>
+   <h2>Three things <span class="ac">you can observe.</span></h2>
+   <div class="rgrid g3">
+     <button class="rcard"><span class="rt">They don’t mix with water</span><span class="rb">Shake a haloalkane with water and two layers form. They mix well with organic solvents such as ethanol.</span></button>
+     <button class="rcard"><span class="rt">A slightly sweet smell</span><span class="rb">Many have a sweet smell. Don’t sniff them: work in a fume cupboard.</span></button>
+     <button class="rcard"><span class="rt">Boiling point rises F → I</span><span class="rb">1-fluorobutane boils at 32 °C, 1-iodobutane at 130 °C. You will see why in section 4.</span></button>
+   </div>
+   <p class="small"><span class="cite">(Unit 6 notes; LibreTexts, Physical properties of alkyl halides)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="meet" data-title="1°, 2° or 3°?">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="molfig" viewBox="0 0 400 230" role="img" aria-label="1-bromopropane, a 1° haloalkane; 2-bromopropane, 2°; 2-bromo-2-methylpropane, 3°" data-mols='[{"sp":{"c":[[0,0],[0,0],[0,0]],"R":"Br"},"cap":"1°","fs":13},{"sp":{"c":[[0,0],[0,"Br"],[0,0]]},"cap":"2°","fs":13},{"sp":{"c":[[0,0],["CH3","Br"],[0,0]]},"cap":"3°","fs":13}]'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Meet haloalkanes · tap each card</div>
+   <h2>Count the carbons <span class="ac">on the C–X carbon.</span></h2>
+   <p>Find the carbon that holds the halogen. Count the carbons bonded to it.</p>
+   <div class="rgrid g3">
+     <button class="rcard"><span class="rt">1° primary</span><span class="rb">1 carbon: R–CH₂–X, e.g. 1-bromopropane.</span></button>
+     <button class="rcard"><span class="rt">2° secondary</span><span class="rb">2 carbons: R₂CH–X, e.g. 2-bromopropane.</span></button>
+     <button class="rcard"><span class="rt">3° tertiary</span><span class="rb">3 carbons: R₃C–X, e.g. 2-bromo-2-methylpropane.</span></button>
+   </div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>Why is there no 4° haloalkane?</span><span class="hint">Open</span></button><div class="toggle-body"><p>Carbon makes four bonds. One of them is to the halogen, so at most <b>three</b> are left for other carbons.</p></div></div>
+   <p class="small"><span class="cite">(Unit 6 notes; Bruice, Ch. 2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="meet" data-title="Check: meet haloalkanes">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue. A wrong choice tells you what to think about.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">This haloalkane is: <span class="condpic inl" data-sp='{"c":[[0,0],[0,0],[0,"Cl"],[0,0]]}'></span></div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="The C–Cl carbon is bonded to two carbons, not one.">1°</button><button class="choice" data-v="b">2°</button><button class="choice" data-v="c" data-fb="Count only the carbons bonded directly to the C–Cl carbon. Don’t count the Cl.">3°</button></div>
+      <div class="feedback">The C–Cl carbon has two carbon neighbours: 2°.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">This haloalkane is: <span class="condpic inl" data-sp='{"c":[[0,0],["CH3","I"],[0,0]]}'></span></div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Look at the carbon holding the I, not the end carbons.">1°</button><button class="choice" data-v="b" data-fb="Count the CH₃ drawn above it too.">2°</button><button class="choice" data-v="c">3°</button></div>
+      <div class="feedback">The C–I carbon has three carbon neighbours: 3°.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">In the C–Br bond, which atom carries the small positive charge (δ+)?</div>
+      <div class="choices"><button class="choice" data-v="a">Carbon</button><button class="choice" data-v="b" data-fb="Bromine is more electronegative: it pulls electrons towards itself and becomes δ−.">Bromine</button><button class="choice" data-v="c" data-fb="The bond is polar because the two atoms differ in electronegativity.">Neither: the bond is not polar</button></div>
+      <div class="feedback">Br pulls the electrons: C is δ+, Br is δ−.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 2 · NAMING ================= -->
+
+<section class="slide" data-sec="name" data-title="Step 1: the longest chain">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="molfig" viewBox="0 0 400 230" role="img" aria-label="A haloalkane drawn with an ethyl group hanging down from the last carbon. The longest chain has seven carbons" data-mols='[{"sp":{"c":[[0,0],[0,0],["Br",0],[0,0],[0,"C2H5"]]},"cap":"longest chain: 7 carbons, turning the corner","fs":16}]'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Naming · step 1</div>
+   <h2>Find the longest chain. <span class="ac">It is the parent.</span></h2>
+   <p>Count the longest unbroken chain of carbons. It may turn a corner into what looks like a branch.</p>
+   <table class="cmp"><tr><th>Carbons</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th>Parent</th><td>propane</td><td>butane</td><td>pentane</td><td>hexane</td><td>heptane</td></tr></table>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>The drawing: 5 carbons or 7?</span><span class="hint">Open</span></button><div class="toggle-body"><p>The straight row has 5 carbons, but the CH₂CH₃ at the end carries on the chain. The longest chain has <b>7</b>: the parent is <b>heptane</b>, and the name is 3-bromoheptane.</p></div></div>
+   <p class="small"><span class="cite">(Unit 6 notes, step 1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="name" data-title="Step 2: number the chain">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="molfig" viewBox="0 0 400 230" role="img" aria-label="1-chloro-3-methylbutane. Numbered from the chlorine end the groups are on carbons 1 and 3" data-mols='[{"sp":{"c":[[0,0],[0,"CH3"],[0,0],[0,0]],"R":"Cl"},"cap":"from the Cl end: 1 and 3 ✓ · from the other end: 2 and 4 ✕","fs":17}]'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Naming · step 2</div>
+   <h2>Start at the end <span class="ac">nearer the first group.</span></h2>
+   <p>Number the chain from the end closer to the first substituent. A halogen and an alkyl branch count the same.</p>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>The drawing</span><span class="hint">Open</span></button><div class="toggle-body"><p>From the Cl end, the groups sit on C1 and C3. From the other end, C2 and C4. Use the lower numbers: <b>1-chloro-3-methylbutane</b>.</p></div></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>CH₃CH₂CH₂CH₂Br</span><span class="hint">Open</span></button><div class="toggle-body"><p>Number from the Br end: <b>1-bromobutane</b>, not 4-bromobutane.</p></div></div>
+   <p class="small"><span class="cite">(Unit 6 notes, step 2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="name" data-title="Step 3: a tie? The alphabet decides">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="molfig" viewBox="0 0 400 230" role="img" aria-label="2-bromo-5-chlorohexane: a bromine and a chlorine, each two carbons from an end" data-mols='[{"sp":{"c":[[0,0],[0,"Br"],[0,0],[0,0],[0,"Cl"],[0,0]]},"cap":"either end gives 2 and 5: bromo comes first","fs":15}]'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Naming · step 3</div>
+   <h2>Same numbers both ways? <span class="ac">A to Z decides.</span></h2>
+   <p>If both ends give the same numbers, the group that comes <b>first in the alphabet</b> gets the lower number.</p>
+   <p>Always write the groups A to Z: <b>bromo, chloro, ethyl, fluoro, iodo, methyl</b>. Ignore di- and tri- when you sort them.</p>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>The drawing</span><span class="hint">Open</span></button><div class="toggle-body"><p>Both ends give 2,5. <b>B</b>romo comes before <b>c</b>hloro, so Br gets 2: <b>2-bromo-5-chlorohexane</b>.</p></div></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>CH₃CHClCH(CH₃)CH₃</span><span class="hint">Open</span></button><div class="toggle-body"><p>Both ends give 2,3. <b>C</b>hloro comes before <b>m</b>ethyl: <b>2-chloro-3-methylbutane</b>.</p></div></div>
+   <p class="small"><span class="cite">(Unit 6 notes, step 3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="name" data-title="More halogens, common names">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Naming · tap each card</div>
+   <h2>di-, tri-, tetra-, <span class="ac">and names you will hear.</span></h2>
+   <p>Two of the same halogen: <b>di</b>; three: <b>tri</b>; four: <b>tetra</b>. Each one needs its own number.</p>
+   <div class="rgrid">
+     <button class="rcard"><span class="rt">CH₂Cl₂</span><span class="rb"><b>dichloromethane</b> (DCM), a common lab solvent.</span></button>
+     <button class="rcard"><span class="rt">CHCl₃</span><span class="rb"><b>trichloromethane</b>, known as chloroform.</span></button>
+     <button class="rcard"><span class="rt">CHI₃</span><span class="rb"><b>triiodomethane</b>, known as iodoform: a yellow solid.</span></button>
+     <button class="rcard"><span class="rt">CF₃CHBrCl</span><span class="rb">halothane is <b>2-bromo-2-chloro-1,1,1-trifluoroethane</b>: A to Z, then each halogen’s numbers.</span></button>
+   </div>
+   <p class="small"><span class="cite">(Bruice, Ch. 2; ICH Q3C)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="name" data-title="Spot the wrong name">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Naming · open each one</div>
+   <h2>Four names, <span class="ac">four mistakes.</span></h2>
+   <p>Each name below points to a real compound but breaks a rule. Open each to see the fix.</p>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>3-bromo-5-ethylpentane</span><span class="hint">Open</span></button><div class="toggle-body"><p>An ethyl on the end carbon makes the chain longer. Longest chain: 7 carbons, so <b>3-bromoheptane</b>. (This name is in the Unit 6 exercise.)</p></div></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>4-chlorobutane</span><span class="hint">Open</span></button><div class="toggle-body"><p>Number from the end nearer the Cl: <b>1-chlorobutane</b>.</p></div></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>2-methyl-2-bromopropane</span><span class="hint">Open</span></button><div class="toggle-body"><p>The numbers are right, but the order is not A to Z: <b>2-bromo-2-methylpropane</b>.</p></div></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>1-bromo-1-methylpropane</span><span class="hint">Open</span></button><div class="toggle-body"><p>The methyl on C1 makes the chain 4 carbons long, with Br on C2: <b>2-bromobutane</b>.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="name" data-title="Name builder">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="nb-svg" viewBox="0 0 400 230" role="img" aria-label="A carbon chain. Tap the plus sign under a carbon to add the chosen halogen. The name appears below"></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Naming · try it</div>
+   <h2>Build a haloalkane, <span class="ac">read its name.</span></h2>
+   <p class="small" style="margin:.2em 0">1. Choose the chain. 2. Choose a halogen. 3. Tap <b>+</b> under a carbon (tap the halogen again to remove it).</p>
+   <div class="chips2" id="nb-len"></div>
+   <div class="chips2" id="nb-hal"></div>
+   <div class="calc"><p class="calc-out" id="nb-out" style="margin:0">Add a halogen.</p></div>
+   <p class="task small" id="nb-task">Build one with <b>two different halogens</b>, and one where <b>both ends give the same numbers</b>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="name" data-title="Check: naming">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">Name this compound (Unit 6 exercise): <span class="condpic inl" data-sp='{"c":[[0,0],["CH3","Cl"],[0,0],[0,0]],"R":"Cl"}'></span></div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Number from the other end: 1,3,3 is lower than 2,2,4.">2,4-dichloro-2-methylbutane</button><button class="choice" data-v="b">1,3-dichloro-3-methylbutane</button><button class="choice" data-v="c" data-fb="Write the groups A to Z: chloro before methyl.">3-methyl-1,3-dichlorobutane</button></div>
+      <div class="feedback">Lowest set 1,3,3; chloro before methyl.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">Which structure is <b>2-bromo-2-methylbutane</b>?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Here Br and CH₃ sit on different carbons: that is 2-bromo-3-methylbutane."><span class="condpic" data-sp='{"c":[[0,0],[0,"Br"],[0,"CH3"],[0,0]]}'></span></button><button class="choice" data-v="b" data-fb="Br is on C1 here: that is 1-bromo-2-methylbutane."><span class="condpic" data-sp='{"c":[[0,0],["CH3",0],[0,0],[0,0]],"L":"Br"}'></span></button><button class="choice" data-v="c"><span class="condpic" data-sp='{"c":[[0,0],["CH3","Br"],[0,0],[0,0]]}'></span></button></div>
+      <div class="feedback">A 4-carbon chain with Br and CH₃ both on C2.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">Name this compound (Unit 6 exercise): <span class="condpic inl" data-sp='{"c":[[0,0],[0,0],[0,0],["CH3","CH3"],[0,0]],"L":"Br","R":"Br"}'></span></div>
+      <div class="choices"><button class="choice" data-v="a">1,5-dibromo-2,2-dimethylpentane</button><button class="choice" data-v="b" data-fb="Both ends start with Br on C1. Then compare: 2,2 is lower than 4,4.">1,5-dibromo-4,4-dimethylpentane</button><button class="choice" data-v="c" data-fb="Write the groups A to Z, ignoring di-: bromo before methyl.">2,2-dimethyl-1,5-dibromopentane</button></div>
+      <div class="feedback">Set 1,2,2,5 beats 1,4,4,5; bromo before methyl.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 3 · REACTIONS ================= -->
+
+<section class="slide" data-sec="react" data-title="Three reactions">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Reactions · tap each card</div>
+   <h2>One R–X, <span class="ac">three products.</span></h2>
+   <p>The reagent, and the solvent it is in, decide what a haloalkane turns into.</p>
+   <div class="rgrid g3">
+     <button class="rcard"><span class="rt">NaOH in water</span><span class="rb"><b>Substitution.</b> OH replaces X: an <b>alcohol</b>.</span></button>
+     <button class="rcard"><span class="rt">NaOH in ethanol</span><span class="rb"><b>Elimination.</b> H and X leave: an <b>alkene</b>.</span></button>
+     <button class="rcard"><span class="rt">Na in dry ether</span><span class="rb"><b>Wurtz reaction.</b> Two R groups join: a longer <b>alkane</b>.</span></button>
+   </div>
+   <p class="small"><span class="cite">(Unit 6 notes: chemical properties of haloalkanes)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="react" data-title="Substitution: NaOH in water">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="rxfig" viewBox="0 0 400 230" role="img" aria-label="2-bromopropane reacts with aqueous sodium hydroxide to give propan-2-ol and sodium bromide" data-eq='{"L":{"c":[[0,0],[0,"Br"],[0,0]]},"Ln":"2-bromopropane","top":"NaOH","bot":"in water, warm","R":{"c":[[0,0],[0,"OH"],[0,0]]},"Rn":"propan-2-ol","by":"+ NaBr","t":"Substitution"}'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Reactions · substitution</div>
+   <h2>Swap X <span class="ac">for OH.</span></h2>
+   <p>Warm a haloalkane with <b>aqueous</b> sodium hydroxide (NaOH in water). The OH takes the place of the halogen, on the same carbon.</p>
+   <div class="eq-box">R–X + NaOH(aq) → R–OH + NaX</div>
+   <p>The product is an <b>alcohol</b>. The halogen leaves as sodium halide, NaX.</p>
+   <p class="small"><span class="cite">(Unit 6 notes; Bruice, Ch. 10)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="react" data-title="Elimination: NaOH in ethanol">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="rxfig" viewBox="0 0 400 230" role="img" aria-label="2-bromopropane reacts with sodium hydroxide in ethanol to give propene, sodium bromide and water" data-eq='{"L":{"c":[[0,0],[0,"Br"],[0,0]]},"Ln":"2-bromopropane","top":"NaOH","bot":"in ethanol, warm","R":{"c":[[0,0],[0,0],[0,0]],"db":[1]},"Rn":"propene","by":"+ NaBr + H₂O","t":"Elimination"}'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Reactions · elimination</div>
+   <h2>Take away H and X: <span class="ac">a C=C forms.</span></h2>
+   <p>Warm the same haloalkane with NaOH dissolved in <b>ethanol</b> (alcoholic NaOH). An H from the next carbon and the X both leave. A double bond forms between those two carbons.</p>
+   <div class="eq-box">R–X + NaOH(alc) → alkene + NaX + H₂O</div>
+   <p class="small">Same compound, same NaOH: water gives an alcohol, ethanol gives an alkene. <span class="cite">(Unit 6 notes)</span></p>
+   <div class="toggle-wrap opt"><button class="toggle-btn"><span><span class="tag">Go deeper</span>When two alkenes are possible</span><span class="hint">Open</span></button><div class="toggle-body"><p>2-chlorobutane has H atoms on <b>both</b> neighbouring carbons, so it can give but-1-ene or but-2-ene. Usually more of the alkene with more alkyl groups on its C=C forms: here, <b>but-2-ene</b> (Zaitsev’s rule). <span class="cite">(Bruice, Ch. 11)</span></p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="react" data-title="The Wurtz reaction">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg class="rxfig" viewBox="0 0 400 230" role="img" aria-label="Two molecules of bromoethane react with two sodium atoms in dry ether to give butane and two sodium bromide" data-eq='{"k":"2","L":{"c":[[0,0],[0,0]],"R":"Br"},"Ln":"bromoethane","top":"2 Na","bot":"dry ether","R":{"c":[[0,0],[0,0],[0,0],[0,0]]},"Rn":"butane","by":"+ 2 NaBr","t":"Wurtz reaction"}'></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Reactions · Wurtz</div>
+   <h2>Two chains <span class="ac">join into one.</span></h2>
+   <p>Sodium metal in <b>dry ether</b> removes X from two molecules, and the two R groups join. The product is a symmetrical alkane with <b>twice the carbons</b>.</p>
+   <div class="eq-box">2 R–X + 2 Na → R–R + 2 NaX</div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>Why dry ether?</span><span class="hint">Open</span></button><div class="toggle-body"><p>Sodium reacts violently with water. The ether must be dry so the sodium reacts with R–X instead.</p></div></div>
+   <p class="small">Use it with 1° haloalkanes (or CH₃–X). Fluoroalkanes don’t take part: the C–F bond is too strong (section 4). <span class="cite">(Unit 6 notes)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="react" data-title="Reaction predictor">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="rp-svg" viewBox="0 0 400 230" role="img" aria-label="Choose a haloalkane and a reagent; the equation and product appear"></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Reactions · try it</div>
+   <h2>Pick a haloalkane, <span class="ac">pick a reagent.</span></h2>
+   <div class="chips2" id="rp-sub"></div>
+   <div class="chips2" id="rp-reag"></div>
+   <div class="calc"><p class="calc-out" id="rp-out" style="margin:0">Choose a reagent.</p></div>
+   <p class="task small" id="rp-task">Try <b>all three reagents</b> on any haloalkane.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="react" data-title="Check: reactions">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">1-Bromobutane is warmed with NaOH in ethanol. The organic product is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="An alcohol forms with NaOH in water. Check the solvent.">butan-1-ol</button><button class="choice" data-v="b">but-1-ene</button><button class="choice" data-v="c" data-fb="Joining two chains needs sodium metal, not NaOH.">octane</button></div>
+      <div class="feedback">Alcoholic NaOH: elimination, giving CH₃CH₂CH=CH₂.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">To make propan-2-ol from 2-bromopropane, use:</div>
+      <div class="choices"><button class="choice" data-v="a">NaOH in water, warm</button><button class="choice" data-v="b" data-fb="In ethanol, NaOH removes H and X: you would get propene.">NaOH in ethanol, warm</button><button class="choice" data-v="c" data-fb="Sodium joins two chains. You need OH in place of Br.">Na in dry ether</button></div>
+      <div class="feedback">Substitution: OH replaces Br on the same carbon.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">1-Chloropropane is heated with sodium in dry ether. The product is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That keeps 3 carbons. In the Wurtz reaction two chains join.">propane</button><button class="choice" data-v="b" data-fb="An alkene needs NaOH in ethanol.">propene</button><button class="choice" data-v="c">hexane</button></div>
+      <div class="feedback">3 + 3 carbons: CH₃CH₂CH₂–CH₂CH₂CH₃, hexane.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 4 · REACTIVITY TRENDS ================= -->
+
+<section class="slide" data-sec="trend" data-title="Boiling points">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="sim"><div class="chips2" id="bp-tabs"></div><svg id="bp-svg" viewBox="0 0 400 210" role="img" aria-label="Bar chart of boiling points"></svg></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Trends · compare both charts</div>
+   <h2>Bigger halogen, longer chain: <span class="ac">higher boiling point.</span></h2>
+   <p>Going from F to I, the halogen atom has more electrons. The attractions between molecules (London dispersion forces) get stronger, so more heat is needed to boil.</p>
+   <p>A longer chain does the same: more surface in contact between molecules.</p>
+   <p class="task small" id="bp-task">Look at <b>both</b> charts: by halogen, and by chain length.</p>
+   <p class="small">Below 25 °C (room temperature), chloromethane and chloroethane are gases. <span class="cite">(Unit 6 notes; boiling points: see Sources)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="trend" data-title="Bond strength decides reactivity">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg viewBox="0 0 400 230" role="img" aria-label="C–F bond 485 kJ/mol, C–Cl 327, C–Br 285, C–I 213. Reactivity rises as the bond gets weaker">
+    <rect x="0" y="0" width="400" height="230" rx="12" fill="#f4f7f5"/>
+    <text class="tx b" x="20" y="26">C–X bond energy (kJ/mol)</text>
+    <g class="fade" style="--d:.1s"><text class="tx b" x="20" y="62">C–F</text><rect x="70" y="48" width="242" height="20" rx="4" fill="#2d6a4f"/><text class="tx b" x="318" y="63">485</text></g>
+    <g class="fade" style="--d:.3s"><text class="tx b" x="20" y="98">C–Cl</text><rect x="70" y="84" width="163" height="20" rx="4" fill="#4f8a6c"/><text class="tx b" x="239" y="99">327</text></g>
+    <g class="fade" style="--d:.5s"><text class="tx b" x="20" y="134">C–Br</text><rect x="70" y="120" width="142" height="20" rx="4" fill="#7fab94"/><text class="tx b" x="218" y="135">285</text></g>
+    <g class="fade" style="--d:.7s"><text class="tx b" x="20" y="170">C–I</text><rect x="70" y="156" width="106" height="20" rx="4" fill="#b2cfbf"/><text class="tx b" x="182" y="171">213</text></g>
+    <path d="M362 50 V170" stroke="#d9821f" stroke-width="2.5" marker-end="url(#ar-o)"/>
+    <text class="tx s mid" x="362" y="196">faster</text><text class="tx s mid" x="362" y="210">reaction</text>
+   </svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Trends · reactivity</div>
+   <h2>Weakest bond, <span class="ac">fastest reaction.</span></h2>
+   <p>In every reaction in section 3, the C–X bond breaks. Down group 17 the halogen atom is bigger, so the C–X bond is longer and weaker.</p>
+   <div class="eq-box">R–I &gt; R–Br &gt; R–Cl &gt; R–F</div>
+   <p class="small">Most reactive on the left. Fluoroalkanes hardly react at all. <span class="cite">(Average bond energies: Cotton et al., 1995; Bruice, Ch. 10)</span></p>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>But C–F is the most polar bond?</span><span class="hint">Open</span></button><div class="toggle-body"><p>True: fluorine is the most electronegative. But polarity does not set the order here. The bond still has to <b>break</b>, and C–F is the hardest to break.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="trend" data-title="Evidence: the silver nitrate test">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="ag-svg" viewBox="0 0 400 230" role="img" aria-label="Three tubes: the iodoalkane gives a pale yellow precipitate first, then the bromoalkane a cream one, and the chloroalkane a white one last"></svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Trends · tap each card</div>
+   <h2>See the order <span class="ac">in test tubes.</span></h2>
+   <div class="rgrid g3">
+     <button class="rcard"><span class="rt">Method</span><span class="rb">A few drops of each haloalkane in ethanol and silver nitrate solution, in a water bath at about 50 °C. Water slowly replaces X, and X⁻ meets Ag⁺.</span></button>
+     <button class="rcard"><span class="rt">What you see</span><span class="rb">AgCl <b>white</b>, AgBr <b>cream</b>, AgI <b>pale yellow</b>. The colour tells you the halogen.</span></button>
+     <button class="rcard"><span class="rt">The result</span><span class="rb">The iodoalkane clouds first, the chloroalkane last. A fluoroalkane gives nothing: C–F hardly breaks, and AgF dissolves anyway.</span></button>
+   </div>
+   <p class="small">Times in the drawing are for illustration. <span class="cite">(Clark, Chemguide)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="trend" data-title="Trend sorter">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Trends · try it</div>
+   <h2>Put them <span class="ac">in order.</span></h2>
+   <p class="small" style="margin:.2em 0">Tap the compounds in order, first to last. A wrong order resets so you can try again.</p>
+   <div class="sort" id="sort-a"></div>
+   <div class="sort" id="sort-b"></div>
+   <p class="task small" id="sort-task">Get <b>both</b> lists in order.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="trend" data-title="Check: trends">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Two quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="c">
+      <div class="step-count">QUESTION 1 OF 2</div>
+      <div class="choice-q">Warmed with ethanol and silver nitrate, which gives a precipitate first?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="C–Cl is the strongest of these three bonds, so it is the slowest.">2-chloropropane</button><button class="choice" data-v="b" data-fb="Close, but one of these has an even weaker C–X bond.">2-bromopropane</button><button class="choice" data-v="c">2-iodopropane</button></div>
+      <div class="feedback">C–I is the weakest bond: a pale yellow AgI precipitate forms first.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 2</div>
+      <div class="choice-q">Which has the highest boiling point?</div>
+      <div class="choices"><button class="choice" data-v="a">1-iodobutane</button><button class="choice" data-v="b" data-fb="Fluorine is the smallest halogen, with the weakest attractions between molecules.">1-fluorobutane</button><button class="choice" data-v="c" data-fb="Same chain length; the halogen decides. Which halogen is biggest?">1-chlorobutane</button></div>
+      <div class="feedback">1-iodobutane: 130 °C. The biggest halogen gives the strongest attractions between molecules.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 5 · IN PHARMACY ================= -->
+
+<section class="slide" data-sec="uses" data-title="Where haloalkanes are used">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">In pharmacy and beyond · tap each card</div>
+   <h2>Useful, <span class="ac">but handled with care.</span></h2>
+   <div class="rgrid">
+     <button class="rcard"><span class="rt">Building medicines</span><span class="rb">The C–X bond is easy to swap, so chemists use haloalkanes as starting points to make other organic compounds, including medicines.</span></button>
+     <button class="rcard"><span class="rt">Refrigerants</span><span class="rb">CFCs once cooled fridges. They damage the ozone layer, so the Montreal Protocol (1987) phases them out.</span></button>
+     <button class="rcard"><span class="rt">Fire extinguishers</span><span class="rb">Halons put out fires well, but they also harm ozone. They were the first ozone-depleting substances to be phased out.</span></button>
+     <button class="rcard"><span class="rt">Pesticides</span><span class="rb">Some pesticides are haloalkanes, such as the fumigant methyl bromide (bromomethane), now controlled under the same treaty.</span></button>
+   </div>
+   <p class="small"><span class="cite">(Unit 6 notes; UNEP OzonAction)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="uses" data-title="Leftover solvent in medicines">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">In pharmacy · quality control</div>
+   <h2>How much solvent <span class="ac">may stay behind?</span></h2>
+   <p>Dichloromethane and chloroform are used as solvents when medicines are made. A little can stay in the final product. The ICH Q3C guideline sets the limits.</p>
+   <table class="cmp"><tr><th>Solvent</th><th>Class</th><th>Limit</th></tr><tr><td>dichloromethane</td><td>2</td><td>600 ppm</td></tr><tr><td>trichloromethane (chloroform)</td><td>2</td><td>60 ppm</td></tr><tr><td>tetrachloromethane</td><td>1: avoid</td><td>4 ppm</td></tr></table>
+   <p class="small">QC analysts measure residual solvents by gas chromatography. <span class="cite">(ICH Q3C)</span></p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">YOUR CALL</div>
+      <div class="choice-q">A batch of tablets contains 75 ppm chloroform. The batch:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Check the limit for chloroform, not dichloromethane.">passes: it is under 600 ppm</button><button class="choice" data-v="b">fails: it is over 60 ppm</button></div>
+      <div class="feedback">The chloroform limit is 60 ppm; 75 ppm is above it.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LAB ================= -->
+
+<section class="slide" data-sec="halolab" data-title="Halo Bench (lab)">
+ <div class="si lab-si">
+  <div class="lab-head">
+   <div class="eyebrow">Interactive lab · all topics</div>
+   <h2>Halo Bench: <span class="ac">three stations.</span></h2>
+   <p class="small">Label two bottles, choose the reagent for a reaction, and rank reactivity with silver nitrate. About 30 minutes, practice only. <a href="lab.html" target="_blank" rel="noopener" data-umami-event="lab-open-full">Open full screen ↗</a></p>
+   <p class="lab-status task" data-lab="halo-lab" aria-live="polite">Finish one round of Halo Bench (all 3 stations) to unlock Next.</p>
+  </div>
+  <div class="lab-frame"><iframe data-src="lab.html?embed=1" title="Halo Bench interactive lab" loading="lazy"></iframe><div class="lab-launch"><span>Your screen is too short to use the lab here.</span><a href="lab.html" target="_blank" rel="noopener" data-umami-event="lab-launch-small">Open the lab ↗</a></div></div>
+ </div>
+</section>
+
+<!-- ================= WRAP-UP ================= -->
+
+<section class="slide" data-sec="end" data-title="Quick quiz">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check your understanding</div>
+   <h2>Five questions, <span class="ac">no marks recorded.</span></h2>
+   <div class="stepper quiz">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 5</div>
+      <div class="choice-q">Name this compound: <span class="condpic inl" data-sp='{"c":[[0,0],[0,0],[0,"Br"],[0,0]]}'></span></div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Number from the end nearer the Br.">3-bromobutane</button><button class="choice" data-v="b">2-bromobutane</button><button class="choice" data-v="c" data-fb="The Br is not on an end carbon.">1-bromobutane</button></div>
+      <div class="feedback">Number from the right: Br on C2.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 5</div>
+      <div class="choice-q">This haloalkane is: <span class="condpic inl" data-sp='{"c":[[0,0],[0,"CH3"],[0,0]],"R":"Cl"}'></span></div>
+      <div class="choices"><button class="choice" data-v="a">1°</button><button class="choice" data-v="b" data-fb="Look at the CH₂ that holds the Cl, not the CH next to it. How many carbons is the CH₂ bonded to?">2°</button><button class="choice" data-v="c" data-fb="Count only the carbons bonded to the carbon that holds Cl.">3°</button></div>
+      <div class="feedback">The CH₂Cl carbon has one carbon neighbour: 1°.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 3 OF 5</div>
+      <div class="choice-q">2-Bromo-2-methylpropane is warmed with NaOH in water. The product is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="An alkene forms with NaOH in ethanol. Check the solvent.">2-methylpropene</button><button class="choice" data-v="b" data-fb="That would need sodium metal in dry ether.">2,2,3,3-tetramethylbutane</button><button class="choice" data-v="c">2-methylpropan-2-ol</button></div>
+      <div class="feedback">Substitution: OH replaces Br on the same carbon, (CH₃)₃COH.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 4 OF 5</div>
+      <div class="choice-q">2 CH₃CH₂Br + 2 Na (dry ether) gives:</div>
+      <div class="choices"><button class="choice" data-v="a">butane + 2 NaBr</button><button class="choice" data-v="b" data-fb="In the Wurtz reaction the two ethyl groups join: count the carbons.">ethane + 2 NaBr</button><button class="choice" data-v="c" data-fb="An alkene needs NaOH in ethanol.">ethene + 2 NaBr</button></div>
+      <div class="feedback">Two C₂ chains join: CH₃CH₂CH₂CH₃.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="b">
+      <div class="step-count">QUESTION 5 OF 5</div>
+      <div class="choice-q">In the silver nitrate test, the order of reaction (fastest first) is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That is the order of polarity, not of bond strength.">R–F &gt; R–Cl &gt; R–Br &gt; R–I</button><button class="choice" data-v="b">R–I &gt; R–Br &gt; R–Cl</button><button class="choice" data-v="c" data-fb="C–Br is weaker than C–Cl, so the bromo compound is faster.">R–I &gt; R–Cl &gt; R–Br</button></div>
+      <div class="feedback">The weaker the C–X bond, the faster the precipitate forms.</div>
+      <p class="score" id="quiz-score"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="end" data-title="Summary">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Take home</div>
+   <h2>Name it, react it, <span class="ac">rank it.</span></h2>
+   <div class="cards stagger">
+     <div class="card"><div class="cn">1</div><div>A haloalkane is R–X (X = F, Cl, Br, I). It does not mix with water. Count the carbons on the C–X carbon: 1°, 2°, 3°.</div></div>
+     <div class="card"><div class="cn">2</div><div>Name: longest chain; number from the end nearer the first group; on a tie, A to Z decides; write groups A to Z.</div></div>
+     <div class="card"><div class="cn">3</div><div>NaOH in water: substitution, an alcohol. NaOH in ethanol: elimination, an alkene. Na in dry ether: Wurtz, R–R.</div></div>
+     <div class="card"><div class="cn">4</div><div>Boiling point rises F → I and with chain length. Reactivity: R–I &gt; R–Br &gt; R–Cl &gt; R–F, because the C–X bond gets weaker.</div></div>
+   </div>
+   <div style="margin:.6em 0"><button class="btn solid" id="btn-refs" data-umami-event="open-sources">Sources and further reading (11) →</button></div>
+   <div class="madeby">
+     <p><b>Made by <a href="https://www.aufthority.com/" target="_blank" rel="noopener" data-umami-event="link-website">Aufthority</a>.</b> Learning material for Diploma in Pharmacy students. Lab scenarios are simulated. Always follow your lab’s safety rules: handle haloalkanes in a fume cupboard, and keep sodium away from water.</p>
+     <div class="socials">
+       <a href="https://www.aufthority.com/" target="_blank" rel="noopener" data-umami-event="link-website">Website</a>
+       <a href="https://www.linkedin.com/in/aufbinali/" target="_blank" rel="noopener" data-umami-event="link-linkedin">LinkedIn</a>
+       <a href="https://aufthority.substack.com/" target="_blank" rel="noopener" data-umami-event="link-substack">Substack</a>
+       <a href="https://www.instagram.com/aufthority/" target="_blank" rel="noopener" data-umami-event="link-instagram">Instagram</a>
+       <a href="https://www.tiktok.com/@aufthority" target="_blank" rel="noopener" data-umami-event="link-tiktok">TikTok</a>
+       <a href="https://www.threads.com/@aufthority" target="_blank" rel="noopener" data-umami-event="link-threads">Threads</a>
+       <a href="mailto:the.aufthority@gmail.com" data-umami-event="link-email">the.aufthority@gmail.com</a>
+     </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="slide" data-sec="end" data-title="Your certificate">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Well done</div>
+   <h2>You finished. <span class="ac">Take your certificate.</span></h2>
+   <p>You worked through every page of <b>Haloalkanes, Explained</b>.</p>
+   <div class="calc" id="cert-box"><p class="small" style="margin:0">Checking your Kompas Semester sign-in…</p></div>
+   <div id="cert-out"></div>
+   <div class="calc" id="cert-check" hidden>
+    <div class="calc-row"><label>Educators: check a certificate serial<input id="cert-serial" type="text" maxlength="20" autocomplete="off" placeholder="KS-HAL-26-XXXXXX"></label></div>
+    <button class="btn" id="cert-lookup" type="button">Check serial</button>
+    <div id="cert-check-out"></div>
+   </div>
+   <p class="small">Each certificate has a serial number recorded by Kompas Semester. It is a record of completion, not an official KPJ Healthcare University award.</p>
+  </div>
+ </div>
+</section>
+
+
+  </div><!-- /stage -->
+
+  <div id="bottom">
+    <div id="gate-hint"></div>
+    <div id="nav-wrap">
+      <button id="btn-back" class="nav-btn" disabled data-umami-event="nav-back">← Back</button>
+      <button id="btn-next" class="nav-btn" data-umami-event="nav-next">Next →</button>
+    </div>
+    <footer>Informed decisions, better health.</footer>
+  </div>
+</div>
+
+<div class="overlay" id="toc-overlay" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="panel-head"><h3>Contents</h3><button class="icon-btn close-ov">Close</button></div>
+    <button type="button" class="pt-open" id="btn-pt" data-umami-event="open-periodic-table"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h4v4H2zM14 3h4v4h-4zM2 8h4v4H2zM7 8h3v4H7zM11 8h3v4h-3zM14 8h4v4h-4zM2 13h4v4H2zM7 13h3v4H7zM11 13h3v4h-3zM14 13h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Periodic table</button>
+    <ul class="toc" id="toc-list"></ul>
+  </div>
+</div>
+
+<div class="overlay" id="refs-overlay" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="panel-head"><h3>Sources and further reading</h3><button class="icon-btn close-ov">Close</button></div>
+    <ol class="refs">
+      <li>Bruice, P. Y. (2004). <i>Organic chemistry</i> (4th ed.; Chapter 2: Nomenclature and physical properties; Chapter 10: Substitution reactions of alkyl halides; Chapter 11: Elimination reactions of alkyl halides). Pearson Prentice Hall.</li>
+      <li>Clark, J. (n.d.). <i>Reactions involving halogenoalkanes and silver nitrate solution</i>. Chemguide. <a href="https://chemguide.co.uk/organicprops/haloalkanes/agno3.html" target="_blank" rel="noopener">chemguide.co.uk</a></li>
+      <li>Cotton, F. A., Wilkinson, G., &amp; Gaus, P. L. (1995). <i>Basic inorganic chemistry</i> (3rd ed.). Wiley. Average bond enthalpies as tabulated in <i>Chem 109 Appendix: Average bond enthalpy</i>, University of Wisconsin–Madison. <a href="https://wisc.pb.unizin.org/chem109/?p=1520" target="_blank" rel="noopener">wisc.pb.unizin.org</a></li>
+      <li>Encyclopaedia Britannica. (n.d.). <i>Ethyl chloride</i>. <a href="https://www.britannica.com/science/ethyl-chloride" target="_blank" rel="noopener">britannica.com</a></li>
+      <li>LibreTexts Chemistry. (n.d.). <i>Physical properties of alkyl halides</i>. <a href="https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkyl_Halides/Properties_of_Alkyl_Halides/Physical_Properties_of_Alkyl_Halides" target="_blank" rel="noopener">chem.libretexts.org</a></li>
+      <li>Merck (Sigma-Aldrich). (n.d.). <i>1-Iodobutane for synthesis: Product specifications</i> (boiling point 130 °C). <a href="https://www.avantorsciences.com/us/en/product/12037214/1-iodobutane-for-synthesis-sigma-aldrich" target="_blank" rel="noopener">avantorsciences.com</a></li>
+      <li>Museum of Medicine and Health, University of Manchester. (n.d.). <i>Halothane control unit</i>. <a href="https://www.digitalcollections.manchester.ac.uk/view/MH-02004-00444" target="_blank" rel="noopener">digitalcollections.manchester.ac.uk</a></li>
+      <li>Tajuddin, Y. (n.d.). <i>Unit 6: Haloalkanes</i> [Lecture notes, PHCH 4123 Pharmaceutical Chemistry II]. KPJ Healthcare University.</li>
+      <li>U.S. Food and Drug Administration. (2018). <i>Q3C — Tables and list: Guidance for industry</i> (Rev. 4; ICH). <a href="https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/24587685fnl_ICH-Q3C_Tables-and-List-Rev-4.pdf" target="_blank" rel="noopener">hhs.gov</a></li>
+      <li>UNEP OzonAction. (n.d.). <i>The Montreal Protocol</i>. United Nations Environment Programme. <a href="https://www.unep.org/ozonaction/who-we-are/about-montreal-protocol" target="_blank" rel="noopener">unep.org</a></li>
+      <li>Wikipedia contributors. (2026). <i>1-Fluorobutane; 1-Chlorobutane; 1-Bromobutane; 1-Chloropropane; 1-Chloropentane; Monohalomethane</i> [Boiling points]. Wikipedia. <a href="https://en.wikipedia.org/wiki/Monohalomethane" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+    </ol>
+  </div>
+</div>
+<div class="overlay" id="video-overlay" role="dialog" aria-modal="true" aria-labelledby="video-title">
+  <div class="panel">
+    <div class="panel-head"><h3 id="video-title">Video</h3><button class="icon-btn close-ov">Close</button></div>
+    <div class="vid-frame" id="video-frame"></div>
+    <p class="vid-note">A demonstration from YouTube. <a id="video-link" href="#" target="_blank" rel="noopener">Open it on YouTube</a> if it does not play here.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const slides   = document.querySelectorAll('.slide');
+  const TOTAL    = slides.length;
+  /* progress is remembered on this device; a returning student resumes where they left off */
+  /* progress is kept per person: signed-in students under their own id, visitors under a device key.
+     Educators: nothing saved. In Kompas student preview the gates are on and nothing is saved. */
+  let PKEY='kompas.haloalkanes.progress.v1', saveOn=true, previewOn=false;
+  let maxReached=1, isEducator=false, profileName='', signedIn=false, authSb=null;
+  try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.max>=1) maxReached=Math.min(sv.max, document.querySelectorAll('.slide').length); }catch(_){}
+  let current = 1;
+  try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  const btnBack  = document.getElementById('btn-back');
+  const btnNext  = document.getElementById('btn-next');
+  const progFill = document.getElementById('progress-fill');
+  const progLbl  = document.getElementById('progress-label');
+  const hint     = document.getElementById('gate-hint');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll('.stagger').forEach(c=>{
+    [...c.children].forEach((e,i)=>e.style.setProperty('--d',(0.1 + i*0.11).toFixed(2)+'s'));
+  });
+
+  /* =====================================================================
+     GASES: page-specific drawings, calculators, animation and simulations
+     Units follow Chang: atm, L, mol, K; R = 0.0821 L·atm/(K·mol)
+     ===================================================================== */
+  function el(tag, attrs, text){
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  const RMO = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const ANIM={};
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const ease=x=>{ x=clamp(x,0,1); return x*x*(3-2*x); };
+  const fx=n=>n.toFixed(1);
+  function E(tag,attrs,parent,text){ const e=el(tag,attrs,text); parent.appendChild(e); return e; }
+  const FONT='DM Sans,system-ui,sans-serif';
+  const COL={g:'#2d6a4f', r:'#c0392b', o:'#d9821f', b:'#3a6bd1', ink:'#1c2620', muted:'#6f7771', rule:'#e4e6e3'};
+  function txt(parent,x,y,s,extra){ return E('text',Object.assign({x:x,y:y,'font-family':FONT,'font-size':11,fill:COL.muted},extra||{}),parent,s); }
+  const num=v=>parseFloat(String(v||'').replace(',','.'));
+  const RG=0.0821;
+  const sig=(x,d)=>(+x.toPrecision(d||3)).toString();
+  const trk=(e,d)=>{ try{ if(window.umami) umami.track(e,d); }catch(_){} };
+
+  /* ================= HALOALKANES: drawings and interactives ================= */
+  /* ---------- condensed structural formulas (as in the Unit 6 notes): a main chain left to right,
+     groups drawn above or below a carbon, and groups on the chain ends drawn in line ---------- */
+  const SUBS='₀₁₂₃₄₅₆₇₈₉';
+  const fmc=s=>String(s).replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,x=>SUBS[x]));
+  const HALS=['F','Cl','Br','I'];
+  const subLabel=g=>g==='C2H5'?'CH2CH3':g;
+  /* rough text widths for DM Sans (em units); subscripts are narrower */
+  function tw(s,fs){ let w=0; for(const ch of fmc(s)){ w+=SUBS.indexOf(ch)>-1?0.42:(ch==='C'||ch==='H'||ch==='O'||ch==='B'?0.68:ch==='I'||ch==='l'?0.3:ch==='r'?0.4:0.58); } return w*fs; }
+  function condSpec(sp){ /* fill in the H count of each chain carbon */
+    const n=sp.c.length; return sp.c.map((x,i)=>{ let b=(i>0?1:0)+(i<n-1?1:0)+(x[0]?1:0)+(x[1]?1:0)+(i===0&&sp.L?1:0)+(i===n-1&&sp.R?1:0);
+      (sp.db||[]).forEach(d=>{ if(d===i||d===i-1) b+=1; }); const h=4-b; return 'C'+(h>0?'H'+(h>1?h:''):''); });
+  }
+  function mirror(sp){ const n=sp.c.length; return {c:sp.c.slice().reverse().map(x=>x.slice()), L:sp.R||null, R:sp.L||null, db:(sp.db||[]).map(d=>n-2-d)}; }
+  /* returns {s: svg markup, w: width, up: room needed above, dn: room below}; x is the left edge, y the baseline of the chain */
+  function condSVG(sp,x,y,o){
+    o=o||{}; const fs=o.fs||15, gap=o.gap||12, col=o.col||'#1c2620', hc=o.hc||'#c0392b';
+    const lab=condSpec(sp), parts=[];
+    if(sp.L) parts.push({t:sp.L,end:1}); lab.forEach((t,i)=>parts.push({t:t,i:i})); if(sp.R) parts.push({t:sp.R,end:1});
+    let cx=x, s='';
+    parts.forEach((p,k)=>{ p.w=tw(p.t,fs); p.x=cx+p.w/2; cx+=p.w+(k<parts.length-1?gap:0); });
+    const T=(px,py,t,c,w,a)=>'<text x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" text-anchor="'+(a||'middle')+'" font-family="DM Sans,system-ui,sans-serif" font-size="'+fs+'" font-weight="'+(w||700)+'" fill="'+c+'">'+fmc(t)+'</text>';
+    const Lb=(x1,y1,x2,y2)=>'<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round"/>';
+    let up=0, dn=0, mnx=x, mxx=cx;
+    parts.forEach((p,k)=>{
+      s+=T(p.x,y,p.t,p.end&&HALS.includes(p.t)?hc:col);
+      if(k<parts.length-1){ const q=parts[k+1], x1=p.x+p.w/2+2, x2=q.x-q.w/2-2, my=y-fs*0.33;
+        const dbl=p.i!=null && q.i!=null && (sp.db||[]).includes(p.i);
+        if(dbl){ s+=Lb(x1,my-2.2,x2,my-2.2)+Lb(x1,my+2.2,x2,my+2.2); } else s+=Lb(x1,my,x2,my); }
+      if(p.i!=null){ const g=sp.c[p.i];
+        if(g[0]){ const t=subLabel(g[0]), et=g[0]==='C2H5', lx=et?p.x-tw('C',fs)/2:p.x-tw(t,fs)/2; mnx=Math.min(mnx,lx); mxx=Math.max(mxx,lx+tw(t,fs)); s+=Lb(p.x,y-fs*0.95,p.x,y-fs*1.75)+(et?T(lx,y-fs*2.05,t,col,700,'start'):T(p.x,y-fs*2.05,t,HALS.includes(g[0])?hc:col)); up=Math.max(up,fs*2.9); }
+        if(g[1]){ const t=subLabel(g[1]), et=g[1]==='C2H5', lx=et?p.x-tw('C',fs)/2:p.x-tw(t,fs)/2; mnx=Math.min(mnx,lx); mxx=Math.max(mxx,lx+tw(t,fs)); s+=Lb(p.x,y+fs*0.3,p.x,y+fs*1.05)+(et?T(lx,y+fs*2.0,t,col,700,'start'):T(p.x,y+fs*2.0,t,HALS.includes(g[1])?hc:col)); dn=Math.max(dn,fs*2.3); }
+      }
+    });
+    return {s:s, w:mxx-mnx, lx:x-mnx, up:up||fs*1.1, dn:dn||fs*0.5, xs:parts.filter(p=>p.i!=null).map(p=>p.x)};
+  }
+  /* a whole small SVG, centred */
+  function condBox(sp,o){ o=o||{}; const fs=o.fs||15, r=condSVG(sp,0,0,o), pad=o.pad||10, W=Math.max(o.minW||0,r.w+2*pad), H=r.up+r.dn+2*pad;
+    const ox=(W-r.w)/2+r.lx, oy=pad+r.up; const g=condSVG(sp,ox,oy,o);
+    return '<svg class="'+(o.cls||'cond')+'" viewBox="0 0 '+W.toFixed(0)+' '+H.toFixed(0)+'" role="img" aria-label="'+(o.label||'structure')+'">'+(o.bg?'<rect width="'+W.toFixed(0)+'" height="'+H.toFixed(0)+'" rx="10" fill="'+o.bg+'"/>':'')+g.s+'</svg>'; }
+
+  /* name a straight chain (3–6 C) with halogens on it: lowest set of numbers; on a tie, the
+     halogen first in the alphabet gets the lower number; prefixes A to Z, ignoring di-/tri- */
+  const PARENT={1:'methane',2:'ethane',3:'propane',4:'butane',5:'pentane',6:'hexane',7:'heptane',8:'octane'};
+  const PRE={F:'fluoro',Cl:'chloro',Br:'bromo',I:'iodo'};
+  const MULTI=['','','di','tri','tetra'];
+  function chainName(n,h){ /* h: {position(0..n-1): 'Cl'|...} */
+    const keys=Object.keys(h).map(Number); if(!keys.length) return {name:PARENT[n], why:'No halogen: just the alkane.'};
+    const num=dir=>keys.map(p=>({x:h[p], l:dir>0?p+1:n-p}));
+    const set=a=>a.map(z=>z.l).sort((a,b)=>a-b);
+    const cmp=(a,b)=>{ for(let i=0;i<a.length;i++){ if(a[i]!==b[i]) return a[i]-b[i]; } return 0; };
+    const A=num(1), B=num(-1); let pick=A, why;
+    const c=cmp(set(A),set(B));
+    if(c<0){ pick=A; why='Numbered from the left: '+set(A).join(',')+' is lower than '+set(B).join(',')+'.'; }
+    else if(c>0){ pick=B; why='Numbered from the right: '+set(B).join(',')+' is lower than '+set(A).join(',')+'.'; }
+    else { const alpha=a=>a.slice().sort((p,q)=>PRE[p.x]<PRE[q.x]?-1:PRE[p.x]>PRE[q.x]?1:p.l-q.l).map(z=>z.l);
+      const d=cmp(alpha(A),alpha(B)); pick=d<=0?A:B;
+      const first=pick.slice().sort((p,q)=>PRE[p.x]<PRE[q.x]?-1:1)[0];
+      why=d===0?'Both ends give the same numbers.':'Both ends give '+set(A).join(',')+': a tie. '+PRE[first.x]+' comes first in the alphabet, so it gets the lower number.'; }
+    const by={}; pick.forEach(z=>{ (by[PRE[z.x]]=by[PRE[z.x]]||[]).push(z.l); });
+    const name=Object.keys(by).sort().map(k=>{ const ls=by[k].sort((a,b)=>a-b); return ls.join(',')+'-'+MULTI[ls.length]+k; }).join('-')+PARENT[n];
+    return {name:name, why:why};
+  }
+
+  /* init code runs before the engine's own constants exist: refit quietly waits for them */
+  const refit=()=>{ try{ fit(slides[current-1]); updateGate(false); }catch(_){} };
+  /* structures inside questions and choices */
+  document.querySelectorAll('.condpic[data-sp]').forEach(e=>{ e.innerHTML=condBox(JSON.parse(e.dataset.sp),{fs:e.classList.contains('inl')?15:14,pad:6,cls:'condimg',label:'structure'}); });
+  /* one to three molecules in a figure, each with a caption */
+  document.querySelectorAll('svg.molfig').forEach(svg=>{
+    const ms=JSON.parse(svg.dataset.mols), W=400, colW=W/ms.length; let s='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>';
+    ms.forEach((m,i)=>{ let fs=m.fs||16; let r=condSVG(m.sp,0,0,{fs:fs}); if(r.w>colW-16){ fs=fs*(colW-16)/r.w; r=condSVG(m.sp,0,0,{fs:fs}); }
+      const x=i*colW+(colW-r.w)/2+r.lx, y=110+(r.up-r.dn)/2;
+      s+='<g class="fade" style="--d:'+(0.15+i*0.3).toFixed(2)+'s">'+condSVG(m.sp,x,y,{fs:fs}).s+'<text class="tx b mid" x="'+(i*colW+colW/2).toFixed(0)+'" y="205">'+m.cap+'</text></g>'; });
+    svg.innerHTML=s;
+  });
+  /* a reaction: left structure → right structure, reagent over the arrow */
+  function eqSVG(o){
+    let s='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>';
+    const fit1=(sp,maxW,fs)=>{ let r=condSVG(sp,0,0,{fs:fs}); if(r.w>maxW){ fs=fs*maxW/r.w; r=condSVG(sp,0,0,{fs:fs}); } return {r:r,fs:fs}; };
+    const kW=o.k?18:0, A=fit1(o.L,128-kW,16), B=fit1(o.R,140,16), y=104;
+    const ax=10+kW+(130-kW-A.r.w)/2+A.r.lx, bx=252+(140-B.r.w)/2+B.r.lx;
+    if(o.k) s+='<text x="'+(ax-A.r.lx-6).toFixed(1)+'" y="'+y+'" text-anchor="end" font-family="DM Sans,system-ui,sans-serif" font-size="17" font-weight="800" fill="#1c2620">'+o.k+'</text>';
+    s+=condSVG(o.L,ax,y,{fs:A.fs}).s+condSVG(o.R,bx,y,{fs:B.fs}).s;
+    s+='<path d="M150 '+(y-5)+' h86" stroke="#1c2620" stroke-width="2"/><path d="M232 '+(y-10)+' l8 5 -8 5" fill="none" stroke="#1c2620" stroke-width="2"/>';
+    s+='<text class="tx b mid" x="193" y="'+(y-14)+'" style="fill:#b25f0c">'+fmc(o.top)+'</text><text class="tx s mid" x="193" y="'+(y+14)+'">'+o.bot+'</text>';
+    s+='<text class="tx s mid" x="75" y="176">'+o.Ln+'</text><text class="tx s mid" x="322" y="176">'+o.Rn+'</text>';
+    s+='<text class="tx b mid" x="322" y="196">'+fmc(o.by)+'</text><text class="tx b mid" x="200" y="30" style="fill:#2d6a4f">'+o.t+'</text>';
+    return s;
+  }
+  document.querySelectorAll('svg.rxfig').forEach(svg=>{ svg.innerHTML=eqSVG(JSON.parse(svg.dataset.eq)); });
+
+  /* ---------- hook poll (page 1): any answer is fine; it does not gate ---------- */
+  (function(){
+    const box=document.getElementById('poll-hook'); if(!box) return;
+    const out=document.getElementById('poll-out');
+    const say={h:'Yes. It is ethane with three F, one Br and one Cl in place of H atoms.',o:'Not this one: there is no oxygen. Look for atoms that are not C or H.',u:'Look for atoms that are not C or H.'};
+    box.querySelectorAll('.chip2').forEach(b=>b.addEventListener('click',()=>{
+      box.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));
+      out.hidden=false; out.innerHTML=say[b.dataset.v]+' On the page <b>More halogens, common names</b> you will name it.';
+      trk('hook-guess',{v:b.dataset.v}); refit();
+    }));
+  })();
+
+  /* ---------- name builder ---------- */
+  (function(){
+    const svg=document.getElementById('nb-svg'), lenBox=document.getElementById('nb-len'), halBox=document.getElementById('nb-hal'), out=document.getElementById('nb-out'), task=document.getElementById('nb-task'); if(!svg) return;
+    let n=5, sel='Br'; let h={}; const got={two:false, tie:false};
+    [3,4,5,6].forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'+(k===n?' on':''); b.textContent=PARENT[k]; b.addEventListener('click',()=>{ n=k; h={}; lenBox.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b)); draw(); }); lenBox.appendChild(b); });
+    ['F','Cl','Br','I'].forEach(x=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'+(x===sel?' on':''); b.textContent=x+' '+PRE[x]; b.addEventListener('click',()=>{ sel=x; halBox.querySelectorAll('.chip2').forEach(y=>y.classList.toggle('on',y===b)); }); halBox.appendChild(b); });
+    function draw(){
+      const sp={c:Array.from({length:n},(_,i)=>[0,h[i]||0])}, fs=16, r=condSVG(sp,0,0,{fs:fs}), x=(400-r.w)/2+r.lx, y=96;
+      const g=condSVG(sp,x,y,{fs:fs}); let s='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>'+g.s;
+      g.xs.forEach((cx,i)=>{ if(h[i]!=null) s+='<rect class="nb-hit" data-i="'+i+'" x="'+(cx-18).toFixed(1)+'" y="'+(y+fs*0.9).toFixed(1)+'" width="36" height="'+(fs*1.6).toFixed(1)+'" fill="transparent" style="cursor:pointer"/>';
+        else s+='<g class="nb-hit" data-i="'+i+'" style="cursor:pointer"><circle cx="'+cx.toFixed(1)+'" cy="'+(y+fs*1.6).toFixed(1)+'" r="11" fill="rgba(45,106,79,.08)" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="3 3"/><text x="'+cx.toFixed(1)+'" y="'+(y+fs*1.6+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#2d6a4f">+</text></g>'; });
+      const nm=chainName(n,h);
+      s+='<text class="tx b mid" x="200" y="205" style="font-size:16px;fill:#2d6a4f">'+nm.name+'</text>';
+      svg.innerHTML=s;
+      svg.querySelectorAll('.nb-hit').forEach(t=>t.addEventListener('click',()=>{ const i=+t.dataset.i;
+        if(h[i]!=null) delete h[i]; else if(Object.keys(h).length<3) h[i]=sel; else { out.innerHTML='Three halogens is the most here. Tap one to remove it.'; refit(); return; }
+        draw(); trk('nb-place',{n:n}); }));
+      const ks=Object.keys(h);
+      out.innerHTML=ks.length?'<b>'+nm.name+'</b>. '+nm.why:'Add a halogen.';
+      if(ks.length>=2 && new Set(ks.map(k=>h[k])).size>=2) got.two=true;
+      if(ks.length>=1 && /tie|same numbers/.test(nm.why) && ks.length>=2) got.tie=true;
+      if(!task.dataset.done){
+        task.innerHTML=(got.two?'✓':'○')+' two different halogens · '+(got.tie?'✓':'○')+' both ends give the same numbers';
+        if(got.two && got.tie){ task.dataset.done='1'; task.classList.add('ok'); task.innerHTML='Both built. Lowest numbers first; on a tie, A to Z decides.'; }
+      }
+      refit();
+    }
+    draw();
+  })();
+
+  /* ---------- reaction predictor ---------- */
+  (function(){
+    const svg=document.getElementById('rp-svg'), subBox=document.getElementById('rp-sub'), rgBox=document.getElementById('rp-reag'), out=document.getElementById('rp-out'), task=document.getElementById('rp-task'); if(!svg) return;
+    const SUBS=[
+      {n:'bromoethane', cls:1, sp:{c:[[0,0],[0,0]],R:'Br'}, X:'Br', aq:['ethanol',{c:[[0,0],[0,0]],R:'OH'}], alc:['ethene',{c:[[0,0],[0,0]],db:[0]}], na:['butane',{c:[[0,0],[0,0],[0,0],[0,0]]}]},
+      {n:'2-bromopropane', cls:2, sp:{c:[[0,0],[0,'Br'],[0,0]]}, X:'Br', aq:['propan-2-ol',{c:[[0,0],[0,'OH'],[0,0]]}], alc:['propene',{c:[[0,0],[0,0],[0,0]],db:[1]}], na:null},
+      {n:'1-bromobutane', cls:1, sp:{c:[[0,0],[0,0],[0,0],[0,0]],R:'Br'}, X:'Br', aq:['butan-1-ol',{c:[[0,0],[0,0],[0,0],[0,0]],R:'OH'}], alc:['but-1-ene',{c:[[0,0],[0,0],[0,0],[0,0]],db:[2]}], na:['octane',{c:Array.from({length:8},()=>[0,0])}]},
+      {n:'2-bromo-2-methylpropane', cls:3, sp:{c:[[0,0],['CH3','Br'],[0,0]]}, X:'Br', aq:['2-methylpropan-2-ol',{c:[[0,0],['CH3','OH'],[0,0]]}], alc:['2-methylpropene',{c:[[0,0],['CH3',0],[0,0]],db:[1]}], na:null},
+      {n:'iodomethane', cls:0, sp:{c:[[0,0]],R:'I'}, X:'I', aq:['methanol',{c:[[0,0]],R:'OH'}], alc:null, na:['ethane',{c:[[0,0],[0,0]]}]}
+    ];
+    const RG={aq:['NaOH','in water, warm','Substitution'], alc:['NaOH','in ethanol, warm','Elimination'], na:['2 Na','dry ether','Wurtz reaction']};
+    let si=0, rk=null; const tried=new Set();
+    SUBS.forEach((x,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'+(i===si?' on':''); b.textContent=x.n; b.addEventListener('click',()=>{ si=i; subBox.querySelectorAll('.chip2').forEach(y=>y.classList.toggle('on',y===b)); draw(); }); subBox.appendChild(b); });
+    Object.keys(RG).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'; b.textContent=fmc(RG[k][0])+' '+RG[k][1].replace(', warm',''); b.addEventListener('click',()=>{ rk=k; rgBox.querySelectorAll('.chip2').forEach(y=>y.classList.toggle('on',y===b)); tried.add(k); draw(); trk('rx-predict',{sub:SUBS[si].n, r:k}); }); rgBox.appendChild(b); });
+    function draw(){
+      const S=SUBS[si];
+      if(!rk){ let r=condSVG(S.sp,0,0,{fs:18}); svg.innerHTML='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>'+condSVG(S.sp,(400-r.w)/2+r.lx,110,{fs:18}).s+'<text class="tx s mid" x="200" y="190">choose a reagent</text>'; out.innerHTML='Choose a reagent.'; }
+      else {
+        const P=S[rk], NX='Na'+S.X;
+        if(!P){ svg.innerHTML='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>'+condSVG(S.sp,40,110,{fs:18}).s+'<text class="tx b mid" x="290" y="112" style="fill:#c0392b">✕ not used here</text>';
+          out.innerHTML=rk==='alc'?'<b>No alkene.</b> Iodomethane has only one carbon: there is no neighbouring carbon to lose an H, so no C=C can form.':'<b>Not used here.</b> In this course, use the Wurtz reaction with 1° haloalkanes (or CH₃–X). 2° and 3° ones mostly give alkenes instead.'; }
+        else {
+          svg.innerHTML=eqSVG({k:rk==='na'?'2':'', L:S.sp, Ln:S.n, top:RG[rk][0], bot:RG[rk][1], R:P[1], Rn:P[0], by:rk==='aq'?'+ '+NX:rk==='alc'?'+ '+NX+' + H2O':'+ 2 '+NX, t:RG[rk][2]});
+          out.innerHTML='<b>'+RG[rk][2]+':</b> '+S.n+' gives <b>'+P[0]+'</b>. '+({aq:'OH has replaced '+S.X+'.',alc:'H and '+S.X+' left neighbouring carbons; a C=C formed.',na:'Two chains joined: the carbons doubled.'})[rk];
+        }
+      }
+      if(tried.size===3 && !task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='All three tried: the reagent and solvent decide the product.'; }
+      refit();
+    }
+    draw();
+  })();
+
+  /* ---------- boiling point chart ---------- */
+  (function(){
+    const svg=document.getElementById('bp-svg'), tabs=document.getElementById('bp-tabs'), task=document.getElementById('bp-task'); if(!svg) return;
+    const SETS={hal:{lab:'By halogen',rows:[['1-fluorobutane',32],['1-chlorobutane',78],['1-bromobutane',102],['1-iodobutane',130]]},
+      len:{lab:'By chain length',rows:[['chloromethane',-24],['chloroethane',12],['1-chloropropane',47],['1-chlorobutane',78],['1-chloropentane',108]]}};
+    const seen=new Set();
+    function draw(k){
+      const R=SETS[k].rows, x0=118; /* scale: −30 °C .. 140 °C */
+      const X=v=>x0+(v+30)*1.55; let s='<rect width="400" height="210" rx="12" fill="#f4f7f5"/>';
+      s+='<line x1="'+X(25)+'" y1="14" x2="'+X(25)+'" y2="'+(24+R.length*34)+'" stroke="#d9821f" stroke-width="1.5" stroke-dasharray="4 3"/><text class="tx s mid" x="'+X(25)+'" y="'+(38+R.length*34)+'">25 °C room</text>';
+      R.forEach((r,i)=>{ const y=20+i*34, v=r[1];
+        s+='<text class="tx b" x="10" y="'+(y+16)+'" style="font-size:11px">'+r[0]+'</text>';
+        s+='<rect x="'+Math.min(X(0),X(v))+'" y="'+y+'" width="'+Math.abs(X(v)-X(0)).toFixed(1)+'" height="22" rx="4" fill="'+(v<25?'#9fbccb':'#2d6a4f')+'" class="grow-x" style="--d:'+(i*0.12).toFixed(2)+'s"/>';
+        s+='<text class="tx b" x="'+(Math.max(X(0),X(v))+5).toFixed(1)+'" y="'+(y+16)+'">'+(v<0?'−'+(-v):v)+' °C</text>'; });
+      s+='<line x1="'+X(0)+'" y1="14" x2="'+X(0)+'" y2="'+(24+R.length*34)+'" stroke="#6f7771" stroke-width="1"/>';
+      svg.innerHTML=s; seen.add(k); trk('bp-tab',{t:k});
+      if(seen.size===2 && !task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='Both seen: the bigger the halogen and the longer the chain, the higher the boiling point.'; }
+      refit();
+    }
+    Object.keys(SETS).forEach((k,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip2'+(i===0?' on':''); b.textContent=SETS[k].lab; b.addEventListener('click',()=>{ tabs.querySelectorAll('.chip2').forEach(y=>y.classList.toggle('on',y===b)); draw(k); }); tabs.appendChild(b); });
+    draw('hal');
+  })();
+
+  /* ---------- silver nitrate test picture ---------- */
+  (function(){
+    const svg=document.getElementById('ag-svg'); if(!svg) return;
+    const T=[['1-iodobutane','#f1df6a','pale yellow AgI','about 1 min'],['1-bromobutane','#efdfae','cream AgBr','about 5 min'],['1-chlorobutane','#ffffff','white AgCl','about 20 min']];
+    let s='<rect width="400" height="230" rx="12" fill="#f4f7f5"/><rect x="40" y="96" width="320" height="66" rx="8" fill="#dcebf3" stroke="#9fbccb"/>';
+    T.forEach((t,i)=>{ const x=100+i*100;
+      s+='<g class="fade" style="--d:'+(0.3+i*0.6).toFixed(1)+'s"><rect x="'+(x-15)+'" y="30" width="30" height="110" rx="13" fill="#fff" stroke="#1c2620" stroke-width="1.8"/><path d="M'+(x-13)+' 72 h26 v52 q0 14 -13 14 q-13 0 -13 -14 z" fill="'+t[1]+'" stroke="#b9b29c"/><rect x="'+(x-15)+'" y="30" width="30" height="110" rx="13" fill="none" stroke="#1c2620" stroke-width="1.8"/>'+
+        '<text class="tx b mid" x="'+x+'" y="182" style="font-size:11px">'+t[0]+'</text><text class="tx s mid" x="'+x+'" y="198">'+t[2]+'</text><text class="tx s mid" x="'+x+'" y="214">'+t[3]+'</text></g>'; });
+    s+='<text class="tx b mid" x="200" y="20">first ← → last</text>';
+    svg.innerHTML=s;
+  })();
+
+  /* ---------- trend sorter: tap in order ---------- */
+  (function(){
+    const task=document.getElementById('sort-task'); if(!task) return;
+    const LISTS=[{id:'sort-a', q:'Silver nitrate test: fastest precipitate first', order:['1-iodobutane','1-bromobutane','1-chlorobutane','1-fluorobutane'], why:'Weakest C–X bond first: C–I, C–Br, C–Cl, C–F.'},
+      {id:'sort-b', q:'Boiling point: highest first', order:['1-chloropentane','1-chlorobutane','1-chloropropane','chloroethane'], why:'Longest chain first: 108, 78, 47 and 12 °C.'}];
+    const ok=new Set();
+    LISTS.forEach((L,li)=>{
+      const box=document.getElementById(L.id), shuffled=L.order.slice().sort(()=>Math.random()-0.5); let seq=[];
+      if(shuffled.join()===L.order.join()) shuffled.reverse();
+      function draw(msg){
+        box.innerHTML='<div class="sort-q"><b>'+(li+1)+'.</b> '+L.q+'</div><div class="chips2">'+shuffled.map(c=>{ const k=seq.indexOf(c); return '<button type="button" class="chip2'+(k>-1?' on':'')+'" data-c="'+c+'">'+(k>-1?(k+1)+'. ':'')+c+'</button>'; }).join('')+'</div>'+(msg?'<p class="calc-out'+(msg[0]?'':' fail')+'" style="margin:.2em 0 0">'+msg[1]+'</p>':'');
+        box.querySelectorAll('.chip2').forEach(b=>b.addEventListener('click',()=>{
+          if(ok.has(li)) return; const c=b.dataset.c; if(seq.includes(c)) return; seq.push(c);
+          if(seq.length<L.order.length){ draw(); refit(); return; }
+          const right=seq.join()===L.order.join(); trk('sort',{list:li, ok:right});
+          if(right){ ok.add(li); draw([1,'<b>Right.</b> '+L.why]); }
+          else { const first=seq.findIndex((x,i)=>x!==L.order[i]); seq=[]; draw([0,'<b>Not quite:</b> position '+(first+1)+' is wrong. '+(li===0?'Think about which C–X bond breaks most easily.':'Think about chain length.')+' Tap again from the first.']); }
+          if(ok.size===2 && !task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='Both lists in order.'; }
+          refit();
+        }));
+      }
+      draw();
+    });
+  })();
+  function buildCharts(){}
+
+  /* ---------- player ---------- */
+  const players=[];
+  document.querySelectorAll('.anim').forEach(host=>{
+    const svg=host.querySelector('.anim-svg'), cap=host.querySelector('.anim-cap'), bP=host.querySelector('.a-play'), bR=host.querySelector('.a-replay'), fill=host.querySelector('.a-fill');
+    let A=null, t=0, playing=false, last=0, raf=0, opts={};
+    host.querySelectorAll('.a-tab').forEach(tb=>{ if(tb.classList.contains('on')) Object.assign(opts,JSON.parse(tb.dataset.o)); });
+    if(host.dataset.o) Object.assign(opts,JSON.parse(host.dataset.o));
+    function build(){ while(svg.firstChild) svg.removeChild(svg.firstChild); A=ANIM[host.dataset.anim](svg,opts); t=0; draw(); }
+    function draw(){ A.draw(t); fill.style.width=(t/A.dur*100).toFixed(1)+'%'; if(cap){ let c=A.caps[0][1]; A.caps.forEach(x=>{ if(t>=x[0]) c=x[1]; }); if(cap.innerHTML!==c) cap.innerHTML=c; } }
+    function ui(){ bP.textContent=playing?'❚❚ Pause':(t>=A.dur?'▶ Play again':(t>0?'▶ Resume':'▶ Play')); bP.setAttribute('aria-pressed',playing?'true':'false'); }
+    function frame(now){ if(!playing) return; t=Math.min(A.dur,t+(now-last)/1000); last=now; draw();
+      if(t>=A.dur){ playing=false; ui(); if(window.umami) umami.track('anim-complete',{anim:host.dataset.anim}); return; } raf=requestAnimationFrame(frame); }
+    function play(){ if(!A) build(); if(t>=A.dur) t=0; playing=true; last=performance.now(); ui(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+    function pause(){ playing=false; cancelAnimationFrame(raf); if(A) ui(); }
+    bP.addEventListener('click',()=>{ if(playing) pause(); else { play(); if(window.umami) umami.track('anim-play',{anim:host.dataset.anim}); } });
+    bR.addEventListener('click',()=>{ pause(); t=0; play(); if(window.umami) umami.track('anim-replay',{anim:host.dataset.anim}); });
+    host.querySelectorAll('.a-tab').forEach(tb=>tb.addEventListener('click',()=>{
+      host.querySelectorAll('.a-tab').forEach(x=>{ x.classList.toggle('on',x===tb); x.setAttribute('aria-pressed',x===tb?'true':'false'); });
+      opts=Object.assign({},JSON.parse(tb.dataset.o)); pause(); build(); play(); if(window.umami) umami.track('anim-tab',{anim:host.dataset.anim, tab:tb.textContent});
+    }));
+    players.push({host:host,
+      enter(){ build(); if(RMO){ t=A.dur; draw(); ui(); } else play(); },
+      leave(){ pause(); }});
+  });
+  function animsFor(n){ const s=slides[n-1]; players.forEach(p=>{ if(s.contains(p.host)) p.enter(); else p.leave(); }); }
+
+  /* ---------- AUTO-FIT: shrink a page until it fits without scrolling ---------- */
+  const MIN_K = 0.8;   /* never shrink text below 80% of normal */
+  const stageEl = document.getElementById('stage');
+  function updateMore(){
+    const s = slides[current-1];
+    const more = s && s.classList.contains('scrolly') && (s.scrollTop + s.clientHeight < s.scrollHeight - 4);
+    stageEl.classList.toggle('more', !!more);
+  }
+  /* ---------- FLOW CHARTS: straight row if it fits, otherwise snake ---------- */
+  document.querySelectorAll('.flow').forEach(f=>{
+    f._items=[...f.children].filter(c=>!c.classList.contains('arr')).map(c=>c.outerHTML);
+    f._sig=''; f._nat=0;
+  });
+  function flowDelays(f){ [...f.children].forEach((e,i)=>e.style.setProperty('--d',(0.1+i*0.08).toFixed(2)+'s')); }
+  function renderRow(f){
+    f.classList.remove('snake'); f.classList.add('row'); f.style.gridTemplateColumns='';
+    f.innerHTML=f._items.join('<span class="arr" aria-hidden="true">→</span>'); flowDelays(f);
+  }
+  function renderSnake(f,cols){
+    const it=f._items, n=it.length; let h='';
+    f.classList.remove('row'); f.classList.add('snake');
+    f.style.gridTemplateColumns=Array(cols).fill('minmax(0,1fr)').join(' 1.5em ');
+    for(let i=0;i<n;i++){
+      const r=Math.floor(i/cols), p=i%cols, rev=r%2===1;
+      const c=rev?cols-1-p:p, gr=2*r+1, gc=2*c+1;
+      h+='<div class="cell" style="grid-row:'+gr+';grid-column:'+gc+'">'+it[i]+'</div>';
+      if(i<n-1){
+        if(p<cols-1) h+='<span class="arr" aria-hidden="true" style="grid-row:'+gr+';grid-column:'+(rev?gc-1:gc+1)+'">'+(rev?'←':'→')+'</span>';
+        else h+='<span class="arr down" aria-hidden="true" style="grid-row:'+(gr+1)+';grid-column:'+gc+'">↓</span>';
+      }
+    }
+    f.innerHTML=h; flowDelays(f);
+  }
+  function layoutFlow(f,k){
+    const w=f.clientWidth; if(!w) return;
+    if(!f._nat){ renderRow(f); f._sig='row'; f._nat=f.scrollWidth/k; }
+    const fs=parseFloat(getComputedStyle(f).fontSize)||16;
+    const fitsRow=f._nat*k<=w+1;
+    const cols=Math.min(f._items.length,Math.max(2,Math.min(3,Math.floor(w/(9*fs)))));
+    const sig=fitsRow?'row':'s'+cols;
+    if(sig===f._sig) return;      /* unchanged: don't rebuild (avoids replaying animations) */
+    f._sig=sig; fitsRow?renderRow(f):renderSnake(f,cols);
+  }
+
+  function fit(slide){
+    if(!slide) return;
+    const si=slide.querySelector('.si');
+    const flows=[...slide.querySelectorAll('.flow')];
+    slide.classList.remove('scrolly'); slide.scrollTop = 0;
+    let k=1; slide.style.setProperty('--k',k); flows.forEach(f=>layoutFlow(f,k));
+    let g=0;
+    const over = () => si.scrollHeight>slide.clientHeight+1 || si.scrollWidth>slide.clientWidth+1;
+    while(g++<16 && over() && k>MIN_K){
+      k=+(k-0.03).toFixed(2); slide.style.setProperty('--k',k); flows.forEach(f=>layoutFlow(f,k));
+    }
+    if (over()) slide.classList.add('scrolly');
+    updateMore();
+  }
+  slides.forEach(s=>s.addEventListener('scroll', updateMore, {passive:true}));
+  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>fit(slides[current-1]),120); });
+
+  /* ---------- GATING ---------- */
+  function pending(slide){
+    let n=0;
+    slide.querySelectorAll('.toggle-wrap:not(.opt)').forEach(t=>{ if(!t.classList.contains('seen')) n++; });
+    slide.querySelectorAll('.rcard').forEach(t=>{ if(!t.classList.contains('seen')) n++; });
+    slide.querySelectorAll('.choice-set').forEach(s=>{ if(!s.dataset.done) n++; });
+    slide.querySelectorAll('.task').forEach(t=>{ if(!t.dataset.done) n++; });
+    return n;
+  }
+  function updateGate(alert){
+    const s=slides[current-1], n=(isEducator||current<maxReached)?0:pending(s);
+    btnNext.classList.toggle('locked', n>0);
+    if(n===0){ hint.className=''; hint.textContent=isEducator?'Educator view: nothing is locked. To test the locks, use “View as student” in Kompas.':(previewOn?'Student preview: questions lock Next, and nothing is saved.':''); return; }
+    hint.className=alert?'alert':'';
+    const what=n===1?'1 item':n+' items';
+    hint.textContent=alert
+      ? 'Please finish the questions or open the sections on this page first ('+what+' left).'
+      : 'Finish '+what+' on this page to continue.';
+  }
+  function flagPending(slide){
+    [...slide.querySelectorAll('.toggle-wrap:not(.seen):not(.opt), .rcard:not(.seen), .choice-set:not([data-done]), .task:not([data-done])')]
+      .filter(e=>e.offsetParent!==null)
+      .forEach(e=>{ e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); });
+  }
+
+  function show(n){
+    slides.forEach((s,i)=>s.classList.toggle('active',i+1===n));
+    progFill.style.width=((n/TOTAL)*100)+'%';
+    progLbl.textContent=n+' / '+TOTAL;
+    btnBack.disabled=n===1;
+    btnNext.textContent=n===TOTAL?'Done':'Next →';
+    btnNext.setAttribute('data-umami-event',n===TOTAL?'carousel-selesai':'nav-next');
+    buildCharts(n);
+    fit(slides[n-1]);
+    requestAnimationFrame(()=>fit(slides[n-1]));
+    labFrame(slides[n-1]);
+    animsFor(n);
+    updateGate(false);
+    saveProgress();
+    if(window.umami) umami.track('slide-view',{slide:n});
+  }
+
+  /* NAV BUTTONS ONLY — no swipe, no keyboard */
+  btnNext.addEventListener('click',()=>{
+    const s=slides[current-1];
+    if(!isEducator && current>=maxReached && pending(s)>0){ updateGate(true); flagPending(s); if(window.umami) umami.track('gate-blocked',{slide:current}); return; }
+    if(current<TOTAL){ current++; reach(current); show(current); } else openOv('refs-overlay');
+  });
+  btnBack.addEventListener('click',()=>{ if(current>1){ current--; show(current); } });
+
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',()=>{
+    const w=b.parentElement; w.classList.toggle('open'); w.classList.add('seen'); fit(slides[current-1]); updateGate(false);
+    if(window.umami) umami.track('toggle',{label:b.textContent.trim().slice(0,40)});
+  }));
+  document.querySelectorAll('.rcard').forEach(c=>c.addEventListener('click',()=>{ c.classList.add('seen'); fit(slides[current-1]); updateGate(false); }));
+
+  /* questions: a wrong choice is marked and explained; the student keeps going until right.
+     The right answer is never shown before it is chosen. First-try results feed the quiz score. */
+  document.querySelectorAll('.choice-set').forEach(set=>{
+    const ans=set.dataset.answer, fb=set.querySelector('.feedback');
+    const miss=document.createElement('div'); miss.className='feedback miss'; miss.setAttribute('aria-live','polite'); fb.parentNode.insertBefore(miss,fb);
+    set.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{
+      if(set.dataset.done || c.classList.contains('wrong')) return;
+      const ok=c.dataset.v===ans;
+      if(set.dataset.first===undefined) set.dataset.first=ok?'1':'0';
+      if(ok){
+        set.dataset.done='1'; set.classList.add('done'); c.classList.add('right');
+        miss.classList.remove('show'); fb.classList.add('show');
+      } else {
+        c.classList.add('wrong'); c.setAttribute('aria-disabled','true');
+        miss.innerHTML='<b>Not quite.</b> '+(c.dataset.fb||'Think again, then choose another answer.'); miss.classList.add('show');
+      }
+      if(window.umami) umami.track('choice',{correct:ok, first:set.dataset.first==='1'});
+      updateScore(); fit(slides[current-1]); updateGate(false);
+    }));
+    const nx=set.querySelector('.next-q');
+    if(nx) nx.addEventListener('click',()=>{
+      const nxt=set.nextElementSibling;
+      if(nxt&&nxt.classList.contains('choice-set')){ set.classList.remove('cur'); nxt.classList.add('cur'); fit(slides[current-1]); }
+    });
+  });
+  function updateScore(){
+    const q=document.querySelectorAll('.quiz .choice-set'), done=[...q].filter(s=>s.dataset.done);
+    if(done.length<q.length) return;
+    document.getElementById('quiz-score').textContent='Right first time: '+done.filter(s=>s.dataset.first==='1').length+' / '+q.length;
+  }
+  function openOv(id){ if(id==='toc-overlay') buildToc(); document.getElementById(id).classList.add('open'); }
+  document.querySelectorAll('.overlay').forEach(o=>{
+    o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+    o.querySelector('.close-ov').addEventListener('click',()=>o.classList.remove('open'));
+  });
+  /* demonstration videos: load the player only when opened, unload on close so it stops */
+  const vOv=document.getElementById('video-overlay'), vFrame=document.getElementById('video-frame');
+  function closeVid(){ vOv.classList.remove('open'); vFrame.innerHTML=''; }
+  document.querySelectorAll('.vid-btn').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.yt;
+    document.getElementById('video-title').textContent=b.dataset.ytitle;
+    document.getElementById('video-link').href='https://www.youtube.com/watch?v='+id;
+    vFrame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="'+b.dataset.ytitle.replace(/"/g,'&quot;')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    vOv.classList.add('open');
+  }));
+  vOv.addEventListener('click',e=>{ if(e.target===vOv) closeVid(); });
+  vOv.querySelector('.close-ov').addEventListener('click',closeVid);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && vOv.classList.contains('open')) closeVid(); });
+  document.getElementById('btn-toc').addEventListener('click',()=>openOv('toc-overlay'));
+  document.getElementById('btn-refs').addEventListener('click',()=>openOv('refs-overlay'));
+  document.getElementById('btn-pt').addEventListener('click',()=>{
+    document.getElementById('toc-overlay').classList.remove('open');
+    if(window.KompasPT) KompasPT.open();
+  });
+
+  /* contents: students can revisit any page they have already reached;
+     a signed-in Kompas educator can open every page */
+  const secNames={intro:'Introduction',meet:'1 · Meet haloalkanes',name:'2 · Naming',react:'3 · Reactions',trend:'4 · Reactivity trends',uses:'5 · In pharmacy',halolab:'Lab · Halo Bench',end:'Wrap-up'};
+  function buildToc(){
+    const ul=document.getElementById('toc-list'); ul.innerHTML=''; let last='';
+    slides.forEach((s,i)=>{
+      if(s.dataset.sec!==last){ const h=document.createElement('li'); h.className='sec'; h.textContent=secNames[s.dataset.sec]; ul.appendChild(h); last=s.dataset.sec; }
+      const li=document.createElement('li'), b=document.createElement('button');
+      b.innerHTML='<span>'+(i+1)+'</span>'+s.dataset.title;
+      if(i+1===current) b.className='cur';
+      const open=isEducator || i+1<=maxReached;
+      if(!open){ b.classList.add('lockd'); b.disabled=true; b.setAttribute('aria-disabled','true'); }
+      b.addEventListener('click',()=>{ if(!(isEducator || i+1<=maxReached)) return; current=i+1; show(current); document.getElementById('toc-overlay').classList.remove('open'); if(window.umami) umami.track('toc-jump',{slide:current}); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  /* the labs need about 480 px of height to show each step without scrolling;
+     on shorter screens offer a full-screen link instead of a cramped frame */
+  function labFrame(slide){
+    const fr=slide && slide.querySelector('iframe[data-src]'); if(!fr) return;
+    const box=fr.parentElement, small=box.clientHeight<480;
+    box.classList.toggle('launch',small);
+    if(!small && !fr.src){ fr.src=fr.dataset.src; if(window.umami) umami.track('lab-embed-open',{lab:fr.dataset.src.split('.')[0]}); }
+  }
+  window.addEventListener('resize',()=>setTimeout(()=>labFrame(slides[current-1]),200));
+
+  /* the embedded labs report finished rounds */
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin && location.origin!=='null') return;
+    const d=e.data||{};
+    if(d.type==='halo-lab' && window.umami) umami.track(d.type+'-'+d.event,{scenario:d.reaction||''});
+    if(d.type==='halo-lab' && d.event==='round-complete') markLab(d.type);
+  });
+  /* a lab page stays locked until that bench has one completed round. The bench also records
+     the round on this device, so a round finished full screen (another tab) unlocks it too. */
+  const LABKEY=l=>'kompas.haloalkanes.'+l+'.done';
+  function markLab(l){
+    document.querySelectorAll('.lab-status[data-lab="'+l+'"]').forEach(t=>{ if(t.dataset.done) return; t.dataset.done='1'; t.classList.add('ok'); t.innerHTML='Lab round complete. Press Next to continue.'; });
+    updateGate(false);
+  }
+  ['halo-lab'].forEach(l=>{ try{ if(localStorage.getItem(LABKEY(l))) markLab(l); }catch(_){} });
+  window.addEventListener('storage',e=>{ const m=/^kompas\.haloalkanes\.(halo-lab)\.done$/.exec(e.key||''); if(m && e.newValue) markLab(m[1]); });
+
+  /* Back to Kompas: return to the exact course view the student came from
+     (it always opens Kompas at the Interactive labs list). */
+  document.getElementById('btn-kompas').addEventListener('click',e=>{
+    try{
+      if (document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+        e.preventDefault(); location.assign(e.currentTarget.href);
+      }
+    }catch(_){}
+  });
+
+  /* ---------- progress: furthest page reached, remembered on this device ---------- */
+  function reach(n){ if(n>maxReached){ maxReached=n; } }
+  function saveProgress(){ if(!saveOn) return; try{ localStorage.setItem(PKEY, JSON.stringify({max:maxReached, last:current})); }catch(_){} }
+  function loadProgress(){
+    maxReached=1; current=1;
+    try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null');
+      if(sv && sv.max>=1) maxReached=Math.min(sv.max, TOTAL);
+      if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  }
+
+  /* ---------- Kompas sign-in: read the user's own role (RLS allows only their own row) ---------- */
+  window.addEventListener('DOMContentLoaded',async()=>{
+    try{
+      if(!window.supabase){ renderCertBox(); return; }
+      const sb=window.supabase.createClient('https://jtkskwopnprgmxlhppro.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0a3Nrd29wbnByZ214bGhwcHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NDU0NDQsImV4cCI6MjEwMjUyMTQ0NH0.MVvaIH6fPhzC0aRk8XIZMU1OrAZYNbsT9V1diP8fuGw',{auth:{detectSessionInUrl:false}});
+      authSb=sb;
+      const {data:{session}}=await sb.auth.getSession(); if(!session){ renderCertBox(); return; }
+      const {data}=await sb.from('profiles').select('role, full_name').eq('id',session.user.id).single();
+      if(!data){ renderCertBox(); return; }
+      signedIn=true; profileName=(data.full_name||'').trim();
+      try{ previewOn=data.role==='educator' && !!sessionStorage.getItem('kompas.previewCourse'); }catch(_){ previewOn=false; }
+      isEducator=data.role==='educator' && !previewOn;
+      if(data.role==='educator'){ saveOn=false; if(previewOn){ maxReached=1; current=1; } }
+      else { PKEY='kompas.haloalkanes.progress.u.'+session.user.id; loadProgress(); }
+      show(current); buildToc(); renderCertBox(); updateGate(false);
+    }catch(_){ renderCertBox(); }
+  });
+
+  /* ---------- certificate of completion ---------- */
+  const certBox=document.getElementById('cert-box'), certOut=document.getElementById('cert-out');
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function renderCertBox(){
+    if(!certBox) return;
+    if(!signedIn){
+      certBox.innerHTML='<p style="margin:0 0 .4em">Sign in to <b>Kompas Semester</b> to get your certificate. It is issued in your registered name with a serial number.</p><a class="btn solid cert-dl" href="../../index.html" data-umami-event="certificate-signin">Open Kompas Semester</a><p class="small" style="margin:.4em 0 0">Then come back to this page.</p>';
+    } else if(!profileName){
+      certBox.innerHTML='<p style="margin:0">Your Kompas Semester profile has no name yet. Add it in your Kompas account, then come back.</p>';
+    } else {
+      certBox.innerHTML='<p style="margin:0 0 .4em">Name on your certificate: <b>'+esc(profileName)+'</b><br><span class="small">From your Kompas Semester account.</span></p><button class="btn solid" id="cert-make" type="button">Create certificate</button>';
+      document.getElementById('cert-make').addEventListener('click',makeCert);
+    }
+    document.getElementById('cert-check').hidden=!isEducator;
+    if(slides[current-1].contains(certBox)) fit(slides[current-1]);
+  }
+  async function makeCert(){
+    const btn=document.getElementById('cert-make'); btn.disabled=true; btn.textContent='Issuing…';
+    try{
+      const {data,error}=await authSb.rpc('issue_certificate',{p_explainer:'haloalkanes'});
+      if(error||!data||!data.length) throw error||new Error('No certificate returned');
+      const c=data[0], cv=await drawCert(c.name_on_certificate, c.serial, c.issued_at);
+      /* Blob URL, not a data: URL — browsers block top-level navigation to data: URLs */
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('PNG failed')),'image/png'));
+      if(window._certURL) URL.revokeObjectURL(window._certURL);
+      const url=window._certURL=URL.createObjectURL(blob), fname='haloalkanes-certificate-'+c.serial+'.png';
+      certOut.innerHTML='<img class="cert-img" alt="Certificate of completion, serial '+esc(c.serial)+'" src="'+url+'"><p class="small" style="margin:.2em 0">Serial <b>'+esc(c.serial)+'</b></p><button class="btn solid" id="cert-dl" type="button">Download certificate (PNG)</button><p class="small" style="margin:.4em 0 0">On a phone, if nothing downloads, press and hold the certificate image and choose <b>Save image</b>.</p>';
+      /* plain button with no data-umami-event: Umami intercepts tagged links and ignores the download attribute */
+      document.getElementById('cert-dl').addEventListener('click',()=>{
+        const a=document.createElement('a'); a.href=url; a.download=fname; a.style.display='none';
+        document.body.appendChild(a); a.click(); a.remove();
+        if(window.umami) umami.track('certificate-download');
+      });
+      if(window.umami) umami.track('certificate-create');
+    }catch(err){
+      console.warn('Certificate not issued:', err);
+      certOut.innerHTML='<p class="calc-out fail">Could not issue your certificate. Check that you are signed in to Kompas Semester and online, then try again.</p>';
+    }
+    btn.disabled=false; btn.textContent='Create certificate'; fit(slides[current-1]);
+  }
+  const lookBtn=document.getElementById('cert-lookup');
+  if(lookBtn) lookBtn.addEventListener('click',async()=>{
+    const out=document.getElementById('cert-check-out'), sn=(document.getElementById('cert-serial').value||'').trim().toUpperCase();
+    if(!sn){ out.innerHTML='<p class="calc-out fail">Type a serial first.</p>'; fit(slides[current-1]); return; }
+    out.innerHTML='<p class="small">Checking…</p>';
+    try{
+      const {data,error}=await authSb.from('certificates').select('serial, explainer, name_on_certificate, issued_at').eq('serial',sn).maybeSingle();
+      if(error) throw error;
+      out.innerHTML=data
+        ? '<p class="calc-out"><b>Genuine.</b> '+esc(data.name_on_certificate)+' · '+esc(data.explainer)+' · issued '+new Date(data.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'})+'</p>'
+        : '<p class="calc-out fail"><b>No certificate has this serial.</b> Treat the certificate as not genuine.</p>';
+      if(window.umami) umami.track('certificate-check');
+    }catch(_){ out.innerHTML='<p class="calc-out fail">Could not check right now. Try again.</p>'; }
+    fit(slides[current-1]);
+  });
+  function wrapLines(ctx,text,maxW){ const words=text.split(' '), lines=[]; let line=''; words.forEach(w=>{ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }); if(line) lines.push(line); return lines; }
+  async function drawCert(name, serial, issuedAt){
+    try{ await Promise.all(['800 60px "DM Sans"','700 30px "DM Sans"','500 30px "DM Sans"'].map(f=>document.fonts.load(f))); }catch(_){}
+    const W=2000, H=1414, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+    const F=(w,sz)=>w+' '+sz+'px "DM Sans", system-ui, sans-serif';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+    x.strokeStyle='#2d6a4f'; x.lineWidth=14; x.strokeRect(50,50,W-100,H-100);
+    x.strokeStyle='#cfe6d9'; x.lineWidth=4; x.strokeRect(84,84,W-168,H-168);
+    /* motif */
+    x.strokeStyle='#cfe6d9'; x.lineWidth=6; x.beginPath();
+    for(let i=0;i<=400;i++){ const t=i/400, X=1280+t*600, y=1220-(220*Math.exp(-Math.pow((t-.3)/.035,2))+150*Math.exp(-Math.pow((t-.68)/.04,2))); i?x.lineTo(X,y):x.moveTo(X,y); } x.stroke();
+    x.textAlign='center'; x.fillStyle='#8a5d14'; x.font=F(700,30);
+    x.fillText('KOMPAS SEMESTER  ·  AUFTHORITY EDU',W/2,200);
+    x.fillStyle='#1c2620'; x.font=F(800,92); x.fillText('Certificate of Completion',W/2,320);
+    x.fillStyle='#3f4742'; x.font=F(500,38); x.fillText('This certifies that',W/2,430);
+    let sz=104; x.font=F(800,sz); while(x.measureText(name).width>1500 && sz>56){ sz-=4; x.font=F(800,sz); }
+    x.fillStyle='#2d6a4f'; x.fillText(name,W/2,560);
+    x.strokeStyle='#c9cec9'; x.lineWidth=3; x.beginPath(); x.moveTo(W/2-620,600); x.lineTo(W/2+620,600); x.stroke();
+    x.fillStyle='#3f4742'; x.font=F(500,38); x.fillText('has completed every page of the interactive explainer',W/2,680);
+    x.fillStyle='#1c2620'; x.font=F(800,60); x.fillText('Haloalkanes, Explained',W/2,775);
+    x.fillStyle='#636b65'; x.font=F(500,32); x.fillText('Naming · Substitution · Elimination · Wurtz · Reactivity trends',W/2,835);
+    x.textAlign='left'; x.font=F(500,30); x.fillStyle='#3f4742';
+    const outcomes=['State the names and structures of haloalkanes.','Apply substitution, elimination and the Wurtz reaction to predict products.','Analyse the reactivity trends of haloalkanes.'];
+    let y=930; outcomes.forEach(o=>{ x.fillStyle='#2d6a4f'; x.beginPath(); x.arc(300,y-10,9,0,Math.PI*2); x.fill(); x.fillStyle='#3f4742'; wrapLines(x,o,1300).forEach(l=>{ x.fillText(l,330,y); y+=44; }); y+=6; });
+    const day=new Date(issuedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
+    x.font=F(700,32); x.fillStyle='#1c2620'; x.fillText('Issued: '+day,260,1180);
+    x.fillText('Serial: '+serial,260,1232);
+    x.font=F(500,24); x.fillStyle='#636b65'; x.textAlign='center';
+    x.fillText('Recorded by Kompas Semester; educators can check this serial. A record of completion, not an official KPJ Healthcare University award.',W/2,1316);
+    return c;
+  }
+
+
+  buildToc();
+  show(current);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>fit(slides[current-1]));
+})();
+</script>
+</body>
+</html>

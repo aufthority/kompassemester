@@ -770,6 +770,10 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
           <div><h3>Arenes Explainer</h3><div class="meta">Name benzene compounds, test aromaticity and predict benzene’s reactions, with the Ring Bench lab.</div></div>
           <span class="lab-card-go">Open</span>
         </a>
+        <a class="card glass lab-card" href="labs/haloalkanes/index.html" data-tour="haloalkanes">
+          <div><h3>Haloalkanes Explainer</h3><div class="meta">Name haloalkanes, predict their reactions and rank their reactivity, with the Halo Bench lab.</div></div>
+          <span class="lab-card-go">Open</span>
+        </a>
         <a class="card glass lab-card" href="labs/chromatography/index.html" data-tour="chromatography">
           <div><h3>Chromatography Explainer</h3><div class="meta">Extraction, TLC, HPLC and GC, with animations of why compounds separate.</div></div>
           <span class="lab-card-go">Open</span>
@@ -1013,6 +1017,13 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
           <div>
             <h3>Arenes Explainer</h3>
             <div class="meta">Benzene and its compounds: naming, aromaticity and stability, and the five substitution reactions of benzene, with the Ring Bench lab (includes the PHCH 4123 assessed round).</div>
+          </div>
+          <span class="lab-card-go">Open</span>
+        </a>
+        <a class="card glass fade-up lab-card" id="lab-haloalkanes-link" href="labs/haloalkanes/index.html">
+          <div>
+            <h3>Haloalkanes Explainer</h3>
+            <div class="meta">Haloalkanes: naming and 1°, 2° and 3°, substitution, elimination and the Wurtz reaction, and reactivity trends, with the Halo Bench lab and a certificate when you finish.</div>
           </div>
           <span class="lab-card-go">Open</span>
         </a>
@@ -2215,7 +2226,7 @@ async function logEngagementEvent(eventType, { topicId = null, metadata = {} } =
 /* Interactive labs: log the open, then go. Waits at most 700 ms for the
    insert so leaving the page doesn't cancel it; a slow or failed log never
    blocks the student. */
-['orbitals', 'atomic-structure', 'trends', 'periodic-trends', 'acidbase', 'titration', 'osd', 'hydrocarbons', 'arenes', 'chemical-bonding', 'stoichiometry', 'gases', 'chromatography', 'spectroscopy', 'qc-practice'].forEach(lab => {
+['orbitals', 'atomic-structure', 'trends', 'periodic-trends', 'acidbase', 'titration', 'osd', 'hydrocarbons', 'arenes', 'haloalkanes', 'chemical-bonding', 'stoichiometry', 'gases', 'chromatography', 'spectroscopy', 'qc-practice'].forEach(lab => {
   document.getElementById('lab-' + lab + '-link').addEventListener('click', async e => {
     e.preventDefault();
     const href = e.currentTarget.getAttribute('href');
