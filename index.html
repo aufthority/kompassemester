@@ -4073,16 +4073,16 @@ async function renderVideoTopicCard() {
     s.lab_url ? `<a class="vt-link alt" href="${escapeHtml(s.lab_url)}">Open ${escapeHtml(s.lab)}</a>` : '',
     currentCourse.video_submit_url ? `<a class="vt-link alt" href="${escapeHtml(currentCourse.video_submit_url)}" target="_blank" rel="noopener">Submit in INOVA</a>` : ''
   ].join('');
-  // File name the student must use: course code_full name_user ID_topic title
+  // File name the student must use: course code_full name_matric number_topic title
   const fileSafe = t => String(t).replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const fileName = [currentCourse.code, myProfile.full_name, myProfile.matric_number || 'YOUR USER ID', s.video_topic].map(fileSafe).join('_');
+  const fileName = [currentCourse.code, myProfile.full_name, myProfile.matric_number || 'MATRIC NUMBER', s.video_topic].map(fileSafe).join('_');
   box.innerHTML = `<div class="card glass fade-up vt-card">
     <div class="vt-label">Your video topic</div>
     <div class="vt-title">${escapeHtml(s.video_topic)}</div>
     <div class="vt-meta">Group topic: ${escapeHtml(s.group_topic)}${s.unit ? ' (' + escapeHtml(s.unit) + ')' : ''} · Your part: ${s.slice}. Each member of your group has a different part.</div>
     <div class="vt-box"><div class="vt-box-label">Problem to solve in your video</div><div class="vt-box-text">${escapeHtml(s.problem)}</div></div>
     <div class="vt-box"><div class="vt-box-label">Name your video file exactly like this</div><div class="vt-box-text vt-filename" id="vt-filename">${escapeHtml(fileName)}</div>
-      <div class="vt-meta" style="margin:6px 0 0">${myProfile.matric_number ? '' : 'Replace YOUR USER ID with your full user ID. '}Keep the file type your phone gives (.mp4 or .mov). <button class="vt-btn quiet" type="button" id="vt-copy-name" style="padding:0">Copy name</button></div></div>
+      <div class="vt-meta" style="margin:6px 0 0">${myProfile.matric_number ? '' : 'Replace MATRIC NUMBER with your student matric number (student ID). '}Keep the file type your phone gives (.mp4 or .mov). <button class="vt-btn quiet" type="button" id="vt-copy-name" style="padding:0">Copy name</button></div></div>
     ${s.explainer_url ? '' : '<div class="vt-note">There is no Kompas explainer for this topic yet. Use your lecture notes and textbook.</div>'}
     ${links ? `<div class="vt-links">${links}</div>` : ''}
     <div class="vt-box-label">How to make your video</div>
