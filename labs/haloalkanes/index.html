@@ -692,7 +692,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
 <section class="slide" data-sec="react" data-title="Substitution: NaOH in water">
  <div class="si has-ill">
   <figure class="ill">
-   <svg class="rxfig" viewBox="0 0 400 230" role="img" aria-label="2-bromopropane reacts with aqueous sodium hydroxide to give propan-2-ol and sodium bromide" data-eq='{"L":{"c":[[0,0],[0,"Br"],[0,0]]},"Ln":"2-bromopropane","top":"NaOH","bot":"in water, warm","R":{"c":[[0,0],[0,"OH"],[0,0]]},"Rn":"propan-2-ol","by":"+ NaBr","t":"Substitution"}'></svg>
+   <div class="anim" data-anim="sub"><svg class="anim-svg" viewBox="0 0 400 230" role="img" aria-label="Animation: OH⁻ replaces Br on 2-bromopropane, giving propan-2-ol and NaBr"></svg><div class="a-ui"><button type="button" class="a-play">▶ Play</button><button type="button" class="a-replay">↺ Replay</button><div class="a-bar"><div class="a-fill"></div></div></div><p class="anim-cap" aria-live="polite"></p></div>
   </figure>
   <div class="txt">
    <div class="eyebrow">Reactions · substitution</div>
@@ -708,7 +708,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
 <section class="slide" data-sec="react" data-title="Elimination: NaOH in ethanol">
  <div class="si has-ill">
   <figure class="ill">
-   <svg class="rxfig" viewBox="0 0 400 230" role="img" aria-label="2-bromopropane reacts with sodium hydroxide in ethanol to give propene, sodium bromide and water" data-eq='{"L":{"c":[[0,0],[0,"Br"],[0,0]]},"Ln":"2-bromopropane","top":"NaOH","bot":"in ethanol, warm","R":{"c":[[0,0],[0,0],[0,0]],"db":[1]},"Rn":"propene","by":"+ NaBr + H₂O","t":"Elimination"}'></svg>
+   <div class="anim" data-anim="elim"><svg class="anim-svg" viewBox="0 0 400 230" role="img" aria-label="Animation: OH⁻ removes an H from the carbon next to the C–Br carbon; H₂O and Br⁻ leave and a C=C forms, giving propene"></svg><div class="a-ui"><button type="button" class="a-play">▶ Play</button><button type="button" class="a-replay">↺ Replay</button><div class="a-bar"><div class="a-fill"></div></div></div><p class="anim-cap" aria-live="polite"></p></div>
   </figure>
   <div class="txt">
    <div class="eyebrow">Reactions · elimination</div>
@@ -724,7 +724,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
 <section class="slide" data-sec="react" data-title="The Wurtz reaction">
  <div class="si has-ill">
   <figure class="ill">
-   <svg class="rxfig" viewBox="0 0 400 230" role="img" aria-label="Two molecules of bromoethane react with two sodium atoms in dry ether to give butane and two sodium bromide" data-eq='{"k":"2","L":{"c":[[0,0],[0,0]],"R":"Br"},"Ln":"bromoethane","top":"2 Na","bot":"dry ether","R":{"c":[[0,0],[0,0],[0,0],[0,0]]},"Rn":"butane","by":"+ 2 NaBr","t":"Wurtz reaction"}'></svg>
+   <div class="anim" data-anim="wurtz"><svg class="anim-svg" viewBox="0 0 400 230" role="img" aria-label="Animation: two bromoethane molecules each lose Br to sodium, and the two ethyl groups join into butane"></svg><div class="a-ui"><button type="button" class="a-play">▶ Play</button><button type="button" class="a-replay">↺ Replay</button><div class="a-bar"><div class="a-fill"></div></div></div><p class="anim-cap" aria-live="polite"></p></div>
   </figure>
   <div class="txt">
    <div class="eyebrow">Reactions · Wurtz</div>
@@ -1131,7 +1131,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
   const HALS=['F','Cl','Br','I'];
   const subLabel=g=>g==='C2H5'?'CH2CH3':g;
   /* rough text widths for DM Sans (em units); subscripts are narrower */
-  function tw(s,fs){ let w=0; for(const ch of fmc(s)){ w+=SUBS.indexOf(ch)>-1?0.42:(ch==='C'||ch==='H'||ch==='O'||ch==='B'?0.68:ch==='I'||ch==='l'?0.3:ch==='r'?0.4:0.58); } return w*fs; }
+  function tw(s,fs){ let w=0; for(const ch of fmc(s)){ w+=SUBS.indexOf(ch)>-1?0.47:(ch==='C'?0.74:ch==='H'?0.71:ch==='O'?0.79:ch==='B'?0.66:ch==='I'||ch==='l'?0.3:ch==='r'?0.4:0.58); } return w*fs; }
   function condSpec(sp){ /* fill in the H count of each chain carbon */
     const n=sp.c.length; return sp.c.map((x,i)=>{ let b=(i>0?1:0)+(i<n-1?1:0)+(x[0]?1:0)+(x[1]?1:0)+(i===0&&sp.L?1:0)+(i===n-1&&sp.R?1:0);
       (sp.db||[]).forEach(d=>{ if(d===i||d===i-1) b+=1; }); const h=4-b; return 'C'+(h>0?'H'+(h>1?h:''):''); });
@@ -1139,7 +1139,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
   function mirror(sp){ const n=sp.c.length; return {c:sp.c.slice().reverse().map(x=>x.slice()), L:sp.R||null, R:sp.L||null, db:(sp.db||[]).map(d=>n-2-d)}; }
   /* returns {s: svg markup, w: width, up: room needed above, dn: room below}; x is the left edge, y the baseline of the chain */
   function condSVG(sp,x,y,o){
-    o=o||{}; const fs=o.fs||15, gap=o.gap||12, col=o.col||'#1c2620', hc=o.hc||'#c0392b';
+    o=o||{}; const fs=o.fs||15, gap=o.gap||fs*0.8, col=o.col||'#1c2620', hc=o.hc||'#c0392b';
     const lab=condSpec(sp), parts=[];
     if(sp.L) parts.push({t:sp.L,end:1}); lab.forEach((t,i)=>parts.push({t:t,i:i})); if(sp.R) parts.push({t:sp.R,end:1});
     let cx=x, s='';
@@ -1202,11 +1202,14 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
   /* a reaction: left structure → right structure, reagent over the arrow */
   function eqSVG(o){
     let s='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>';
-    const fit1=(sp,maxW,fs)=>{ let r=condSVG(sp,0,0,{fs:fs}); if(r.w>maxW){ fs=fs*maxW/r.w; r=condSVG(sp,0,0,{fs:fs}); } return {r:r,fs:fs}; };
+    /* a long chain is clearer as one condensed formula: {txt:'CH3(CH2)6CH3'} */
+    const txtSp=sp=>sp.txt?{w:(fs=>tw(sp.txt,fs)),draw:(x,y,fs)=>'<text x="'+x.toFixed(1)+'" y="'+y+'" font-family="DM Sans,system-ui,sans-serif" font-size="'+fs.toFixed(1)+'" font-weight="700" fill="#1c2620">'+fmc(sp.txt)+'</text>'}:null;
+    const fit1=(sp,maxW,fs)=>{ const T=txtSp(sp); if(T){ while(T.w(fs)>maxW && fs>8) fs-=0.5; return {r:{w:T.w(fs),lx:0,up:fs,dn:0},fs:fs,T:T}; }
+      let r=condSVG(sp,0,0,{fs:fs}), g=0; while(r.w>maxW && g++<6){ fs=fs*maxW/r.w*0.98; r=condSVG(sp,0,0,{fs:fs}); } return {r:r,fs:fs}; };
     const kW=o.k?18:0, A=fit1(o.L,128-kW,16), B=fit1(o.R,140,16), y=104;
     const ax=10+kW+(130-kW-A.r.w)/2+A.r.lx, bx=252+(140-B.r.w)/2+B.r.lx;
     if(o.k) s+='<text x="'+(ax-A.r.lx-6).toFixed(1)+'" y="'+y+'" text-anchor="end" font-family="DM Sans,system-ui,sans-serif" font-size="17" font-weight="800" fill="#1c2620">'+o.k+'</text>';
-    s+=condSVG(o.L,ax,y,{fs:A.fs}).s+condSVG(o.R,bx,y,{fs:B.fs}).s;
+    s+=(A.T?A.T.draw(ax,y,A.fs):condSVG(o.L,ax,y,{fs:A.fs}).s)+(B.T?B.T.draw(bx,y,B.fs):condSVG(o.R,bx,y,{fs:B.fs}).s);
     s+='<path d="M150 '+(y-5)+' h86" stroke="#1c2620" stroke-width="2"/><path d="M232 '+(y-10)+' l8 5 -8 5" fill="none" stroke="#1c2620" stroke-width="2"/>';
     s+='<text class="tx b mid" x="193" y="'+(y-14)+'" style="fill:#b25f0c">'+fmc(o.top)+'</text><text class="tx s mid" x="193" y="'+(y+14)+'">'+o.bot+'</text>';
     s+='<text class="tx s mid" x="75" y="176">'+o.Ln+'</text><text class="tx s mid" x="322" y="176">'+o.Rn+'</text>';
@@ -1214,6 +1217,81 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
     return s;
   }
   document.querySelectorAll('svg.rxfig').forEach(svg=>{ svg.innerHTML=eqSVG(JSON.parse(svg.dataset.eq)); });
+
+  /* ---------- ANIMATIONS: what moves in substitution, elimination and the Wurtz reaction ---------- */
+  function animKit(svg){
+    const fs=17;
+    const T=(g,x,y,s,c,sz)=>E('text',{x:fx(x),y:fx(y),'text-anchor':'middle','font-family':FONT,'font-size':sz||fs,'font-weight':800,fill:c||COL.ink},g,fmc(s));
+    const Ln=(g,x1,y1,x2,y2,c,w)=>E('line',{x1:fx(x1),y1:fx(y1),x2:fx(x2),y2:fx(y2),stroke:c||COL.ink,'stroke-width':w||2,'stroke-linecap':'round'},g);
+    const lay=(labels,cx)=>{ const ws=labels.map(l=>tw(l,fs)), gap=fs*0.8, tot=ws.reduce((a,b)=>a+b,0)+gap*(labels.length-1); let x=cx-tot/2; const xs=ws.map(w=>{ const c=x+w/2; x+=w+gap; return c; }); return {xs:xs, ws:ws}; };
+    const bond=(g,L,i,y,c)=>Ln(g,L.xs[i]+L.ws[i]/2+2,y-fs*0.33,L.xs[i+1]-L.ws[i+1]/2-2,y-fs*0.33,c);
+    const mv=(g,x,y)=>g.setAttribute('transform','translate('+fx(x)+' '+fx(y)+')');
+    const seg=(t,a,b)=>ease(clamp((t-a)/(b-a),0,1));
+    const op=(e,v)=>e.setAttribute('opacity',v.toFixed(2));
+    E('rect',{width:400,height:230,rx:12,fill:'#fbfcfb'},svg);
+    return {fs:fs,T:T,Ln:Ln,lay:lay,bond:bond,mv:mv,seg:seg,op:op};
+  }
+  ANIM.sub=function(svg){
+    const K=animKit(svg), fs=K.fs, y=96, L=K.lay(['CH3','CH','CH3'],200), cx=L.xs[1];
+    K.T(svg,200,24,'Substitution',COL.g,14); K.T(svg,200,44,'NaOH in water, warm',COL.o,12);
+    const chain=E('g',{},svg); ['CH3','CH','CH3'].forEach((l,i)=>K.T(chain,L.xs[i],y,l)); K.bond(chain,L,0,y); K.bond(chain,L,1,y);
+    const brBond=K.Ln(svg,cx,y+5,cx,y+22), br=E('g',{},svg), brT=K.T(br,0,0,'Br',COL.r);
+    const ohBond=K.Ln(svg,cx,y+5,cx,y+22,COL.b), oh=E('g',{},svg), ohT=K.T(oh,0,0,'OH⁻',COL.b);
+    const na=K.T(svg,376,190,'Na⁺',COL.o), nabr=K.T(svg,350,190,'NaBr',COL.ink), nm=K.T(svg,200,206,'propan-2-ol',COL.g,15);
+    return {dur:9, caps:[[0,'2-Bromopropane is warmed with NaOH dissolved in water. The OH⁻ comes from the NaOH.'],[1,'OH⁻ heads for the carbon that holds the Br…'],[2.8,'…the C–Br bond breaks, and Br leaves as Br⁻…'],[3.4,'…and OH bonds to that same carbon: <b>propan-2-ol</b>.'],[5.2,'Br⁻ pairs with Na⁺: the other product is <b>NaBr</b>.'],[7,'<b>Substitution:</b> OH has taken the place of Br.']],
+      draw(t){
+        const a=K.seg(t,1,2.6), a2=K.seg(t,3.2,3.8), b=K.seg(t,2.8,3.8), wx=cx-46, wy=y+46;
+        K.mv(oh,60+(wx-60)*a+(cx-wx)*a2,190+(wy-190)*a+(y+40-wy)*a2); ohT.textContent=t<3.8?'OH⁻':'OH'; K.op(ohBond,K.seg(t,3.6,4));
+        K.op(brBond,1-K.seg(t,2.8,3.1)); K.mv(br,cx+(322-cx)*b,y+40+(190-y-40)*b); brT.textContent=t<3?'Br':'Br⁻';
+        K.op(na,K.seg(t,4.6,5.2)*(1-K.seg(t,6,6.4))); K.op(br,1-K.seg(t,6,6.4)); K.op(nabr,K.seg(t,6,6.4)); K.op(nm,K.seg(t,3.8,4.6));
+      }};
+  };
+  ANIM.elim=function(svg){
+    const K=animKit(svg), fs=K.fs, y=112, L=K.lay(['CH2','CH','CH3'],200), c1=L.xs[0], c2=L.xs[1];
+    K.T(svg,330,24,'Elimination',COL.g,14); K.T(svg,330,44,'NaOH in ethanol, warm',COL.o,12);
+    const chain=E('g',{},svg); ['CH2','CH','CH3'].forEach((l,i)=>K.T(chain,L.xs[i],y,l)); const single=K.bond(chain,L,0,y); K.bond(chain,L,1,y);
+    const my=y-fs*0.33, x1=L.xs[0]+L.ws[0]/2+2, x2=L.xs[1]-L.ws[1]/2-2;
+    const dbl=E('g',{},svg); K.Ln(dbl,x1,my-2.6,x2,my-2.6,COL.g); K.Ln(dbl,x1,my+2.6,x2,my+2.6,COL.g);
+    const hBond=K.Ln(svg,c1,y-fs*0.95,c1,y-fs*1.6), h=E('g',{},svg), hT=K.T(h,0,0,'H',COL.ink);
+    const oh=E('g',{},svg), ohT=K.T(oh,0,0,'OH⁻',COL.b), water=K.T(svg,0,0,'H2O',COL.b);
+    const brBond=K.Ln(svg,c2,y+5,c2,y+22), br=E('g',{},svg), brT=K.T(br,0,0,'Br',COL.r);
+    const na=K.T(svg,376,196,'Na⁺',COL.o), nabr=K.T(svg,350,196,'NaBr',COL.ink), nm=K.T(svg,200,206,'propene',COL.g,15);
+    const hy=y-fs*1.95;
+    return {dur:10, caps:[[0,'2-Bromopropane is warmed with NaOH dissolved in ethanol.'],[1,'OH⁻ pulls an H off the carbon <b>next to</b> the C–Br carbon…'],[3.2,'…that H leaves with it as water, H₂O…'],[4,'…Br leaves as Br⁻, and a C=C forms between those two carbons: <b>propene</b>.'],[6,'Br⁻ pairs with Na⁺: NaBr. Products: propene + NaBr + H₂O.'],[8,'<b>Elimination:</b> H and Br are removed from neighbouring carbons.']],
+      draw(t){
+        const a=K.seg(t,1,3), w=K.seg(t,3.4,5), b=K.seg(t,3.6,5);
+        K.mv(oh,40+(c1-34-40)*a,40+(hy-40)*a); K.op(oh,1-K.seg(t,3.2,3.5));
+        K.op(hBond,1-K.seg(t,3,3.3)); K.mv(h,c1,hy); K.op(h,1-K.seg(t,3.2,3.5));
+        K.mv(water,c1-20+(48-(c1-20))*w,hy+(40-hy)*w); K.op(water,K.seg(t,3.2,3.5));
+        K.op(brBond,1-K.seg(t,3.6,4)); K.mv(br,c2+(322-c2)*b,y+40+(196-y-40)*b); brT.textContent=t<3.8?'Br':'Br⁻';
+        K.op(single,1-K.seg(t,4.2,4.8)); K.op(dbl,K.seg(t,4.2,4.8));
+        K.op(na,K.seg(t,5.6,6.2)*(1-K.seg(t,6.8,7.2))); K.op(br,1-K.seg(t,6.8,7.2)); K.op(nabr,K.seg(t,6.8,7.2)); K.op(nm,K.seg(t,4.6,5.4));
+      }};
+  };
+  ANIM.wurtz=function(svg){
+    const K=animKit(svg), fs=K.fs, F=K.lay(['CH3','CH2','CH2','CH3'],200), yA=66, yB=176, yF=124;
+    K.T(svg,64,24,'Wurtz reaction',COL.g,14); K.T(svg,64,42,'2 Na, dry ether',COL.o,12);
+    const fA=E('g',{},svg); K.T(fA,F.xs[0],0,'CH3'); K.T(fA,F.xs[1],0,'CH2'); K.bond(fA,F,0,0);
+    const fB=E('g',{},svg); K.T(fB,F.xs[2],0,'CH2'); K.T(fB,F.xs[3],0,'CH3'); K.bond(fB,F,2,0);
+    const gap=fs*0.8, wBr=tw('Br',fs), brAx=F.xs[1]+F.ws[1]/2+gap+wBr/2, brBx=F.xs[2]-F.ws[2]/2-gap-wBr/2;
+    const bA=K.Ln(svg,F.xs[1]+F.ws[1]/2+2,yA-fs*0.33,brAx-wBr/2-2,yA-fs*0.33), bB=K.Ln(svg,brBx+wBr/2+2,yB-fs*0.33,F.xs[2]-F.ws[2]/2-2,yB-fs*0.33);
+    const brA=E('g',{},svg), brAT=K.T(brA,0,0,'Br',COL.r), brB=E('g',{},svg), brBT=K.T(brB,0,0,'Br',COL.r);
+    const naA=E('g',{},svg), naAT=K.T(naA,0,0,'Na',COL.o), naB=E('g',{},svg), naBT=K.T(naB,0,0,'Na',COL.o);
+    const join=K.bond(svg,F,1,yF,COL.g), nm=K.T(svg,200,yF+34,'butane',COL.g,15);
+    const pA=K.T(svg,335,26,'NaBr',COL.ink), pB=K.T(svg,63,214,'NaBr',COL.ink);
+    return {dur:10, caps:[[0,'Two molecules of bromoethane meet sodium metal in dry ether.'],[1,'Each Na atom takes the Br from one molecule…'],[2.8,'…giving Na⁺ and Br⁻: two NaBr in all…'],[3.8,'…two CH₃CH₂ groups are left over, and they move together…'],[5.2,'…and join into one chain of 4 carbons: <b>butane</b>.'],[7,'<b>Wurtz reaction:</b> 2 R–X + 2 Na → R–R + 2 NaX.']],
+      draw(t){
+        const n=K.seg(t,1,2.6), off=K.seg(t,2.8,4), m=K.seg(t,3.8,5.2);
+        const ax=brAx+(318-brAx)*off, ay=yA+(26-yA)*off, bx=brBx+(80-brBx)*off, by=yB+(214-yB)*off;
+        K.mv(naA,t<2.8?372+(brAx+34-372)*n:ax+34,t<2.8?yA:ay); K.mv(naB,t<2.8?30+(brBx-34-30)*n:bx-34,t<2.8?yB:by);
+        naAT.textContent=t<2.8?'Na':'Na⁺'; naBT.textContent=t<2.8?'Na':'Na⁺'; brAT.textContent=t<2.8?'Br':'Br⁻'; brBT.textContent=t<2.8?'Br':'Br⁻';
+        K.op(bA,1-K.seg(t,2.6,3)); K.op(bB,1-K.seg(t,2.6,3));
+        K.mv(brA,ax,ay); K.mv(brB,bx,by);
+        const pOut=K.seg(t,4.2,4.35), pIn=K.seg(t,4.35,4.6); [brA,naA,brB,naB].forEach(g=>K.op(g,1-pOut)); K.op(pA,pIn); K.op(pB,pIn);
+        K.mv(fA,0,yA+(yF-yA)*m); K.mv(fB,0,yB+(yF-yB)*m);
+        K.op(join,K.seg(t,5.1,5.6)); K.op(nm,K.seg(t,5.4,6));
+      }};
+  };
 
   /* ---------- hook poll (page 1): any answer is fine; it does not gate ---------- */
   (function(){
@@ -1263,7 +1341,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
     const SUBS=[
       {n:'bromoethane', cls:1, sp:{c:[[0,0],[0,0]],R:'Br'}, X:'Br', aq:['ethanol',{c:[[0,0],[0,0]],R:'OH'}], alc:['ethene',{c:[[0,0],[0,0]],db:[0]}], na:['butane',{c:[[0,0],[0,0],[0,0],[0,0]]}]},
       {n:'2-bromopropane', cls:2, sp:{c:[[0,0],[0,'Br'],[0,0]]}, X:'Br', aq:['propan-2-ol',{c:[[0,0],[0,'OH'],[0,0]]}], alc:['propene',{c:[[0,0],[0,0],[0,0]],db:[1]}], na:null},
-      {n:'1-bromobutane', cls:1, sp:{c:[[0,0],[0,0],[0,0],[0,0]],R:'Br'}, X:'Br', aq:['butan-1-ol',{c:[[0,0],[0,0],[0,0],[0,0]],R:'OH'}], alc:['but-1-ene',{c:[[0,0],[0,0],[0,0],[0,0]],db:[2]}], na:['octane',{c:Array.from({length:8},()=>[0,0])}]},
+      {n:'1-bromobutane', cls:1, sp:{c:[[0,0],[0,0],[0,0],[0,0]],R:'Br'}, X:'Br', aq:['butan-1-ol',{c:[[0,0],[0,0],[0,0],[0,0]],R:'OH'}], alc:['but-1-ene',{c:[[0,0],[0,0],[0,0],[0,0]],db:[2]}], na:['octane',{txt:'CH3(CH2)6CH3'}]},
       {n:'2-bromo-2-methylpropane', cls:3, sp:{c:[[0,0],['CH3','Br'],[0,0]]}, X:'Br', aq:['2-methylpropan-2-ol',{c:[[0,0],['CH3','OH'],[0,0]]}], alc:['2-methylpropene',{c:[[0,0],['CH3',0],[0,0]],db:[1]}], na:null},
       {n:'iodomethane', cls:0, sp:{c:[[0,0]],R:'I'}, X:'I', aq:['methanol',{c:[[0,0]],R:'OH'}], alc:null, na:['ethane',{c:[[0,0],[0,0]]}]}
     ];
