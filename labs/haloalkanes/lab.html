@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Halo Bench — Aufthority</title>
+<meta name="description" content="Interactive lab: name and classify haloalkanes, choose the reagent for substitution, elimination or the Wurtz reaction, and rank their reactivity with the silver nitrate test.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type"         content="website">
+<meta property="og:site_name"    content="Aufthority">
+<meta property="og:title"        content="Halo Bench: naming, reactions and reactivity of haloalkanes">
+<meta property="og:description"  content="Label the bottles, choose the reagent, rank the reactivity.">
+<meta property="og:image"        content="https://www.aufthority.com/preview_v2.png">
+<meta property="og:locale"       content="en_MY">
+<script src="../shared/periodic-table.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script>
+/* Embedded inside the explainer? Then hide the page chrome and skip analytics
+   (the explainer already tracks the visit). */
+(function(){
+  var emb = /[?&]embed=1/.test(location.search) || window.self !== window.top;
+  document.documentElement.classList.toggle('embedded', emb);
+  if(!emb){
+    var s=document.createElement('script'); s.defer=true; s.src='https://cloud.umami.is/script.js';
+    s.setAttribute('data-website-id','f79c60f1-f9e7-4170-a979-f357ba756a18'); document.head.appendChild(s);
+  }
+})();
+</script>
+
+<style>
+:root{
+  --ink:#1c2620;--body:#3f4742;--muted:#636b65;--accent:#2d6a4f;--accent-dark:#1f4d39;
+  --eyebrow:#8a5d14;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;
+  --red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--arrow:#b25f0c;--o-bg:#fdf3e6;--blue:#3a6bd1;--b-bg:#e8effc;
+  --radius:10px;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#fff}
+body{color:var(--body);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%;font-size:16px;overflow:hidden}
+@media (min-width:900px) and (min-height:700px){.scr{font-size:calc(var(--k,1)*18px)}}
+b,strong{color:var(--ink);font-weight:700}
+a{color:var(--accent)}
+
+/* one screen, no page scroll: top bar, stage, footer */
+#app{height:100vh;height:var(--app-h,100dvh);max-width:1040px;margin:0 auto;padding:0 14px;display:flex;flex-direction:column}
+.embedded #app{padding:0 10px}
+
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 6px;border-bottom:1px solid var(--rule)}
+.embedded nav{display:none}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;gap:8px}
+.pillbtn{cursor:pointer;text-decoration:none;color:var(--accent-dark);border:1px solid var(--g-line);background:var(--g-bg);font:600 .78rem 'DM Sans',sans-serif;padding:5px 10px;border-radius:100px;white-space:nowrap}
+@media (max-width:420px){.bk-long{display:none}.logo span{display:none}}
+.pts{display:none}
+@media (max-width:340px){.logo{font-size:.92rem}.nav-right{gap:4px}.pillbtn{padding:4px 7px!important;font-size:.74rem}}
+@media (max-width:400px){.ptl{display:none}.pts{display:inline}.nav-right{gap:6px}.pillbtn{padding:5px 9px}}
+
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 0 5px}
+#bar-lbl{flex:1;min-width:0;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar-lbl span{color:var(--eyebrow);letter-spacing:.06em;text-transform:uppercase;font-size:.9em;margin-right:.35em}
+#hints-btn{flex:0 0 auto}
+#track{flex:0 0 3px;background:var(--rule);border-radius:3px;margin-bottom:6px}
+#fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+
+#stage{flex:1 1 auto;min-height:0;position:relative}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;gap:.35em;font-size:calc(var(--k,1)*16px);overflow:hidden;padding:2px 1px 4px}
+.scr.on{display:flex}
+.scr.scrolly{overflow-y:auto}
+.scr.half-l{right:calc(50% + 8px)}
+.scr.half-r{left:calc(50% + 8px)}
+/* wider screens: every pane is a card; two panes share the width equally, a single pane is one centred card */
+#stage.roomy .scr.on{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:#fff}
+#stage.roomy .scr.single{left:max(0px,calc(50% - 340px));right:max(0px,calc(50% - 340px));top:50%;bottom:auto;transform:translateY(-50%);max-height:100%}
+#stage.roomy .scr.single .madeby{margin-top:.8em}
+@media (max-height:600px){#stage.roomy .scr.on{padding:8px 12px}}
+.grow{flex:1 1 auto;min-height:0}
+
+#foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 0 10px;border-top:1px solid var(--rule)}
+#gate{flex:1;text-align:center;font-size:.74rem;color:var(--muted);line-height:1.25}
+#foot .btn{min-width:6.2em}
+#next.ready{animation:nudge 1.6s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(3px)}}
+
+.eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin-bottom:.15em}
+h1{color:var(--ink);font-weight:800;line-height:1.1;letter-spacing:-.025em;font-size:1.6em;margin-bottom:.2em}
+h1 .ac{color:var(--accent)}
+p{margin-bottom:.4em;font-size:.95em}
+.small{font-size:.82em;color:var(--muted)}
+.madeby{margin-top:auto;border-top:1px solid var(--rule);padding-top:.5em;font-size:.78em;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.3em;margin:.15em 0 .35em}
+.chip{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .82em 'DM Sans',sans-serif;padding:.32em .75em;border-radius:100px;cursor:pointer;text-align:left;line-height:1.3}
+.chip:hover{border-color:var(--ink)}
+.chip.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.chip .tick{margin-left:.3em;color:var(--accent)}
+.chips.col{flex-direction:column;align-items:stretch}
+.chips.col .chip{border-radius:8px}
+.ctx{font-size:.9em;color:var(--body);margin:0}
+
+.msg{font-size:.84em;padding:.35em .65em;border-left:3px solid var(--rule);border-radius:0 8px 8px 0}
+.msg.good{border-color:var(--accent);background:var(--g-bg)}
+.msg.near{border-color:var(--orange);background:var(--o-bg)}
+.msg.bad{border-color:var(--red);background:var(--r-bg)}
+.msg p{margin:0;font-size:1em}.msg p+p{margin-top:.25em}
+.q{font-weight:700;color:var(--ink);font-size:.92em;margin:.3em 0 .2em}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:700 .86em 'DM Sans',sans-serif;padding:.42em 1em;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{border-color:var(--rule);color:var(--body);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.2em}
+.work{display:none}
+.work.show{display:block}
+table.w{width:100%;border-collapse:collapse;font-size:.8em}
+table.w th,table.w td{border-bottom:1px solid var(--rule);padding:.25em .4em;text-align:left;vertical-align:top}
+table.w th{font-size:.82em;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* story */
+#story{display:flex;flex-direction:column;gap:.3em;min-height:0}
+.story-head{display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}.dots i.on{background:var(--accent)}
+.scene{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:10px}
+.scene svg{display:block;width:100%;height:auto;max-height:13em}
+.say{font-size:.9em;margin:0;background:var(--g-bg);border-radius:10px;padding:.5em .75em;color:var(--ink);line-height:1.4}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-1.5px)}}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.spin{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sorange{fill:#e2852b}.sorange-h{opacity:1}
+.sclear{fill:#eef3f4}.sclear-h{opacity:0}
+.sclear-anim{fill:#e2852b;animation:toclear 1s 1.6s forwards}.sclear-anim-h{animation:hatchoff 1s 1.6s forwards}
+@keyframes toclear{to{fill:#eef3f4}}@keyframes hatchoff{to{opacity:0}}
+.sdrop{opacity:0;animation:sdrop .7s ease-in .2s 2}
+@keyframes sdrop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(34px)}}
+.slbl{opacity:0;animation:fadein .5s 2.7s forwards}
+@keyframes fadein{to{opacity:1}}
+.ondark path{stroke:#c9d1cb}
+.ondark .tl1,.ondark .tl2{fill:#f2f4f2}.onlight .tl1{fill:#1c2620}.onlight .tl2{fill:#8a4f0c}
+/* hints overlay */
+#hints,#brief,#stp{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#hints.open,#brief.open,#stp.open{display:flex}
+#hints .box,#brief .box,#stp .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:14px 16px;max-height:100%;overflow:auto}
+#hints .top,#brief .top,#stp .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5em}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.idea{font-size:.86em;line-height:1.35;text-align:center}
+.idea svg{display:block;width:100%;height:46px;margin-bottom:.2em}
+.term{background:none;border:none;border-bottom:1.5px dotted var(--accent);color:inherit;font:inherit;padding:0;cursor:help}
+.def{display:block;margin:.2em 0 .3em;padding:.3em .6em;background:var(--g-bg);border-radius:6px;font-size:.92em;color:var(--accent-dark);font-weight:500}
+
+
+/* ---------- shared bench styles (from the TLC bench) ---------- */
+.calc-in{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .6em;margin:.1em 0}
+.num-in{font:600 1em 'DM Sans',sans-serif;width:6.5em;padding:.28em .5em;border:1.5px solid var(--rule);border-radius:8px;color:var(--ink);background:#fff}
+.num-in:focus{outline:none;border-color:var(--accent)}
+.num-in.wrong{border-color:var(--red);background:var(--r-bg);color:var(--red)}
+.num-in.wrong + .unit::after{content:" ✕ check this";color:var(--red);font-weight:700}
+.unit{font-size:.84em;color:var(--muted)}
+.given{background:#f6f7f5;border-radius:8px;padding:.4em .65em;font-size:.86em;margin:.1em 0 .2em}
+.given b{white-space:nowrap}
+.plate-box{flex:1 1 auto;min-height:9em;background:#f4f5f2;border:1px solid var(--rule);border-radius:10px;padding:4px;display:flex;justify-content:center}
+.plate-box svg{height:100%;width:100%;max-width:300px;display:block}
+.runrow{display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
+.runrow .btn{font-size:.78em;padding:.34em .75em}
+.runrow .btn.doneb{border-color:var(--g-line);color:var(--accent-dark);background:var(--g-bg)}
+.pstate{font-size:.8em;color:var(--muted);line-height:1.3}
+.words-box{display:none;font-size:.8em;background:#f6f7f5;border-radius:8px;padding:.35em .6em;color:var(--ink)}
+.words .words-box{display:block}
+.trainee{font-weight:700;color:var(--red)}
+.ptx{font:600 9.5px 'DM Sans',sans-serif;fill:#5c665f}
+.ptx.s{font-size:8.5px;font-weight:500}
+.pen{fill:none;stroke:#7b827d;stroke-width:1;stroke-dasharray:2.5 2}
+.lane-lbl{font:700 10px 'DM Sans',sans-serif;fill:var(--ink);text-anchor:middle}
+.spot-lt{font:700 10px 'DM Sans',sans-serif;fill:var(--accent-dark)}
+.wait-note{font-size:.84em;color:var(--muted);background:#f6f7f5;border-radius:8px;padding:.4em .65em}
+.stuck{font-size:.92em;color:var(--accent-dark)}
+@media (prefers-reduced-motion: reduce){ #plate *{transition:none!important} }
+/* step guide: the footer names the next move; the matching control glows */
+#gate.go{color:#a85f10;font-weight:700}
+.guide{box-shadow:0 0 0 3px rgba(217,130,31,.8);animation:guide 1.4s ease-in-out infinite}
+.chips.guide,.slrow.guide,.btns.guide{border-radius:10px}
+@keyframes guide{0%,100%{box-shadow:0 0 0 2px rgba(217,130,31,.25)}50%{box-shadow:0 0 0 4px rgba(217,130,31,.9)}}
+.sop{padding-left:1.3em;font-size:.9em;margin:.3em 0 .6em}.sop li{margin-bottom:.3em}
+/* STP: the lab's controlled method document */
+#stp .box{max-width:720px;padding-top:0}
+#stp .top{position:sticky;top:0;background:#fff;padding:12px 0 8px;margin-bottom:.2em;z-index:1;border-bottom:1px solid var(--rule)}
+#stp-btn.sec{color:#a85f10;border-color:#efc58f;background:var(--o-bg)}
+.stp-doc{font-size:.86em;color:var(--body)}
+.stp-stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;padding:.15em .5em;border-radius:4px;transform:rotate(-2deg);margin:.5em 0}
+.stp-head{width:100%;border-collapse:collapse;margin-bottom:.6em}
+.stp-head th,.stp-head td{border:1px solid var(--ink);padding:.3em .5em;text-align:left;vertical-align:top}
+.stp-head th{background:var(--ink);color:#fff;letter-spacing:.04em}
+.stp-head td:first-child{width:36%;color:var(--muted);font-weight:600}
+.stp-sec{border-top:1px solid var(--rule);padding:.5em .35em .3em;scroll-margin-top:3.4em;border-radius:6px;transition:background .6s}
+.stp-sec.hit{background:var(--o-bg)}
+.stp-sec h3{font-size:1em;color:var(--ink);margin-bottom:.3em}
+.stp-sec p,.stp-sec li{font-size:1em;margin-bottom:.3em}
+.stp-sec ol,.stp-sec ul{padding-left:1.3em;margin-bottom:.3em}
+.stp-t{width:100%;border-collapse:collapse;margin:.2em 0 .4em}
+.stp-t th,.stp-t td{border:1px solid var(--rule);padding:.25em .45em;text-align:left;vertical-align:top}
+.stp-t th{background:#f6f7f5}
+.stp-f{background:#f6f7f5;border-radius:6px;padding:.4em .6em;font-weight:700;color:var(--ink);margin:.2em 0 .4em;overflow-x:auto}
+.tn{border-left:3px solid var(--accent);background:var(--g-bg);color:var(--accent-dark);border-radius:0 6px 6px 0;padding:.3em .6em;margin:.3em 0}
+.tn b{color:var(--accent-dark)}
+
+
+
+
+/* ---------- additions for Molecule Bench ---------- */
+.stage-wrap{position:relative;width:100%;max-width:520px;margin:.15em auto .1em;flex:0 1 auto}
+canvas.stage{display:block;width:100%;aspect-ratio:400/250;height:auto;max-height:calc(var(--k,1)*21em);touch-action:none;cursor:grab;border-radius:10px;border:1px solid var(--rule)}
+canvas.stage:active{cursor:grabbing}
+.drag-hint{position:absolute;left:8px;top:6px;font:600 .66em 'DM Sans',sans-serif;color:#fff;background:rgba(31,36,34,.55);padding:.12em .5em;border-radius:100px;pointer-events:none}
+.calc-in .num-in{width:5.2em}
+.chips .chip{font-size:.8em}
+@media (max-width:420px){.chips .chip{font-size:.76em;padding:.28em .6em}}
+@media (max-width:640px){canvas.stage{aspect-ratio:400/330}}
+
+/* periodic table (always in the bar, so it works inside the explainer too) */
+#ptov{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:flex-start;justify-content:center;padding:10px;z-index:30;overflow-y:auto}
+#ptov.open{display:flex}
+#ptov .box{background:#fff;border-radius:14px;max-width:1020px;width:100%;padding:0 14px 12px;font-size:16px}
+#ptov .top{position:sticky;top:0;background:#fff;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px}
+#pt-btn{display:inline-flex;align-items:center;gap:.35em}
+#pt-btn svg{width:1.05em;height:1.05em}
+.ptl2{display:inline}.pts2{display:none}
+@media (max-width:440px){.ptl2{display:none}.pts2{display:inline}#bar{gap:6px}#bar .pillbtn{padding:5px 8px}}
+.pt-top{display:flex;align-items:center;gap:.7em;margin-bottom:.2em}
+.nuc{position:relative;display:inline-block;padding-left:1.5em;font-weight:800;color:var(--ink);line-height:1}
+.nuc span{font-size:1.9rem;letter-spacing:-.02em}
+.nuc sup,.nuc sub{position:absolute;left:0;font-size:.72rem;font-weight:800;width:1.35em;text-align:right;color:var(--accent-dark)}
+.nuc sup{top:-.1em}.nuc sub{bottom:-.15em}
+.pt-detail .small{font-size:.86em;color:var(--muted)}
+.pt-detail{position:sticky;top:-2px;z-index:2;background:#fff;border:1px solid var(--g-line);border-radius:10px;padding:.55em .8em;font-size:.86rem;min-height:3.3em;margin-bottom:.5em}
+.pt-detail .big{font-size:1.5rem;font-weight:800;color:var(--ink);margin-right:.35em;letter-spacing:-.02em}
+.pt-detail .nm{font-weight:700;color:var(--ink)}
+.pt-tools{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;margin-bottom:.45em;font-size:.78rem;color:var(--muted);font-weight:600}
+.pt-tools button{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .78rem 'DM Sans',sans-serif;padding:.28em .75em;border-radius:100px;cursor:pointer}
+.pt-tools button.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.ptg{display:grid;grid-template-columns:repeat(18,minmax(2.55rem,1fr));gap:3px;min-width:47rem}
+.ptc{border:1px solid rgba(0,0,0,.08);border-radius:5px;padding:.14rem .1rem .12rem;text-align:center;cursor:pointer;font:inherit;line-height:1.05;color:var(--ink);min-width:0;background:#fff}
+.ptc i{display:block;font-style:normal;font-size:.56rem;color:var(--muted);text-align:left;padding-left:.12rem}
+.ptc b{display:block;font-size:.92rem;font-weight:800}
+.ptc s{display:block;text-decoration:none;font-size:.5rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+.ptc.sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.ptc.ph{background:repeating-linear-gradient(45deg,#fff 0 3px,#f1f2f0 3px 6px);cursor:default;font-size:.55rem;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.ptc.dim{opacity:.32}
+.ptc.dark,.ptc.dark i,.ptc.dark s,.ptc.dark b{color:#fff}
+.pt-gh{font-size:.58rem;color:var(--muted);text-align:center;font-weight:700;align-self:end}
+.pt-legend{display:flex;flex-wrap:wrap;gap:.3em .8em;font-size:.72rem;color:var(--muted);margin:.5em 0}
+.pt-legend span{display:inline-flex;align-items:center;gap:.3em}
+.pt-legend span::before{content:"";width:.8em;height:.8em;border-radius:3px;background:var(--sw);border:1px solid rgba(0,0,0,.08)}
+.pt-scrollhint{display:none;font-size:.72rem;color:var(--muted);margin-bottom:.3em}
+@media (max-width:820px){.pt-scrollhint{display:block}}
+
+/* ---------- additions for Ring Bench ---------- */
+.calc-in .num-in{width:5.2em}
+.chips .chip{font-size:.8em}
+.chips.col .chip{text-align:left}
+@media (max-width:420px){.chips .chip{font-size:.76em;padding:.28em .6em}}
+.draw{display:block;width:100%;max-width:440px;height:auto;max-height:calc(var(--k,1)*14em);margin:.2em auto .1em}
+.draw.two{max-width:520px}
+.part.okd .chips .chip{pointer-events:none}
+.part.okd .chips .chip:not(.on){opacity:.35}
+.part .q .okm{color:var(--accent-dark);font-weight:800;margin-left:.3em}
+.part .q .bdm{color:#c0392b;font-weight:800;margin-left:.3em}
+.chip.wrongpick{border-color:#c0392b !important;background:#fdecea !important;color:#8e2a1f !important}
+.num-in.okd{border-color:var(--accent);background:var(--g-bg)}
+.aina{border-left:3px solid #b25f0c;background:#fff7ee;padding:.35em .6em;border-radius:6px;font-size:.86em;margin:.35em 0}
+.assess{border:1.5px solid var(--accent);border-radius:12px;padding:.6em .8em;background:var(--g-bg);margin-top:.5em}
+.assess h3{margin:0 0 .25em;font-size:1em}
+.assess ul{margin:.2em 0 .4em 1.1em;padding:0;font-size:.88em}
+.assess .att{font-size:.9em;margin:.3em 0}
+.chip.star{border-color:var(--accent);font-weight:700}
+.chip.lockd{opacity:.5}
+.mark{font-weight:800;color:var(--accent-dark)}
+.tube-btn{display:block;margin:.3em auto}
+@media (prefers-reduced-motion: no-preference){
+  .tb-liq{transition:fill 1.4s ease}
+  .shk{animation:shk .18s 6 alternate ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes shk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+}
+
+/* ---------- additions for Halo Bench ---------- */
+#wex{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#wex.open{display:flex}
+#wex .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:14px 16px;max-height:100%;overflow:auto}
+#wex .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5em}
+#wex .draw{max-height:9em}
+.embedded #pt-btn{display:none}
+.bottle{position:relative;margin:.15em 0}
+.bottle .blbl{position:absolute;left:8px;top:6px;font-weight:800;font-size:.8em;color:#2d6a4f;background:#fff;border:1.5px solid #cfe6d9;border-radius:100px;padding:0 .55em}
+.draw.cond{max-width:420px;max-height:calc(var(--k,1)*8.2em)}
+.fml{font-weight:500;color:var(--muted);margin-left:.25em}
+table.w.res{margin:.2em 0 .3em}
+table.w.res td,table.w.res th{padding:.22em .4em}
+.sw{display:inline-block;width:.85em;height:.85em;border-radius:3px;border:1px solid #b9b29c;vertical-align:-.1em;margin-right:.35em}
+.eqn{white-space:nowrap;font-weight:700;color:var(--ink)}
+#run{margin:.35em auto .1em}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav>
+    <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+    <div class="nav-right">
+      <a class="pillbtn" href="index.html" data-umami-event="lab-to-explainer">Explainer</a>
+      <a class="pillbtn" id="btn-kompas" href="../../index.html#labs" data-umami-event="back-to-kompas">← <span class="bk-long">Back to </span>Kompas</a>
+    </div>
+  </nav>
+  <div id="bar"><div id="bar-lbl"></div><button type="button" class="pillbtn" id="pt-btn" data-umami-event="open-periodic-table" title="Periodic table"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="16" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="15" width="12" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="ptl2">Periodic table</span><span class="pts2">Table</span></button><button type="button" class="pillbtn" id="stp-btn" aria-haspopup="dialog" title="Bench card: the method for each station">Card</button><button type="button" class="pillbtn" id="hints-btn" aria-haspopup="dialog">Hints</button></div>
+  <div id="track"><div id="fill"></div></div>
+
+  <main id="stage">
+    <section class="scr" id="s0" data-step="0" data-title="Start">
+      <div class="eyebrow" style="margin:0">Choose a round <span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">· practice rounds completed: <span id="rounds">0</span></span></div>
+      <div class="chips" id="scen-chips"></div>
+      <div id="story"></div>
+    </section>
+
+    <section class="scr" data-step="1" data-pane="a" data-title="Bottle A"><div id="q1a"></div></section>
+    <section class="scr" data-step="1" data-pane="b" data-title="Bottle B">
+      <div id="q1b"></div>
+      <div class="btns"><button class="btn solid" id="chk1" type="button">Check</button></div>
+      <div class="msg" id="m1">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="2" data-pane="a" data-title="The plan"><div id="q2a"></div></section>
+    <section class="scr" data-step="2" data-pane="b" data-title="The products">
+      <div id="q2b"></div>
+      <div class="btns"><button class="btn solid" id="chk2" type="button">Check</button></div>
+      <div class="msg" id="m2">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="3" data-pane="a" data-title="Predict and test"><div id="q3a"></div></section>
+    <section class="scr" data-step="3" data-pane="b" data-title="Explain">
+      <div id="q3b"></div>
+      <div class="btns"><button class="btn solid" id="chk3" type="button">Check</button></div>
+      <div class="msg" id="m3">Answer every part, then check.</div>
+      <div class="btns" id="endrow" hidden><button class="btn" id="btn-new" type="button" data-umami-event="lab-new-values">New round</button><button class="btn ghost" id="btn-next" type="button">Next scenario →</button></div>
+    </section>
+  </main>
+
+  <div id="foot">
+    <button class="btn" id="back" type="button">← Back</button>
+    <div id="gate" aria-live="polite"></div>
+    <button class="btn solid" id="next" type="button">Continue →</button>
+  </div>
+</div>
+
+<div id="stp" role="dialog" aria-modal="true" aria-labelledby="stp-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="stp-title">Bench card: the method</div><button type="button" class="btn ghost" id="stp-close">Close</button></div>
+    <div class="stp-doc">
+      <table class="stp-head">
+        <tr><th colspan="2">Halo Bench · Pharmacy</th></tr>
+        <tr><td>Based on</td><td>PHCH 4123 Unit 6 notes (Haloalkanes); Bruice, <i>Organic Chemistry</i> (4th ed.)</td></tr>
+        <tr><td>Bond energies</td><td>C–F 485 · C–Cl 327 · C–Br 285 · C–I 213 kJ/mol (average values)</td></tr>
+      </table>
+      <section class="stp-sec" id="stp-1"><h3>1 · Label the bottles</h3>
+        <ol><li>Find the <b>longest chain</b> of carbons. It is the parent: propane, butane, pentane, hexane, heptane.</li>
+          <li>Number the chain from the end <b>nearer the first group</b>, halogen or alkyl alike.</li>
+          <li>If both ends give the same numbers, the group <b>first in the alphabet</b> gets the lower number.</li>
+          <li>Write the groups <b>A to Z</b> (bromo, chloro, ethyl, fluoro, iodo, methyl), each with its number; use di-, tri- for repeats.</li>
+          <li><b>1°, 2° or 3°:</b> look at the carbon holding the halogen and count the carbons bonded to it: 1 → 1°, 2 → 2°, 3 → 3°.</li></ol></section>
+      <section class="stp-sec" id="stp-2"><h3>2 · Choose the reagent</h3>
+        <table class="stp-t"><tr><th>Reagent</th><th>Reaction</th><th>Product</th><th>Other product</th></tr>
+          <tr><td>NaOH in water (aqueous), warm</td><td>Substitution: OH replaces X</td><td>alcohol, R–OH</td><td>NaX</td></tr>
+          <tr><td>NaOH in ethanol (alcoholic), warm</td><td>Elimination: H and X leave neighbouring carbons</td><td>alkene, C=C</td><td>NaX + H₂O</td></tr>
+          <tr><td>Na metal in dry ether</td><td>Wurtz reaction: two R join</td><td>alkane R–R (twice the carbons)</td><td>2 NaX (from 2 R–X)</td></tr></table>
+        <p>The OH goes on the carbon that held the halogen. In elimination, the C=C forms between that carbon and its neighbour.</p></section>
+      <section class="stp-sec" id="stp-3"><h3>3 · Rank the reactivity</h3>
+        <ol><li>Add a few drops of each haloalkane to ethanol and silver nitrate solution, and warm the tubes in a water bath at about 50 °C.</li>
+          <li>Water slowly replaces the halogen, and the halide ion meets Ag⁺: <b>AgCl white</b>, <b>AgBr cream</b>, <b>AgI pale yellow</b>.</li>
+          <li>The weaker the C–X bond, the faster it breaks and the sooner the precipitate forms: <b>R–I &gt; R–Br &gt; R–Cl</b>. C–F hardly breaks (and AgF dissolves, so no precipitate).</li></ol></section>
+      <div class="stp-stamp">Training document</div>
+    </div>
+  </div>
+</div>
+<div id="brief" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="brief-title">Before you start: today’s stations</div></div>
+    <div id="brief-body"></div>
+    <p class="small">The line at the bottom of the screen and the glowing box show your next move. <b>Card</b> holds the method: it opens at the station you are on. <b>Hints</b> explains the ideas. After two wrong checks at a station, a <b>worked example</b> on a different compound appears.</p>
+    <div class="btns"><button type="button" class="btn solid" id="brief-go">Start the lab</button><button type="button" class="btn ghost" id="brief-stp">Read the card</button></div>
+  </div>
+</div>
+<div id="wex" role="dialog" aria-modal="true" aria-labelledby="wex-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="wex-title">Worked example</div><button type="button" class="btn ghost" id="wex-close">Close</button></div>
+    <div id="wex-body"></div>
+    <p class="small" style="margin-top:.5em">A different compound from yours. Use the same steps on your station.</p>
+  </div>
+</div>
+<div id="hints" role="dialog" aria-modal="true" aria-labelledby="hints-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="hints-title">Hints: four ideas</div><button type="button" class="btn ghost" id="hints-close">Close</button></div>
+    <div class="ideas">
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="18" font-size="10" text-anchor="middle" fill="#c0392b" font-weight="800">4-bromo… ✕</text><text x="60" y="36" font-size="10" text-anchor="middle" fill="#2d6a4f" font-weight="800">2-bromo… ✓</text></svg>Longest chain, then the <b>lowest</b> numbers; groups <b>A to Z</b>.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="26" font-size="11" text-anchor="middle" fill="#1c2620" font-weight="800">C–X carbon: 1, 2, 3 C</text></svg>Count the carbons on the carbon that holds X: <b>1°, 2°, 3°</b>.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="14" font-size="9" text-anchor="middle" fill="#3a6bd1" font-weight="800">water → alcohol</text><text x="60" y="27" font-size="9" text-anchor="middle" fill="#b25f0c" font-weight="800">ethanol → alkene</text><text x="60" y="40" font-size="9" text-anchor="middle" fill="#2d6a4f" font-weight="800">Na, dry ether → R–R</text></svg>The <b>solvent</b> decides what NaOH does.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="18" font-size="10" text-anchor="middle" fill="#1c2620" font-weight="800">C–I weakest</text><text x="60" y="36" font-size="10" text-anchor="middle" fill="#2d6a4f" font-weight="800">R–I fastest</text></svg>A <b>weaker</b> C–X bond breaks faster.</div>
+    </div>
+    <div class="madeby"><b>Made by <a href="https://www.aufthority.com/" target="_blank" rel="noopener">Aufthority</a>.</b> Learning material for Diploma in Pharmacy students. Scenarios and times are simulated for training. Always follow your lab’s safety rules: haloalkanes go in the fume cupboard, and sodium never meets water.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = s=>document.querySelector(s);
+  const track=(e,d)=>{ try{ if(window.umami) umami.track(e,d); }catch(_){} };
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  /* ---------- condensed structural formulas (as in the Unit 6 notes): a main chain left to right,
+     groups drawn above or below a carbon, and groups on the chain ends drawn in line ---------- */
+  const SUBS='₀₁₂₃₄₅₆₇₈₉';
+  const fmc=s=>String(s).replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,x=>SUBS[x]));
+  const HALS=['F','Cl','Br','I'];
+  const subLabel=g=>g==='C2H5'?'CH2CH3':g;
+  /* rough text widths for DM Sans (em units); subscripts are narrower */
+  function tw(s,fs){ let w=0; for(const ch of fmc(s)){ w+=SUBS.indexOf(ch)>-1?0.42:(ch==='C'||ch==='H'||ch==='O'||ch==='B'?0.68:ch==='I'||ch==='l'?0.3:ch==='r'?0.4:0.58); } return w*fs; }
+  function condSpec(sp){ /* fill in the H count of each chain carbon */
+    const n=sp.c.length; return sp.c.map((x,i)=>{ let b=(i>0?1:0)+(i<n-1?1:0)+(x[0]?1:0)+(x[1]?1:0)+(i===0&&sp.L?1:0)+(i===n-1&&sp.R?1:0);
+      (sp.db||[]).forEach(d=>{ if(d===i||d===i-1) b+=1; }); const h=4-b; return 'C'+(h>0?'H'+(h>1?h:''):''); });
+  }
+  function mirror(sp){ const n=sp.c.length; return {c:sp.c.slice().reverse().map(x=>x.slice()), L:sp.R||null, R:sp.L||null, db:(sp.db||[]).map(d=>n-2-d)}; }
+  /* returns {s: svg markup, w: width, up: room needed above, dn: room below}; x is the left edge, y the baseline of the chain */
+  function condSVG(sp,x,y,o){
+    o=o||{}; const fs=o.fs||15, gap=o.gap||12, col=o.col||'#1c2620', hc=o.hc||'#c0392b';
+    const lab=condSpec(sp), parts=[];
+    if(sp.L) parts.push({t:sp.L,end:1}); lab.forEach((t,i)=>parts.push({t:t,i:i})); if(sp.R) parts.push({t:sp.R,end:1});
+    let cx=x, s='';
+    parts.forEach((p,k)=>{ p.w=tw(p.t,fs); p.x=cx+p.w/2; cx+=p.w+(k<parts.length-1?gap:0); });
+    const T=(px,py,t,c,w,a)=>'<text x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" text-anchor="'+(a||'middle')+'" font-family="DM Sans,system-ui,sans-serif" font-size="'+fs+'" font-weight="'+(w||700)+'" fill="'+c+'">'+fmc(t)+'</text>';
+    const Lb=(x1,y1,x2,y2)=>'<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round"/>';
+    let up=0, dn=0, mnx=x, mxx=cx;
+    parts.forEach((p,k)=>{
+      s+=T(p.x,y,p.t,p.end&&HALS.includes(p.t)?hc:col);
+      if(k<parts.length-1){ const q=parts[k+1], x1=p.x+p.w/2+2, x2=q.x-q.w/2-2, my=y-fs*0.33;
+        const dbl=p.i!=null && q.i!=null && (sp.db||[]).includes(p.i);
+        if(dbl){ s+=Lb(x1,my-2.2,x2,my-2.2)+Lb(x1,my+2.2,x2,my+2.2); } else s+=Lb(x1,my,x2,my); }
+      if(p.i!=null){ const g=sp.c[p.i];
+        if(g[0]){ const t=subLabel(g[0]), et=g[0]==='C2H5', lx=et?p.x-tw('C',fs)/2:p.x-tw(t,fs)/2; mnx=Math.min(mnx,lx); mxx=Math.max(mxx,lx+tw(t,fs)); s+=Lb(p.x,y-fs*0.95,p.x,y-fs*1.75)+(et?T(lx,y-fs*2.05,t,col,700,'start'):T(p.x,y-fs*2.05,t,HALS.includes(g[0])?hc:col)); up=Math.max(up,fs*2.9); }
+        if(g[1]){ const t=subLabel(g[1]), et=g[1]==='C2H5', lx=et?p.x-tw('C',fs)/2:p.x-tw(t,fs)/2; mnx=Math.min(mnx,lx); mxx=Math.max(mxx,lx+tw(t,fs)); s+=Lb(p.x,y+fs*0.3,p.x,y+fs*1.05)+(et?T(lx,y+fs*2.0,t,col,700,'start'):T(p.x,y+fs*2.0,t,HALS.includes(g[1])?hc:col)); dn=Math.max(dn,fs*2.3); }
+      }
+    });
+    return {s:s, w:mxx-mnx, lx:x-mnx, up:up||fs*1.1, dn:dn||fs*0.5, xs:parts.filter(p=>p.i!=null).map(p=>p.x)};
+  }
+  /* a whole small SVG, centred */
+  function condBox(sp,o){ o=o||{}; const fs=o.fs||15, r=condSVG(sp,0,0,o), pad=o.pad||10, W=Math.max(o.minW||0,r.w+2*pad), H=r.up+r.dn+2*pad;
+    const ox=(W-r.w)/2+r.lx, oy=pad+r.up; const g=condSVG(sp,ox,oy,o);
+    return '<svg class="'+(o.cls||'cond')+'" viewBox="0 0 '+W.toFixed(0)+' '+H.toFixed(0)+'" role="img" aria-label="'+(o.label||'structure')+'">'+(o.bg?'<rect width="'+W.toFixed(0)+'" height="'+H.toFixed(0)+'" rx="10" fill="'+o.bg+'"/>':'')+g.s+'</svg>'; }
+
+  /* name a straight chain (3–6 C) with halogens on it: lowest set of numbers; on a tie, the
+     halogen first in the alphabet gets the lower number; prefixes A to Z, ignoring di-/tri- */
+  const PARENT={1:'methane',2:'ethane',3:'propane',4:'butane',5:'pentane',6:'hexane',7:'heptane',8:'octane'};
+  const PRE={F:'fluoro',Cl:'chloro',Br:'bromo',I:'iodo'};
+  const MULTI=['','','di','tri','tetra'];
+  function chainName(n,h){ /* h: {position(0..n-1): 'Cl'|...} */
+    const keys=Object.keys(h).map(Number); if(!keys.length) return {name:PARENT[n], why:'No halogen: just the alkane.'};
+    const num=dir=>keys.map(p=>({x:h[p], l:dir>0?p+1:n-p}));
+    const set=a=>a.map(z=>z.l).sort((a,b)=>a-b);
+    const cmp=(a,b)=>{ for(let i=0;i<a.length;i++){ if(a[i]!==b[i]) return a[i]-b[i]; } return 0; };
+    const A=num(1), B=num(-1); let pick=A, why;
+    const c=cmp(set(A),set(B));
+    if(c<0){ pick=A; why='Numbered from the left: '+set(A).join(',')+' is lower than '+set(B).join(',')+'.'; }
+    else if(c>0){ pick=B; why='Numbered from the right: '+set(B).join(',')+' is lower than '+set(A).join(',')+'.'; }
+    else { const alpha=a=>a.slice().sort((p,q)=>PRE[p.x]<PRE[q.x]?-1:PRE[p.x]>PRE[q.x]?1:p.l-q.l).map(z=>z.l);
+      const d=cmp(alpha(A),alpha(B)); pick=d<=0?A:B;
+      const first=pick.slice().sort((p,q)=>PRE[p.x]<PRE[q.x]?-1:1)[0];
+      why=d===0?'Both ends give the same numbers.':'Both ends give '+set(A).join(',')+': a tie. '+PRE[first.x]+' comes first in the alphabet, so it gets the lower number.'; }
+    const by={}; pick.forEach(z=>{ (by[PRE[z.x]]=by[PRE[z.x]]||[]).push(z.l); });
+    const name=Object.keys(by).sort().map(k=>{ const ls=by[k].sort((a,b)=>a-b); return ls.join(',')+'-'+MULTI[ls.length]+k; }).join('-')+PARENT[n];
+    return {name:name, why:why};
+  }
+
+  const DATA={"easy":[{"id":"bb1","c":[[0,0],[0,0],[0,0],[0,0]],"name":"1-bromobutane","cls":1,"hal":"Br","w":[["4-bromobutane","N1"],["1-bromopropane","DC"],["2-bromobutane","DP"],["1-chlorobutane","DH"]],"L":"Br"},{"id":"bp2","c":[[0,0],[0,"Br"],[0,0]],"name":"2-bromopropane","cls":2,"hal":"Br","w":[["1-bromopropane","DP"],["2-bromobutane","DC"],["2-iodopropane","DH"]]},{"id":"cb2","c":[[0,0],["Cl",0],[0,0],[0,0]],"name":"2-chlorobutane","cls":2,"hal":"Cl","w":[["3-chlorobutane","N1"],["2-chloropropane","DC"],["1-chlorobutane","DP"],["2-bromobutane","DH"]]},{"id":"bmp","c":[[0,0],["CH3","Br"],[0,0]],"name":"2-bromo-2-methylpropane","cls":3,"hal":"Br","w":[["2-methyl-2-bromopropane","N2"],["1-bromo-1,1-dimethylethane","N3"],["1-bromo-2-methylpropane","DP"],["2-bromobutane","DB"]]},{"id":"ie","c":[[0,0],[0,0]],"name":"iodoethane","cls":1,"hal":"I","w":[["2-iodoethane","N1"],["iodomethane","DC"],["iodopropane","DC"],["bromoethane","DH"]],"R":"I"},{"id":"cp1","c":[[0,0],[0,0],[0,0],[0,0],[0,0]],"name":"1-chloropentane","cls":1,"hal":"Cl","w":[["5-chloropentane","N1"],["1-chlorobutane","DC"],["1-chlorohexane","DC"],["1-fluoropentane","DH"]],"R":"Cl"},{"id":"cmp","c":[[0,0],["CH3",0],[0,0]],"name":"1-chloro-2-methylpropane","cls":1,"hal":"Cl","w":[["2-methyl-1-chloropropane","N2"],["3-chloro-2-methylpropane","N1"],["1-chlorobutane","DB"],["2-chloro-2-methylpropane","DP"]],"R":"Cl"},{"id":"bp2b","c":[[0,0],[0,"Br"],[0,0],[0,0],[0,0]],"name":"2-bromopentane","cls":2,"hal":"Br","w":[["4-bromopentane","N1"],["2-bromobutane","DC"],["3-bromopentane","DP"],["2-bromohexane","DC"]]},{"id":"bp3","c":[[0,0],[0,0],["Br",0],[0,0],[0,0]],"name":"3-bromopentane","cls":2,"hal":"Br","w":[["2-bromopentane","DP"],["3-bromohexane","DC"],["3-bromobutane","DC"],["3-iodopentane","DH"]]},{"id":"cmb","c":[[0,0],["CH3","Cl"],[0,0],[0,0]],"name":"2-chloro-2-methylbutane","cls":3,"hal":"Cl","w":[["3-chloro-3-methylbutane","N1"],["2-methyl-2-chlorobutane","N2"],["2-chloropentane","DB"],["1-chloro-2-methylbutane","DP"]]},{"id":"ib1","c":[[0,0],[0,0],[0,0],[0,0]],"name":"1-iodobutane","cls":1,"hal":"I","w":[["4-iodobutane","N1"],["1-iodopropane","DC"],["2-iodobutane","DP"],["1-bromobutane","DH"]],"R":"I"}],"hard":[{"id":"b3h","c":[[0,0],[0,0],["Br",0],[0,0],[0,"C2H5"]],"name":"3-bromoheptane","cls":2,"hal":"Br","w":[["3-bromo-5-ethylpentane","N3"],["5-bromoheptane","N1"],["3-bromohexane","DC"],["4-bromoheptane","DP"]]},{"id":"b2m4","c":[[0,0],[0,"CH3"],[0,0],["Br",0],[0,0]],"name":"2-bromo-4-methylpentane","cls":2,"hal":"Br","w":[["4-bromo-2-methylpentane","N2"],["2-methyl-4-bromopentane","N2"],["2-bromohexane","DB"],["3-bromo-4-methylpentane","DP"]]},{"id":"b3m3","c":[[0,0],[0,0],["CH3","Br"],[0,0],[0,0]],"name":"3-bromo-3-methylpentane","cls":3,"hal":"Br","w":[["3-methyl-3-bromopentane","N2"],["2-ethyl-2-bromobutane","N3"],["3-bromohexane","DB"],["2-bromo-3-methylpentane","DP"]]},{"id":"b1m2","c":[[0,0],["CH3",0],[0,0],[0,0]],"name":"1-bromo-2-methylbutane","cls":1,"hal":"Br","w":[["2-methyl-1-bromobutane","N2"],["4-bromo-3-methylbutane","N1"],["1-bromopentane","DB"],["2-bromo-2-methylbutane","DP"]],"L":"Br"},{"id":"c2m3","c":[[0,0],["Cl",0],[0,"CH3"],[0,0]],"name":"2-chloro-3-methylbutane","cls":2,"hal":"Cl","w":[["3-chloro-2-methylbutane","N2"],["2-methyl-3-chlorobutane","N2"],["2-chloropentane","DB"],["1-chloro-3-methylbutane","DP"]]},{"id":"c1m3","c":[[0,0],[0,"CH3"],[0,0],[0,0]],"name":"1-chloro-3-methylbutane","cls":1,"hal":"Cl","w":[["4-chloro-2-methylbutane","N1"],["3-methyl-1-chlorobutane","N2"],["1-chloropentane","DB"],["2-chloro-3-methylbutane","DP"]],"R":"Cl"},{"id":"b2c5","c":[[0,0],[0,"Br"],[0,0],[0,0],[0,"Cl"],[0,0]],"name":"2-bromo-5-chlorohexane","cls":2,"hal":"Br","w":[["5-bromo-2-chlorohexane","N2"],["2-chloro-5-bromohexane","N2"],["2-bromo-5-chloropentane","DC"],["2-bromo-4-chlorohexane","DP"]],"on":"Br"},{"id":"i2m","c":[[0,0],[0,"I"],[0,0],[0,"CH3"],[0,0],[0,0]],"name":"2-iodo-4-methylhexane","cls":2,"hal":"I","w":[["5-iodo-3-methylhexane","N1"],["4-methyl-2-iodohexane","N2"],["2-iodoheptane","DB"],["3-iodo-4-methylhexane","DP"]]}],"rx":[{"id":"be","name":"bromoethane","f":"CH3CH2Br","X":"Br","cls":1,"alc":["ethanol","CH3CH2OH"],"ene":["ethene","CH2=CH2"],"wz":["butane","CH3CH2CH2CH3"],"rh":["ethane","CH3CH3"],"alcW":null},{"id":"cp","name":"1-chloropropane","f":"CH3CH2CH2Cl","X":"Cl","cls":1,"alc":["propan-1-ol","CH3CH2CH2OH"],"ene":["propene","CH3CH=CH2"],"wz":["hexane","CH3(CH2)4CH3"],"rh":["propane","CH3CH2CH3"],"alcW":["propan-2-ol","CH3CH(OH)CH3"]},{"id":"bp","name":"2-bromopropane","f":"CH3CHBrCH3","X":"Br","cls":2,"alc":["propan-2-ol","CH3CH(OH)CH3"],"ene":["propene","CH3CH=CH2"],"wz":null,"rh":["propane","CH3CH2CH3"],"alcW":["propan-1-ol","CH3CH2CH2OH"]},{"id":"bb","name":"1-bromobutane","f":"CH3CH2CH2CH2Br","X":"Br","cls":1,"alc":["butan-1-ol","CH3CH2CH2CH2OH"],"ene":["but-1-ene","CH3CH2CH=CH2"],"wz":["octane","CH3(CH2)6CH3"],"rh":["butane","CH3CH2CH2CH3"],"alcW":["butan-2-ol","CH3CH(OH)CH2CH3"]},{"id":"tb","name":"2-bromo-2-methylpropane","f":"(CH3)3CBr","X":"Br","cls":3,"alc":["2-methylpropan-2-ol","(CH3)3COH"],"ene":["2-methylpropene","(CH3)2C=CH2"],"wz":null,"rh":["2-methylpropane","(CH3)3CH"],"alcW":["2-methylpropan-1-ol","(CH3)2CHCH2OH"]},{"id":"b3","name":"3-bromopentane","f":"CH3CH2CHBrCH2CH3","X":"Br","cls":2,"alc":["pentan-3-ol","CH3CH2CH(OH)CH2CH3"],"ene":["pent-2-ene","CH3CH=CHCH2CH3"],"wz":null,"rh":["pentane","CH3(CH2)3CH3"],"alcW":["pentan-2-ol","CH3CH(OH)CH2CH2CH3"]},{"id":"im","name":"iodomethane","f":"CH3I","X":"I","cls":0,"alc":["methanol","CH3OH"],"ene":null,"wz":["ethane","CH3CH3"],"rh":["methane","CH4"],"alcW":null},{"id":"ib","name":"1-bromo-2-methylpropane","f":"(CH3)2CHCH2Br","X":"Br","cls":1,"alc":["2-methylpropan-1-ol","(CH3)2CHCH2OH"],"ene":["2-methylpropene","(CH3)2C=CH2"],"wz":["2,5-dimethylhexane","(CH3)2CHCH2CH2CH(CH3)2"],"rh":["2-methylpropane","(CH3)3CH"],"alcW":["2-methylpropan-2-ol","(CH3)3COH"]},{"id":"ip","name":"1-iodopropane","f":"CH3CH2CH2I","X":"I","cls":1,"alc":["propan-1-ol","CH3CH2CH2OH"],"ene":["propene","CH3CH=CH2"],"wz":["hexane","CH3(CH2)4CH3"],"rh":["propane","CH3CH2CH3"],"alcW":["propan-2-ol","CH3CH(OH)CH3"]},{"id":"cb","name":"1-chlorobutane","f":"CH3CH2CH2CH2Cl","X":"Cl","cls":1,"alc":["butan-1-ol","CH3CH2CH2CH2OH"],"ene":["but-1-ene","CH3CH2CH=CH2"],"wz":["octane","CH3(CH2)6CH3"],"rh":["butane","CH3CH2CH2CH3"],"alcW":["butan-2-ol","CH3CH(OH)CH2CH3"]}]};
+
+  /* ===================== Halo Bench core: builds a round and its answer key ===================== */
+  function rng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const pickR=(r,a)=>a[Math.floor(r()*a.length)];
+  const shuf=(r,a)=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const T={
+    N1:'Number from the end nearer the first group (halogen or alkyl): the numbers must be as low as possible.',
+    N2:'Write the groups A to Z (bromo, chloro, ethyl, fluoro, iodo, methyl). If both ends give the same numbers, the group first in the alphabet gets the lower number.',
+    N3:'Find the longest chain first. It can turn a corner into a branch.',
+    DC:'Count the carbons in the longest chain again.',
+    DP:'Check which carbon holds the halogen, then count to it from the nearer end.',
+    DH:'Check the halogen: F fluoro, Cl chloro, Br bromo, I iodo.',
+    DB:'This compound has a branch. Name the longest chain, then add the branch as methyl or ethyl.',
+    C1:'Look at the carbon that holds the halogen. Count only the carbons bonded directly to it: 1 → 1°, 2 → 2°, 3 → 3°.',
+    Raq:'NaOH in water swaps X for OH: that makes an alcohol. Which product does the team need?',
+    Ralc:'NaOH in ethanol removes H and X: that makes an alkene. Which product does the team need?',
+    Rna:'Sodium in dry ether joins two chains: that makes a longer alkane. Which product does the team need?',
+    Y1:'Substitution: OH replaces X. Elimination: H and X leave, and C=C forms. Wurtz: two R groups join.',
+    P1:'The OH goes onto the same carbon that held the halogen.',
+    P2:'That product comes from a different reagent. Match the product to the reagent you chose.',
+    P3:'That is the plain alkane, with no new group. Look for OH (substitution) or C=C (elimination).',
+    P4:'In the Wurtz reaction two chains join, so the product has twice as many carbons.',
+    B1:'Substitution gives NaX. Elimination gives NaX + H₂O. Wurtz: 2 R–X + 2 Na gives R–R + 2 NaX.',
+    B2:'In NaOH the halogen leaves as the sodium halide, not as HX.',
+    S1:'Chlorine is the most electronegative of the three, but the rate depends on how easily the C–X bond breaks. Compare bond strengths.',
+    S2:'Compare all three bond strengths: C–Cl, C–Br and C–I. The weakest breaks first.',
+    S3:'Use both clues: the colour (AgCl white, AgBr cream, AgI pale yellow) and the order (iodo fastest, chloro slowest).',
+    S4:'Iodine is the least electronegative halogen, so C–I is the least polar bond. Polarity does not explain this order.',
+    S5:'Iodine is the largest halogen. Its long bond to carbon is the weakest.',
+    S6:'C–F is the strongest C–X bond, so it hardly breaks. Silver fluoride also dissolves, so no precipitate shows.'
+  };
+  const CLS=['1° (primary)','2° (secondary)','3° (tertiary)'];
+  const REAG={aq:'NaOH in water (aqueous), warm', alc:'NaOH in ethanol (alcoholic), warm', na:'Na metal in dry ether'};
+  const TYPE={aq:'Substitution', alc:'Elimination', na:'Wurtz reaction'};
+  const WANT={aq:'an alcohol', alc:'an alkene', na:'a longer alkane'};
+  const SERIES=[{p:'butane',lab:n=>'1-'+n+'butane'},{p:'propane',lab:n=>'1-'+n+'propane'},{p:'ethane',lab:n=>n+'ethane'}];
+  /* one multiple-choice part: options shuffled, wrong options tagged with the mistake they show */
+  function chip(r,right,wrongs){
+    const all=shuf(r,[[right,null]].concat(wrongs.slice(0,3)));
+    const a=all.findIndex(x=>x[1]===null), w={};
+    all.forEach((x,i)=>{ if(x[1]) w[i]=[x[1],T[x[1]]]; });
+    return {pub:all.map(x=>x[0]), key:{t:'c', a:a, w:w}};
+  }
+  function nameWrongs(r,e){ const w=shuf(r,e.w), out=[], codes=new Set(); w.forEach(x=>{ if(out.length<3 && !codes.has(x[1])){ out.push(x); codes.add(x[1]); } }); w.forEach(x=>{ if(out.length<3 && !out.includes(x)) out.push(x); }); return out; }
+  function clsChip(r,e){ return chip(r,CLS[e.cls-1],CLS.filter((c,i)=>i!==e.cls-1).map(c=>[c,'C1'])); }
+  const fp=x=>x[0]+' ('+x[1]+')';
+  const SCEN={store:{B:'easy'}, synth:{B:'hard'}, aina:{B:'hard', aina:true}};
+  function makeRound(seed,scen){
+    const r=rng(seed), S=SCEN[scen]||SCEN.store, st=[], key={}, aina=[];
+    const part=(s,id,q,c)=>{ s.parts.push({id:id,t:'c',q:q,o:c.pub}); key[id]=c.key; };
+    /* station 1: two bottles */
+    const A=pickR(r,DATA.easy); let B; do{ B=pickR(r,DATA[S.B]); }while(B.id===A.id);
+    const s1={n:1, A:{c:A.c,L:A.L||null,R:A.R||null,flip:r()<0.5}, B:{c:B.c,L:B.L||null,R:B.R||null,flip:r()<0.5,on:B.on||null}, parts:[]};
+    const nA=chip(r,A.name,nameWrongs(r,A)), nB=chip(r,B.name,nameWrongs(r,B));
+    part(s1,'1a','a. Name compound A',nA); part(s1,'1b','b. Is A 1°, 2° or 3°?',clsChip(r,A));
+    part(s1,'1c','c. Name compound B',nB); part(s1,'1d',B.on?'d. In B, the carbon holding the '+B.on+' is':'d. Is B 1°, 2° or 3°?',clsChip(r,B));
+    aina.push('B is '+nB.pub[+Object.keys(nB.key.w)[0]]);
+    st.push(s1);
+    /* station 2: one reaction step */
+    const opts=[]; DATA.rx.forEach(x=>{ opts.push([x,'aq']); if(x.ene) opts.push([x,'alc']); if(x.wz) opts.push([x,'na']); });
+    const pk=pickR(r,opts), X=pk[0], how=pk[1];
+    const s2={n:2, rx:{name:X.name, f:X.f, X:X.X}, how:how, parts:[]};
+    part(s2,'2a','a. Which reagent?',chip(r,REAG[how],Object.keys(REAG).filter(k=>k!==how).map(k=>[REAG[k],'R'+k])));
+    part(s2,'2b','b. The type of reaction',chip(r,TYPE[how],Object.keys(TYPE).filter(k=>k!==how).map(k=>[TYPE[k],'Y1'])));
+    const prod=how==='aq'?X.alc:how==='alc'?X.ene:X.wz, pw=[];
+    if(how==='aq'){ if(X.alcW) pw.push([fp(X.alcW),'P1']); if(X.ene) pw.push([fp(X.ene),'P2']); pw.push([fp(X.rh),'P3']); if(X.wz) pw.push([fp(X.wz),'P2']); }
+    if(how==='alc'){ pw.push([fp(X.alc),'P2']); pw.push([fp(X.rh),'P3']); if(X.wz) pw.push([fp(X.wz),'P2']); }
+    if(how==='na'){ pw.push([fp(X.rh),'P4']); pw.push([fp(X.alc),'P2']); if(X.ene) pw.push([fp(X.ene),'P2']); }
+    part(s2,'2c','c. The organic product',chip(r,fp(prod),pw));
+    const NX='Na'+X.X, by={aq:NX, alc:NX+' + H₂O', na:'2 '+NX};
+    const bw=Object.keys(by).filter(k=>k!==how).map(k=>[by[k],'B1']); bw.push(['H'+X.X,'B2']);
+    part(s2,'2d',how==='na'?'d. The other product (from 2 R–X)':'d. The other product(s)',chip(r,by[how],bw));
+    const wrongHow=Object.keys(REAG).find(k=>k!==how);
+    aina.push('use '+REAG[wrongHow]);
+    st.push(s2);
+    /* station 3: silver nitrate test, three halides of one series */
+    const ser=pickR(r,SERIES), hal=shuf(r,['Cl','Br','I']);
+    const tm={I:0.5+Math.floor(r()*3)*0.5, Br:3+Math.floor(r()*7)*0.5, Cl:15+Math.floor(r()*11)};
+    const tubes=hal.map(h=>({h:h, t:tm[h]}));
+    const nm=h=>ser.lab(PRE[h]), L=['Tube A','Tube B','Tube C'];
+    const s3={n:3, series:ser.p, names:['Cl','Br','I'].map(nm), tubes:tubes, fluoro:nm('F'), parts:[]};
+    part(s3,'3a','a. Predict: which one gives a precipitate first?',chip(r,nm('I'),[[nm('Cl'),'S1'],[nm('Br'),'S2']]));
+    const bi=hal.indexOf('Br'), w3={}; L.forEach((l,i)=>{ if(i!==bi) w3[i]=['S3',T.S3]; });
+    s3.parts.push({id:'3b',t:'c',q:'b. Which tube held the '+nm('Br')+'?',o:L.slice()}); key['3b']={t:'c',a:bi,w:w3};
+    part(s3,'3c','c. Why did the iodo compound react fastest?',chip(r,'The C–I bond is the weakest, so it breaks most easily',[['The C–I bond is the most polar','S4'],['Iodine is the smallest halogen','S5']]));
+    part(s3,'3d','d. '+nm('F').charAt(0).toUpperCase()+nm('F').slice(1)+' in the same test would',chip(r,'give no precipitate in this time: C–F is the strongest bond',[['react fastest: fluorine is the most electronegative','S6'],['give a white precipitate, faster than the chloro compound','S6']]));
+    aina.push('the '+nm('Br')+' is in '+L[(bi+1)%3]);
+    st.push(s3);
+    const pub={v:1, seed:seed, scen:scen, st:st}; if(S.aina) pub.aina=aina;
+    return {pub:pub, key:key};
+  }
+  function checkPart(k,a){
+    if(a==null || a==='') return null;
+    a=+a; if(a===k.a) return {ok:true};
+    const w=k.w[a]||k.w[String(a)]; return {ok:false, code:w?w[0]:'D0', text:w?w[1]:'Check the Card for the method.'};
+  }
+
+  const DONE_KEY='kompas.haloalkanes.halo-lab.done';
+  const SCN=[{id:'store', chip:'1 · Stock room'},{id:'synth', chip:'2 · R&D lab'},{id:'aina', chip:'3 · Aina’s bench'}];
+  const STEPS=3;
+  const STEP_NAMES=['Halo Bench','Label the bottles','Choose the reagent','Rank the reactivity'];
+  const EXP_PAGE=['','Step 2: number the chain','Same compound, different solvent','Evidence: the silver nitrate test'];
+  const PANE_A={1:['1a','1b'],2:['2a','2b'],3:['3a']};
+  const LETTER=id=>id.slice(1);
+
+  /* ---------- state: R.pub what the student sees, R.key the answers, R.st[id] = {t: tries, ok, a, p} ---------- */
+  let sc=0, R=null, solved=Array(STEPS).fill(false), rounds=0;
+  const done=new Set();
+  const DEFAULT={}; for(let n=1;n<=STEPS;n++) DEFAULT[n]=$('#m'+n).innerHTML;
+  function freshR(S){ return {S:S, ans:{}, st:{}, beat:0, storyDone:false, ran:false, tries:[]}; }
+  function newRound(){
+    const S=SCN[sc], seed=Math.floor(Math.random()*2e9)+1, r=makeRound(seed,S.id);
+    R=freshR(S); R.pub=r.pub; R.key=r.key; solved=Array(STEPS).fill(false); render();
+  }
+  const partsOf=n=>R.pub.st[n-1].parts;
+  const allParts=()=>R.pub.st.flatMap(s=>s.parts);
+  const stationOk=n=>partsOf(n).every(p=>R.st[p.id] && R.st[p.id].ok);
+
+  /* ---------- drawings ---------- */
+  const INK='#1f2422';
+  const TX=(x,y,s,o)=>{ o=o||{}; return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||12)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||INK)+'">'+s+'</text>'; };
+  function bottleSVG(b,letter){
+    const sp=b.flip?mirror(b):b;
+    return '<div class="bottle"><span class="blbl">'+letter+'</span>'+condBox(sp,{bg:'#f6f2e6',fs:15,cls:'draw cond',label:'Compound '+letter})+'</div>';
+  }
+  function rxSVG(st){
+    const X=st.rx, want=WANT[st.how];
+    return '<svg class="draw" viewBox="0 0 360 96" role="img" aria-label="Plan: '+esc(X.name)+' to '+want+'"><rect width="360" height="96" rx="10" fill="#f6f2e6"/>'+
+      TX(84,40,fmc(X.f),{s:15,w:800})+TX(84,62,esc(X.name),{s:11,w:600,c:'#5c665f'})+
+      '<path d="M162 36 h56" stroke="'+INK+'" stroke-width="2"/><path d="M214 31 l8 5 -8 5" fill="none" stroke="'+INK+'" stroke-width="2"/>'+TX(191,27,'?',{s:16,w:800,c:'#b25f0c'})+
+      TX(286,40,want,{s:14,w:800,c:'#2d6a4f'})+TX(286,62,'needed by the team',{s:10.5,w:600,c:'#5c665f'})+'</svg>';
+  }
+  const PPT={Cl:'#ffffff',Br:'#efdfae',I:'#f1df6a'}, PNAME={Cl:'white',Br:'cream',I:'pale yellow'};
+  function tubesSVG(st,t,ran){
+    let s='<rect width="360" height="170" rx="10" fill="#f6f2e6"/><rect x="34" y="88" width="292" height="62" rx="8" fill="#dcebf3" stroke="#9fbccb"/>'+TX(180,163,'water bath, about 50 °C',{s:9.5,w:600,c:'#5c665f'});
+    ['A','B','C'].forEach((l,i)=>{ const x=90+i*90, tb=st.tubes[i], on=ran && t>=tb.t, op=on?Math.min(1,0.35+(t-tb.t)/4):0;
+      s+='<rect x="'+(x-15)+'" y="22" width="30" height="110" rx="13" fill="#fff" stroke="'+INK+'" stroke-width="1.8"/>'+
+        '<path d="M'+(x-13)+' 64 h26 v52 q0 14 -13 14 q-13 0 -13 -14 z" fill="#eef6f7"/>'+
+        '<path d="M'+(x-13)+' 64 h26 v52 q0 14 -13 14 q-13 0 -13 -14 z" fill="'+PPT[tb.h]+'" opacity="'+op.toFixed(2)+'" stroke="'+(on?'#b9b29c':'none')+'"/>'+
+        (on?'<g fill="#9c927a" opacity="'+(op*0.7).toFixed(2)+'"><circle cx="'+(x-5)+'" cy="100" r="1.4"/><circle cx="'+(x+4)+'" cy="88" r="1.2"/><circle cx="'+(x+2)+'" cy="112" r="1.5"/><circle cx="'+(x-6)+'" cy="118" r="1.2"/><circle cx="'+(x+6)+'" cy="104" r="1.1"/></g>':'')+
+        '<rect x="'+(x-15)+'" y="22" width="30" height="110" rx="13" fill="none" stroke="'+INK+'" stroke-width="1.8"/>'+
+        TX(x,16,'Tube '+l,{s:11,w:800}); });
+    if(ran) s+=TX(338,40,'t = '+Math.min(t,30).toFixed(1).replace('.0','')+' min',{s:11,w:800,a:'end',c:'#2d6a4f'});
+    return '<svg class="draw" id="tubes" viewBox="0 0 360 170" role="img" aria-label="Three test tubes in a water bath">'+s+'</svg>';
+  }
+  function resultsHTML(st){
+    return '<table class="w res"><tr><th>Tube</th><th>Precipitate</th><th>Appeared after</th></tr>'+st.tubes.map((tb,i)=>'<tr><td><b>'+'ABC'[i]+'</b></td><td><span class="sw" style="background:'+PPT[tb.h]+'"></span>'+PNAME[tb.h]+(tb.h==='Cl'?', faint':'')+'</td><td>'+String(tb.t).replace('.5','½').replace(/^0½/,'½')+' min</td></tr>').join('')+'</table>';
+  }
+
+  /* ---------- controls ---------- */
+  function chipGroup(opts,sel,cb,col){
+    const g=document.createElement('div'); g.className='chips'+(col?' col':''); g.setAttribute('role','group');
+    opts.forEach((o,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(sel===i?' on':''); b.innerHTML=o; b.setAttribute('aria-pressed',sel===i?'true':'false');
+      b.addEventListener('click',()=>{ g.querySelectorAll('.chip').forEach(c=>{ c.classList.remove('on','wrongpick'); c.setAttribute('aria-pressed','false'); }); b.classList.add('on'); b.setAttribute('aria-pressed','true'); cb(i); }); g.appendChild(b); });
+    return g;
+  }
+  function msg(n,cls,html){
+    const m=$('#m'+n); m.className='msg '+cls;
+    const tmp=document.createElement('div'); tmp.innerHTML=html; const ps=tmp.querySelectorAll(':scope > p');
+    if(ps.length>2){ for(let i=2;i<ps.length;i++) ps[i].remove(); tmp.insertAdjacentHTML('beforeend','<p>…and '+(ps.length-2)+' more. Fix these first.</p>'); }
+    if(cls==='bad'){ R.tries[n]=(R.tries[n]||0)+1;
+      if(R.tries[n]>=2) tmp.insertAdjacentHTML('beforeend','<p class="stuck"><b>Stuck?</b> See a worked example on a different compound, then try yours again. The <b>Card</b> has the method; the explainer page <b>'+EXP_PAGE[n]+'</b> explains it.</p><div class="btns"><button type="button" class="btn" data-wex="'+n+'">See a worked example</button></div>'); }
+    m.innerHTML=tmp.innerHTML;
+    const wb=m.querySelector('[data-wex]'); if(wb) wb.addEventListener('click',()=>openWex(n));
+    track('lab-step'+n+'-'+({good:'right',near:'incomplete',bad:'wrong'})[cls],{scenario:R.S.id}); fitPage();
+  }
+  function clearMsg(n){ const m=$('#m'+n); m.className='msg'; m.innerHTML=DEFAULT[n]; }
+  function partHTML(box,p,first){
+    const s=R.st[p.id]||{}, d=document.createElement('div'); d.className='part'+(s.ok?' okd':''); d.dataset.qk=p.id;
+    const mark=s.ok?'<span class="okm">✓</span>':(s.t?'<span class="bdm">✗</span>':'');
+    d.innerHTML='<div class="q"'+(first?' style="margin-top:0"':'')+'>'+esc(p.q)+mark+'</div>';
+    const opts=p.o.map(o=>p.id==='2c'?(i=>esc(o.slice(0,i))+'<span class="fml">('+fmc(esc(o.slice(i+2,-1)))+')</span>')(o.indexOf(' (')):fmc(esc(o)));
+    const sel=R.ans[p.id]!=null?R.ans[p.id]:(s.ok?+s.a:null);
+    const col=['1a','1c','2a','2c','3a','3c','3d'].includes(p.id);
+    const g=chipGroup(opts,sel,i=>{ R.ans[p.id]=i; if(p.id==='3a') renderRun(); },col);
+    if(!s.ok && s.t && R.ans[p.id]!=null && String(R.ans[p.id])===String(s.a)) g.children[R.ans[p.id]].classList.add('wrongpick');
+    d.appendChild(g); box.appendChild(d);
+  }
+  const given=(where,html)=>'<div class="eyebrow">'+where+'</div><div class="given">'+html+'</div>';
+  const ainaLine=n=>(R.pub && R.pub.aina)?'<div class="aina"><b>Aina wrote:</b> '+esc(R.pub.aina[n-1])+'. Is she right?</div>':'';
+  function ctxLine(n){
+    const id=R.S.id, st=R.pub.st[n-1];
+    if(n===1) return ({store:'Two bottles in the stock room lost their labels. Ravi drew each structure. Name each compound for its new label, and say if it is 1°, 2° or 3°.',
+      synth:'Two starting materials for the R&D team arrived with handwritten labels only. Name each one properly and classify it.',
+      aina:'Aina named two bottles for the stock list. Name them yourself, then check her work.'})[id];
+    if(n===2) return 'The team needs <b>'+WANT[st.how]+'</b> made from <b>'+esc(st.rx.name)+'</b>. Plan the step.';
+    if(n===3) return 'QC asks which halide reacts fastest. Three tubes hold '+st.names.join(', ')+', but the labels have come off. Predict, then warm the tubes with ethanol and silver nitrate.';
+  }
+  function renderRun(){
+    const box=$('#runbox'); if(!box || !R) return;
+    if(R.ran){ box.innerHTML=''; return; }
+    const ok=R.ans['3a']!=null;
+    box.innerHTML='<button type="button" class="btn solid tube-btn" id="run"'+(ok?'':' disabled')+'>Warm the tubes and watch</button>'+(ok?'':'<p class="small" style="text-align:center;margin:.2em 0 0">Make your prediction first.</p>');
+    const b=$('#run'); if(b) b.addEventListener('click',runTubes);
+    guide();
+  }
+  function runTubes(){
+    const id='3a', a=R.ans[id], r=checkPart(R.key[id],a), t0=(R.st[id]?R.st[id].t:0)+1;
+    R.st[id]={t:t0, ok:r.ok, a:a, p:r.ok?(t0===1?1:t0===2?0.5:0):0, code:r.code, text:r.text};
+    R.ran=true; track('lab-run',{scenario:R.S.id, predict:r.ok});
+    const st=R.pub.st[2], tmax=Math.max(...st.tubes.map(x=>x.t))+3, RMO=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderStation(3);
+    const svgHost=$('#tubehost'), start=performance.now(), dur=RMO?0:5200;
+    (function frame(now){ const k=dur?Math.min(1,(now-start)/dur):1, t=k*tmax; svgHost.innerHTML=tubesSVG(st,t,true);
+      if(k<1) requestAnimationFrame(frame); else { $('#res').hidden=false; fitPage();
+        if(!r.ok) msg(3,'bad','<p><b>Part a.</b> Your prediction was '+esc(R.pub.st[2].parts[0].o[a])+'. '+esc(r.text)+' Look at the result and choose again.</p>'); updatePager(); } })(start);
+  }
+  function renderStation(n){
+    const qa=$('#q'+n+'a'), qb=$('#q'+n+'b'); qa.innerHTML=''; qb.innerHTML='';
+    const st=R.pub.st[n-1];
+    let picA='', picB='';
+    if(n===1){ picA=bottleSVG(st.A,'A'); picB=bottleSVG(st.B,'B'); }
+    if(n===2) picA=rxSVG(st);
+    if(n===3){ picA='<div id="tubehost">'+tubesSVG(st,99,R.ran)+'</div>'; picB='<div id="res"'+(R.ran?'':' hidden')+'><div class="eyebrow">Results</div>'+resultsHTML(st)+'</div>'; }
+    qa.innerHTML=given('Station '+n+' · '+STEP_NAMES[n],ctxLine(n))+ainaLine(n)+picA;
+    qb.innerHTML=picB;
+    const A=PANE_A[n]; let fb=true;
+    st.parts.forEach(p=>{ if(A.includes(p.id)) partHTML(qa,p,false); else { if(n===3 && !R.ran) return; partHTML(qb,p,fb); fb=false; } });
+    if(n===3){ qa.insertAdjacentHTML('beforeend','<div id="runbox"></div>'); renderRun();
+      if(!R.ran) qb.insertAdjacentHTML('afterbegin','<p class="wait-note">Warm the tubes first (previous screen on a phone): the questions appear with the results.</p>'); }
+    fitPage();
+  }
+  function render(){
+    const sc0=$('#scen-chips'); sc0.innerHTML='';
+    SCN.forEach((s,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(i===sc?' on':''); b.innerHTML=s.chip+(done.has(s.id)?'<span class="tick">✓</span>':'');
+      b.addEventListener('click',()=>{ if(i===sc) return; sc=i; track('lab-pick',{scenario:s.id}); newRound(); }); sc0.appendChild(b); });
+    R.beat=0; R.storyDone=false;
+    renderStory();
+    for(let n=1;n<=STEPS;n++){ renderStation(n); clearMsg(n); solved[n-1]=stationOk(n); }
+    $('#endrow').hidden=!solved[STEPS-1]; updatePager();
+  }
+
+  /* ---------- checking ---------- */
+  function check(n){
+    if(n===3 && !R.ran) return msg(3,'near','Warm the tubes first.');
+    const ps=partsOf(n), ans={};
+    ps.forEach(p=>{ if(R.st[p.id] && R.st[p.id].ok) return; ans[p.id]=R.ans[p.id]; });
+    const ids=Object.keys(ans);
+    if(ids.some(id=>ans[id]==null)) return msg(n,'near','Answer every part first'+(PANE_A[n].length?' (the first parts are on the '+(innerWidth>=900?'left':'previous screen')+')':'')+'.');
+    const same=ids.filter(id=>R.st[id] && R.st[id].t && String(R.st[id].a)===String(ans[id]));
+    if(same.length) return msg(n,'near','Change the answer'+(same.length>1?'s':'')+' marked ✗ ('+same.map(LETTER).join(', ')+') before checking again.');
+    ids.forEach(id=>{ const r=checkPart(R.key[id],ans[id]); const t=(R.st[id]?R.st[id].t:0)+1; R.st[id]={t:t, ok:r.ok, a:ans[id], p:r.ok?(t===1?1:t===2?0.5:0):0, code:r.code, text:r.text}; });
+    const wrong=ids.filter(id=>!R.st[id].ok);
+    renderStation(n);
+    if(wrong.length) return msg(n,'bad',wrong.map(id=>'<p><b>Part '+LETTER(id)+'.</b> '+esc(R.st[id].text||'')+'</p>').join(''));
+    solve(n);
+  }
+  for(let n=1;n<=STEPS;n++) $('#chk'+n).addEventListener('click',()=>check(n));
+  const firstTry=()=>allParts().filter(p=>R.st[p.id] && R.st[p.id].ok && R.st[p.id].t===1).length;
+  function practiceMark(){ const ps=allParts(); const pts=ps.reduce((s,p)=>s+((R.st[p.id]&&R.st[p.id].p)||0),0); return {pts:pts, max:ps.length}; }
+  const SUMMARY={
+    1:()=>'Both bottles are named and classified.',
+    2:()=>{ const s=R.pub.st[1]; return TYPE[s.how]+': '+REAG[s.how].replace(', warm','')+' turns '+esc(s.rx.name)+' into '+WANT[s.how]+'.'; }
+  };
+  function solve(k){
+    solved[k-1]=true; track('lab-step'+k+'-solved',{scenario:R.S.id});
+    if(k<STEPS) msg(k,'good','<b>Station done.</b> '+SUMMARY[k]()+' Press <b>Continue</b>.');
+    else { const pm=practiceMark();
+      msg(k,'good','<b>Round complete.</b> R–I &gt; R–Br &gt; R–Cl: the weaker the C–X bond, the faster it reacts. Practice mark: <span class="mark">'+pm.pts+' / '+pm.max+'</span>. Right first time: '+firstTry()+' of '+pm.max+'. Try a new round, or the next scenario.');
+      roundComplete(); $('#endrow').hidden=false; }
+    updatePager(); fitPage();
+  }
+  function roundComplete(){
+    rounds++; $('#rounds').textContent=rounds; done.add(R.S.id);
+    const c=$('#scen-chips').children[sc]; if(c && !c.querySelector('.tick')) c.insertAdjacentHTML('beforeend','<span class="tick">✓</span>');
+    track('lab-round-complete',{scenario:R.S.id});
+    try{ localStorage.setItem(DONE_KEY, String(Date.now())); }catch(_){}
+    try{ if(window.parent!==window){ const o=location.origin; window.parent.postMessage({type:'halo-lab', event:'round-complete', reaction:R.S.id}, (o&&o!=='null')?o:'*'); } }catch(_){}
+  }
+  $('#btn-new').addEventListener('click',()=>{ newRound(); goPage(firstPageOfStep(1)); });
+  $('#btn-next').addEventListener('click',()=>{ sc=(sc+1)%SCN.length; track('lab-pick',{scenario:SCN[sc].id}); newRound(); goPage(0); });
+  $('#btn-kompas').addEventListener('click',e=>{ if(history.length>1 && document.referrer && document.referrer.indexOf(location.host)>-1){ e.preventDefault(); location.assign(e.currentTarget.href); } });
+
+  /* ---------- worked examples: a different compound, the same steps ---------- */
+  function wexHTML(n){
+    const r=rng(Math.floor(Math.random()*1e9)+7);
+    if(n===1){
+      const used=[R.pub.st[0].parts[0].o, R.pub.st[0].parts[2].o].flat();
+      let len, h, nm, tries=0;
+      do{ len=4+Math.floor(r()*3); h={}; const p=Math.floor(r()*len); h[p]=pickR(r,['Cl','Br','I']); if(r()<0.4){ let q; do{ q=Math.floor(r()*len); }while(q===p); h[q]=pickR(r,['Cl','Br']); } nm=chainName(len,h); tries++; }while(used.includes(nm.name) && tries<40);
+      const sp={c:Array.from({length:len},(_,i)=>[0,h[i]||0])};
+      const first=Math.min(...Object.keys(h).map(Number)), k=(first===0||first===len-1)?1:2;
+      return condBox(sp,{bg:'#f6f2e6',fs:15,cls:'draw cond',label:'Worked example'})+
+        '<ol class="sop"><li><b>Longest chain:</b> '+len+' carbons, so the parent is <b>'+PARENT[len]+'</b>.</li><li><b>Number:</b> '+esc(nm.why)+'</li><li><b>Name:</b> groups A to Z with their numbers: <b>'+esc(nm.name)+'</b>.</li>'+
+        '<li><b>1°, 2° or 3°:</b> the carbon holding the '+h[first]+' is bonded to '+k+' other carbon'+(k>1?'s':'')+', so that halogen sits on a <b>'+CLS[k-1]+'</b> carbon.</li></ol>';
+    }
+    if(n===2){
+      const cur=R.pub.st[1]; const opts=[]; DATA.rx.forEach(x=>{ if(x.name===cur.rx.name) return; ['aq','alc','na'].forEach(k=>{ if(k===cur.how) return; if(k==='alc'&&!x.ene) return; if(k==='na'&&!x.wz) return; opts.push([x,k]); }); });
+      const pk=pickR(r,opts), X=pk[0], how=pk[1], P=how==='aq'?X.alc:how==='alc'?X.ene:X.wz, NX='Na'+X.X;
+      const eq=how==='na'?'2 '+fmc(X.f)+' + 2 Na → '+fmc(P[1])+' + 2 '+NX:fmc(X.f)+' + NaOH → '+fmc(P[1])+' + '+NX+(how==='alc'?' + H₂O':'');
+      return '<p><b>Task:</b> make '+WANT[how]+' from '+esc(X.name)+'.</p><ol class="sop"><li><b>Product needed:</b> '+WANT[how]+' → <b>'+REAG[how]+'</b>.</li><li><b>Reaction:</b> '+TYPE[how]+'. '+({aq:'OH replaces the halogen on the same carbon.',alc:'H and X leave neighbouring carbons; C=C forms between them.',na:'Two chains join where the halogens were.'})[how]+'</li>'+
+        '<li><b>Product:</b> '+esc(P[0])+' ('+fmc(P[1])+').</li><li><b>Equation:</b> <span class="eqn">'+eq+'</span></li></ol>';
+    }
+    return '<p><b>Task:</b> two tubes hold 2-bromopropane and 2-chloropropane. Both were warmed with ethanol and silver nitrate.</p>'+
+      '<table class="w res"><tr><th>Tube</th><th>Precipitate</th><th>Appeared after</th></tr><tr><td><b>P</b></td><td><span class="sw" style="background:'+PPT.Cl+'"></span>white, faint</td><td>19 min</td></tr><tr><td><b>Q</b></td><td><span class="sw" style="background:'+PPT.Br+'"></span>cream</td><td>4 min</td></tr></table>'+
+      '<ol class="sop"><li><b>Colour:</b> cream is AgBr, so tube Q held the bromo compound; white AgCl in P came from the chloro compound.</li><li><b>Time:</b> Q reacted first.</li><li><b>Why:</b> C–Br (285 kJ/mol) is weaker than C–Cl (327 kJ/mol), so it breaks more easily.</li><li>Now place C–I (213 kJ/mol) and C–F (485 kJ/mol) on the same scale for your own tubes.</li></ol>';
+  }
+  function openWex(n){ $('#wex-body').innerHTML=wexHTML(n); $('#wex').classList.add('open'); $('#wex-close').focus({preventScroll:true}); track('lab-worked-example',{station:n}); }
+  function closeWex(){ $('#wex').classList.remove('open'); }
+  $('#wex-close').addEventListener('click',closeWex);
+  $('#wex').addEventListener('click',e=>{ if(e.target.id==='wex') closeWex(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#wex').classList.contains('open')) closeWex(); });
+
+  /* ---------- story ---------- */
+  function person(who,x,y,s,mirror){
+    const skin=who==='aina'?'#e3b48c':'#a9714b';
+    let g='<g class="who-'+who+'" transform="translate('+x+' '+y+') scale('+(mirror?-s:s)+' '+s+')"><g class="bob">';
+    g+='<path d="M-22 0 Q-23 -33 0 -35 Q23 -33 22 0 Z" fill="#fff" stroke="#b9c2bc" stroke-width="1.5"/>';
+    g+='<path d="M-8 -34 L0 -21 L8 -34" fill="none" stroke="#2d6a4f" stroke-width="2.4" stroke-linejoin="round"/>';
+    g+='<rect x="7" y="-25" width="8" height="5" rx="1" fill="#2d6a4f"/>';
+    if(who==='aina'){
+      g+='<path d="M-15 -47 Q-16 -68 0 -68 Q16 -68 15 -47 Q15 -33 0 -31 Q-15 -33 -15 -47 Z" fill="#3f7d63"/>';
+      g+='<ellipse cx="0" cy="-49" rx="10" ry="11.5" fill="'+skin+'"/>';
+    } else {
+      g+='<rect x="-4" y="-40" width="8" height="6" fill="'+skin+'"/>';
+      g+='<circle cx="0" cy="-51" r="12.5" fill="'+skin+'"/>';
+      g+='<path d="M-12.5 -54 Q-12 -66 0 -66 Q12 -66 12.5 -54 Q8 -60 0 -60 Q-7 -60 -12.5 -54 Z" fill="#26201c"/>';
+      g+='<g fill="none" stroke="#26201c" stroke-width="1.3"><circle cx="-4.6" cy="-51" r="3.4"/><circle cx="4.6" cy="-51" r="3.4"/><path d="M-1.2 -51 H1.2"/></g>';
+    }
+    g+='<g class="blink"><circle cx="-4.4" cy="-51" r="1.4" fill="#1c2620"/><circle cx="4.4" cy="-51" r="1.4" fill="#1c2620"/></g>';
+    g+='<path d="M-3.5 -45.5 Q0 -42.5 3.5 -45.5" fill="none" stroke="#1c2620" stroke-width="1.3" stroke-linecap="round"/>';
+    return g+'</g></g>';
+  }
+  const bottle=(x,y,l,c)=>'<g transform="translate('+x+' '+y+')"><rect x="-8" y="-62" width="16" height="9" rx="2" fill="'+(c||'#7a5230')+'"/><rect x="-15" y="-54" width="30" height="54" rx="6" fill="#c99a5b" stroke="#5c4a33" stroke-width="1.4" opacity=".9"/><rect x="-12" y="-38" width="24" height="16" rx="2" fill="#fffef8" stroke="#b9b29c"/><text x="0" y="-27" text-anchor="middle" font-size="8" font-weight="800" fill="#c0392b">'+l+'</text></g>';
+  const STORY={
+    store:{who:'ravi', name:'Ravi', role:'senior analyst',
+      problem:'Two bottles in our stock room lost their labels. Then the synthesis team needs one product made, and QC wants to know which halide reacts fastest. You are the analyst today.',
+      know:'you can name and classify each bottle, pick the right reagent for each product, and explain the reactivity order.',
+      scene:()=>bottle(212,132,'??')+bottle(256,132,'??','#3a6bd1')},
+    synth:{who:'ravi', name:'Ravi', role:'senior analyst',
+      problem:'Our R&D team is making a starting material for a medicine. Before anything goes in the flask, name the reagents, plan one reaction step, and check how reactive each halide is.',
+      know:'you can name tricky structures, plan a reaction step and explain why the halides react at different speeds.',
+      scene:()=>'<g transform="translate(236 132)"><path d="M-6 -70 h12 M-4 -70 v22 a26 26 0 1 0 8 0 v-22" fill="#eaf4f3" stroke="#1f2422" stroke-width="1.6"/><path d="M-22 -22 a22 16 0 0 0 44 0 z" fill="#f3d27a"/></g>'},
+    aina:{who:'aina', name:'Aina', role:'trainee analyst',
+      problem:'I worked through the haloalkane stations this morning. At each station I wrote one answer I am not sure about. Can you check them with me?',
+      know:'you find Aina’s mistakes and explain how to fix them.',
+      scene:()=>'<g transform="translate(230 110)"><rect x="-44" y="-58" width="88" height="66" rx="5" fill="#fffef8" stroke="#b9b29c"/><path d="M-34 -42 h52 M-34 -30 h60 M-34 -18 h40" stroke="#1f3a8a" stroke-width="1.3"/><text x="30" y="-4" font-size="14" font-weight="800" fill="#c0392b" class="pulse">?</text></g>'}
+  };
+  function sceneFor(beat){
+    const st=STORY[R.S.id], who=st.who;
+    let s='<svg viewBox="0 0 320 150" role="img" aria-label="'+(['The problem','The method','Your goal'][beat])+'"><rect width="320" height="150" rx="10" fill="#f4f7f5"/>';
+    if(beat===0) s+=st.scene()+person(who,72,140,1.45);
+    if(beat===1){
+      s+='<g transform="translate(160 18)"><rect width="148" height="114" rx="8" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>';
+      ['name: longest chain','1°, 2° or 3°','reagent → product','AgNO₃: which is fastest?'].forEach((t,i)=>{ s+='<text x="74" y="'+(24+i*26)+'" text-anchor="middle" font-size="10" font-weight="'+(i===3?800:700)+'" fill="'+(i===3?'#2d6a4f':'#1c2620')+'">'+t+'</text>'; if(i<3) s+='<text x="74" y="'+(36+i*26)+'" text-anchor="middle" font-size="8" fill="#b25f0c">↓</text>'; });
+      s+='</g>'+person(who==='aina'?'ravi':'aina',70,140,1.45);
+    }
+    if(beat===2){
+      s+=person('aina',58,140,1.35)+person('ravi',118,140,1.35,true);
+      s+='<g transform="translate(166 18)"><rect width="148" height="114" rx="8" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>';
+      STEP_NAMES.slice(1).forEach((t,i)=>{ s+='<circle cx="18" cy="'+(28+i*32)+'" r="9" fill="#2d6a4f"/><text x="18" y="'+(31.5+i*32)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">'+(i+1)+'</text><text x="34" y="'+(32+i*32)+'" font-size="10.5" font-weight="700" fill="#1c2620">'+t+'</text>'; });
+      s+='</g>';
+    }
+    return s+'</svg>';
+  }
+  const BEAT_TITLE=['1 · The problem','2 · The method','3 · Your goal'];
+  function renderStory(){
+    const box=$('#story'), st=STORY[R.S.id], b=R.beat||0;
+    let text='';
+    if(b===0) text='<p class="say"><b>'+st.name+'</b> <span class="small">('+st.role+')</span><br>'+st.problem+'</p>';
+    if(b===1) text='<p class="say">One round, three stations: <b>label</b> two bottles, <b>choose the reagent</b> for one reaction, and <b>rank the reactivity</b> with the silver nitrate test. About 30 minutes. Practice only: nothing is recorded.</p>';
+    if(b===2) text='<p class="say"><b>Objective:</b> a correct answer at every station.<br><b>You succeed when:</b> '+st.know+'</p>';
+    box.innerHTML='<div class="story-head"><span class="eyebrow" style="margin:0">'+BEAT_TITLE[b]+'</span><span class="dots">'+[0,1,2].map(i=>'<i class="'+(i<=b?'on':'')+'"></i>').join('')+'</span></div>'+
+      '<button type="button" class="scene" id="scene" aria-label="Next part of the story">'+sceneFor(b)+'</button>'+text+
+      '<div class="story-nav">'+(b>0?'<button type="button" class="btn ghost" id="story-back">‹ Back</button>':'<span></span>')+
+      (b<2?'<button type="button" class="btn solid" id="story-next">Tap to continue ›</button>':'<span class="small">Ready? Press <b>Continue</b> below.</span>')+'</div>';
+    const nx=$('#story-next'); if(nx) nx.addEventListener('click',storyNext);
+    $('#scene').addEventListener('click',storyNext);
+    const bk=$('#story-back'); if(bk) bk.addEventListener('click',()=>{ R.beat=Math.max(0,b-1); renderStory(); });
+    if(b===2 && !R.storyDone){ R.storyDone=true; track('lab-story-done',{scenario:R.S.id}); }
+    updatePager(); fitPage();
+  }
+  function storyNext(){ if((R.beat||0)<2){ R.beat=(R.beat||0)+1; track('lab-story-beat',{scenario:R.S.id, beat:R.beat}); renderStory(); } }
+  /* ---------- hints ---------- */
+  const hints=$('#hints');
+  $('#hints-btn').addEventListener('click',()=>{ hints.classList.add('open'); $('#hints-close').focus(); track('lab-hints',{page:page}); });
+  $('#hints-close').addEventListener('click',()=>{ hints.classList.remove('open'); $('#hints-btn').focus(); });
+  hints.addEventListener('click',e=>{ if(e.target===hints) hints.classList.remove('open'); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hints.classList.remove('open'); });
+  $('#pt-btn').addEventListener('click',()=>{ if(window.KompasPT) KompasPT.open(); });
+
+  /* ---------- pager: one screen at a time; wide screens show both panes of a station side by side ---------- */
+  const SCR=[...document.querySelectorAll('.scr')];
+  let pages=[], page=0, wide=null;
+  function isWide(){ return innerWidth>=900 && innerHeight>=560; }
+  function buildPages(){
+    const w=isWide(); if(w===wide && pages.length) return; wide=w;
+    const cur=pages.length?pages[page][0]:SCR[0];
+    pages=[];
+    SCR.forEach(s=>{ const last=pages[pages.length-1];
+      if(w && last && s.dataset.pane==='b' && last[0].dataset.step===s.dataset.step) last.push(s); else pages.push([s]); });
+    page=Math.max(0,pages.findIndex(p=>p.includes(cur)));
+  }
+  const stepOf=p=>+pages[p][0].dataset.step;
+  const firstPageOfStep=k=>pages.findIndex(p=>+p[0].dataset.step===k);
+  function lastPaneOfStep(p){ const k=stepOf(p); return p+1>=pages.length || stepOf(p+1)!==k; }
+  function canLeave(p){ const k=stepOf(p); if(k===0) return !!(R&&R.storyDone); if(!lastPaneOfStep(p)) return true; return solved[k-1]; }
+  function goPage(n){
+    page=Math.max(0,Math.min(pages.length-1,n));
+    SCR.forEach(s=>{ s.classList.remove('on','half-l','half-r','single','scrolly'); s.style.setProperty('--k',1); });
+    $('#stage').classList.toggle('roomy', innerWidth>=640);
+    const P=pages[page]; P.forEach((s,i)=>{ s.classList.add('on'); if(P.length===2) s.classList.add(i?'half-r':'half-l'); else s.classList.add('single'); });
+    updatePager(); fitPage();
+    if(stepOf(page)===1 && R && !briefed.has(R.S.id)) openBrief();
+    track('lab-page',{page:STEP_NAMES[stepOf(page)]+(P.length===1&&P[0].dataset.pane?' '+P[0].dataset.pane:'')});
+  }
+  function updatePager(){
+    if(!pages.length) return;
+    const k=stepOf(page), P=pages[page], same=pages.filter(p=>stepOf(pages.indexOf(p))===k);
+    const part=(P.length===1 && same.length>1)?' ('+(same.indexOf(P)+1)+'/'+same.length+')':'';
+    $('#bar-lbl').innerHTML=(k?'<span>Station '+k+' of '+STEPS+'</span>':'')+STEP_NAMES[k]+part;
+    $('#fill').style.width=(page/(pages.length-1)*100)+'%';
+    $('#back').disabled=page===0;
+    const last=page===pages.length-1, ok=canLeave(page), nx=$('#next');
+    nx.textContent=last?(solved[STEPS-1]?'New round ↺':'Continue →'):'Continue →';
+    nx.disabled=!ok || (last && !solved[STEPS-1]);
+    nx.classList.toggle('ready', ok && k>0 && lastPaneOfStep(page) && solved[k-1]);
+    guide();
+  }
+  $('#back').addEventListener('click',()=>goPage(page-1));
+  $('#next').addEventListener('click',()=>{ if(page===pages.length-1){ if(solved[STEPS-1]){ newRound(); goPage(firstPageOfStep(1)); } return; } if(canLeave(page)) goPage(page+1); });
+
+  function fitPage(){
+    if(!pages.length) return;
+    pages[page].forEach(s=>{
+      s.classList.remove('scrolly'); let k=1; s.style.setProperty('--k',k);
+      const over=()=>s.scrollHeight>s.clientHeight+1;
+      let g=0; while(over() && k>0.8 && g++<10){ k=+(k-0.04).toFixed(2); s.style.setProperty('--k',k); }
+      if(over()){ s.classList.add('scrolly'); track('lab-overflow',{page:s.dataset.title, w:innerWidth, h:innerHeight}); }
+      s.dataset.k=k;
+    });
+    guide();
+  }
+  function setAppH(){ document.documentElement.style.setProperty('--app-h', innerHeight+'px'); }
+  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>{ setAppH(); buildPages(); goPage(page); },120); });
+
+  /* ---------- step guide: names the next move and makes that control glow; never points at an answer ---------- */
+  const briefed=new Set(); let glowEl=null;
+  const checkMove=n=>({t:$('#m'+n).classList.contains('bad')?'Fix what the feedback says, then press Check again':'Press Check', e:$('#chk'+n)});
+  const storyMove=()=>R.storyDone?{t:'Press Continue to start the lab',e:$('#next')}:{t:'Tap the picture to read the story',e:$('#story-next')};
+  const doneMove=k=>k<STEPS?{t:'Station done. Press Continue',e:$('#next')}:{t:'Round complete. Try a new round or the next scenario',e:$('#endrow')};
+  function guide(){
+    if(!pages.length || !R) return;
+    const g=nextMove(); let t=g.t||'', e=g.e||null;
+    if(e){ const s=e.closest('.scr'); if(s && !pages[page].includes(s)){ const j=pages.findIndex(p=>p.includes(s));
+      if(j>page){ t='Next screen: '+t; e=$('#next'); } else { t='Back a screen: '+t; e=$('#back'); } } }
+    const gate=$('#gate'); gate.textContent=t; gate.classList.toggle('go',!!t);
+    if(glowEl!==e){ if(glowEl) glowEl.classList.remove('guide'); glowEl=e; if(e) e.classList.add('guide'); }
+    const sb=$('#stp-btn'), sl=g.s?'Card §'+g.s:'Card';
+    if(sb.textContent!==sl){ sb.textContent=sl; sb.classList.toggle('sec',!!g.s); sb.dataset.s=g.s||''; }
+  }
+  function openBrief(){ briefed.add(R.S.id); $('#brief-body').innerHTML=briefHTML(); $('#brief').classList.add('open'); $('#brief-go').focus(); }
+  function closeBrief(){ $('#brief').classList.remove('open'); guide(); }
+  $('#brief-go').addEventListener('click',closeBrief);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#brief').classList.contains('open')) closeBrief(); });
+  document.addEventListener('click',()=>setTimeout(guide,0));
+  function nextMove(){
+    const k=stepOf(page);
+    if(k===0) return storyMove();
+    if(solved[k-1]) return doneMove(k);
+    const els=[...document.querySelectorAll('#q'+k+'a .part, #q'+k+'b .part')];
+    for(const el of els){ const id=el.dataset.qk; if(R.st[id] && R.st[id].ok) continue;
+      if(k===3 && id==='3a' && R.ran) continue;
+      if(R.ans[id]==null) return {t:LETTER(id)+'. Choose an answer',e:el.querySelector('.chips'),s:k}; }
+    if(k===3 && !R.ran) return {t:'Warm the tubes',e:$('#run'),s:3};
+    return Object.assign(checkMove(k),{s:k});
+  }
+  function briefHTML(){
+    return '<p class="small" style="margin:0">'+(R.S.id==='aina'?'Aina has written one answer at each station. Check it.':'A practice round: you get a practice mark at the end. Nothing is recorded.')+'</p><ol class="sop">'+
+      '<li><b>Label the bottles.</b> Name two haloalkanes; say if each is 1°, 2° or 3°.</li>'+
+      '<li><b>Choose the reagent.</b> Reagent, reaction type, product and the other product.</li>'+
+      '<li><b>Rank the reactivity.</b> Predict, warm three tubes with silver nitrate, then explain.</li></ol>';
+  }
+  /* ---------- Bench card ---------- */
+  function openSTP(s){
+    const d=$('#stp'); d.classList.add('open');
+    d.querySelectorAll('.stp-sec.hit').forEach(x=>x.classList.remove('hit'));
+    const sec=s?$('#stp-'+s):null;
+    if(sec){ sec.scrollIntoView({block:'start'}); sec.classList.add('hit'); } else d.querySelector('.box').scrollTop=0;
+    $('#stp-close').focus({preventScroll:true}); track('lab-card',{s:s||''});
+  }
+  function closeSTP(){ $('#stp').classList.remove('open'); $('#stp-btn').focus({preventScroll:true}); }
+  $('#stp-btn').addEventListener('click',()=>openSTP($('#stp-btn').dataset.s));
+  $('#stp-close').addEventListener('click',closeSTP);
+  $('#stp').addEventListener('click',e=>{ if(e.target.id==='stp') closeSTP(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#stp').classList.contains('open')) closeSTP(); });
+  $('#brief-stp').addEventListener('click',()=>{ closeBrief(); openSTP(''); });
+
+  /* test hook: lets the automated checks read the round (no effect for students) */
+  window.__lab={get R(){ return R; }, makeRound:makeRound, checkPart:checkPart, get solved(){ return solved; }, DATA:DATA};
+
+  setAppH(); buildPages(); newRound(); goPage(0);
+})();
+</script>
+</body>
+</html>
