@@ -2690,13 +2690,14 @@ function renderLearningGuide(topics) {
   if (!hasNotebook && !hasStudyNotes) { card.style.display = 'none'; return; }
   card.style.display = 'block';
 
+  // A week can hold more than one topic (e.g. two units taught in one week);
+  // every topic needs its own row, or its prompt copies/opens are never logged.
   const byWeek = {};
-  topics.forEach(t => { if (t.week_number) byWeek[t.week_number] = t; });
+  topics.forEach(t => { if (t.week_number) (byWeek[t.week_number] = byWeek[t.week_number] || []).push(t); });
   const thisWeekTopic = findThisWeekTopic(topics);
   const thisWeekNum = thisWeekTopic ? thisWeekTopic.week_number : null;
 
-  const rowsHtml = Array.from({ length: GUIDE_WEEK_COUNT }, (_, i) => i + 1).map(n => {
-    const t = byWeek[n];
+  const rowsHtml = Array.from({ length: GUIDE_WEEK_COUNT }, (_, i) => i + 1).flatMap(n => (byWeek[n] || [null]).map(t => {
     const title = t ? t.title : null;
     const tlo = t ? t.tlo : null;
     const isThisWeek = n === thisWeekNum;
@@ -2710,22 +2711,23 @@ function renderLearningGuide(topics) {
       `Create a Study Guide covering ${subject}${focus}.`,
       `Quiz me on ${subject}${tlo ? ' — specifically: ' + tlo : ''}.`,
     ];
-    const tloHtml = tlo ? `<div class="guide-tlo">${tlo}</div>` : '';
+    const tloHtml = tlo ? `<div class="guide-tlo">${tlo}</div>` : !t ? '<div class="guide-tlo">No topic this week.</div>' : '';
     const studyNote = t && studyNotesByTopic[t.id] ? studyNotesByTopic[t.id] : null;
     const studyNoteHtml = studyNote
       ? `<div class="guide-studynote"><div class="guide-studynote-label">${ICON_PIN} Study note from your lecturer</div><div class="guide-studynote-body">${escapeHtml(studyNote)}</div></div>`
       : '';
-    const promptsHtml = hasNotebook ? prompts.map(p => `
+    // No topic = nothing a click can earn points for, so no prompts or link.
+    const promptsHtml = hasNotebook && t ? prompts.map(p => `
       <div class="guide-prompt">
         <div class="guide-prompt-text">${p}</div>
         <button class="guide-copy-btn" type="button" data-prompt="${p.replace(/"/g, '&quot;')}" data-topic-id="${t ? t.id : ''}">Copy</button>
       </div>`).join('') : '';
-    const notebookLinkHtml = hasNotebook
+    const notebookLinkHtml = hasNotebook && t
       ? `<a href="${currentCourse.notebook_url}" target="_blank" rel="noopener" class="guide-open-link" data-topic-id="${t ? t.id : ''}">Open in course notebook →</a>`
       : '';
     return `
-      <div class="guide-row${isThisWeek ? ' open' : ''}" data-week="${n}">
-        <button class="guide-head" type="button" aria-expanded="${isThisWeek}">
+      <div class="guide-row${isThisWeek && (!t || t === thisWeekTopic) ? ' open' : ''}" data-week="${n}">
+        <button class="guide-head" type="button" aria-expanded="${isThisWeek && (!t || t === thisWeekTopic)}">
           <div class="guide-num">Wk ${n}</div>
           <div class="guide-topic${title ? '' : ' muted'}">${title || 'Topic not yet published'}</div>
           ${isThisWeek ? '<span class="guide-badge">Now</span>' : ''}
@@ -2740,7 +2742,7 @@ function renderLearningGuide(topics) {
           </div>
         </div>
       </div>`;
-  }).join('');
+  })).join('');
 
   document.getElementById('guide-list').innerHTML = rowsHtml;
 
