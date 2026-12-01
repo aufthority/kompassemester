@@ -371,7 +371,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
 .condpic svg.condimg{display:block;height:auto;width:auto;max-width:100%;max-height:calc(var(--k) * 4.2em)}
 .choice-q .condpic.inl{display:block;margin:.3em 0 .1em}
 .choice-q .condpic.inl svg.condimg{max-height:calc(var(--k) * 4.6em)}
-.choice .condpic svg.condimg{max-height:calc(var(--k) * 3.6em)}
+.choice .condpic svg.condimg{width:calc(var(--vw) * var(--k) * 1px);height:auto;max-width:100%;max-height:none}
 .sort{margin:.35em 0 .5em}
 .sort-q{font-size:.9em;margin-bottom:.2em}
 .cmp th{text-align:left;padding-right:.6em}
@@ -1190,7 +1190,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
   /* init code runs before the engine's own constants exist: refit quietly waits for them */
   const refit=()=>{ try{ fit(slides[current-1]); updateGate(false); }catch(_){} };
   /* structures inside questions and choices */
-  document.querySelectorAll('.condpic[data-sp]').forEach(e=>{ e.innerHTML=condBox(JSON.parse(e.dataset.sp),{fs:e.classList.contains('inl')?15:14,pad:6,cls:'condimg',label:'structure'}); });
+  document.querySelectorAll('.condpic[data-sp]').forEach(e=>{ e.innerHTML=condBox(JSON.parse(e.dataset.sp),{fs:e.classList.contains('inl')?15:14,pad:6,cls:'condimg',label:'structure'}); const sv=e.querySelector('svg'); if(sv) sv.style.setProperty('--vw',sv.viewBox.baseVal.width); });
   /* one to three molecules in a figure, each with a caption */
   document.querySelectorAll('svg.molfig').forEach(svg=>{
     const ms=JSON.parse(svg.dataset.mols), W=400, colW=W/ms.length; let s='<rect width="400" height="230" rx="12" fill="#f4f7f5"/>';
