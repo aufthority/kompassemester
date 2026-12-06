@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Solutions, Explained — Aufthority</title>
+<script defer src="https://cloud.umami.is/script.js"
+  data-website-id="f79c60f1-f9e7-4170-a979-f357ba756a18"></script>
+<meta name="description" content="Solutions for pharmacy students: types of solution, saturation, ideal and real solutions, Henry’s law, concentration units, dilution and colligative properties, with a three-station compounding lab.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type"         content="article">
+<meta property="og:site_name"    content="Aufthority">
+<meta property="og:title"        content="Solutions, Explained">
+<meta property="og:description"  content="Nine grams in a litre. Make, dilute and check solutions like a pharmacist.">
+<meta property="og:url"          content="https://kompassemester.aufthority.com/labs/solutions/">
+<meta property="og:image"        content="https://www.aufthority.com/preview_v2.png">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale"       content="en_MY">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:site"        content="@theaufthority">
+<meta name="twitter:title"       content="Solutions, Explained">
+<meta name="twitter:description" content="Types of solution, concentration, dilution and colligative properties for pharmacy students.">
+<meta name="twitter:image"       content="https://www.aufthority.com/preview_v2.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="../shared/periodic-table.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<style>
+:root{
+  --ink:#1c2620;--body:#3f4742;--muted:#6f7771;--accent:#2d6a4f;--accent-dark:#1f4d39;
+  --eyebrow:#9a6a1c;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;
+  --red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--o-bg:#fdf3e6;--blue:#3a6bd1;--b-bg:#e8effc;
+  --radius:10px;--k:1;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff}
+body{color:var(--body);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;overflow:hidden;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+b,strong{color:var(--ink);font-weight:700}
+
+#shell{height:100vh;height:var(--app-h,100dvh);max-width:1120px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.back-kompas{text-decoration:none;color:var(--accent-dark);border-color:var(--g-line);background:var(--g-bg)}
+@media (max-width:420px){.bk-long{display:none}.logo span{display:none}}
+.icon-btn{background:#fff;border:1px solid var(--rule);color:var(--body);font:600 .78rem 'DM Sans',sans-serif;padding:5px 10px;border-radius:100px;cursor:pointer}
+#progress-label{font-size:.78rem;color:var(--muted);min-width:44px;text-align:right}
+#progress-track{flex:0 0 3px;background:var(--rule);border-radius:3px}
+#progress-fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+
+#stage{flex:1 1 auto;min-height:0;position:relative}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;font-size:calc(var(--k) * 16px)}
+.slide.active{display:block}
+.si{height:100%;display:flex;flex-direction:column;justify-content:center;gap:.7em;padding:.8em 0 .4em;max-width:720px;margin:0 auto}
+.si.has-ill{max-width:none}
+.ill{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0}
+.ill svg{width:100%;height:calc(var(--k) * 29vh);height:calc(var(--k) * 29dvh);display:block}
+.ill figcaption{font-size:.72em;color:var(--muted);text-align:center;margin-top:.25em}
+.txt{flex:0 0 auto;min-width:0}
+@media (min-width:760px) and (orientation:landscape){
+  .slide{font-size:calc(var(--k) * 17px)}
+  .si.has-ill{flex-direction:row;align-items:center;gap:2.4em;padding:1em 0}
+  .si.has-ill .ill{flex:0 0 46%}
+  .si.has-ill .ill svg{height:auto;max-height:calc(var(--k) * 64vh);max-height:calc(var(--k) * 64dvh)}
+  .si.has-ill .txt{flex:1 1 auto}
+}
+
+.eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin-bottom:.45em}
+h1,h2{color:var(--ink);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:.45em}
+h1{font-size:2.05em}
+h2{font-size:1.65em}
+@media (min-width:760px){h1{font-size:2.4em}h2{font-size:1.9em}}
+h1 .ac,h2 .ac{color:var(--accent)}
+p{margin-bottom:.6em;font-size:.97em}
+.small{font-size:.82em;color:var(--muted)}
+.cite{font-size:.78em;color:var(--muted);white-space:nowrap}
+.cite a{color:var(--muted)}
+.callout{border-left:3px solid var(--accent);background:var(--g-bg);padding:.5em .85em;margin:.55em 0;font-size:.92em;border-radius:0 8px 8px 0}
+.callout.warn{border-color:var(--red);background:var(--r-bg)}
+.callout.note{border-color:var(--orange);background:var(--o-bg)}
+.pill-list{display:flex;flex-wrap:wrap;gap:.4em;margin:.55em 0}
+.pill{background:var(--g-bg);color:var(--accent-dark);padding:.3em .8em;font-size:.82em;font-weight:500;border-radius:100px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.55em 0}
+.tile{border:1px solid var(--rule);border-radius:var(--radius);padding:.55em .75em}
+.tile .n{font-size:1.3em;font-weight:800;color:var(--accent);line-height:1.15;letter-spacing:-.02em;margin-bottom:.15em}
+.tile .l{font-size:.84em;color:var(--body)}
+.steps{list-style:none;margin:.55em 0;display:flex;flex-direction:column;gap:.45em}
+.steps li{display:flex;gap:.65em;align-items:flex-start;font-size:.92em}
+.steps .n{flex:0 0 1.65em;height:1.65em;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82em;margin-top:.05em}
+.data-table{width:100%;border-collapse:collapse;font-size:.84em;margin:.45em 0}
+.data-table th,.data-table td{border-bottom:1px solid var(--rule);padding:.4em .55em;text-align:left;vertical-align:top}
+.data-table th{font-weight:700;color:var(--muted);font-size:.8em;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--rule)}
+.data-table td:first-child{color:var(--ink);font-weight:500}
+.data-table tr.hl td{background:var(--g-bg)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.55em 0}
+.box{border:1px solid var(--rule);border-radius:var(--radius);padding:.6em .75em;font-size:.86em}
+.box h3{font-size:1.1em;font-weight:800;color:var(--accent);margin-bottom:.15em}
+.box .q{font-size:.9em;color:var(--muted);margin-bottom:.3em}
+.box ul{padding-left:1.1em}
+
+/* HTML diagrams */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.6em 0}
+.node{border:1.5px solid var(--ink);border-radius:8px;padding:.35em .65em;font-size:.84em;font-weight:500;color:var(--ink);background:#fff;text-align:center}
+.node small{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+.node.g{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.node.o{border-color:var(--orange);background:var(--o-bg)}
+.node.r{border-color:var(--red);background:var(--r-bg)}
+.node.ghost{border-style:dashed;color:var(--muted)}
+.arr{color:var(--orange);font-weight:800;font-size:1em}
+.node-group{display:flex;align-items:center;gap:.35em}
+.node-group .or{color:var(--muted);font-size:.84em}
+/* flows: one straight row when it fits, otherwise a snake (→ row, turn down, ← row, turn down …) */
+.flow.row{flex-wrap:nowrap}
+.flow.row > *{flex:0 0 auto}
+.flow.snake{display:grid;align-items:stretch;gap:0}
+.flow.snake .cell{display:flex;min-width:0}
+.flow.snake .cell > .node{flex:1;display:flex;flex-direction:column;justify-content:center}
+.flow.snake .cell > .node-group{flex:1}
+.flow.snake .cell > .node-group > .node{flex:1}
+.flow.snake .arr{align-self:center;text-align:center;line-height:1}
+.flow.snake .arr.down{padding:.2em 0}
+.lane{display:grid;grid-template-columns:8.5em 1fr;gap:.6em;align-items:center;padding:.45em 0;border-bottom:1px solid var(--rule)}
+.lane:last-of-type{border-bottom:none}
+.lane .lname{font-weight:800;color:var(--ink);font-size:.9em;line-height:1.2}
+.lane .lname small{display:block;font-weight:500;color:var(--muted);font-size:.8em}
+.lane .flow{margin:0}
+.stack{display:flex;flex-direction:column;gap:.4em;margin:.6em 0}
+.layer{display:grid;grid-template-columns:2.2em 1fr;gap:.6em;align-items:center;border:1px solid var(--g-line);background:var(--g-bg);border-radius:var(--radius);padding:.5em .7em;font-size:.88em}
+.layer .ln{width:2.2em;height:2.2em;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.layer > div > b:first-child{display:block;margin-bottom:.1em}
+.htl{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;margin:.6em 0}
+.htl .ev{border-top:3px solid var(--accent);padding-top:.4em;font-size:.86em}
+.htl .yr{font-weight:800;color:var(--accent);font-size:1.25em;letter-spacing:-.02em;display:block}
+@media (max-width:520px){.htl{grid-template-columns:1fr 1fr}.map3{grid-template-columns:1fr}.lane{grid-template-columns:1fr;gap:.25em}}
+.eq{display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;margin:.6em 0}
+.eq .term{text-align:center;font-size:.82em;color:var(--ink);font-weight:500}
+.eq .term svg{width:5.2em;height:auto;display:block;margin:0 auto .25em}
+.eq .op{font-size:1.6em;font-weight:800;color:var(--orange)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.6em 0}
+.form{border:1px solid var(--rule);border-radius:var(--radius);padding:.6em .7em;font-size:.86em}
+.form svg{width:100%;height:3.4em;display:block;margin-bottom:.3em}
+.form h3{font-size:1.05em;font-weight:800;color:var(--ink);margin-bottom:.1em}
+@media (max-width:520px){.forms{grid-template-columns:1fr}.form{display:grid;grid-template-columns:4.5em 1fr;gap:.6em;align-items:center}.form svg{height:2.6em;margin:0}}
+
+/* interactions */
+.toggle-wrap{border:1px solid var(--rule);border-radius:var(--radius);margin:.45em 0;overflow:hidden}
+.toggle-btn{width:100%;background:#fff;border:none;color:var(--ink);font:600 .92em 'DM Sans',sans-serif;text-align:left;padding:.6em .85em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.6em}
+.toggle-btn .hint{font-weight:600;color:var(--accent);font-size:.8em;white-space:nowrap}
+.toggle-btn .hint::after{content:" +"}
+.toggle-wrap.open .toggle-btn .hint::after{content:" −"}
+.toggle-wrap.seen{border-color:var(--g-line)}
+.toggle-body{display:none;padding:0 .85em .7em;font-size:.9em}
+.toggle-wrap.open .toggle-body{display:block}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.45em;margin:.55em 0}
+.rcard{border:1px solid var(--rule);border-radius:var(--radius);background:#fff;text-align:left;padding:.55em .7em;cursor:pointer;font:400 .84em 'DM Sans',sans-serif;color:var(--body);display:block}
+.rcard .rt{font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:.4em}
+.rcard .rt::after{content:"Tap";font-weight:600;font-size:.8em;color:var(--accent)}
+.rcard .rb{display:none;margin-top:.3em}
+.rcard.seen{border-color:var(--accent);background:var(--g-bg)}
+.rcard.seen .rt::after{content:""}
+.rcard.seen .rb{display:block}
+.rcard svg{width:100%;height:3.2em;display:block;margin:.2em 0}
+.choice-q{font-weight:700;color:var(--ink);font-size:.95em;margin-bottom:.45em}
+.choices{display:flex;flex-wrap:wrap;gap:.4em}
+.choice{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:500 .88em 'DM Sans',sans-serif;padding:.45em .85em;border-radius:100px;cursor:pointer}
+.choice:hover{border-color:var(--ink)}
+.choice.right{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.choice.wrong{border-color:var(--red);background:var(--r-bg);color:var(--red);text-decoration:line-through}
+.feedback{display:none;font-size:.88em;margin-top:.5em;padding:.45em .75em;border-left:3px solid var(--accent);background:var(--g-bg);border-radius:0 8px 8px 0}
+.feedback.show{display:block}
+.stepper .choice-set{display:none}
+.stepper .choice-set.cur{display:block}
+.step-count{font-size:.75em;font-weight:700;color:var(--eyebrow);letter-spacing:.08em;margin-bottom:.3em}
+.next-q{margin-top:.55em;background:#fff;border:1.5px solid var(--ink);border-radius:100px;font:600 .84em 'DM Sans',sans-serif;padding:.38em .9em;cursor:pointer;display:none}
+.choice-set.done .next-q{display:inline-block}
+.calc{border:1px solid var(--rule);border-radius:var(--radius);padding:.65em .75em;margin:.55em 0}
+.calc-row{display:flex;gap:.6em;margin-bottom:.5em;flex-wrap:wrap}
+.calc label{font-size:.76em;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:.2em;flex:1;min-width:8em}
+.calc input,.calc select{font:500 1.05em 'DM Sans',sans-serif;padding:.32em .45em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.calc-out{font-size:.9em;padding:.45em .75em;border-left:3px solid var(--accent);background:var(--g-bg);border-radius:0 8px 8px 0}
+.calc-out.fail{border-color:var(--red);background:var(--r-bg)}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:600 .84em 'DM Sans',sans-serif;padding:.4em .95em;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.range{width:100%;accent-color:var(--accent);margin:.4em 0}
+.scale-lbl{display:flex;justify-content:space-between;font-size:.74em;color:var(--muted);font-weight:600}
+.coa{display:flex;flex-direction:column;gap:.3em;margin:.45em 0}
+.coa-row{display:grid;grid-template-columns:1fr 1.3fr 4.8em;gap:.5em;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:8px;color:var(--ink);font:400 .82em 'DM Sans',sans-serif;text-align:left;padding:.42em .65em;cursor:pointer}
+.coa-row b{font-weight:700}
+.coa-row .v{text-align:right;font-weight:700;color:var(--muted)}
+.coa-row.pass{border-color:var(--accent)}.coa-row.pass .v{color:var(--accent)}
+.coa-row.fail{border-color:var(--red);background:var(--r-bg)}.coa-row.fail .v{color:var(--red)}
+.coa-row.next{border-color:var(--orange);background:var(--o-bg)}.coa-row.next .v{color:var(--orange)}
+#coa-exp{min-height:2.7em;font-size:.86em;border-left:3px solid var(--rule);padding:.35em .65em}
+.coa-decision{display:none;margin-top:.5em}
+.coa-decision.show{display:block}
+.cards{display:flex;flex-direction:column;gap:.4em;margin:.55em 0}
+.card{display:flex;gap:.75em;border:1px solid var(--rule);border-radius:var(--radius);padding:.5em .75em;font-size:.88em}
+.card .cn{font-size:1.35em;font-weight:800;color:var(--accent);line-height:1}
+.madeby{border-top:1px solid var(--rule);padding-top:.6em;margin-top:.3em}
+.madeby p{font-size:.82em;color:var(--muted);margin-bottom:.45em}
+.madeby p b,.madeby p b a{color:var(--ink)}
+.socials{display:flex;flex-wrap:wrap;gap:.35em}
+.socials a{font-size:.8em;font-weight:600;color:var(--accent-dark);background:var(--g-bg);padding:.28em .75em;border-radius:100px;text-decoration:none}
+.socials a:hover{background:var(--g-line)}
+.score{font-size:1.25em;font-weight:800;color:var(--accent);margin-top:.5em}
+.pulse{animation:pulse 1s ease 2}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,31,0)}50%{box-shadow:0 0 0 4px rgba(217,130,31,.45)}}
+
+#bottom{flex:0 0 auto;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#gate-hint{font-size:.78rem;color:var(--muted);text-align:center;min-height:1.2em;margin-bottom:5px}
+#gate-hint.alert{color:var(--orange);font-weight:600}
+#gate-hint button{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;padding:0}
+#nav-wrap{display:flex;justify-content:space-between;gap:10px}
+.nav-btn{flex:1;max-width:200px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);font:700 .92rem 'DM Sans',sans-serif;padding:10px 14px;border-radius:100px;cursor:pointer}
+#btn-next{background:var(--ink);color:#fff;margin-left:auto}
+#btn-next.locked{background:#fff;color:var(--muted);border-color:var(--rule)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
+
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.35);padding:16px;overflow-y:auto}
+.overlay.open{display:block}
+.panel{max-width:620px;margin:16px auto;background:#fff;border-radius:14px;padding:18px 20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.vid-row{margin:.55em 0 .2em}
+.vid-btn{display:inline-flex;align-items:center;gap:.45em}
+.vid-btn span{font-size:.8em}
+#video-overlay .panel{max-width:880px}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-note{margin:.6em 0 0;font-size:.85em;color:var(--muted,#5b6660)}
+.panel-head h3{font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.02em}
+.toc-note{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.toc{list-style:none}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc button{background:none;border:none;color:var(--ink);font:400 .9rem 'DM Sans',sans-serif;padding:7px 0;width:100%;text-align:left;cursor:pointer;display:flex;gap:10px}
+.toc button span{color:var(--muted);min-width:22px}
+.toc button.cur{color:var(--accent);font-weight:700}
+.toc .sec{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;padding:12px 0 3px;border:none}
+.refs{padding-left:20px;font-size:.82rem;color:var(--body)}
+.refs li{margin-bottom:7px;word-break:break-word}
+
+/* ---------- SVG diagram + chart styling ---------- */
+.ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ln.thin{stroke-width:1.2}
+.ln.g{stroke:var(--accent)}.ln.r{stroke:var(--red)}.ln.o{stroke:var(--orange)}.ln.b{stroke:var(--blue)}.ln.m{stroke:#a3aaa5}
+.dash{stroke-dasharray:4 4}
+.fg{fill:var(--g-bg)}.fgs{fill:var(--accent)}.fb{fill:var(--b-bg)}.fr{fill:var(--r-bg)}.frs{fill:var(--red)}.fo{fill:var(--o-bg)}.fos{fill:var(--orange)}.fw{fill:#fff}.fk{fill:var(--ink)}.fgr{fill:#eef0ee}.fpow{fill:#d9d4c7}
+.tx{font-family:'DM Sans',sans-serif;font-size:12px;fill:var(--body)}
+.tx.s{font-size:10.5px;fill:var(--muted)}
+.tx.b{font-weight:700;fill:var(--ink)}
+.tx.g{fill:var(--accent-dark);font-weight:700}.tx.r{fill:var(--red);font-weight:700}.tx.o{fill:#a85f10;font-weight:700}.tx.bl{fill:var(--blue);font-weight:700}
+.tx.mid{text-anchor:middle}.tx.end{text-anchor:end}
+.bar{fill:var(--accent)}.bar.hl{fill:var(--red)}
+.axis{stroke:#c9cdca;stroke-width:1;fill:none}
+.grid{stroke:#eceeec;stroke-width:1}
+
+/* animations run only on the active slide, restart on every visit */
+.slide.active .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards;animation-delay:var(--d,0s)}
+.slide.active .fade{opacity:0;animation:fadeup .5s ease-out forwards;animation-delay:var(--d,.3s)}
+.slide.active .stagger > *{opacity:0;animation:fadeup .45s ease-out forwards;animation-delay:var(--d,0s)}
+.slide.active .grow-x{transform-box:fill-box;transform-origin:left center;animation:growx .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.1s)}
+.slide.active .grow-y{transform-box:fill-box;transform-origin:center bottom;animation:growy .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.1s)}
+.slide.active .updown{animation:updown 2s ease-in-out infinite}
+.slide.active .spin{transform-box:view-box;animation:spin 6s linear infinite}
+.slide.active .spin-r{transform-box:view-box;animation:spin 6s linear infinite reverse}
+.slide.active .drop{animation:drop 2.4s ease-in infinite}
+.slide.active .bounce{animation:bounce 1.2s ease-in-out infinite}
+.slide.active .cyc{animation:cyc 6s infinite;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes updown{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cyc{0%,22%{opacity:1}26%,100%{opacity:.28}}
+
+/* last resort when a page cannot fit at a readable size: the page body scrolls,
+   the Back/Next bar stays pinned, and a fade hints at more below */
+.slide.scrolly{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.slide.scrolly .si{height:auto;min-height:100%;justify-content:flex-start}
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff);opacity:0;transition:opacity .2s}
+#stage.more::after{opacity:1}
+.ph-step.scrolly{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ph-step.scrolly .ph-in{height:auto;min-height:100%;justify-content:flex-start}
+@media (max-height:700px){footer{display:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.active *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}
+}
+
+
+/* ---------- additions for this explainer ---------- */
+.pt-open{display:inline-flex;align-items:center;gap:.45em;background:#fff;border:1.5px solid var(--accent);color:var(--accent-dark);font:700 .84rem 'DM Sans',sans-serif;padding:.42em .95em;border-radius:100px;cursor:pointer;margin:.1em 0 .5em}
+.pt-open svg{width:1.05em;height:1.05em}
+.toggle-wrap.opt .toggle-btn .tag{font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow);margin-right:.5em}
+.toggle-wrap.opt{border-style:dashed}
+.clo{display:inline-block;font-size:.72em;font-weight:700;color:var(--accent-dark);background:var(--g-bg);border-radius:100px;padding:.1em .55em;margin-left:.3em;vertical-align:.1em}
+.sim{border:1px solid var(--rule);border-radius:var(--radius);padding:.55em .75em;margin:.5em 0}
+.sim .range{margin:.2em 0}
+.sim-out{font-size:.88em;margin-top:.3em}
+.sim svg{width:100%;height:auto;display:block}
+.chips2{display:flex;flex-wrap:wrap;gap:.3em;margin:.3em 0}
+.chip2{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .8em 'DM Sans',sans-serif;padding:.3em .7em;border-radius:100px;cursor:pointer}
+.chip2.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.plates{display:flex;gap:.6em;justify-content:center;margin:.3em 0}
+.plates svg{width:7.5em;height:auto}
+.cmp td:first-child{white-space:nowrap}
+/* locked contents rows and certificate */
+.toc button.lockd{color:var(--muted);opacity:.45;cursor:default}
+.cert-img{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--rule);border-radius:8px;margin:.5em 0}
+.cert-dl{display:inline-block;text-decoration:none}
+/* animations */
+.anim{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.a-tabs{display:flex;flex-wrap:wrap;gap:.3em;justify-content:center}
+.a-ui{display:flex;align-items:center;gap:.4em}
+.a-ui button{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:700 .78em 'DM Sans',sans-serif;padding:.32em .85em;cursor:pointer;white-space:nowrap}
+.a-ui .a-play{background:var(--ink);color:#fff;min-width:7.2em}
+.a-bar{flex:1;height:4px;background:var(--rule);border-radius:4px;overflow:hidden}
+.a-fill{height:100%;width:0;background:var(--accent)}
+.anim-cap{font-size:.82em;min-height:4.1em;margin:0;line-height:1.4;color:var(--ink)}
+.ill .anim-svg{background:#fbfcfb;border-radius:12px}
+@media (max-height:700px){.anim-cap{min-height:3em}}
+/* embedded lab */
+.si.lab-si{justify-content:flex-start;gap:.35em;max-width:860px}
+.lab-head{flex:0 0 auto}
+.lab-head h2{margin-bottom:.15em}
+.lab-head p{margin-bottom:.2em}
+.lab-frame{flex:1 1 auto;min-height:300px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.lab-frame iframe{width:100%;height:100%;border:0;display:block}
+.lab-launch{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:.6em;padding:1em;text-align:center;font-size:.92em}
+.lab-frame.launch iframe{display:none}
+.lab-frame.launch .lab-launch{display:flex}
+.lab-launch a{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.6em 1.3em;border-radius:100px}
+
+/* ---------- additions for the QC practice explainer ---------- */
+.feedback.miss{border-color:var(--orange);background:var(--o-bg)}
+.choice.wrong{cursor:default}
+.given-box{background:#f6f7f5;border-radius:8px;padding:.4em .7em;margin:.2em 0 .5em;line-height:1.55}
+.given-box b{white-space:nowrap}
+.forms2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:520px){.forms2{grid-template-columns:1fr}.forms2 .form{display:block}}
+.sim .chips2{justify-content:center}
+.choice-set + .choice-set{margin-top:0}
+.lab-status{font-size:.82em;font-weight:700;color:#a85f10;margin:.15em 0 0}
+.lab-status.ok{color:var(--accent-dark)}
+.rgrid.ghs{grid-template-columns:repeat(auto-fit,minmax(8em,1fr))}
+.rgrid.ghs .rcard svg{height:3.4em}
+.layer .clo{margin-left:.2em}
+
+/* ---- shared additions (from the Arenes explainer) ---- */
+.eq-box{text-align:center;font-weight:800;color:var(--ink);font-size:1.12em;background:#f6f7f5;border-radius:8px;padding:.35em .6em;margin:.45em 0}
+.eq-box.big{font-size:1.9em;color:var(--accent);letter-spacing:.02em}
+.eq-box .small{font-weight:400;font-size:.7em}
+.ticks{list-style:none;margin:.45em 0;display:flex;flex-direction:column;gap:.35em}
+.ticks li{position:relative;padding-left:1.15em;font-size:.92em}
+.ticks li::before{content:"";position:absolute;left:.15em;top:.52em;width:.45em;height:.45em;border-radius:50%;background:var(--accent)}
+.poll{border:1px dashed var(--g-line);background:#fbfdfc;border-radius:var(--radius);padding:.5em .7em;margin:.5em 0}
+.poll .calc-out{margin-top:.35em}
+.ill .chips2{justify-content:center}
+.rcard .mini{display:block;width:100%;height:auto;max-height:calc(var(--k) * 4.6em);margin:0 0 .4em;pointer-events:none}
+.rgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:420px){.rgrid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.task.ok{color:var(--accent-dark,#1f5139);font-weight:700}
+.chip2:disabled{opacity:.45;cursor:default}
+.steps-ol{margin:.35em 0 .35em 1.25em;padding:0;font-size:.92em}.steps-ol li{margin:.2em 0}
+/* ---- haloalkanes additions ---- */
+.condpic{display:inline-block;vertical-align:middle}
+.condpic svg.condimg{display:block;height:auto;width:auto;max-width:100%;max-height:calc(var(--k) * 4.2em)}
+.choice-q .condpic.inl{display:block;margin:.3em 0 .1em}
+.choice-q .condpic.inl svg.condimg{max-height:calc(var(--k) * 4.6em)}
+.choice .condpic svg.condimg{width:calc(var(--vw) * var(--k) * 1px);height:auto;max-width:100%;max-height:none}
+.sort{margin:.35em 0 .5em}
+.sort-q{font-size:.9em;margin-bottom:.2em}
+.cmp th{text-align:left;padding-right:.6em}
+#bp-svg{max-height:calc(var(--k) * 15em)}
+/* ---- canvas animations (toon style of the titration lab) ---- */
+.canim{display:flex;flex-direction:column;align-items:center;gap:.15em;min-width:0;width:100%}
+.canim .anim-name{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.68em;color:var(--muted);text-align:center}
+.canim canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;max-width:calc(var(--k) * var(--app-h,100vh) * .30 * 1.6);border-radius:10px;box-shadow:0 0 0 2px #1f2422,3px 3px 0 2px #1f2422;touch-action:manipulation;margin:2px auto 5px}
+@media (min-width:760px) and (orientation:landscape){.canim canvas{max-width:calc(var(--k) * var(--app-h,100vh) * .5 * 1.6)}}
+.canim .cap{font-size:.8em;line-height:1.38;text-align:center;min-height:4.1em;margin:.05em auto 0;max-width:50ch;color:var(--ink)}
+.canim .cap .small{font-size:.9em}
+.anim-ctrl{display:flex;gap:.45em;justify-content:center;flex-wrap:wrap}
+.anim-ctrl button{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.74em;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:.25em .9em;color:var(--body);cursor:pointer}
+.anim-ctrl button.add,.anim-ctrl button.pp{background:#2f5d46;border-color:#2f5d46;color:#f6f2e6}
+.anim-ctrl button:disabled{opacity:.45;cursor:default}
+.canim.task.ok .anim-name::after{content:" ✓ done";color:var(--accent);font-weight:700}
+@media (max-height:700px){.canim .cap{min-height:3.2em}}
+/* sorters */
+.sorter{margin:.4em 0}
+.sorter .srow{display:grid;grid-template-columns:11em 1fr;gap:.15em .6em;align-items:center;border-bottom:1px solid var(--rule);padding:.25em 0}
+.sorter .srow .chips2{margin:0}
+.sorter .sname{font-weight:700;color:var(--ink);font-size:.86em}
+.sorter .srow.ok .sname::after{content:" ✓";color:var(--accent)}
+.chip2.nope{border-color:var(--red);background:var(--r-bg);color:var(--red);text-decoration:line-through}
+@media (max-width:560px){.sorter .srow{grid-template-columns:1fr}}
+.sorter .sorter-out{margin-top:.45em}
+#vp-svg{max-height:calc(var(--k) * 16em)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#c0392b"/></marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#3a6bd1"/></marker>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#d9821f"/></marker>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5a2a08" stroke-width="1.6" stroke-opacity=".6"/></pattern>
+  </defs>
+</svg>
+<script>
+/* Size the page to the visible screen. 100vh/100dvh are unreliable on many
+   Android and in-app browsers (they include the area behind the toolbar). */
+(function(){
+  function setH(){ document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH);
+  window.addEventListener('orientationchange', function(){ setTimeout(setH, 250); });
+  window.addEventListener('pageshow', setH);
+})();
+</script>
+<div id="shell">
+  <nav>
+    <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+    <div class="nav-right">
+      <a class="icon-btn back-kompas" id="btn-kompas" href="../../index.html#labs" data-umami-event="back-to-kompas">← <span class="bk-long">Back to </span>Kompas</a>
+      <button class="icon-btn" id="btn-toc" data-umami-event="open-contents">Contents</button>
+      <span id="progress-label">1 / 33</span>
+    </div>
+  </nav>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <div id="stage">
+
+<!-- ================= INTRODUCTION ================= -->
+
+<section class="slide active" data-sec="intro" data-title="Start here">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg viewBox="0 0 400 230" role="img" aria-label="An IV bag labelled sodium chloride 0.9% w/v, 500 mL, holding 4.5 g of salt">
+    <rect x="0" y="0" width="400" height="230" rx="12" fill="#f4f7f5"/>
+    <g class="fade" style="--d:.2s">
+     <path d="M140 30 h120 a14 14 0 0 1 14 14 v120 q0 24 -30 30 h-88 q-30 -6 -30 -30 v-120 a14 14 0 0 1 14 -14 z" fill="#eef6fb" stroke="#1c2620" stroke-width="2.2"/>
+     <path d="M128 110 h144 v54 q0 24 -30 30 h-84 q-30 -6 -30 -30 z" fill="#d8e9f5"/>
+     <rect x="186" y="194" width="28" height="16" rx="3" fill="#fff" stroke="#1c2620" stroke-width="2"/><path d="M200 210 v14" stroke="#1c2620" stroke-width="3"/>
+     <rect x="158" y="48" width="84" height="54" rx="6" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>
+     <text class="tx b mid" x="200" y="66" style="font-size:11px">Sodium chloride</text><text class="tx b mid" x="200" y="82" style="font-size:15px;fill:#2d6a4f">0.9% w/v</text><text class="tx s mid" x="200" y="96">500 mL</text>
+    </g>
+    <g class="fade" style="--d:.8s"><text class="tx b" x="290" y="130" style="font-size:22px;fill:#2d6a4f">4.5 g</text><text class="tx s" x="290" y="148">of salt in the bag</text></g>
+   </svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Start here</div>
+   <h1>Nine grams <span class="ac">in a litre.</span></h1>
+   <p>A 500 mL bag of normal saline holds 4.5 g of sodium chloride: 0.9% w/v. Drips like this are given to patients every day.</p>
+   <div class="poll" id="poll-hook">
+    <p class="small" style="margin:0 0 .25em"><b>Your guess:</b> why not drip in pure water?</p>
+    <div class="chips2"><button type="button" class="chip2" data-v="a">It would burst red blood cells</button><button type="button" class="chip2" data-v="b">The salt kills germs</button><button type="button" class="chip2" data-v="c">Water alone is too thin</button></div>
+    <p class="calc-out" id="poll-out" hidden></p>
+   </div>
+   <p class="small">Use Next to move through the pages. A periodic table is in Contents.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="intro" data-title="What you will learn">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Map of this chapter</div>
+   <h2>Mix it, measure it, <span class="ac">count its particles.</span></h2>
+   <div class="stack stagger">
+    <div class="layer"><div class="ln">1</div><div><b>What is a solution? <span class="clo">C1</span></b>State the types of solution, and distinguish between ideal and real solutions.</div></div>
+    <div class="layer"><div class="ln">2</div><div><b>Concentration <span class="clo">C2</span></b>Apply solubility and concentration relationships: molarity, molality, mole fraction, % and dilution.</div></div>
+    <div class="layer"><div class="ln">3</div><div><b>Colligative properties <span class="clo">C2</span></b>Apply concentration to vapour-pressure lowering and boiling-point elevation.</div></div>
+   </div>
+   <p class="small">One virtual lab, <b>Compounding Bench</b>, puts it all together. Main references: Chang, <i>Chemistry</i> (10th ed., Ch. 12) and Silberberg, <i>Principles of General Chemistry</i> (3rd ed., Ch. 13).</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 1 · WHAT IS A SOLUTION ================= -->
+
+<section class="slide" data-sec="what" data-title="Solute, solvent, solution">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="dissolve"><div class="anim-name">Dissolving salt</div><canvas role="img" aria-label="Animation: water molecules pull sodium and chloride ions off a crystal and surround each one"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">What is a solution?</div>
+   <h2>One substance spread evenly <span class="ac">through another.</span></h2>
+   <p>A <b>solution</b> is a uniform (homogeneous) mixture. The <b>solute</b> is the substance dissolved, usually the smaller amount. The <b>solvent</b> does the dissolving, usually the larger amount.</p>
+   <p>When an ionic solid dissolves in water, water molecules surround each ion. Water is the solvent in most medicines given as solutions.</p>
+   <p class="small"><span class="cite">(Chang, 12.1–12.2; Silberberg, 13.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Types of solution">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">What is a solution? · types</div>
+   <h2>Name it by the states <span class="ac">you mix.</span></h2>
+   <p>Solutions are classified by the physical state of the solute and the solvent.</p>
+   <table class="data-table">
+    <tr><th>Solute</th><th>Solvent</th><th>Solution</th><th>Example</th></tr>
+    <tr><td>Gas</td><td>Gas</td><td>Gas</td><td>Air</td></tr>
+    <tr><td>Gas</td><td>Liquid</td><td>Liquid</td><td>Soda water (CO₂ in water)</td></tr>
+    <tr><td>Gas</td><td>Solid</td><td>Solid</td><td>H₂ gas in palladium</td></tr>
+    <tr><td>Liquid</td><td>Liquid</td><td>Liquid</td><td>Ethanol in water</td></tr>
+    <tr class="hl"><td>Solid</td><td>Liquid</td><td>Liquid</td><td>NaCl in water</td></tr>
+    <tr><td>Solid</td><td>Solid</td><td>Solid</td><td>Brass (Cu/Zn), solder (Sn/Pb)</td></tr>
+   </table>
+   <p class="small">Most medicines given as solutions are solid-in-liquid. <span class="cite">(Chang, Table 12.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Activity: name the type">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Activity</div>
+   <h2>Which type of <span class="ac">solution?</span></h2>
+   <p class="small">Choose solute-in-solvent for each one.</p>
+   <div class="sorter task" data-sorter="types">
+    <div class="srow" data-ans="sl" data-why="sucrose (solid) dissolved in water (liquid)." data-fb="Sugar is a solid before it dissolves. Which state is the solvent?"><span class="sname">Syrup (sucrose in water)</span><span class="chips2"><button type="button" class="chip2" data-v="gl">Gas in liquid</button><button type="button" class="chip2" data-v="ll">Liquid in liquid</button><button type="button" class="chip2" data-v="sl">Solid in liquid</button><button type="button" class="chip2" data-v="ss">Solid in solid</button></span></div>
+    <div class="srow" data-ans="gl" data-why="carbon dioxide (gas) dissolved in water (liquid)." data-fb="The bubbles are carbon dioxide. What state is CO₂ before it dissolves?"><span class="sname">Sparkling water</span><span class="chips2"><button type="button" class="chip2" data-v="gl">Gas in liquid</button><button type="button" class="chip2" data-v="ll">Liquid in liquid</button><button type="button" class="chip2" data-v="sl">Solid in liquid</button><button type="button" class="chip2" data-v="ss">Solid in solid</button></span></div>
+    <div class="srow" data-ans="ll" data-why="ethanol (liquid) mixed with water (liquid)." data-fb="Ethanol is a liquid at room temperature, and so is water."><span class="sname">Alcohol hand rub (ethanol and water)</span><span class="chips2"><button type="button" class="chip2" data-v="gl">Gas in liquid</button><button type="button" class="chip2" data-v="ll">Liquid in liquid</button><button type="button" class="chip2" data-v="sl">Solid in liquid</button><button type="button" class="chip2" data-v="ss">Solid in solid</button></span></div>
+    <div class="srow" data-ans="ss" data-why="zinc (solid) dissolved in copper (solid): an alloy." data-fb="Brass is an alloy: two metals mixed evenly, and it is solid."><span class="sname">Brass</span><span class="chips2"><button type="button" class="chip2" data-v="gl">Gas in liquid</button><button type="button" class="chip2" data-v="ll">Liquid in liquid</button><button type="button" class="chip2" data-v="sl">Solid in liquid</button><button type="button" class="chip2" data-v="ss">Solid in solid</button></span></div>
+    <div class="srow" data-ans="sl" data-why="glucose and salts (solids) dissolved in water." data-fb="The powder in the sachet is solid. It dissolves in water."><span class="sname">Oral rehydration salts in water</span><span class="chips2"><button type="button" class="chip2" data-v="gl">Gas in liquid</button><button type="button" class="chip2" data-v="ll">Liquid in liquid</button><button type="button" class="chip2" data-v="sl">Solid in liquid</button><button type="button" class="chip2" data-v="ss">Solid in solid</button></span></div>
+    <p class="calc-out sorter-out" aria-live="polite" hidden></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Unsaturated or saturated?">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="satur"><div class="anim-name">Spoon by spoon</div><canvas role="img" aria-label="Animation: spoonfuls of solid dissolve until the solution is saturated, then extra solid stays at the bottom"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Add a spoonful</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">What is a solution? · solubility</div>
+   <h2>How much can it <span class="ac">hold?</span></h2>
+   <p><b>Solubility</b> is the most solute that dissolves in a given amount of solvent at a given temperature.</p>
+   <p><b>Unsaturated:</b> less than the maximum. <b>Saturated:</b> exactly the maximum. <b>Supersaturated:</b> more than the maximum, an unstable state; a small seed crystal makes the extra solute crystallise out.</p>
+   <p class="small">Add four spoonfuls to continue. <span class="cite">(Chang, 12.1 and Figure 12.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Like dissolves like">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">What is a solution? · like dissolves like</div>
+   <h2>Similar forces, <span class="ac">easy mixing.</span></h2>
+   <p>A substance dissolves well when the attractions it can make with the solvent are similar to the ones it already has.</p>
+   <div class="tiles">
+    <div class="tile"><div class="n">Polar or ionic</div><div class="l">dissolve in <b>polar</b> solvents such as water. NaCl, glucose and ethanol dissolve in water.</div></div>
+    <div class="tile"><div class="n">Non-polar</div><div class="l">dissolve in <b>non-polar</b> solvents such as hexane. Iodine and oils dissolve in hexane, not in water.</div></div>
+   </div>
+   <p class="small">Choose for each pair.</p>
+   <div class="sorter task" data-sorter="like">
+    <div class="srow" data-ans="y" data-why="ionic solute, polar solvent: water surrounds the ions." data-fb="NaCl is ionic and water is polar. Water molecules surround the ions."><span class="sname">NaCl in water</span><span class="chips2"><button type="button" class="chip2" data-v="y">Dissolves well</button><button type="button" class="chip2" data-v="n">Hardly dissolves</button></span></div>
+    <div class="srow" data-ans="n" data-why="hexane is non-polar: it cannot surround and hold ions." data-fb="Hexane is non-polar. It cannot attract charged ions strongly enough to pull them out of the lattice."><span class="sname">NaCl in hexane</span><span class="chips2"><button type="button" class="chip2" data-v="y">Dissolves well</button><button type="button" class="chip2" data-v="n">Hardly dissolves</button></span></div>
+    <div class="srow" data-ans="y" data-why="non-polar solute, non-polar solvent: dispersion forces on both sides." data-fb="I₂ and hexane are both non-polar. Like dissolves like."><span class="sname">Iodine (I₂) in hexane</span><span class="chips2"><button type="button" class="chip2" data-v="y">Dissolves well</button><button type="button" class="chip2" data-v="n">Hardly dissolves</button></span></div>
+    <div class="srow" data-ans="y" data-why="glucose has many O–H groups that hydrogen-bond with water." data-fb="Glucose has five O–H groups. They form hydrogen bonds with water."><span class="sname">Glucose in water</span><span class="chips2"><button type="button" class="chip2" data-v="y">Dissolves well</button><button type="button" class="chip2" data-v="n">Hardly dissolves</button></span></div>
+    <div class="srow" data-ans="n" data-why="oil is non-polar; water molecules prefer each other." data-fb="Oil is non-polar. Water molecules hold on to each other with hydrogen bonds and push the oil out."><span class="sname">Cooking oil in water</span><span class="chips2"><button type="button" class="chip2" data-v="y">Dissolves well</button><button type="button" class="chip2" data-v="n">Hardly dissolves</button></span></div>
+    <p class="calc-out sorter-out" aria-live="polite" hidden></p>
+   </div>
+   <p class="small"><span class="cite">(Chang, 12.2; Silberberg, 13.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Gases and pressure: Henry’s law">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="henry"><div class="anim-name">Open the bottle</div><canvas role="img" aria-label="Animation: when a soda bottle is opened the CO2 pressure falls and dissolved CO2 escapes as bubbles"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">What is a solution? · gases</div>
+   <h2>More pressure, <span class="ac">more gas dissolved.</span></h2>
+   <p><b>Henry’s law:</b> the solubility of a gas in a liquid is proportional to the pressure of that gas above the liquid.</p>
+   <div class="eq-box">c = kP</div>
+   <p class="small" style="margin-top:-.2em">c: concentration of dissolved gas (mol/L) · P: pressure of the gas (atm) · k: a constant for that gas, at that temperature.</p>
+   <p>Most gases also dissolve <b>less</b> in warm water. A warm, opened soft drink goes flat fastest.</p>
+   <p class="small"><span class="cite">(Chang, 12.4–12.5; Silberberg, 13.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Ideal and real solutions">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="ra-svg" viewBox="0 0 380 210" role="img" aria-label="Vapour pressure of a mixture of A and B against mole fraction"></svg>
+   <div class="chips2" id="ra-chips"><button type="button" class="chip2" data-set="ideal">Ideal</button><button type="button" class="chip2" data-set="pos">Positive deviation</button><button type="button" class="chip2" data-set="neg">Negative deviation</button></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">What is a solution? · ideal or real</div>
+   <h2>Does it obey <span class="ac">Raoult’s law?</span></h2>
+   <p><b>Raoult’s law:</b> the vapour pressure of each component equals its mole fraction times its pure vapour pressure.</p>
+   <div class="eq-box">P<sub>A</sub> = X<sub>A</sub> P°<sub>A</sub></div>
+   <p>An <b>ideal solution</b> obeys it: A–B attractions match A–A and B–B. No heat change on mixing, and volumes add up. Most <b>real solutions</b> do not.</p>
+   <p id="ra-out" class="calc-out"></p>
+   <p class="lab-status task" id="ra-task">View all three to continue.</p>
+   <p class="small"><span class="cite">(Chang, 12.6)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="what" data-title="Check: what is a solution?">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue. A wrong choice tells you what to think about.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="c">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">A clear solution has extra crystals sitting at the bottom that do not dissolve after stirring. The solution is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="An unsaturated solution would dissolve the extra crystals.">unsaturated</button><button class="choice" data-v="b" data-fb="A supersaturated solution holds more than the maximum, with no solid present. A seed crystal makes it crystallise.">supersaturated</button><button class="choice" data-v="c">saturated</button></div>
+      <div class="feedback">It holds the maximum; the extra solid stays undissolved.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">An opened bottle of soft drink goes flat because:</div>
+      <div class="choices"><button class="choice" data-v="a">the CO₂ pressure above the liquid falls, so less CO₂ can stay dissolved</button><button class="choice" data-v="b" data-fb="CO₂ stays CO₂. What changes when the cap comes off?">the CO₂ reacts with the water</button><button class="choice" data-v="c" data-fb="The bottle cools or warms slowly. The sudden change is in pressure.">the drink gets colder</button></div>
+      <div class="feedback">Henry’s law: lower gas pressure, lower solubility.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="b">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">In an ideal solution of A and B:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Stronger A–B attractions give a negative deviation from Raoult’s law.">A–B attractions are stronger than A–A and B–B</button><button class="choice" data-v="b">A–B attractions are the same as A–A and B–B, so it obeys Raoult’s law</button><button class="choice" data-v="c" data-fb="An ideal solution gives out or takes in no heat on mixing.">mixing gives out a lot of heat</button></div>
+      <div class="feedback">Same attractions, no heat change, volumes add up.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 2 · CONCENTRATION ================= -->
+
+<section class="slide" data-sec="conc" data-title="Ways to say how much">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Concentration</div>
+   <h2>How much solute, <span class="ac">in how much?</span></h2>
+   <table class="data-table">
+    <tr><th>Unit</th><th>Formula</th><th>Used for</th></tr>
+    <tr class="hl"><td>Molarity (mol/L)</td><td>mol of solute ÷ L of <b>solution</b></td><td>most lab solutions</td></tr>
+    <tr><td>Molality (mol/kg)</td><td>mol of solute ÷ kg of <b>solvent</b></td><td>colligative properties</td></tr>
+    <tr><td>Mole fraction, X</td><td>mol of solute ÷ total mol</td><td>Raoult’s law</td></tr>
+    <tr><td>% w/v</td><td>g of solute per 100 mL of solution</td><td>IV fluids, eye drops</td></tr>
+    <tr><td>% w/w</td><td>g of solute per 100 g of solution</td><td>creams, ointments</td></tr>
+    <tr><td>% v/v</td><td>mL of solute per 100 mL of solution</td><td>alcohol hand rubs</td></tr>
+    <tr><td>mg/mL</td><td>mg of solute ÷ mL of solution</td><td>doses on labels</td></tr>
+   </table>
+   <p class="small">Molality does not change with temperature (it uses mass), which is why it is used for colligative properties. <span class="cite">(Chang, 12.3; Silberberg, Table 13.4)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="conc" data-title="Molarity: make up to the mark">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="flask"><div class="anim-name">Make a standard solution</div><canvas role="img" aria-label="Animation: weigh potassium chloride, dissolve it, and make up to the 100 mL mark in a volumetric flask"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Weigh 1.49 g KCl</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Concentration · molarity</div>
+   <h2>Moles per litre <span class="ac">of solution.</span></h2>
+   <div class="eq-box">M = n ÷ V<span class="small"> (n in mol, V in L)</span></div>
+   <p>Two steps from a target: <b>n = M × V</b>, then <b>mass = n × molar mass</b>.</p>
+   <p>Always convert mL to L first: 100 mL = 0.100 L.</p>
+   <p>The volume is the volume of the whole <b>solution</b>, so you dissolve first, then make up to the mark.</p>
+   <p class="small">Run all three steps to continue. Molar mass of KCl: 39 + 35.5 = 74.5 g/mol. <span class="cite">(Chang, 4.5 and 12.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="conc" data-title="Pharmacy units: % and mg/mL">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Concentration · pharmacy units</div>
+   <h2>The same solution, <span class="ac">three labels.</span></h2>
+   <div class="tiles">
+    <div class="tile"><div class="n">0.9% w/v NaCl</div><div class="l">= 0.9 g per 100 mL = <b>9 mg/mL</b> = 9 ÷ 58.5 = <b>0.154 mol/L</b></div></div>
+    <div class="tile"><div class="n">5% w/v glucose</div><div class="l">= 5 g per 100 mL = <b>50 mg/mL</b> = 50 ÷ 180 = <b>0.278 mol/L</b></div></div>
+   </div>
+   <div class="calc" id="conv">
+    <div class="calc-row"><label>Solute<select id="cv-s"><option value="nacl">Sodium chloride, 58.5</option><option value="kcl">Potassium chloride, 74.5</option><option value="glu">Glucose, 180</option></select></label><label>Mass (g)<input id="cv-m" type="text" inputmode="decimal" value="4.5"></label><label>Volume (mL)<input id="cv-v" type="text" inputmode="decimal" value="500"></label></div>
+    <button class="btn" id="cv-go" type="button">Convert</button>
+    <p class="calc-out" id="cv-out" style="margin-top:.4em">Try the saline bag: 4.5 g in 500 mL.</p>
+   </div>
+   <p class="small">% w/v = g ÷ mL × 100 · mg/mL = g × 1000 ÷ mL</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="conc" data-title="Molality and mole fraction">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Concentration · molality and mole fraction</div>
+   <h2>Count the solvent <span class="ac">by mass, or by moles.</span></h2>
+   <p><b>Worked example:</b> 9.00 g of glucose (180 g/mol) is dissolved in 500 g of water (18.0 g/mol).</p>
+   <ol class="steps-ol">
+    <li>Moles of glucose = 9.00 ÷ 180 = <b>0.0500 mol</b></li>
+    <li><b>Molality</b> = 0.0500 mol ÷ 0.500 kg = <b>0.100 mol/kg</b> (grams to kg first)</li>
+    <li>Moles of water = 500 ÷ 18.0 = 27.8 mol</li>
+    <li><b>Mole fraction</b> of glucose = 0.0500 ÷ (0.0500 + 27.8) = <b>1.80 × 10⁻³</b></li>
+    <li><b>% w/w</b> = 9.00 ÷ (9.00 + 500) × 100 = <b>1.77%</b> (divide by the mass of the whole solution)</li>
+   </ol>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>Common mistakes</span><span class="hint">Open</span></button><div class="toggle-body">
+    <p>Molality divides by the <b>solvent</b> mass in kg, not the solution volume. Mole fraction includes the solute in the total. % w/w divides by solute + solvent.</p></div></div>
+   <p class="small"><span class="cite">(Chang, 12.3; Silberberg, 13.4)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="conc" data-title="Practice: concentration">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Practice</div>
+   <h2>Three <span class="ac">calculations.</span></h2>
+   <p class="small">Molar masses: NaCl 58.5, glucose 180, urea 60.0 g/mol. Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">2.34 g of NaCl is made up to 200 mL of solution. The molarity is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That is the number of moles. Divide by the volume in litres.">0.0400 mol/L</button><button class="choice" data-v="b">0.200 mol/L</button><button class="choice" data-v="c" data-fb="You divided by 200 mL instead of 0.200 L.">0.000200 mol/L</button></div>
+      <div class="feedback">2.34 ÷ 58.5 = 0.0400 mol; 0.0400 ÷ 0.200 L = 0.200 mol/L.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">A 250 mL bag contains 12.5 g of glucose. The concentration is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That is g/mL. Multiply by 100 for % w/v.">0.05% w/v</button><button class="choice" data-v="b" data-fb="That is mg/mL, not % w/v.">50% w/v</button><button class="choice" data-v="c">5% w/v</button></div>
+      <div class="feedback">12.5 ÷ 250 × 100 = 5% w/v (which is also 50 mg/mL).</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">6.00 g of urea is dissolved in 200 g of water. The molality is:</div>
+      <div class="choices"><button class="choice" data-v="a">0.500 mol/kg</button><button class="choice" data-v="b" data-fb="You divided by 200 g. Convert the water to kilograms first.">0.000500 mol/kg</button><button class="choice" data-v="c" data-fb="That is the number of moles. Divide by the mass of water in kg.">0.100 mol/kg</button></div>
+      <div class="feedback">6.00 ÷ 60.0 = 0.100 mol; 0.100 ÷ 0.200 kg = 0.500 mol/kg.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="conc" data-title="Dilution">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="dilute"><div class="anim-name">Add water</div><canvas role="img" aria-label="Animation: water is added to a solution; the number of solute particles stays the same while the volume grows and the concentration falls"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Add 50 mL water</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Concentration · dilution</div>
+   <h2>Same moles, <span class="ac">more volume.</span></h2>
+   <p>Adding solvent does not change the moles of solute. So moles before = moles after:</p>
+   <div class="eq-box">C₁V₁ = C₂V₂</div>
+   <p>C₁, V₁: stock solution. C₂, V₂: the diluted solution, its <b>final</b> volume.</p>
+   <div class="callout warn"><b>Watch out:</b> volume of water to add = V₂ − V₁, not V₂.</div>
+   <p class="small">Add water three times to continue. <span class="cite">(Chang, 4.5)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="conc" data-title="Check: concentration">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Dilute it <span class="ac">right.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">How much 2.00 mol/L stock do you need to make 250 mL of 0.100 mol/L?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Check which concentration goes with which volume: V₁ = C₂V₂ ÷ C₁.">5000 mL</button><button class="choice" data-v="b">12.5 mL</button><button class="choice" data-v="c" data-fb="That is the water to add, not the stock.">237.5 mL</button></div>
+      <div class="feedback">V₁ = 0.100 × 250 ÷ 2.00 = 12.5 mL, made up to 250 mL.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">20 mL of 1.0 mol/L solution is diluted to 0.25 mol/L. How much water is added?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="80 mL is the final volume. Subtract the 20 mL you started with.">80 mL</button><button class="choice" data-v="b" data-fb="Find V₂ = C₁V₁ ÷ C₂ first.">5 mL</button><button class="choice" data-v="c">60 mL</button></div>
+      <div class="feedback">V₂ = 1.0 × 20 ÷ 0.25 = 80 mL; water = 80 − 20 = 60 mL.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">0.9% w/v sodium chloride, in mg/mL, is:</div>
+      <div class="choices"><button class="choice" data-v="a">9 mg/mL</button><button class="choice" data-v="b" data-fb="0.9% means 0.9 g in 100 mL. Turn grams into milligrams.">0.9 mg/mL</button><button class="choice" data-v="c" data-fb="0.9 g in 100 mL is 900 mg in 100 mL. Per 1 mL?">90 mg/mL</button></div>
+      <div class="feedback">0.9 g = 900 mg in 100 mL = 9 mg/mL.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 3 · COLLIGATIVE PROPERTIES ================= -->
+
+<section class="slide" data-sec="coll" data-title="Properties that count particles">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Colligative properties</div>
+   <h2>It is the number of particles <span class="ac">that counts.</span></h2>
+   <p><b>Colligative properties</b> depend on the <b>number</b> of solute particles dissolved, not on what they are. Here the solute is non-volatile (it does not evaporate itself).</p>
+   <div class="rgrid">
+    <button type="button" class="rcard"><span class="rt">Vapour pressure falls</span><span class="rb">Fewer solvent molecules escape from the surface.</span></button>
+    <button type="button" class="rcard"><span class="rt">Boiling point rises</span><span class="rb">It must be heated higher before its vapour pressure reaches 1 atm.</span></button>
+    <button type="button" class="rcard"><span class="rt">Freezing point falls</span><span class="rb">Salt water freezes below 0 °C. That is why salt melts ice on roads.</span></button>
+    <button type="button" class="rcard"><span class="rt">Osmotic pressure</span><span class="rb">Water moves through a membrane towards the more concentrated side.</span></button>
+   </div>
+   <p class="small">Tap each card. <span class="cite">(Chang, 12.6; Silberberg, 13.5)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="coll" data-title="Vapour-pressure lowering">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="vplower"><div class="anim-name">Pure water vs solution</div><canvas role="img" aria-label="Animation: fewer water molecules escape from a solution than from pure water, so its vapour pressure is lower"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Colligative properties · vapour pressure</div>
+   <h2>Solute particles <span class="ac">crowd the surface.</span></h2>
+   <p>With a non-volatile solute, only the solvent evaporates. Raoult’s law gives the vapour pressure of the solution:</p>
+   <div class="eq-box">P<sub>solution</sub> = X<sub>solvent</sub> × P°<sub>solvent</sub></div>
+   <p>X<sub>solvent</sub> is less than 1, so the solution’s vapour pressure is lower than the pure solvent’s. More solute, lower vapour pressure.</p>
+   <p class="small"><span class="cite">(Chang, 12.6)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="coll" data-title="Boiling-point elevation">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Colligative properties · boiling point</div>
+   <h2>Lower vapour pressure, <span class="ac">higher boiling point.</span></h2>
+   <div class="eq-box">ΔT<sub>b</sub> = K<sub>b</sub> × m</div>
+   <p class="small" style="margin-top:-.2em">m: molality (mol/kg) · K<sub>b</sub> of water = <b>0.512 °C kg/mol</b> · for a non-electrolyte such as glucose, sucrose or urea</p>
+   <p><b>Worked example:</b> 0.250 mol/kg glucose. ΔT<sub>b</sub> = 0.512 × 0.250 = 0.128 °C, so it boils at 100 + 0.128 = <b>100.13 °C</b>.</p>
+   <div class="calc"><label style="display:block">Molality: drag to try<input id="bp-m" class="range" type="range" min="0" max="2" step="0.05" value="0.5"></label><p class="calc-out" id="bp-calc-out"></p></div>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="c">
+      <div class="step-count">QUICK CHECK</div>
+      <div class="choice-q">Which water solution has the highest boiling point?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Glucose and sucrose are both non-electrolytes. Only the molality matters, not the solute.">0.20 mol/kg glucose</button><button class="choice" data-v="b" data-fb="Compare the molalities: which is largest?">0.10 mol/kg urea</button><button class="choice" data-v="c">0.40 mol/kg sucrose</button></div>
+      <div class="feedback">Highest molality, most particles: 0.512 × 0.40 = 0.20 °C rise.</div>
+    </div>
+   </div>
+   <p class="small"><span class="cite">(Silberberg, 13.5 and Table 13.5; Chang, 12.6)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="coll" data-title="Freezing point and osmosis">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="osmosis"><div class="anim-name">A red blood cell</div><canvas role="img" aria-label="Animation: a red blood cell swells in pure water, keeps its shape in 0.9% saline, and shrinks in strong salt solution"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Put the cell in pure water</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Colligative properties · freezing and osmosis</div>
+   <h2>Two more effects, <span class="ac">ideas only.</span></h2>
+   <p><b>Freezing-point depression:</b> a solution freezes below the pure solvent (ΔT<sub>f</sub> = K<sub>f</sub> × m; K<sub>f</sub> of water = 1.86 °C kg/mol).</p>
+   <p><b>Osmosis:</b> water moves through a semipermeable membrane from the dilute side to the concentrated side. Solutions with the same osmotic pressure are <b>isotonic</b>.</p>
+   <p class="small">Try all three solutions to continue. <span class="cite">(Chang, 12.6)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="coll" data-title="Check: colligative properties">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">K<sub>b</sub> of water = 0.512 °C kg/mol. Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">A solution of urea in water has a molality of 0.300 mol/kg. Its boiling point is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="0.154 °C is the rise, ΔTb. Add it to 100 °C.">0.154 °C</button><button class="choice" data-v="b">100.15 °C</button><button class="choice" data-v="c" data-fb="The boiling point goes up, not down.">99.85 °C</button></div>
+      <div class="feedback">ΔT<sub>b</sub> = 0.512 × 0.300 = 0.154 °C; 100 + 0.154 = 100.15 °C.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">A colligative property depends on:</div>
+      <div class="choices"><button class="choice" data-v="a">the number of solute particles</button><button class="choice" data-v="b" data-fb="Glucose and urea at the same molality give the same rise. Identity does not matter.">what the solute is</button><button class="choice" data-v="c" data-fb="Particle size does not matter, only how many there are.">the size of the solute particles</button></div>
+      <div class="feedback">Count, not identity.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">Red blood cells placed in pure water swell and burst because:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Water moves towards the more concentrated side. Which side is that?">water moves out of the cells</button><button class="choice" data-v="b" data-fb="The membrane lets water through, not the dissolved particles.">salt moves into the cells</button><button class="choice" data-v="c">pure water is hypotonic, so water moves into the cells by osmosis</button></div>
+      <div class="feedback">That is why IV fluids are isotonic, such as 0.9% NaCl.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LAB ================= -->
+
+<section class="slide" data-sec="mixlab" data-title="Compounding Bench (lab)">
+ <div class="si lab-si">
+  <div class="lab-head">
+   <div class="eyebrow">Interactive lab · all topics</div>
+   <h2>Compounding Bench: <span class="ac">three stations.</span></h2>
+   <p class="small">Make a solution, dilute a stock, then check its boiling point. About 30 minutes, practice only. <a href="lab.html" target="_blank" rel="noopener" data-umami-event="lab-open-full">Open full screen ↗</a></p>
+   <p class="lab-status task" data-lab="mix-lab" aria-live="polite">Finish one round of Compounding Bench (all 3 stations) to unlock Next.</p>
+  </div>
+  <div class="lab-frame"><iframe data-src="lab.html?embed=1" title="Compounding Bench interactive lab" loading="lazy"></iframe><div class="lab-launch"><span>Your screen is too short to use the lab here.</span><a href="lab.html" target="_blank" rel="noopener" data-umami-event="lab-launch-small">Open the lab ↗</a></div></div>
+ </div>
+</section>
+
+<!-- ================= WRAP-UP ================= -->
+
+<section class="slide" data-sec="end" data-title="Quick quiz">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check your understanding</div>
+   <h2>Five questions, <span class="ac">no marks recorded.</span></h2>
+   <div class="stepper quiz">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 5</div>
+      <div class="choice-q">Oxygen dissolved in the water of a fish tank is a solution of:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Oxygen is a gas before it dissolves.">a liquid in a liquid</button><button class="choice" data-v="b">a gas in a liquid</button><button class="choice" data-v="c" data-fb="Which one is the solvent here, the water or the oxygen?">a liquid in a gas</button></div>
+      <div class="feedback">Solute: oxygen (gas). Solvent: water (liquid).</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 5</div>
+      <div class="choice-q">Two liquids mix and the mixture gets warm. Its vapour pressure is lower than Raoult’s law predicts. This is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="An ideal solution has no heat change and obeys Raoult’s law.">an ideal solution</button><button class="choice" data-v="b" data-fb="A positive deviation has a higher vapour pressure, and mixing takes in heat.">a positive deviation</button><button class="choice" data-v="c">a negative deviation</button></div>
+      <div class="feedback">Stronger A–B attractions: heat given out, fewer molecules escape.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 5</div>
+      <div class="choice-q">How many grams of glucose (180 g/mol) are needed for 500 mL of 0.100 mol/L solution?</div>
+      <div class="choices"><button class="choice" data-v="a">9.00 g</button><button class="choice" data-v="b" data-fb="You used 500 instead of 0.500 L.">9000 g</button><button class="choice" data-v="c" data-fb="That is the number of moles. Multiply by the molar mass.">0.0500 g</button></div>
+      <div class="feedback">0.100 × 0.500 = 0.0500 mol; × 180 = 9.00 g.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="b">
+      <div class="step-count">QUESTION 4 OF 5</div>
+      <div class="choice-q">10 mL of 5.0 mol/L stock is made up to 100 mL. The new concentration is:</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Diluting lowers the concentration.">50 mol/L</button><button class="choice" data-v="b">0.50 mol/L</button><button class="choice" data-v="c" data-fb="The final volume is 100 mL, ten times bigger. Use C₂ = C₁V₁ ÷ V₂.">0.56 mol/L</button></div>
+      <div class="feedback">5.0 × 10 ÷ 100 = 0.50 mol/L.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 5 OF 5</div>
+      <div class="choice-q">Why is molality, not molarity, used for boiling-point elevation?</div>
+      <div class="choices"><button class="choice" data-v="a">It uses mass of solvent, so it does not change as the solution is heated</button><button class="choice" data-v="b" data-fb="Both can be measured. Think about what happens to volume when a liquid is heated.">molarity cannot be measured</button><button class="choice" data-v="c" data-fb="Molality counts moles of solute too. The difference is the solvent: by mass, not volume.">molality ignores the solute</button></div>
+      <div class="feedback">Volume expands on heating; mass does not change.</div>
+      <p class="score" id="quiz-score"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="end" data-title="Summary">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Take home</div>
+   <h2>Mix it, measure it, <span class="ac">count its particles.</span></h2>
+   <div class="cards stagger">
+     <div class="card"><div class="cn">1</div><div>Solution types: solute state in solvent state. Unsaturated, saturated, supersaturated. Like dissolves like. Henry’s law: c = kP.</div></div>
+     <div class="card"><div class="cn">2</div><div>Ideal solution: A–B attractions = A–A and B–B; obeys Raoult’s law. Weaker A–B: positive deviation. Stronger A–B: negative deviation.</div></div>
+     <div class="card"><div class="cn">3</div><div>M = mol ÷ L of solution. m = mol ÷ kg of solvent. % w/v = g per 100 mL. C₁V₁ = C₂V₂; water added = V₂ − V₁.</div></div>
+     <div class="card"><div class="cn">4</div><div>Colligative properties count particles. ΔT<sub>b</sub> = K<sub>b</sub> × m (water: 0.512). IV fluids are isotonic, such as 0.9% NaCl and 5% glucose.</div></div>
+   </div>
+   <div style="margin:.6em 0"><button class="btn solid" id="btn-refs" data-umami-event="open-sources">Sources and further reading (2) →</button></div>
+   <div class="madeby">
+     <p><b>Made by <a href="https://www.aufthority.com/" target="_blank" rel="noopener" data-umami-event="link-website">Aufthority</a>.</b> Learning material for Diploma in Pharmacy students. Lab scenarios are simulated. Always follow your lab’s safety rules and your pharmacy’s procedures when preparing solutions for patients.</p>
+     <div class="socials">
+       <a href="https://www.aufthority.com/" target="_blank" rel="noopener" data-umami-event="link-website">Website</a>
+       <a href="https://www.linkedin.com/in/aufbinali/" target="_blank" rel="noopener" data-umami-event="link-linkedin">LinkedIn</a>
+       <a href="https://aufthority.substack.com/" target="_blank" rel="noopener" data-umami-event="link-substack">Substack</a>
+       <a href="https://www.instagram.com/aufthority/" target="_blank" rel="noopener" data-umami-event="link-instagram">Instagram</a>
+       <a href="https://www.tiktok.com/@aufthority" target="_blank" rel="noopener" data-umami-event="link-tiktok">TikTok</a>
+       <a href="https://www.threads.com/@aufthority" target="_blank" rel="noopener" data-umami-event="link-threads">Threads</a>
+       <a href="mailto:the.aufthority@gmail.com" data-umami-event="link-email">the.aufthority@gmail.com</a>
+     </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="slide" data-sec="end" data-title="Your certificate">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Well done</div>
+   <h2>You finished. <span class="ac">Take your certificate.</span></h2>
+   <p>You worked through every page of <b>Solutions, Explained</b>.</p>
+   <div class="calc" id="cert-box"><p class="small" style="margin:0">Checking your Kompas Semester sign-in…</p></div>
+   <div id="cert-out"></div>
+   <div class="calc" id="cert-check" hidden>
+    <div class="calc-row"><label>Educators: check a certificate serial<input id="cert-serial" type="text" maxlength="20" autocomplete="off" placeholder="KS-SOL-26-XXXXXX"></label></div>
+    <button class="btn" id="cert-lookup" type="button">Check serial</button>
+    <div id="cert-check-out"></div>
+   </div>
+   <p class="small">Each certificate has a serial number recorded by Kompas Semester. It is a record of completion, not an official KPJ Healthcare University award.</p>
+  </div>
+ </div>
+</section>
+
+
+  </div><!-- /stage -->
+
+  <div id="bottom">
+    <div id="gate-hint"></div>
+    <div id="nav-wrap">
+      <button id="btn-back" class="nav-btn" disabled data-umami-event="nav-back">← Back</button>
+      <button id="btn-next" class="nav-btn" data-umami-event="nav-next">Next →</button>
+    </div>
+    <footer>Informed decisions, better health.</footer>
+  </div>
+</div>
+
+<div class="overlay" id="toc-overlay" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="panel-head"><h3>Contents</h3><button class="icon-btn close-ov">Close</button></div>
+    <button type="button" class="pt-open" id="btn-pt" data-umami-event="open-periodic-table"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h4v4H2zM14 3h4v4h-4zM2 8h4v4H2zM7 8h3v4H7zM11 8h3v4h-3zM14 8h4v4h-4zM2 13h4v4H2zM7 13h3v4H7zM11 13h3v4h-3zM14 13h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Periodic table</button>
+    <ul class="toc" id="toc-list"></ul>
+  </div>
+</div>
+
+<div class="overlay" id="refs-overlay" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="panel-head"><h3>Sources and further reading</h3><button class="icon-btn close-ov">Close</button></div>
+    <ol class="refs">
+      <li>Chang, R. (2010). <i>Chemistry</i> (10th ed.; Section 4.5: Concentration of solutions; Chapter 12: Physical properties of solutions). McGraw-Hill.</li>
+      <li>Silberberg, M. S. (2013). <i>Principles of general chemistry</i> (3rd ed.; Chapter 13: The properties of solutions). McGraw-Hill.</li>
+    </ol>
+  </div>
+</div>
+<div class="overlay" id="video-overlay" role="dialog" aria-modal="true" aria-labelledby="video-title">
+  <div class="panel">
+    <div class="panel-head"><h3 id="video-title">Video</h3><button class="icon-btn close-ov">Close</button></div>
+    <div class="vid-frame" id="video-frame"></div>
+    <p class="vid-note">A demonstration from YouTube. <a id="video-link" href="#" target="_blank" rel="noopener">Open it on YouTube</a> if it does not play here.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const slides   = document.querySelectorAll('.slide');
+  const TOTAL    = slides.length;
+  /* progress is remembered on this device; a returning student resumes where they left off */
+  /* progress is kept per person: signed-in students under their own id, visitors under a device key.
+     Educators: nothing saved. In Kompas student preview the gates are on and nothing is saved. */
+  let PKEY='kompas.solutions.progress.v1', saveOn=true, previewOn=false;
+  let maxReached=1, isEducator=false, profileName='', signedIn=false, authSb=null;
+  try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.max>=1) maxReached=Math.min(sv.max, document.querySelectorAll('.slide').length); }catch(_){}
+  let current = 1;
+  try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  const btnBack  = document.getElementById('btn-back');
+  const btnNext  = document.getElementById('btn-next');
+  const progFill = document.getElementById('progress-fill');
+  const progLbl  = document.getElementById('progress-label');
+  const hint     = document.getElementById('gate-hint');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll('.stagger').forEach(c=>{
+    [...c.children].forEach((e,i)=>e.style.setProperty('--d',(0.1 + i*0.11).toFixed(2)+'s'));
+  });
+
+  /* =====================================================================
+     SOLUTIONS: page-specific drawings, calculators, animations and simulations
+     Units follow Chang: atm, L, mol, K; R = 0.0821 L·atm/(K·mol)
+     ===================================================================== */
+  function el(tag, attrs, text){
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  const RMO = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const ANIM={};
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const ease=x=>{ x=clamp(x,0,1); return x*x*(3-2*x); };
+  const fx=n=>n.toFixed(1);
+  function E(tag,attrs,parent,text){ const e=el(tag,attrs,text); parent.appendChild(e); return e; }
+  const FONT='DM Sans,system-ui,sans-serif';
+  const COL={g:'#2d6a4f', r:'#c0392b', o:'#d9821f', b:'#3a6bd1', ink:'#1c2620', muted:'#6f7771', rule:'#e4e6e3'};
+  function txt(parent,x,y,s,extra){ return E('text',Object.assign({x:x,y:y,'font-family':FONT,'font-size':11,fill:COL.muted},extra||{}),parent,s); }
+  const num=v=>parseFloat(String(v||'').replace(',','.'));
+  const RG=0.0821;
+  const sig=(x,d)=>(+x.toPrecision(d||3)).toString();
+  const trk=(e,d)=>{ try{ if(window.umami) umami.track(e,d); }catch(_){} };
+
+  /* ================= CANVAS ANIMATIONS (toon style of the titration lab) =================
+     Each .canim holds a 400 × 250 canvas, a caption and its controls.
+     mode auto: Play/Replay · mode tap: one step per tap (Add/Auto/Reset) · mode free: tap the picture.
+     A .canim with class "task" locks Next until it is finished. */
+  const CPL=[];
+  (function(){
+  const RATE = 1/1.35;
+  const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const FONT = "'DM Sans', system-ui, sans-serif";
+  const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+  const OUT = '#1f2422';
+  const TP = { wall:'#dde8e3', wallLine:'#cbd9d2', benchTop:'#4fa59c', benchFace:'#2f7f78', cream:'#f6f2e6',
+    lensBg:'#f8f6ee', glass:'#eaf4f3', forest:'#2f5d46', display:'#1b1f1c', gold:'#e8c468' };
+  const SP = { blue:'#5b8fe0', orange:'#ee8a45', green:'#45b277', violet:'#8b7ae6', yellow:'#f4c552', lilac:'#c9c9f5',
+    pink:'#f06aa9', redbrown:'#b9563c', wine:'#a8385f', ebtBlue:'#4d7cea', white:'#fbfaf5', grey:'#b9bdb7', water:'#7fb3e8',
+    red:'#e2574c', ice:'#d6ecf7', steam:'#e9eef0', amber:'#e9b44c', co2:'#8f9a94' };
+  const ON = { bg:TP.forest, fg:TP.cream };
+/* ── MATH HELPERS ──────────────────────────────────────── */
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez = x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const P  = (t,a,b)=>ez(cl((t-a)/(b-a)));
+const lin= (t,a,b)=>cl((t-a)/(b-a));
+const L  = (a,b,p)=>a+(b-a)*p;
+const rnd= i=>{const s=Math.sin(i*12.9898+78.233)*43758.5453;return s-Math.floor(s);};
+function hexRGB(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mixHex(a,b,p){const x=hexRGB(a),y=hexRGB(b);return '#'+x.map((v,i)=>Math.round(L(v,y[i],cl(p))).toString(16).padStart(2,'0')).join('');}
+function rgba(h,a){const x=hexRGB(h);return `rgba(${x[0]},${x[1]},${x[2]},${a})`;}
+const lumi=h=>{const [r,g,b]=hexRGB(h);return (0.299*r+0.587*g+0.114*b)/255;};
+const dark=(h,k=.24)=>mixHex(h,OUT,k);
+const jig=(i,amb,a=2.4)=>[Math.sin(amb*1.9+i*2.13)*a,Math.cos(amb*1.47+i*1.31)*a];
+/* deterministic, evenly spread points inside a circle (lens coordinates) */
+function scatter(n,seed,rad,minD){const out=[];let k=0;while(out.length<n&&k<5000){const a=rnd(seed+k*2)*Math.PI*2,rr=Math.sqrt(rnd(seed+k*2+1))*rad;const p=[Math.cos(a)*rr,Math.sin(a)*rr];
+  if(out.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>=minD))out.push(p);k++;}return out.length<n?scatter(n,seed+1,rad,minD*.92):out;}
+
+/* points inside the lens that sit farthest from existing particles (for late arrivals) */
+function gaps(pts,n,rad=66){const out=[];for(let k=0;k<n;k++){let best=null,bd=-1;
+  for(let x=-rad;x<=rad;x+=6)for(let y=-rad;y<=rad;y+=6){if(Math.hypot(x,y)>rad)continue;const d=Math.min(...pts.concat(out).map(q=>Math.hypot(q[0]-x,q[1]-y)));if(d>bd){bd=d;best=[x,y];}}
+  out.push(best);}return out;}
+
+/* ── TOON DRAW HELPERS ─────────────────────────────────── */
+let BOIL=0;                               /* hand-drawn "boiling" outline seed, ~7 per second */
+function jit(i,amp){return reduced?0:(rnd(BOIL*131.7+i*7.3)-.5)*1.2*amp;}
+function jPath(c,pts,closed=true,amp=1){c.beginPath();pts.forEach((p,i)=>{const x=p[0]+jit(i*2,amp),y=p[1]+jit(i*2+1,amp);i?c.lineTo(x,y):c.moveTo(x,y);});if(closed)c.closePath();}
+function plainPath(c,pts,closed=true){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(closed)c.closePath();}
+function circPts(x,y,r){const n=Math.max(10,Math.min(32,Math.round(r*1.3)));const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([x+Math.cos(t)*r,y+Math.sin(t)*r]);}return a;}
+function inkStroke(c,lw=2){c.lineWidth=lw;c.strokeStyle=OUT;c.lineJoin='round';c.lineCap='round';c.stroke();}
+function circ(c,x,y,r,fill,stroke,lw){c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1.5;c.stroke();}}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||600} ${o.s||11}px ${o.f||FONT}`;c.fillStyle=o.c||OUT;c.textAlign=o.a||'center';c.textBaseline=o.b||'middle';if(o.al!=null)c.globalAlpha*=o.al;c.fillText(s,x,y);c.restore();}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* cel-shaded particle: flat fill, one shadow band, one highlight, ink outline */
+function ball(c,x,y,r,fill,lab,o={}){const al=o.al??1;if(al<=.01||r<=.3)return;c.save();c.globalAlpha*=al;
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=dark(fill);c.fill();
+  c.save();c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.clip();c.beginPath();c.arc(x-r*.16,y-r*.2,r*.94,0,Math.PI*2);c.fillStyle=fill;c.fill();c.restore();
+  if(r>5){c.beginPath();c.ellipse(x-r*.38,y-r*.44,r*.26,r*.14,-.6,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.75)';c.fill();}
+  jPath(c,circPts(x,y,r),true,Math.min(1,r/14));inkStroke(c,r<8?1.4:2);
+  if(lab)txt(c,lab,x,y+.5,{s:o.fs||Math.max(7.5,r*.72),w:700,c:o.lc||(lumi(fill)>.62?OUT:'#ffffff')});
+  c.restore();}
+/* boxed sign, like the ward signage: mono text, ink outline, hard offset shadow */
+function sign(c,s,x,y,o={}){const fs=o.fs||9,al=o.al??1;if(al<=.01)return 0;c.save();c.globalAlpha*=al;c.font=`500 ${fs}px ${MONO}`;
+  const w=c.measureText(s).width+12,h=fs+8,x0=o.a==='left'?x:(o.a==='right'?x-w:x-w/2),y0=y-h/2;
+  rrect(c,x0+2.5,y0+2.5,w,h,4);c.fillStyle=OUT;c.fill();
+  rrect(c,x0,y0,w,h,4);c.fillStyle=o.bg||TP.cream;c.fill();c.lineWidth=1.6;c.strokeStyle=OUT;c.stroke();
+  c.fillStyle=o.fg||OUT;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x0+w/2,y0+h/2+.5);c.restore();return w;}
+/* HUD card, like the game's clock card */
+function hudCard(c,x,y,rows,w=88){const h=8+rows.length*27;rrect(c,x+3,y+3,w,h,7);c.fillStyle=OUT;c.fill();rrect(c,x,y,w,h,7);c.fillStyle=TP.cream;c.fill();c.lineWidth=1.8;c.strokeStyle=OUT;c.stroke();
+  rows.forEach(([lab,val,hot],i)=>{const yy=y+6+i*27;c.textAlign='left';c.textBaseline='top';c.font=`500 8px ${MONO}`;c.fillStyle='rgba(31,36,34,.72)';c.fillText(lab,x+8,yy+2);
+    c.font=`700 14px ${FONT}`;c.fillStyle=hot?TP.forest:OUT;c.fillText(String(val),x+8,yy+11);});}
+function legend(c,items,x=12,y=88){items.forEach(([col,lab],i)=>{ball(c,x,y+i*15,5,col,'');txt(c,lab,x+10,y+i*15,{s:8,w:500,f:MONO,a:'left'});});}
+function display(c,x,y,w,h,s,fg){rrect(c,x,y,w,h,5);c.fillStyle=TP.display;c.fill();c.lineWidth=1.6;c.strokeStyle=OUT;c.stroke();txt(c,s,x+w/2,y+h/2+.5,{s:Math.min(15,h*.55),w:700,c:fg||TP.gold});}
+function card(c,x,y,w,h,fill=TP.cream){rrect(c,x+3,y+3,w,h,8);c.fillStyle=OUT;c.fill();rrect(c,x,y,w,h,8);c.fillStyle=fill;c.fill();c.lineWidth=1.8;c.strokeStyle=OUT;c.stroke();}
+
+/* the lab bench diorama: tiled wall + teal bench */
+function bench(c){c.fillStyle=TP.wall;c.fillRect(0,0,400,250);c.strokeStyle=TP.wallLine;c.lineWidth=1;
+  for(let y=44;y<204;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(400,y);c.stroke();}
+  for(let row=0;row<5;row++)for(let x=(row%2)*40;x<400;x+=80){c.beginPath();c.moveTo(x,4+row*40);c.lineTo(x,Math.min(204,44+row*40));c.stroke();}
+  c.fillStyle=TP.benchFace;c.fillRect(0,212,400,38);c.fillStyle=TP.benchTop;c.fillRect(0,204,400,9);
+  c.beginPath();c.moveTo(0,204);c.lineTo(400,204);c.moveTo(0,213);c.lineTo(400,213);inkStroke(c,2);}
+
+function flaskPts(cx,by,bw,h){const nw=bw*.28,ny=by-h*.62,r=8;return [[cx-nw/2,by-h],[cx-nw/2,ny],[cx-bw/2,by-r],[cx-bw/2+2.5,by-2.5],[cx-bw/2+r,by],[cx+bw/2-r,by],[cx+bw/2-2.5,by-2.5],[cx+bw/2,by-r],[cx+nw/2,ny],[cx+nw/2,by-h]];}
+function wave(c,x0,x1,sy,amb){c.beginPath();for(let x=x0;x<=x1+.1;x+=5){const y=sy+Math.sin(x*.11+amb*2.2)*1.3;x===x0?c.moveTo(x,y):c.lineTo(x,y);}}
+function flaskT(c,cx,by,bw,h,liq,amb,o={}){const pts=flaskPts(cx,by,bw,h),nw=bw*.28,ny=by-h*.62,sy=by-h*(o.lvl||.52);
+  c.save();plainPath(c,pts);c.fillStyle=TP.glass;c.fill();c.clip();
+  wave(c,cx-bw/2-2,cx+bw/2+2,sy,amb);c.lineTo(cx+bw/2+2,by+2);c.lineTo(cx-bw/2-2,by+2);c.closePath();c.fillStyle=liq;c.fill();
+  if(o.inner)o.inner(c,sy);
+  wave(c,cx-bw/2-2,cx+bw/2+2,sy,amb);c.strokeStyle=mixHex(liq,'#ffffff',.45);c.lineWidth=2.5;c.stroke();
+  c.restore();
+  c.beginPath();c.moveTo(cx-nw/2+4,by-h+8);c.lineTo(cx-nw/2+4,ny+2);c.lineTo(cx-bw/2+13,by-16);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.6;c.stroke();
+  jPath(c,pts,false,1);inkStroke(c,2.2);
+  rrect(c,cx-nw/2-4,by-h-4,nw+8,6,2);c.fillStyle=TP.glass;c.fill();c.lineWidth=1.8;c.strokeStyle=OUT;c.stroke();}
+function beakerT(c,cx,by,w,h,liq,amb,lvl=.6,inner){const x0=cx-w/2,x1=cx+w/2,top=by-h,sy=by-h*lvl;
+  c.save();c.fillStyle=TP.glass;c.fillRect(x0,top,w,h);c.beginPath();c.rect(x0,top,w,h);c.clip();
+  wave(c,x0,x1,sy,amb);c.lineTo(x1,by);c.lineTo(x0,by);c.closePath();c.fillStyle=liq;c.fill();if(inner)inner(c,sy);
+  wave(c,x0,x1,sy,amb);c.strokeStyle=mixHex(liq,'#ffffff',.45);c.lineWidth=2.5;c.stroke();c.restore();
+  c.beginPath();c.moveTo(x0+6,top+8);c.lineTo(x0+6,by-8);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.6;c.stroke();
+  jPath(c,[[x0-4,top],[x0,top+3],[x0,by],[x1,by],[x1,top+3],[x1+3,top]],false,1);inkStroke(c,2.2);}
+function buretteT(c,x,y0,y1,frac,col){const w=12,tb=y1-14;
+  c.beginPath();c.moveTo(x-30,y0+16);c.lineTo(x-6,y0+16);inkStroke(c,3);
+  c.fillStyle=TP.glass;c.fillRect(x-w/2,y0,w,tb-y0);const fh=(tb-y0-3)*cl(frac);c.fillStyle=col;c.fillRect(x-w/2,tb-fh,w,fh);
+  c.beginPath();c.moveTo(x-2.5,y0+4);c.lineTo(x-2.5,tb-4);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.stroke();
+  jPath(c,[[x-w/2,y0],[x-w/2,tb],[x+w/2,tb],[x+w/2,y0]],false,.8);inkStroke(c,2);
+  for(let i=1;i<6;i++){const yy=y0+(tb-y0)*i/6;c.beginPath();c.moveTo(x-w/2,yy);c.lineTo(x-w/2+4,yy);inkStroke(c,1);}
+  rrect(c,x-9,tb,18,6,2);c.fillStyle=OUT;c.fill();rrect(c,x+9,tb-1,7,8,2);c.fillStyle=SP.orange;c.fill();c.lineWidth=1.4;c.strokeStyle=OUT;c.stroke();
+  jPath(c,[[x-3,tb+6],[x-1.2,y1],[x+1.2,y1],[x+3,tb+6]],true,.5);c.fillStyle=TP.glass;c.fill();inkStroke(c,1.6);}
+function dropT(c,x,y,col,al=1){if(al<=.01)return;c.save();c.globalAlpha*=al;c.beginPath();c.moveTo(x,y-7);c.quadraticCurveTo(x+5.5,y,x,y+5);c.quadraticCurveTo(x-5.5,y,x,y-7);c.fillStyle=col;c.fill();inkStroke(c,1.4);c.restore();}
+function splash(c,x,y,p){if(p<=0||p>=1)return;c.save();c.globalAlpha=1-p;c.beginPath();c.ellipse(x,y,L(3,16,p),L(1,4,p),0,0,Math.PI*2);c.strokeStyle=OUT;c.lineWidth=1.4;c.stroke();c.restore();}
+/* drops falling from a burette tip into a liquid surface */
+function macroDrops(c,D,t,x,tip,surf,col){D.forEach(r=>{if(t>=r&&t<r+.45){const p=lin(t,r,r+.45);dropT(c,x,L(tip+4,surf-4,p*p),col);}splash(c,x,surf,lin(t,r+.45,r+.85));});}
+
+/* ── THE ZOOM: a lens grows out of the flask into a particle view ── */
+const LC=[286,114],LR=98;
+function lens(c,ox,oy,open,micro,o={}){if(open<=.01)return;const e=ez(cl(open)),tx=o.cx??LC[0],ty=o.cy??LC[1],R=o.R??LR;
+  const cx=L(ox,tx,e),cy=L(oy,ty,e),r=L(6,R,e);
+  circ(c,ox,oy,9,'rgba(255,255,255,.45)',OUT,1.8);
+  const dx=cx-ox,dy=cy-oy,d=Math.hypot(dx,dy);
+  if(d>r+12){const nx=-dy/d,ny=dx/d;c.save();c.globalAlpha=.6;c.beginPath();c.moveTo(ox+nx*9,oy+ny*9);c.lineTo(cx+nx*r,cy+ny*r);c.moveTo(ox-nx*9,oy-ny*9);c.lineTo(cx-nx*r,cy-ny*r);c.lineWidth=1.4;c.strokeStyle=OUT;c.stroke();c.restore();}
+  circ(c,cx+4,cy+4,r,OUT);circ(c,cx,cy,r,TP.lensBg);
+  c.save();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.clip();
+  c.fillStyle='rgba(31,36,34,.09)';for(let gx=cx-r;gx<cx+r;gx+=14)for(let gy=cy-r;gy<cy+r;gy+=14)c.fillRect(gx,gy,1.4,1.4);
+  c.translate(cx,cy);c.scale(r/100,r/100);micro(c);c.restore();
+  jPath(c,circPts(cx,cy,r),true,.7);inkStroke(c,3);
+  c.beginPath();c.arc(cx,cy,r-3.5,Math.PI*1.05,Math.PI*1.55);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.4;c.stroke();
+  if(o.label!==false&&e>.6)sign(c,o.label||'particle view',cx,cy-r,{fs:8,al:(e-.6)/.4});}
+
+  /* ── extra helpers for these chapters ── */
+  const tri=u=>{ const v=((u%2)+2)%2; return v<1?v:2-v; };
+  function arrow(c,x1,y1,x2,y2,col,lw){ lw=lw||2; const a=Math.atan2(y2-y1,x2-x1), h=4+lw*1.6;
+    c.save(); c.strokeStyle=col||OUT; c.fillStyle=col||OUT; c.lineWidth=lw; c.lineCap='round';
+    c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6); c.stroke();
+    c.beginPath(); c.moveTo(x2,y2); c.lineTo(x2-Math.cos(a-.45)*h,y2-Math.sin(a-.45)*h); c.lineTo(x2-Math.cos(a+.45)*h,y2-Math.sin(a+.45)*h); c.closePath(); c.fill(); c.restore(); }
+  function boxT(c,x,y,w,h,fill){ rrect(c,x,y,w,h,9); c.fillStyle=fill||TP.glass; c.fill(); }
+  function boxEdge(c,x,y,w,h){ jPath(c,[[x+6,y],[x+w-6,y],[x+w,y+6],[x+w,y+h-6],[x+w-6,y+h],[x+6,y+h],[x,y+h-6],[x,y+6]],true,.8); inkStroke(c,2.2);
+    c.beginPath(); c.moveTo(x+7,y+10); c.lineTo(x+7,y+h-10); c.strokeStyle='rgba(255,255,255,.85)'; c.lineWidth=2.4; c.stroke(); }
+  function plate(c,cx,w,hot){ rrect(c,cx-w/2,196,w,12,4); c.fillStyle=hot>0?mixHex('#8d9590','#e2574c',cl(hot)):'#8d9590'; c.fill(); c.lineWidth=1.8; c.strokeStyle=OUT; c.stroke();
+    rrect(c,cx-w/2+6,206,w-12,22,4); c.fillStyle='#c9cfcb'; c.fill(); c.stroke(); circ(c,cx+w/2-16,217,4,hot>0?'#e2574c':'#6f7771',OUT,1.4); }
+  function gauge(c,x,y,r,f,lab){ circ(c,x+2,y+2,r,OUT); circ(c,x,y,r,TP.cream,OUT,1.8);
+    for(let i=0;i<=8;i++){ const a=Math.PI*(1.1+i*.1); c.beginPath(); c.moveTo(x+Math.cos(a)*(r-2),y+Math.sin(a)*(r-2)); c.lineTo(x+Math.cos(a)*(r-6),y+Math.sin(a)*(r-6)); c.strokeStyle=OUT; c.lineWidth=1; c.stroke(); }
+    const a=Math.PI*(1.1+.8*cl(f)); c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5)); c.strokeStyle='#c0392b'; c.lineWidth=2; c.stroke(); circ(c,x,y,2.2,OUT);
+    if(lab) txt(c,lab,x,y+r*.45,{s:7,w:600,f:MONO}); }
+  function bulb(c,x,y,on){ if(on>0){ c.save(); c.globalAlpha=.5*on; circ(c,x,y,24,'#fff3b0'); c.restore(); }
+    circ(c,x+2,y+2,12,OUT); circ(c,x,y,12,on>0?mixHex('#f3f1e6','#ffd54a',on):'#f3f1e6',OUT,1.8);
+    rrect(c,x-6,y+10,12,9,2); c.fillStyle='#9aa19c'; c.fill(); c.lineWidth=1.6; c.strokeStyle=OUT; c.stroke();
+    c.beginPath(); c.moveTo(x-4,y+4); c.lineTo(x-2,y-3); c.lineTo(x,y+2); c.lineTo(x+2,y-3); c.lineTo(x+4,y+4); c.strokeStyle=on>.5?'#b25f0c':'#6f7771'; c.lineWidth=1.2; c.stroke(); }
+  function wire(c,pts){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.strokeStyle=OUT; c.lineWidth=2; c.stroke(); }
+  function card2(c,x,y,w,h,fill){ card(c,x,y,w,h,fill||TP.cream); }
+  /* a closed chamber of "gas" particles bouncing inside a box (box coords) */
+  function bouncers(c,n,x,y,w,h,amb,col,r,seed,lab,o){ o=o||{}; for(let i=0;i<n;i++){ const k=seed*31+i*17, vx=.3+rnd(k+1)*.8, vy=.25+rnd(k+2)*.7;
+      const px=x+r+tri(amb*vx*(o.sp||1)+rnd(k+3)*2)*(w-2*r), py=y+r+tri(amb*vy*(o.sp||1)+rnd(k+4)*2)*(h-2*r);
+      ball(c,px,py,r,col,lab||'',{fs:o.fs||8,al:o.al}); } }
+
+  /* ── player ── */
+  function capAt(caps,t){ let s=''; for(const [ts,str] of caps){ if(t>=ts-1e-6) s=str; } return s; }
+  class CPlayer{
+    constructor(host,def){
+      this.host=host; this.def=def; this.mode=def.mode||'auto';
+      this.cv=host.querySelector('canvas'); this.capEl=host.querySelector('.cap'); this.ctx=this.cv.getContext('2d');
+      this.amb=0; this.drops=[]; this.active=false; this.looping=false; this.playing=false; this.played=false; this.lastCap=null; this.k=1; this.st={};
+      this.t=this.mode==='tap'?def.introEnd:(this.mode==='free'?0:def.dur);
+      const q=s=>host.querySelector(s); this.rp=q('.rp');
+      if(this.mode==='tap'){ this.addB=q('.add'); this.autoB=q('.auto');
+        this.addB.addEventListener('click',()=>{ this.addDrop(); trk('anim-step',{anim:host.dataset.anim, step:this.drops.length}); });
+        if(this.autoB) this.autoB.addEventListener('click',()=>{ this.autoRun(); trk('anim-auto',{anim:host.dataset.anim}); });
+        this.rp.addEventListener('click',()=>this.reset());
+        this.cv.addEventListener('click',()=>this.addDrop()); this.cv.style.cursor='pointer'; }
+      else if(this.mode==='auto'){ this.pp=q('.pp'); this.pp.addEventListener('click',()=>this.toggle()); this.rp.addEventListener('click',()=>{ this.play(); trk('anim-replay',{anim:host.dataset.anim}); }); }
+      else { this.cv.addEventListener('pointerdown',e=>{ const r=this.cv.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*250;
+          def.tap(this,x,y); this.draw(); this.checkDone(); this.loop(); });
+        this.cv.style.cursor='crosshair'; if(this.rp) this.rp.addEventListener('click',()=>{ if(def.reset) def.reset(this); this.draw(); });
+        if(def.init) def.init(this); }
+      this.tick=this.tick.bind(this);
+      if(window.ResizeObserver) new ResizeObserver(()=>this.resize()).observe(this.cv);
+      this.syncBtn();
+    }
+    resize(){ const r=this.cv.getBoundingClientRect(); if(!r.width) return; const dpr=Math.min(2,window.devicePixelRatio||1);
+      const w=Math.round(r.width*dpr), h=Math.round(r.width*250/400*dpr); if(this.cv.width!==w||this.cv.height!==h){ this.cv.width=w; this.cv.height=h; } this.k=w/400; this.draw(); }
+    draw(){ const c=this.ctx; if(!this.cv.width) return; c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,this.cv.width,this.cv.height); c.setTransform(this.k,0,0,this.k,0,0);
+      c.lineCap='round'; c.lineJoin='round'; BOIL=reduced?0:Math.floor(this.amb*7);
+      this.def.draw(c,this.t,this.amb,this);
+      const s=this.mode==='auto'?capAt(this.def.caps,this.t):this.def.caption(this);
+      if(s!==this.lastCap){ this.capEl.innerHTML=s; this.lastCap=s; } }
+    loop(){ if(this.looping) return; this.looping=true; this.last=performance.now(); requestAnimationFrame(this.tick); }
+    tick(now){ const dt=Math.min(.1,(now-this.last)/1000); this.last=now;
+      if(!reduced) this.amb+=dt;
+      if(this.mode==='tap') this.t+=dt*RATE;
+      else if(this.mode==='auto' && this.playing){ this.t=Math.min(this.def.dur,this.t+dt*RATE); if(this.t>=this.def.dur){ this.playing=false; this.syncBtn(); trk('anim-complete',{anim:this.host.dataset.anim}); } }
+      this.draw(); this.checkDone();
+      if(this.active||this.playing) requestAnimationFrame(this.tick); else this.looping=false; }
+    checkDone(){ if(!this.host.classList.contains('task')||this.host.dataset.done) return;
+      let ok=false;
+      if(this.mode==='tap') ok=this.drops.length>=this.def.maxDrops && this.t>this.drops[this.drops.length-1]+(this.def.settle||this.def.gap);
+      else if(this.mode==='free') ok=!!(this.def.done && this.def.done(this));
+      else ok=this.t>=this.def.dur;
+      if(ok){ this.host.dataset.done='1'; this.host.classList.add('ok'); trk('anim-task-done',{anim:this.host.dataset.anim}); updateGate(false); } }
+    play(){ this.t=0; this.playing=true; this.played=true; this.syncBtn(); this.loop(); }
+    toggle(){ if(this.playing) this.playing=false; else if(this.t<this.def.dur){ this.playing=true; this.loop(); } else { this.play(); return; } this.syncBtn(); }
+    nextAt(){ const last=this.drops.length?this.drops[this.drops.length-1]:-1e9; return Math.max(this.t,this.def.introEnd,last+this.def.gap); }
+    addDrop(){ if(this.drops.length>=this.def.maxDrops) return; this.drops.push(reduced?this.t-60:this.nextAt()); this.syncBtn(); this.loop(); }
+    autoRun(){ while(this.drops.length<this.def.maxDrops) this.drops.push(reduced?this.t-60:this.nextAt()); this.syncBtn(); this.loop(); }
+    reset(){ this.drops=[]; this.t=reduced?this.def.introEnd:0; this.syncBtn(); this.loop(); }
+    syncBtn(){
+      if(this.mode==='tap'){ const full=this.drops.length>=this.def.maxDrops; this.addB.disabled=full; if(this.autoB) this.autoB.disabled=full;
+        const L=this.def.labels; this.addB.textContent=full?(this.def.doneLabel||'All steps done'):(L?L[Math.min(this.drops.length,L.length-1)]:'Next step'); }
+      else if(this.mode==='auto') this.pp.textContent=this.playing?'Pause':(this.t<this.def.dur&&this.played?'Resume':'Play'); }
+    enter(){ this.active=true; this.resize();
+      if(this.mode==='auto'){ if(reduced){ this.t=this.def.dur; this.syncBtn(); this.draw(); } else this.play(); }
+      else if(this.mode==='tap'){ if(!this.played){ this.played=true; this.t=reduced?this.def.introEnd:0; } }
+      this.loop(); }
+    leave(){ this.active=false; this.playing=false; if(this.mode==='auto') this.syncBtn(); }
+  }
+  /* step state for tap animations: how far the i-th tap has run (0..1) */
+  const stepP=(Pl,i,dur)=>{ const r=Pl.drops[i]; return r==null?0:cl((Pl.t-r)/(dur||1)); };
+  const stepsDone=(Pl,dur)=>Pl.drops.filter(r=>Pl.t>=r+(dur||1)).length;
+  /* ===================== SOLUTIONS: animations ===================== */
+  const DEFS={};
+
+  /* 1 · dissolving: water pulls ions off a NaCl crystal */
+  const LAT=[]; for(let r=0;r<2;r++) for(let q=0;q<4;q++) LAT.push({x:-36+q*24,y:46+r*24,cat:(r+q)%2===0});
+  const LDEST=scatter(8,13,62,40), WFREE=scatter(12,71,80,26);
+  DEFS.dissolve={dur:12.5, caps:[[0,'A crystal of sodium chloride (the <b>solute</b>) drops into water (the <b>solvent</b>).'],[2,'Zoom in: water molecules crowd around the ions on the surface of the crystal.'],[4.8,'They pull the ions off, one by one, and surround each one: <b>hydration</b>.'],[9,'The ions spread evenly through the water. Solute in solvent, one uniform mixture: a <b>solution</b>.']],
+    draw(c,t,amb){ bench(c);
+      const sink=P(t,.2,1.4), gone=lin(t,4.6,9.2);
+      beakerT(c,100,204,120,110,'#d8e9f5',amb,.66,(m,sy)=>{ if(gone<1){ const s=L(14,4,gone); rrect(m,92-s/2+s/2,L(110,190-s,sink),s,s,2); m.fillStyle='#fbfaf5'; m.fill(); m.lineWidth=1.4; m.strokeStyle=OUT; m.stroke(); } });
+      lens(c,100,186,P(t,1.4,2.4),m=>{
+        WFREE.forEach((p,i)=>{ const j=jig(i,amb,5); ball(m,p[0]+j[0]+Math.sin(amb*.4+i)*8,p[1]+j[1]-10,8,SP.water,''); });
+        LAT.forEach((o,i)=>{ const t0=4.8+i*.5, k=P(t,t0,t0+1.4), d=LDEST[i], x=L(o.x,d[0],k), y=L(o.y,d[1]-14,k), ang=amb*.8+i;
+          if(k>0){ for(let w=0;w<4;w++){ const a=ang+w*Math.PI/2; ball(m,x+Math.cos(a)*22,y+Math.sin(a)*22,7,SP.water,'',{al:k}); } }
+          ball(m,x+(k>0?Math.sin(amb+i)*2:0),y,o.cat?10:13,o.cat?SP.violet:SP.green,o.cat?'Na⁺':'Cl⁻',{fs:o.cat?7:8}); });
+      },{cx:290,cy:112,R:96,label:'particle view'});
+      legend(c,[[SP.violet,'Na⁺'],[SP.green,'Cl⁻'],[SP.water,'water']],12,22);
+    }};
+
+  /* 2 · unsaturated → saturated */
+  const SDOTS=scatter(14,5,58,22);
+  DEFS.satur={mode:'tap', introEnd:.6, gap:2, settle:1.8, maxDrops:4, labels:['Add a spoonful'], doneLabel:'Four spoonfuls added',
+    caption(Pl){ const n=stepsDone(Pl,1.6), on=Pl.drops.length;
+      if(!on) return 'Water at 25 °C. Each spoonful adds the same mass of solute. Tap <b>Add a spoonful</b>.';
+      if(on>n) return 'Stirring…';
+      return ['','<b>Unsaturated:</b> it all dissolves. The solution could hold more.','Still <b>unsaturated</b>: all dissolved.','<b>Saturated:</b> all three spoonfuls dissolved, but no more will. This is the most the water can hold at 25 °C.','The 4th spoonful stays as solid at the bottom. In a saturated solution, solid dissolves and crystallises at the same rate.'][n]; },
+    draw(c,t,amb,Pl){ bench(c); const pr=[0,1,2,3].map(i=>stepP(Pl,i,1.6)), added=pr.filter(p=>p>0).length;
+      const diss=Math.min(3,pr.reduce((a,p,i)=>a+(i<3?p:0),0)), undiss=pr[3]>0?P(pr[3],.3,1):0;
+      beakerT(c,110,204,120,110,mixHex('#e6f2f8','#d9c9ee',diss/3*.8),amb,.62,(m,sy)=>{ if(undiss>0){ for(let i=0;i<6;i++){ rrect(m,72+i*12,190-L(0,6,undiss)-(i%2)*3,9,8,2); m.fillStyle='#fbfaf5'; m.fill(); m.lineWidth=1; m.strokeStyle='rgba(31,36,34,.5)'; m.stroke(); } } });
+      /* spoon */
+      const last=Pl.drops.length?Pl.drops[Pl.drops.length-1]:null, sp=last==null?0:cl((Pl.t-last)/1.1);
+      if(last!=null && sp<1){ const y=L(40,96,P(sp,0,.6)); c.save(); c.translate(150,y); c.rotate(L(0,-.9,P(sp,.5,.9))); rrect(c,-2,-30,4,30,2); c.fillStyle='#9aa19c'; c.fill(); c.beginPath(); c.ellipse(0,4,10,6,0,0,Math.PI*2); c.fillStyle='#9aa19c'; c.fill(); inkStroke(c,1.4); c.restore(); }
+      hudCard(c,8,8,[['SPOONFULS ADDED',added],['DISSOLVED',Math.round(diss)],['LEFT AS SOLID',pr[3]>=.5?1:0,pr[3]>=.5]],118);
+      lens(c,110,150,1,m=>{ const nd=Math.round(diss*4); for(let i=0;i<Math.min(nd,SDOTS.length);i++){ const p=SDOTS[i], j=jig(i,amb,6); ball(m,p[0]+j[0],p[1]+j[1]-8,9,SP.violet,''); }
+          for(let i=0;i<10;i++){ const p=WFREE[i]; ball(m,p[0]*.9+Math.sin(amb*.5+i)*5,p[1]*.8,7,SP.water,'',{al:.8}); }
+          if(undiss>0){ for(let i=0;i<5;i++) for(let r=0;r<2;r++) ball(m,-48+i*24,70+r*-18,9,SP.violet,'',{al:undiss}); } },{cx:290,cy:112,R:96,label:pr[2]>=1?'saturated':'unsaturated'});
+    }};
+
+  /* 3 · Henry's law: open the bottle */
+  const CO2D=scatter(14,33,70,24);
+  DEFS.henry={dur:13, caps:[[0,'A sealed bottle of soda water. CO₂ gas was pressed in at high pressure.'],[2,'Zoom in: many CO₂ molecules are dissolved among the water molecules.'],[5,'Open the cap. The pressure of CO₂ above the liquid falls to about 1 atm…'],[7.2,'…so CO₂ leaves the solution as bubbles until much less is dissolved.'],[9.8,'<b>Henry’s law:</b> the solubility of a gas is proportional to the pressure of that gas above the liquid. c = kP.']],
+    draw(c,t,amb){ bench(c);
+      const open=P(t,5,5.6), out=lin(t,5.6,9.6), keep=Math.round(L(14,4,out));
+      /* bottle */
+      const bx=100; c.beginPath(); c.moveTo(bx-26,204); c.lineTo(bx-26,110); c.quadraticCurveTo(bx-26,86,bx-10,76); c.lineTo(bx-10,50); c.lineTo(bx+10,50); c.lineTo(bx+10,76); c.quadraticCurveTo(bx+26,86,bx+26,110); c.lineTo(bx+26,204); c.closePath();
+      c.fillStyle='#e2f1e8'; c.fill(); c.save(); c.clip(); c.fillStyle='#cfe6d9'; c.fillRect(bx-30,112,60,96);
+      for(let i=0;i<8;i++){ const ph=((amb*.9+i/8)%1); if(out>0 && out<1) circ(c,bx-18+(i*5)%36,200-ph*86,2+ph*2,'#ffffff','rgba(31,36,34,.45)',1); }
+      c.restore(); jPath(c,[[bx-26,204],[bx-26,110],[bx-10,76],[bx-10,50],[bx+10,50],[bx+10,76],[bx+26,110],[bx+26,204]],false,.6); inkStroke(c,2.2);
+      c.save(); c.translate(bx+open*24,46-open*26); c.rotate(open*.8); rrect(c,-12,-6,24,10,3); c.fillStyle='#c0392b'; c.fill(); c.lineWidth=1.6; c.strokeStyle=OUT; c.stroke(); c.restore();
+      if(open>0){ for(let i=0;i<4;i++){ const ph=((amb*1.2+i/4)%1); c.save(); c.globalAlpha=(1-ph)*(1-out*.7); ball(c,bx-6+i*4,46-ph*40,4,SP.co2,''); c.restore(); } }
+      gauge(c,186,40,20,L(.85,.12,open),''); sign(c,open>0?'≈ 1 atm CO₂':'high CO₂ pressure',186,74,{fs:8});
+      lens(c,bx,150,P(t,1.4,2.4),m=>{ for(let i=0;i<10;i++){ const p=WFREE[i]; ball(m,p[0]+Math.sin(amb*.5+i)*5,p[1]*.9,8,SP.water,''); }
+        CO2D.forEach((p,i)=>{ const j=jig(i,amb,4); const leave=i>=keep?P(out,(i-keep)/14,(i-keep)/14+.25):0; ball(m,p[0]+j[0],L(p[1]+j[1],-110,leave),11,SP.co2,'CO₂',{fs:7,al:1-leave*.9}); }); },{cx:298,cy:118,R:92,label:'CO₂ dissolved: '+(t<5?'lots':keep<6?'less':'falling')});
+    }};
+
+  /* 4 · making up a solution to the mark */
+  DEFS.flask={mode:'tap', introEnd:.6, gap:2.4, settle:2, maxDrops:3, labels:['Weigh 1.49 g KCl','Dissolve in a little water','Make up to the mark'], doneLabel:'0.200 mol/L made',
+    caption(Pl){ const n=stepsDone(Pl,2), on=Pl.drops.length;
+      if(!on) return 'Task: make 100 mL of 0.200 mol/L potassium chloride (KCl, 74.5 g/mol). Moles = 0.200 × 0.100 = 0.0200 mol; mass = 0.0200 × 74.5 = 1.49 g.';
+      if(on>n) return ['','Weighing…','Dissolving…','Adding water…'][on];
+      return ['','<b>1 · Weigh</b> 1.49 g of KCl into a weighing boat.','<b>2 · Dissolve</b> it in a little water and pour it into a 100 mL volumetric flask.','<b>3 · Make up to the mark</b> with water and mix. 0.0200 mol in 0.100 L of solution = <b>0.200 mol/L</b>.'][n]; },
+    draw(c,t,amb,Pl){ bench(c); const a=stepP(Pl,0,2), b=stepP(Pl,1,2), d=stepP(Pl,2,2);
+      /* balance */
+      rrect(c,24,170,110,30,6); c.fillStyle='#d9dfdb'; c.fill(); c.lineWidth=2; c.strokeStyle=OUT; c.stroke(); rrect(c,40,160,78,10,3); c.fillStyle='#c9cfcb'; c.fill(); c.stroke();
+      display(c,46,178,66,16,(1.49*P(a,0,.8)*(1-P(b,0,.3))).toFixed(2)+' g');
+      if(b<.4){ c.save(); c.globalAlpha=1-P(b,.2,.4); c.beginPath(); c.moveTo(58,158); c.lineTo(100,158); c.lineTo(94,150); c.lineTo(64,150); c.closePath(); c.fillStyle='#fbfaf5'; c.fill(); inkStroke(c,1.4);
+        if(a>0){ for(let i=0;i<5;i++) circ(c,70+i*4,154-(i%2)*2,2.4*P(a,0,.8),'#ffffff','rgba(31,36,34,.6)',1); } c.restore(); }
+      /* volumetric flask */
+      const fx=270, by=204, fp=()=>{ c.beginPath(); c.arc(fx,by-36,36,-Math.PI*.44,Math.PI*1.44); c.lineTo(fx-7,by-124); c.lineTo(fx+7,by-124); c.closePath(); }; fp();
+      c.fillStyle=TP.glass; c.fill(); c.save(); c.clip(); const lvl=L(by-4,by-24,P(b,.3,1))+(by-106-(by-24))*P(d,0,.9); c.fillStyle=mixHex('#e6f2f8','#d7e9f3',b); c.fillRect(fx-40,lvl,80,by-lvl+2); if(b>0&&b<1){ for(let i=0;i<4;i++) circ(c,fx-12+i*8,by-8,2,'#fff','rgba(31,36,34,.5)',1); } c.restore();
+      fp(); inkStroke(c,2.2);
+      c.beginPath(); c.moveTo(fx-9,by-106); c.lineTo(fx+9,by-106); c.strokeStyle='#c0392b'; c.lineWidth=2; c.stroke(); sign(c,'mark: 100 mL',fx+56,by-106,{fs:8});
+      if(d>0 && d<1){ const ph=(amb*2)%1; dropT(c,fx,L(by-150,by-110,ph),SP.water); }
+      hudCard(c,148,10,[['MOLES KCl',a>=1?'0.0200':'–'],['VOLUME',d>=1?'100 mL':'–'],['CONCENTRATION',d>=1?'0.200 mol/L':'–',d>=1]],104);
+    }};
+
+  /* 5 · dilution: same particles, more volume */
+  DEFS.dilute={mode:'tap', introEnd:.6, gap:2.2, settle:1.8, maxDrops:3, labels:['Add 50 mL water','Add 100 mL water','Add 200 mL water'], doneLabel:'Diluted to 400 mL',
+    caption(Pl){ const n=stepsDone(Pl,1.6), on=Pl.drops.length;
+      if(!on) return '50 mL of 0.400 mol/L solution: 0.0200 mol of solute. Tap <b>Add water</b>.';
+      if(on>n) return 'Adding water…';
+      return ['','100 mL now. The same 0.0200 mol is spread through twice the volume: <b>0.200 mol/L</b>.','200 mL: <b>0.100 mol/L</b>. The moles of solute never change.','400 mL: <b>0.0500 mol/L</b>. So C₁V₁ = C₂V₂: 0.400 × 50 = 0.0500 × 400.'][n]; },
+    draw(c,t,amb,Pl){ bench(c); const pr=[0,1,2].map(i=>stepP(Pl,i,1.6)); const V=50+50*pr[0]+100*pr[1]+200*pr[2], C=0.0200/(V/1000);
+      const cx=150, w=150, H=180, x0=cx-w/2, top=204-H, lvl=204-H*V/440;
+      c.fillStyle=TP.glass; c.fillRect(x0,top,w,H);
+      c.save(); c.beginPath(); c.rect(x0,top,w,H); c.clip(); c.fillStyle=mixHex('#eef5f9','#b9a7e8',Math.min(1,C/0.4)*.85); c.fillRect(x0,lvl,w,204-lvl);
+      for(let i=0;i<10;i++){ const px=x0+14+((rnd(i*3+1)+Math.sin(amb*.3+i)*.05+1)%1)*(w-28), py=lvl+12+((rnd(i*3+2)+Math.cos(amb*.25+i)*.05+1)%1)*Math.max(4,(204-lvl-24)); ball(c,px,py,7,SP.violet,''); }
+      c.restore();
+      for(let k=1;k<=4;k++){ const y=204-H*k*100/440; c.beginPath(); c.moveTo(x0,y); c.lineTo(x0+12,y); c.strokeStyle=OUT; c.lineWidth=1.4; c.stroke(); txt(c,(k*100)+' mL',x0+16,y,{s:8,f:MONO,w:500,a:'left'}); }
+      jPath(c,[[x0-4,top],[x0,top+3],[x0,204],[x0+w,204],[x0+w,top+3],[x0+w+3,top]],false,1); inkStroke(c,2.2);
+      const last=Pl.drops.length?Pl.drops[Pl.drops.length-1]:null; if(last!=null && Pl.t<last+1.6){ const ph=(amb*2.5)%1; dropT(c,cx,L(top-20,lvl-6,ph),SP.water); }
+      hudCard(c,258,20,[['SOLUTE (mol)','0.0200'],['VOLUME',Math.round(V)+' mL'],['CONCENTRATION',C.toPrecision(3)+' mol/L',true]],128);
+    }};
+
+  /* 6 · vapour-pressure lowering */
+  DEFS.vplower={dur:12.5, caps:[[0,'Two closed flasks at the same temperature: pure water, and water with a non-volatile solute dissolved in it.'],[2.4,'Water molecules escape from both surfaces into the space above…'],[5.4,'…but in the solution, solute particles take up part of the surface, so fewer water molecules escape.'],[8.6,'The solution has a <b>lower vapour pressure</b>. It must be heated above 100 °C to boil: <b>boiling-point elevation</b>.']],
+    draw(c,t,amb){ bench(c);
+      [[110,'#d8e9f5',8,'pure water',false],[290,'#e7dff6',5,'solution',true]].forEach(([cx,liq,nEq,lab,sol],k)=>{
+        const n=Math.round(nEq*lin(t,2.4,8.4));
+        flaskT(c,cx,204,120,128,liq,amb,{lvl:.32,inner:(m,sy)=>{ for(let i=0;i<n;i++){ const vx=.4+rnd(i*7+k*31)*.6, vy=.3+rnd(i*7+k*31+2)*.5;
+            ball(m,cx-38+tri(amb*vx+rnd(i*7+3)*2)*76,118+tri(amb*vy+rnd(i*7+5)*2)*(sy-126),5.5,SP.water,''); }
+          if(sol){ for(let i=0;i<7;i++){ ball(m,cx-44+i*14.5+Math.sin(amb+i)*2,sy+5+(i%2)*6,5.5,SP.orange,''); } } }});
+        c.fillStyle=TP.glass; c.fillRect(cx-4,46,8,32); c.strokeStyle=OUT; c.lineWidth=1.6; c.strokeRect(cx-4,46,8,32);
+        gauge(c,cx,36,22,lin(t,2.4,8.4)*(sol?.42:.68),'');
+        sign(c,lab,cx,226,{});
+        if(t>8.6) sign(c,sol?'lower v.p.':'higher v.p.',cx+(k?62:-62),36,sol?ON:{});
+      });
+      legend(c,[[SP.water,'water'],[SP.orange,'solute']],182,104);
+    }};
+
+  /* 7 · osmosis and red blood cells */
+  const OSM_W=scatter(10,17,80,26);
+  DEFS.osmosis={mode:'tap', introEnd:.6, gap:2.6, settle:2.2, maxDrops:3, labels:['Put the cell in pure water','Put it in 0.9% saline','Put it in strong salt solution'], doneLabel:'All three seen',
+    caption(Pl){ const n=stepsDone(Pl,2), on=Pl.drops.length;
+      if(!on) return 'A red blood cell. Its membrane lets water through but not the dissolved particles. Tap to change the solution around it.';
+      if(on>n) return 'Watching the water move…';
+      return ['','<b>Hypotonic</b> (pure water): water moves into the cell by osmosis. The cell swells and can burst.','<b>Isotonic</b> (0.9% NaCl): water moves in and out at the same rate. The cell keeps its shape. That is why IV fluids are made isotonic.','<b>Hypertonic</b> (strong salt solution): water moves out of the cell. The cell shrinks.'][n]; },
+    draw(c,t,amb,Pl){ bench(c); const n=stepsDone(Pl,2), on=Pl.drops.length, cur=on?on:0, k=on?stepP(Pl,on-1,2):0;
+      const prev=on>1?[1.3,1,.72][on-2]:1, tgt=on?[1.3,1,.72][on-1]:1, sc=L(prev,tgt,P(k,0,1));
+      const dish=on?['#e9f3fa','#eef1f5','#f3ead6'][on-1]:'#eef1f5';
+      beakerT(c,110,204,140,96,dish,amb,.75);
+      /* the cell */
+      c.save(); c.translate(110,160); c.scale(sc,sc); c.beginPath(); c.ellipse(0,0,34,26,0,0,Math.PI*2); c.fillStyle='#d9534f'; c.fill(); inkStroke(c,2);
+      c.beginPath(); c.ellipse(0,0,14,9,0,0,Math.PI*2); c.fillStyle='rgba(255,255,255,.25)'; c.fill(); c.restore();
+      if(on===3 && k>.6){ for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; circ(c,110+Math.cos(a)*34*sc,160+Math.sin(a)*24*sc*.8,3,'#d9534f',OUT,1.2); } }
+      sign(c,on?['hypotonic','isotonic','hypertonic'][on-1]:'red blood cell',110,226,on?ON:{});
+      /* membrane close-up */
+      lens(c,140,160,1,m=>{ m.save(); m.setLineDash([6,6]); m.strokeStyle=OUT; m.lineWidth=3; m.beginPath(); m.moveTo(0,-100); m.lineTo(0,100); m.stroke(); m.restore();
+        txt(m,'inside cell',-50,-78,{s:12,f:MONO,w:500}); txt(m,'outside',50,-78,{s:12,f:MONO,w:500});
+        const inS=4, outS=on?[0,4,10][on-1]:4; for(let i=0;i<inS;i++) ball(m,-30-((i*23)%40),-40+i*26,9,SP.orange,''); for(let i=0;i<outS;i++) ball(m,26+((i*17)%50),-50+(i%5)*24+Math.floor(i/5)*12,9,SP.orange,'');
+        const dir=on?[-1,0,1][on-1]:0;
+        OSM_W.forEach((p,i)=>{ let x=p[0], y=p[1]; if(dir!==0 && i<6){ const ph=((amb*.5+i/6)%1); x=dir<0?L(70,-70,ph):L(-70,70,ph); y=-60+i*22; } else if(dir===0 && i<6){ const ph=((amb*.5+i/6)%1); x=(i%2?L(70,-70,ph):L(-70,70,ph)); y=-60+i*22; } ball(m,x+Math.sin(amb+i)*3,y,7,SP.water,''); });
+        if(dir!==0) arrow(m,dir<0?40:-40,84,dir<0?-40:40,84,'#2f5d46',3); else { arrow(m,-40,78,40,78,'#2f5d46',2.4); arrow(m,40,90,-40,90,'#2f5d46',2.4); }
+      },{cx:296,cy:112,R:96,label:'the membrane'});
+      legend(c,[[SP.water,'water'],[SP.orange,'dissolved particle']],8,22);
+    }};
+
+  document.querySelectorAll('.canim').forEach(h=>{ const df=DEFS[h.dataset.anim]; if(df) CPL.push(new CPlayer(h,df)); });
+  })();
+
+  /* ===================== SOLUTIONS: page interactives ===================== */
+  let pageReady=false; setTimeout(()=>{ pageReady=true; },0);
+  const refit=()=>{ if(pageReady) fit(slides[current-1]); };
+  /* hook poll (page 1): any answer is fine; it does not gate */
+  (function(){
+    const box=document.getElementById('poll-hook'); if(!box) return;
+    const out=document.getElementById('poll-out');
+    const say={a:'Yes. Pure water would flood into red blood cells and burst them. 0.9% saline matches the particles in blood.',b:'It is not there to kill germs. The salt balances the water inside and outside your blood cells.',c:'Thickness is not the reason. The salt stops water rushing into blood cells.'};
+    box.querySelectorAll('.chip2').forEach(b=>b.addEventListener('click',()=>{
+      box.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));
+      out.hidden=false; out.innerHTML=say[b.dataset.v]+' You will see why on the osmosis page.'; refit(); trk('poll',{q:'hook',v:b.dataset.v});
+    }));
+  })();
+
+  /* sorters: every row must be put in the right box; a wrong pick is crossed out and explained */
+  document.querySelectorAll('.sorter').forEach(box=>{
+    const out=box.querySelector('.sorter-out');
+    box.querySelectorAll('.srow').forEach(row=>{
+      row.querySelectorAll('.chip2').forEach(b=>b.addEventListener('click',()=>{
+        if(row.dataset.ok || b.disabled) return;
+        if(b.dataset.v===row.dataset.ans){ row.dataset.ok='1'; row.classList.add('ok'); b.classList.add('on'); row.querySelectorAll('.chip2').forEach(x=>{ if(x!==b) x.disabled=true; });
+          out.hidden=false; out.className='calc-out sorter-out'; out.innerHTML='<b>'+row.querySelector('.sname').textContent+':</b> '+row.dataset.why; }
+        else { b.disabled=true; b.classList.add('nope'); out.hidden=false; out.className='calc-out sorter-out fail'; out.innerHTML='<b>Not quite.</b> '+row.dataset.fb; }
+        const all=[...box.querySelectorAll('.srow')], ok=all.filter(r=>r.dataset.ok).length;
+        if(ok===all.length && !box.dataset.done){ box.dataset.done='1'; box.classList.add('done'); out.innerHTML+='<br><b>All sorted.</b> Press Next.'; }
+        trk('sorter',{id:box.dataset.sorter, right:b.dataset.v===row.dataset.ans}); refit(); updateGate(false);
+      }));
+    });
+  });
+
+  /* Raoult's law: ideal, positive and negative deviation */
+  (function(){
+    const svg=document.getElementById('ra-svg'), out=document.getElementById('ra-out'), task=document.getElementById('ra-task'); if(!svg) return;
+    const PA=0.45, PB=1.0;
+    const SETS={ideal:{dev:0,note:'<b>Ideal</b> (benzene + methylbenzene): A–B attractions are the same as A–A and B–B. It obeys Raoult’s law, mixing gives out no heat, and the volumes add up.'},
+      pos:{dev:.42,note:'<b>Positive deviation</b> (ethanol + hexane): A–B attractions are <b>weaker</b>. Molecules escape more easily, so the vapour pressure is higher than Raoult’s law predicts. Mixing takes in heat.'},
+      neg:{dev:-.3,note:'<b>Negative deviation</b> (propanone + trichloromethane): A–B attractions are <b>stronger</b> (a hydrogen bond forms between them). The vapour pressure is lower than predicted. Mixing gives out heat.'}};
+    const X=x=>40+x*320, Y=p=>176-p*120; const seen=new Set();
+    function draw(k){ const S=SETS[k]; seen.add(k); while(svg.firstChild) svg.removeChild(svg.firstChild);
+      E('rect',{width:380,height:210,rx:10,fill:'#f4f7f5'},svg);
+      E('line',{x1:40,y1:176,x2:360,y2:176,class:'axis'},svg); E('line',{x1:40,y1:20,x2:40,y2:176,class:'axis'},svg); E('line',{x1:360,y1:20,x2:360,y2:176,class:'axis'},svg);
+      txt(svg,40,192,'pure A',{'text-anchor':'middle','font-size':10}); txt(svg,360,192,'pure B',{'text-anchor':'middle','font-size':10}); txt(svg,200,204,'mole fraction of B →',{'text-anchor':'middle','font-size':10});
+      txt(svg,46,16,'vapour pressure',{'font-size':10});
+      const tot=x=>PA*(1-x)+PB*x+S.dev*x*(1-x)*1.4;
+      let d='', di=''; for(let i=0;i<=40;i++){ const x=i/40; d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(tot(x)).toFixed(1); di+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(PA*(1-x)+PB*x).toFixed(1); }
+      if(k!=='ideal') E('path',{d:di,fill:'none',stroke:'#a3aaa5','stroke-width':1.6,'stroke-dasharray':'5 4'},svg);
+      E('path',{d:d,fill:'none',stroke:k==='ideal'?COL.g:k==='pos'?COL.r:COL.b,'stroke-width':3},svg);
+      if(k!=='ideal') txt(svg,200,Y(PA*.5+PB*.5)+(k==='pos'?18:-8),'Raoult’s law (ideal)',{'text-anchor':'middle','font-size':9.5});
+      txt(svg,X(.5),Y(tot(.5))+(k==='neg'?16:-8),k==='ideal'?'total vapour pressure: a straight line':k==='pos'?'higher than ideal':'lower than ideal',{'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:k==='ideal'?COL.g:k==='pos'?COL.r:COL.b});
+      out.innerHTML=S.note;
+      document.querySelectorAll('#ra-chips .chip2').forEach(b=>b.classList.toggle('on',b.dataset.set===k));
+      if(seen.size===3 && !task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='All three seen.'; updateGate(false); }
+      refit(); }
+    document.querySelectorAll('#ra-chips .chip2').forEach(b=>b.addEventListener('click',()=>{ draw(b.dataset.set); trk('raoult',{set:b.dataset.set}); }));
+    setTimeout(()=>draw('ideal'),0);
+  })();
+
+  /* concentration converter: mass and volume → mol/L, % w/v, mg/mL */
+  (function(){
+    const f=document.getElementById('conv'); if(!f) return;
+    const sel=f.querySelector('#cv-s'), m=f.querySelector('#cv-m'), v=f.querySelector('#cv-v'), out=f.querySelector('#cv-out');
+    const MM={nacl:['sodium chloride',58.5],kcl:['potassium chloride',74.5],glu:['glucose',180]};
+    function run(){ const s=MM[sel.value], g=num(m.value), mL=num(v.value);
+      if(!(g>0) || !(mL>0)){ out.className='calc-out fail'; out.innerHTML='Type a mass and a volume above zero.'; refit(); return; }
+      const n=g/s[1], M=n/(mL/1000), p3=x=>x.toPrecision(3);
+      out.className='calc-out'; out.innerHTML='<b>'+p3(n)+' mol</b> of '+s[0]+' ('+s[1]+' g/mol) in '+mL+' mL:<br>'+p3(M)+' mol/L · '+p3(g/mL*100)+' % w/v · '+p3(g*1000/mL)+' mg/mL'; refit(); trk('converter',{s:sel.value}); }
+    f.querySelector('#cv-go').addEventListener('click',run);
+  })();
+
+  /* boiling-point elevation calculator (Kb of water = 0.512 °C kg/mol) */
+  (function(){
+    const r=document.getElementById('bp-m'), out=document.getElementById('bp-calc-out'); if(!r) return;
+    function run(){ const m=+r.value, dT=0.512*m; out.innerHTML='Molality <b>'+m.toFixed(2)+' mol/kg</b> → ΔT<sub>b</sub> = 0.512 × '+m.toFixed(2)+' = <b>'+dT.toFixed(3)+' °C</b> → boils at <b>'+(100+dT).toFixed(2)+' °C</b>'; }
+    r.addEventListener('input',run); run();
+  })();
+  function buildCharts(){}
+
+  /* ---------- player ---------- */
+  const players=[];
+  document.querySelectorAll('.anim').forEach(host=>{
+    const svg=host.querySelector('.anim-svg'), cap=host.querySelector('.anim-cap'), bP=host.querySelector('.a-play'), bR=host.querySelector('.a-replay'), fill=host.querySelector('.a-fill');
+    let A=null, t=0, playing=false, last=0, raf=0, opts={};
+    host.querySelectorAll('.a-tab').forEach(tb=>{ if(tb.classList.contains('on')) Object.assign(opts,JSON.parse(tb.dataset.o)); });
+    if(host.dataset.o) Object.assign(opts,JSON.parse(host.dataset.o));
+    function build(){ while(svg.firstChild) svg.removeChild(svg.firstChild); A=ANIM[host.dataset.anim](svg,opts); t=0; draw(); }
+    function draw(){ A.draw(t); fill.style.width=(t/A.dur*100).toFixed(1)+'%'; if(cap){ let c=A.caps[0][1]; A.caps.forEach(x=>{ if(t>=x[0]) c=x[1]; }); if(cap.innerHTML!==c) cap.innerHTML=c; } }
+    function ui(){ bP.textContent=playing?'❚❚ Pause':(t>=A.dur?'▶ Play again':(t>0?'▶ Resume':'▶ Play')); bP.setAttribute('aria-pressed',playing?'true':'false'); }
+    function frame(now){ if(!playing) return; t=Math.min(A.dur,t+(now-last)/1000); last=now; draw();
+      if(t>=A.dur){ playing=false; ui(); if(window.umami) umami.track('anim-complete',{anim:host.dataset.anim}); return; } raf=requestAnimationFrame(frame); }
+    function play(){ if(!A) build(); if(t>=A.dur) t=0; playing=true; last=performance.now(); ui(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+    function pause(){ playing=false; cancelAnimationFrame(raf); if(A) ui(); }
+    bP.addEventListener('click',()=>{ if(playing) pause(); else { play(); if(window.umami) umami.track('anim-play',{anim:host.dataset.anim}); } });
+    bR.addEventListener('click',()=>{ pause(); t=0; play(); if(window.umami) umami.track('anim-replay',{anim:host.dataset.anim}); });
+    host.querySelectorAll('.a-tab').forEach(tb=>tb.addEventListener('click',()=>{
+      host.querySelectorAll('.a-tab').forEach(x=>{ x.classList.toggle('on',x===tb); x.setAttribute('aria-pressed',x===tb?'true':'false'); });
+      opts=Object.assign({},JSON.parse(tb.dataset.o)); pause(); build(); play(); if(window.umami) umami.track('anim-tab',{anim:host.dataset.anim, tab:tb.textContent});
+    }));
+    players.push({host:host,
+      enter(){ build(); if(RMO){ t=A.dur; draw(); ui(); } else play(); },
+      leave(){ pause(); }});
+  });
+  CPL.forEach(p=>players.push(p));
+  function animsFor(n){ const s=slides[n-1]; players.forEach(p=>{ if(s.contains(p.host)) p.enter(); else p.leave(); }); }
+
+  /* ---------- AUTO-FIT: shrink a page until it fits without scrolling ---------- */
+  const MIN_K = 0.8;   /* never shrink text below 80% of normal */
+  const stageEl = document.getElementById('stage');
+  function updateMore(){
+    const s = slides[current-1];
+    const more = s && s.classList.contains('scrolly') && (s.scrollTop + s.clientHeight < s.scrollHeight - 4);
+    stageEl.classList.toggle('more', !!more);
+  }
+  /* ---------- FLOW CHARTS: straight row if it fits, otherwise snake ---------- */
+  document.querySelectorAll('.flow').forEach(f=>{
+    f._items=[...f.children].filter(c=>!c.classList.contains('arr')).map(c=>c.outerHTML);
+    f._sig=''; f._nat=0;
+  });
+  function flowDelays(f){ [...f.children].forEach((e,i)=>e.style.setProperty('--d',(0.1+i*0.08).toFixed(2)+'s')); }
+  function renderRow(f){
+    f.classList.remove('snake'); f.classList.add('row'); f.style.gridTemplateColumns='';
+    f.innerHTML=f._items.join('<span class="arr" aria-hidden="true">→</span>'); flowDelays(f);
+  }
+  function renderSnake(f,cols){
+    const it=f._items, n=it.length; let h='';
+    f.classList.remove('row'); f.classList.add('snake');
+    f.style.gridTemplateColumns=Array(cols).fill('minmax(0,1fr)').join(' 1.5em ');
+    for(let i=0;i<n;i++){
+      const r=Math.floor(i/cols), p=i%cols, rev=r%2===1;
+      const c=rev?cols-1-p:p, gr=2*r+1, gc=2*c+1;
+      h+='<div class="cell" style="grid-row:'+gr+';grid-column:'+gc+'">'+it[i]+'</div>';
+      if(i<n-1){
+        if(p<cols-1) h+='<span class="arr" aria-hidden="true" style="grid-row:'+gr+';grid-column:'+(rev?gc-1:gc+1)+'">'+(rev?'←':'→')+'</span>';
+        else h+='<span class="arr down" aria-hidden="true" style="grid-row:'+(gr+1)+';grid-column:'+gc+'">↓</span>';
+      }
+    }
+    f.innerHTML=h; flowDelays(f);
+  }
+  function layoutFlow(f,k){
+    const w=f.clientWidth; if(!w) return;
+    if(!f._nat){ renderRow(f); f._sig='row'; f._nat=f.scrollWidth/k; }
+    const fs=parseFloat(getComputedStyle(f).fontSize)||16;
+    const fitsRow=f._nat*k<=w+1;
+    const cols=Math.min(f._items.length,Math.max(2,Math.min(3,Math.floor(w/(9*fs)))));
+    const sig=fitsRow?'row':'s'+cols;
+    if(sig===f._sig) return;      /* unchanged: don't rebuild (avoids replaying animations) */
+    f._sig=sig; fitsRow?renderRow(f):renderSnake(f,cols);
+  }
+
+  function fit(slide){
+    if(!slide) return;
+    const si=slide.querySelector('.si');
+    const flows=[...slide.querySelectorAll('.flow')];
+    slide.classList.remove('scrolly'); slide.scrollTop = 0;
+    let k=1; slide.style.setProperty('--k',k); flows.forEach(f=>layoutFlow(f,k));
+    let g=0;
+    const over = () => si.scrollHeight>slide.clientHeight+1 || si.scrollWidth>slide.clientWidth+1;
+    while(g++<16 && over() && k>MIN_K){
+      k=+(k-0.03).toFixed(2); slide.style.setProperty('--k',k); flows.forEach(f=>layoutFlow(f,k));
+    }
+    if (over()) slide.classList.add('scrolly');
+    updateMore();
+  }
+  slides.forEach(s=>s.addEventListener('scroll', updateMore, {passive:true}));
+  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>fit(slides[current-1]),120); });
+
+  /* ---------- GATING ---------- */
+  function pending(slide){
+    let n=0;
+    slide.querySelectorAll('.toggle-wrap:not(.opt)').forEach(t=>{ if(!t.classList.contains('seen')) n++; });
+    slide.querySelectorAll('.rcard').forEach(t=>{ if(!t.classList.contains('seen')) n++; });
+    slide.querySelectorAll('.choice-set').forEach(s=>{ if(!s.dataset.done) n++; });
+    slide.querySelectorAll('.task').forEach(t=>{ if(!t.dataset.done) n++; });
+    return n;
+  }
+  function updateGate(alert){
+    const s=slides[current-1], n=(isEducator||current<maxReached)?0:pending(s);
+    btnNext.classList.toggle('locked', n>0);
+    if(n===0){ hint.className=''; hint.textContent=isEducator?'Educator view: nothing is locked. To test the locks, use “View as student” in Kompas.':(previewOn?'Student preview: questions lock Next, and nothing is saved.':''); return; }
+    hint.className=alert?'alert':'';
+    const what=n===1?'1 item':n+' items';
+    hint.textContent=alert
+      ? 'Please finish the questions or open the sections on this page first ('+what+' left).'
+      : 'Finish '+what+' on this page to continue.';
+  }
+  function flagPending(slide){
+    [...slide.querySelectorAll('.toggle-wrap:not(.seen):not(.opt), .rcard:not(.seen), .choice-set:not([data-done]), .task:not([data-done])')]
+      .filter(e=>e.offsetParent!==null)
+      .forEach(e=>{ e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); });
+  }
+
+  function show(n){
+    slides.forEach((s,i)=>s.classList.toggle('active',i+1===n));
+    progFill.style.width=((n/TOTAL)*100)+'%';
+    progLbl.textContent=n+' / '+TOTAL;
+    btnBack.disabled=n===1;
+    btnNext.textContent=n===TOTAL?'Done':'Next →';
+    btnNext.setAttribute('data-umami-event',n===TOTAL?'carousel-selesai':'nav-next');
+    buildCharts(n);
+    fit(slides[n-1]);
+    requestAnimationFrame(()=>fit(slides[n-1]));
+    labFrame(slides[n-1]);
+    animsFor(n);
+    updateGate(false);
+    saveProgress();
+    if(window.umami) umami.track('slide-view',{slide:n});
+  }
+
+  /* NAV BUTTONS ONLY — no swipe, no keyboard */
+  btnNext.addEventListener('click',()=>{
+    const s=slides[current-1];
+    if(!isEducator && current>=maxReached && pending(s)>0){ updateGate(true); flagPending(s); if(window.umami) umami.track('gate-blocked',{slide:current}); return; }
+    if(current<TOTAL){ current++; reach(current); show(current); } else openOv('refs-overlay');
+  });
+  btnBack.addEventListener('click',()=>{ if(current>1){ current--; show(current); } });
+
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',()=>{
+    const w=b.parentElement; w.classList.toggle('open'); w.classList.add('seen'); fit(slides[current-1]); updateGate(false);
+    if(window.umami) umami.track('toggle',{label:b.textContent.trim().slice(0,40)});
+  }));
+  document.querySelectorAll('.rcard').forEach(c=>c.addEventListener('click',()=>{ c.classList.add('seen'); fit(slides[current-1]); updateGate(false); }));
+
+  /* questions: a wrong choice is marked and explained; the student keeps going until right.
+     The right answer is never shown before it is chosen. First-try results feed the quiz score. */
+  document.querySelectorAll('.choice-set').forEach(set=>{
+    const ans=set.dataset.answer, fb=set.querySelector('.feedback');
+    const miss=document.createElement('div'); miss.className='feedback miss'; miss.setAttribute('aria-live','polite'); fb.parentNode.insertBefore(miss,fb);
+    set.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{
+      if(set.dataset.done || c.classList.contains('wrong')) return;
+      const ok=c.dataset.v===ans;
+      if(set.dataset.first===undefined) set.dataset.first=ok?'1':'0';
+      if(ok){
+        set.dataset.done='1'; set.classList.add('done'); c.classList.add('right');
+        miss.classList.remove('show'); fb.classList.add('show');
+      } else {
+        c.classList.add('wrong'); c.setAttribute('aria-disabled','true');
+        miss.innerHTML='<b>Not quite.</b> '+(c.dataset.fb||'Think again, then choose another answer.'); miss.classList.add('show');
+      }
+      if(window.umami) umami.track('choice',{correct:ok, first:set.dataset.first==='1'});
+      updateScore(); fit(slides[current-1]); updateGate(false);
+    }));
+    const nx=set.querySelector('.next-q');
+    if(nx) nx.addEventListener('click',()=>{
+      const nxt=set.nextElementSibling;
+      if(nxt&&nxt.classList.contains('choice-set')){ set.classList.remove('cur'); nxt.classList.add('cur'); fit(slides[current-1]); }
+    });
+  });
+  function updateScore(){
+    const q=document.querySelectorAll('.quiz .choice-set'), done=[...q].filter(s=>s.dataset.done);
+    if(done.length<q.length) return;
+    document.getElementById('quiz-score').textContent='Right first time: '+done.filter(s=>s.dataset.first==='1').length+' / '+q.length;
+  }
+  function openOv(id){ if(id==='toc-overlay') buildToc(); document.getElementById(id).classList.add('open'); }
+  document.querySelectorAll('.overlay').forEach(o=>{
+    o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+    o.querySelector('.close-ov').addEventListener('click',()=>o.classList.remove('open'));
+  });
+  /* demonstration videos: load the player only when opened, unload on close so it stops */
+  const vOv=document.getElementById('video-overlay'), vFrame=document.getElementById('video-frame');
+  function closeVid(){ vOv.classList.remove('open'); vFrame.innerHTML=''; }
+  document.querySelectorAll('.vid-btn').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.yt;
+    document.getElementById('video-title').textContent=b.dataset.ytitle;
+    document.getElementById('video-link').href='https://www.youtube.com/watch?v='+id;
+    vFrame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="'+b.dataset.ytitle.replace(/"/g,'&quot;')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    vOv.classList.add('open');
+  }));
+  vOv.addEventListener('click',e=>{ if(e.target===vOv) closeVid(); });
+  vOv.querySelector('.close-ov').addEventListener('click',closeVid);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && vOv.classList.contains('open')) closeVid(); });
+  document.getElementById('btn-toc').addEventListener('click',()=>openOv('toc-overlay'));
+  document.getElementById('btn-refs').addEventListener('click',()=>openOv('refs-overlay'));
+  document.getElementById('btn-pt').addEventListener('click',()=>{
+    document.getElementById('toc-overlay').classList.remove('open');
+    if(window.KompasPT) KompasPT.open();
+  });
+
+  /* contents: students can revisit any page they have already reached;
+     a signed-in Kompas educator can open every page */
+  const secNames={intro:'Introduction',what:'1 · What is a solution?',conc:'2 · Concentration',coll:'3 · Colligative properties',mixlab:'Lab · Compounding Bench',end:'Wrap-up'};
+  function buildToc(){
+    const ul=document.getElementById('toc-list'); ul.innerHTML=''; let last='';
+    slides.forEach((s,i)=>{
+      if(s.dataset.sec!==last){ const h=document.createElement('li'); h.className='sec'; h.textContent=secNames[s.dataset.sec]; ul.appendChild(h); last=s.dataset.sec; }
+      const li=document.createElement('li'), b=document.createElement('button');
+      b.innerHTML='<span>'+(i+1)+'</span>'+s.dataset.title;
+      if(i+1===current) b.className='cur';
+      const open=isEducator || i+1<=maxReached;
+      if(!open){ b.classList.add('lockd'); b.disabled=true; b.setAttribute('aria-disabled','true'); }
+      b.addEventListener('click',()=>{ if(!(isEducator || i+1<=maxReached)) return; current=i+1; show(current); document.getElementById('toc-overlay').classList.remove('open'); if(window.umami) umami.track('toc-jump',{slide:current}); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  /* the labs need about 480 px of height to show each step without scrolling;
+     on shorter screens offer a full-screen link instead of a cramped frame */
+  function labFrame(slide){
+    const fr=slide && slide.querySelector('iframe[data-src]'); if(!fr) return;
+    const box=fr.parentElement, small=box.clientHeight<480;
+    box.classList.toggle('launch',small);
+    if(!small && !fr.src){ fr.src=fr.dataset.src; if(window.umami) umami.track('lab-embed-open',{lab:fr.dataset.src.split('.')[0]}); }
+  }
+  window.addEventListener('resize',()=>setTimeout(()=>labFrame(slides[current-1]),200));
+
+  /* the embedded labs report finished rounds */
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin && location.origin!=='null') return;
+    const d=e.data||{};
+    if(d.type==='mix-lab' && window.umami) umami.track(d.type+'-'+d.event,{scenario:d.reaction||''});
+    if(d.type==='mix-lab' && d.event==='round-complete') markLab(d.type);
+  });
+  /* a lab page stays locked until that bench has one completed round. The bench also records
+     the round on this device, so a round finished full screen (another tab) unlocks it too. */
+  const LABKEY=l=>'kompas.solutions.'+l+'.done';
+  function markLab(l){
+    document.querySelectorAll('.lab-status[data-lab="'+l+'"]').forEach(t=>{ if(t.dataset.done) return; t.dataset.done='1'; t.classList.add('ok'); t.innerHTML='Lab round complete. Press Next to continue.'; });
+    updateGate(false);
+  }
+  ['mix-lab'].forEach(l=>{ try{ if(localStorage.getItem(LABKEY(l))) markLab(l); }catch(_){} });
+  window.addEventListener('storage',e=>{ const m=/^kompas\.solutions\.(mix-lab)\.done$/.exec(e.key||''); if(m && e.newValue) markLab(m[1]); });
+
+  /* Back to Kompas: return to the exact course view the student came from
+     (it always opens Kompas at the Interactive labs list). */
+  document.getElementById('btn-kompas').addEventListener('click',e=>{
+    try{
+      if (document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+        e.preventDefault(); location.assign(e.currentTarget.href);
+      }
+    }catch(_){}
+  });
+
+  /* ---------- progress: furthest page reached, remembered on this device ---------- */
+  function reach(n){ if(n>maxReached){ maxReached=n; } }
+  function saveProgress(){ if(!saveOn) return; try{ localStorage.setItem(PKEY, JSON.stringify({max:maxReached, last:current})); }catch(_){} }
+  function loadProgress(){
+    maxReached=1; current=1;
+    try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null');
+      if(sv && sv.max>=1) maxReached=Math.min(sv.max, TOTAL);
+      if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  }
+
+  /* ---------- Kompas sign-in: read the user's own role (RLS allows only their own row) ---------- */
+  window.addEventListener('DOMContentLoaded',async()=>{
+    try{
+      if(!window.supabase){ renderCertBox(); return; }
+      const sb=window.supabase.createClient('https://jtkskwopnprgmxlhppro.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0a3Nrd29wbnByZ214bGhwcHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NDU0NDQsImV4cCI6MjEwMjUyMTQ0NH0.MVvaIH6fPhzC0aRk8XIZMU1OrAZYNbsT9V1diP8fuGw',{auth:{detectSessionInUrl:false}});
+      authSb=sb;
+      const {data:{session}}=await sb.auth.getSession(); if(!session){ renderCertBox(); return; }
+      const {data}=await sb.from('profiles').select('role, full_name').eq('id',session.user.id).single();
+      if(!data){ renderCertBox(); return; }
+      signedIn=true; profileName=(data.full_name||'').trim();
+      try{ previewOn=data.role==='educator' && !!sessionStorage.getItem('kompas.previewCourse'); }catch(_){ previewOn=false; }
+      isEducator=data.role==='educator' && !previewOn;
+      if(data.role==='educator'){ saveOn=false; if(previewOn){ maxReached=1; current=1; } }
+      else { PKEY='kompas.solutions.progress.u.'+session.user.id; loadProgress(); }
+      show(current); buildToc(); renderCertBox(); updateGate(false);
+    }catch(_){ renderCertBox(); }
+  });
+
+  /* ---------- certificate of completion ---------- */
+  const certBox=document.getElementById('cert-box'), certOut=document.getElementById('cert-out');
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function renderCertBox(){
+    if(!certBox) return;
+    if(!signedIn){
+      certBox.innerHTML='<p style="margin:0 0 .4em">Sign in to <b>Kompas Semester</b> to get your certificate. It is issued in your registered name with a serial number.</p><a class="btn solid cert-dl" href="../../index.html" data-umami-event="certificate-signin">Open Kompas Semester</a><p class="small" style="margin:.4em 0 0">Then come back to this page.</p>';
+    } else if(!profileName){
+      certBox.innerHTML='<p style="margin:0">Your Kompas Semester profile has no name yet. Add it in your Kompas account, then come back.</p>';
+    } else {
+      certBox.innerHTML='<p style="margin:0 0 .4em">Name on your certificate: <b>'+esc(profileName)+'</b><br><span class="small">From your Kompas Semester account.</span></p><button class="btn solid" id="cert-make" type="button">Create certificate</button>';
+      document.getElementById('cert-make').addEventListener('click',makeCert);
+    }
+    document.getElementById('cert-check').hidden=!isEducator;
+    if(slides[current-1].contains(certBox)) fit(slides[current-1]);
+  }
+  async function makeCert(){
+    const btn=document.getElementById('cert-make'); btn.disabled=true; btn.textContent='Issuing…';
+    try{
+      const {data,error}=await authSb.rpc('issue_certificate',{p_explainer:'solutions'});
+      if(error||!data||!data.length) throw error||new Error('No certificate returned');
+      const c=data[0], cv=await drawCert(c.name_on_certificate, c.serial, c.issued_at);
+      /* Blob URL, not a data: URL — browsers block top-level navigation to data: URLs */
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('PNG failed')),'image/png'));
+      if(window._certURL) URL.revokeObjectURL(window._certURL);
+      const url=window._certURL=URL.createObjectURL(blob), fname='solutions-certificate-'+c.serial+'.png';
+      certOut.innerHTML='<img class="cert-img" alt="Certificate of completion, serial '+esc(c.serial)+'" src="'+url+'"><p class="small" style="margin:.2em 0">Serial <b>'+esc(c.serial)+'</b></p><button class="btn solid" id="cert-dl" type="button">Download certificate (PNG)</button><p class="small" style="margin:.4em 0 0">On a phone, if nothing downloads, press and hold the certificate image and choose <b>Save image</b>.</p>';
+      /* plain button with no data-umami-event: Umami intercepts tagged links and ignores the download attribute */
+      document.getElementById('cert-dl').addEventListener('click',()=>{
+        const a=document.createElement('a'); a.href=url; a.download=fname; a.style.display='none';
+        document.body.appendChild(a); a.click(); a.remove();
+        if(window.umami) umami.track('certificate-download');
+      });
+      if(window.umami) umami.track('certificate-create');
+    }catch(err){
+      console.warn('Certificate not issued:', err);
+      certOut.innerHTML='<p class="calc-out fail">Could not issue your certificate. Check that you are signed in to Kompas Semester and online, then try again.</p>';
+    }
+    btn.disabled=false; btn.textContent='Create certificate'; fit(slides[current-1]);
+  }
+  const lookBtn=document.getElementById('cert-lookup');
+  if(lookBtn) lookBtn.addEventListener('click',async()=>{
+    const out=document.getElementById('cert-check-out'), sn=(document.getElementById('cert-serial').value||'').trim().toUpperCase();
+    if(!sn){ out.innerHTML='<p class="calc-out fail">Type a serial first.</p>'; fit(slides[current-1]); return; }
+    out.innerHTML='<p class="small">Checking…</p>';
+    try{
+      const {data,error}=await authSb.from('certificates').select('serial, explainer, name_on_certificate, issued_at').eq('serial',sn).maybeSingle();
+      if(error) throw error;
+      out.innerHTML=data
+        ? '<p class="calc-out"><b>Genuine.</b> '+esc(data.name_on_certificate)+' · '+esc(data.explainer)+' · issued '+new Date(data.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'})+'</p>'
+        : '<p class="calc-out fail"><b>No certificate has this serial.</b> Treat the certificate as not genuine.</p>';
+      if(window.umami) umami.track('certificate-check');
+    }catch(_){ out.innerHTML='<p class="calc-out fail">Could not check right now. Try again.</p>'; }
+    fit(slides[current-1]);
+  });
+  function wrapLines(ctx,text,maxW){ const words=text.split(' '), lines=[]; let line=''; words.forEach(w=>{ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }); if(line) lines.push(line); return lines; }
+  async function drawCert(name, serial, issuedAt){
+    try{ await Promise.all(['800 60px "DM Sans"','700 30px "DM Sans"','500 30px "DM Sans"'].map(f=>document.fonts.load(f))); }catch(_){}
+    const W=2000, H=1414, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+    const F=(w,sz)=>w+' '+sz+'px "DM Sans", system-ui, sans-serif';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+    x.strokeStyle='#2d6a4f'; x.lineWidth=14; x.strokeRect(50,50,W-100,H-100);
+    x.strokeStyle='#cfe6d9'; x.lineWidth=4; x.strokeRect(84,84,W-168,H-168);
+    /* motif */
+    x.strokeStyle='#cfe6d9'; x.lineWidth=6; x.beginPath();
+    [[1280,1240],[1400,1120],[1520,1060],[1640,1030],[1760,1015],[1860,1008]].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke();
+    x.textAlign='center'; x.fillStyle='#8a5d14'; x.font=F(700,30);
+    x.fillText('KOMPAS SEMESTER  ·  AUFTHORITY EDU',W/2,200);
+    x.fillStyle='#1c2620'; x.font=F(800,92); x.fillText('Certificate of Completion',W/2,320);
+    x.fillStyle='#3f4742'; x.font=F(500,38); x.fillText('This certifies that',W/2,430);
+    let sz=104; x.font=F(800,sz); while(x.measureText(name).width>1500 && sz>56){ sz-=4; x.font=F(800,sz); }
+    x.fillStyle='#2d6a4f'; x.fillText(name,W/2,560);
+    x.strokeStyle='#c9cec9'; x.lineWidth=3; x.beginPath(); x.moveTo(W/2-620,600); x.lineTo(W/2+620,600); x.stroke();
+    x.fillStyle='#3f4742'; x.font=F(500,38); x.fillText('has completed every page of the interactive explainer',W/2,680);
+    x.fillStyle='#1c2620'; x.font=F(800,60); x.fillText('Solutions, Explained',W/2,775);
+    x.fillStyle='#636b65'; x.font=F(500,32); x.fillText('Types of solution · Ideal and real · Concentration · Dilution · Colligative properties',W/2,835);
+    x.textAlign='left'; x.font=F(500,30); x.fillStyle='#3f4742';
+    const outcomes=['State the types of solution and distinguish between ideal and real solutions.', 'Apply solubility and concentration relationships to solve problems.', 'Apply concentration to determine colligative properties.'];
+    let y=930; outcomes.forEach(o=>{ x.fillStyle='#2d6a4f'; x.beginPath(); x.arc(300,y-10,9,0,Math.PI*2); x.fill(); x.fillStyle='#3f4742'; wrapLines(x,o,1300).forEach(l=>{ x.fillText(l,330,y); y+=44; }); y+=6; });
+    const day=new Date(issuedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
+    x.font=F(700,32); x.fillStyle='#1c2620'; x.fillText('Issued: '+day,260,1180);
+    x.fillText('Serial: '+serial,260,1232);
+    x.font=F(500,24); x.fillStyle='#636b65'; x.textAlign='center';
+    x.fillText('Recorded by Kompas Semester; educators can check this serial. A record of completion, not an official KPJ Healthcare University award.',W/2,1316);
+    return c;
+  }
+
+
+  buildToc();
+  show(current);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>fit(slides[current-1]));
+})();
+</script>
+</body>
+</html>

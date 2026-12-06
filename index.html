@@ -750,6 +750,14 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
           <div><h3>Gases Explainer</h3><div class="meta">The gas laws, PV = nRT, kinetic theory and real gases, with the Gas Bench lab.</div></div>
           <span class="lab-card-go">Open</span>
         </a>
+        <a class="card glass lab-card" href="labs/solids-liquids/index.html" data-tour="solids-liquids">
+          <div><h3>Solids and Liquids Explainer</h3><div class="meta">Crystal types, liquid properties, heating curves and phase diagrams, with the Phase Bench lab.</div></div>
+          <span class="lab-card-go">Open</span>
+        </a>
+        <a class="card glass lab-card" href="labs/solutions/index.html" data-tour="solutions">
+          <div><h3>Solutions Explainer</h3><div class="meta">Types of solution, concentration, dilution and colligative properties, with the Compounding Bench lab.</div></div>
+          <span class="lab-card-go">Open</span>
+        </a>
         <a class="card glass lab-card" href="labs/acidbase.html" data-tour="acidbase">
           <div><h3>Acid–Base Lab</h3><div class="meta">Strong and weak acids, pH and titration curves.</div></div>
           <span class="lab-card-go">Open</span>
@@ -982,6 +990,20 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
           <div>
             <h3>Gases Explainer</h3>
             <div class="meta">Pressure, the gas laws, the ideal gas equation, gas mixtures, kinetic molecular theory and real gases (van der Waals), with the five-station Gas Bench lab, and a certificate when you finish.</div>
+          </div>
+          <span class="lab-card-go">Open</span>
+        </a>
+        <a class="card glass fade-up lab-card" id="lab-solids-liquids-link" href="labs/solids-liquids/index.html">
+          <div>
+            <h3>Solids and Liquids Explainer</h3>
+            <div class="meta">Crystal types and unit cells, surface tension, viscosity and vapour pressure, heating curves and phase diagrams, with the three-station Phase Bench lab, and a certificate when you finish.</div>
+          </div>
+          <span class="lab-card-go">Open</span>
+        </a>
+        <a class="card glass fade-up lab-card" id="lab-solutions-link" href="labs/solutions/index.html">
+          <div>
+            <h3>Solutions Explainer</h3>
+            <div class="meta">Types of solution, saturation, Henry’s law, ideal and real solutions, concentration units, dilution and colligative properties, with the three-station Compounding Bench lab, and a certificate when you finish.</div>
           </div>
           <span class="lab-card-go">Open</span>
         </a>
@@ -2226,7 +2248,7 @@ async function logEngagementEvent(eventType, { topicId = null, metadata = {} } =
 /* Interactive labs: log the open, then go. Waits at most 700 ms for the
    insert so leaving the page doesn't cancel it; a slow or failed log never
    blocks the student. */
-['orbitals', 'atomic-structure', 'trends', 'periodic-trends', 'acidbase', 'titration', 'osd', 'hydrocarbons', 'arenes', 'haloalkanes', 'chemical-bonding', 'stoichiometry', 'gases', 'chromatography', 'spectroscopy', 'qc-practice'].forEach(lab => {
+['orbitals', 'atomic-structure', 'trends', 'periodic-trends', 'acidbase', 'titration', 'osd', 'hydrocarbons', 'arenes', 'haloalkanes', 'chemical-bonding', 'stoichiometry', 'gases', 'solids-liquids', 'solutions', 'chromatography', 'spectroscopy', 'qc-practice'].forEach(lab => {
   document.getElementById('lab-' + lab + '-link').addEventListener('click', async e => {
     e.preventDefault();
     const href = e.currentTarget.getAttribute('href');
