@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Alcohol Bench — Aufthority</title>
+<meta name="description" content="Interactive lab: identify phenol and three alcohols by simple tests, oxidise and dehydrate alcohols under the right conditions, and plan a route to a target alcohol.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type"         content="website">
+<meta property="og:site_name"    content="Aufthority">
+<meta property="og:title"        content="Alcohol Bench: alcohols and phenols">
+<meta property="og:description"  content="Test the bottles, oxidise, dehydrate, plan a route.">
+<meta property="og:image"        content="https://www.aufthority.com/preview_v2.png">
+<meta property="og:locale"       content="en_MY">
+<script src="../shared/periodic-table.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script>
+/* Embedded inside the explainer? Then hide the page chrome and skip analytics
+   (the explainer already tracks the visit). */
+(function(){
+  var emb = /[?&]embed=1/.test(location.search) || window.self !== window.top;
+  document.documentElement.classList.toggle('embedded', emb);
+  if(!emb){
+    var s=document.createElement('script'); s.defer=true; s.src='https://cloud.umami.is/script.js';
+    s.setAttribute('data-website-id','f79c60f1-f9e7-4170-a979-f357ba756a18'); document.head.appendChild(s);
+  }
+})();
+</script>
+
+<style>
+:root{
+  --ink:#1c2620;--body:#3f4742;--muted:#636b65;--accent:#2d6a4f;--accent-dark:#1f4d39;
+  --eyebrow:#8a5d14;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;
+  --red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--arrow:#b25f0c;--o-bg:#fdf3e6;--blue:#3a6bd1;--b-bg:#e8effc;
+  --radius:10px;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#fff}
+body{color:var(--body);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%;font-size:16px;overflow:hidden}
+@media (min-width:900px) and (min-height:700px){.scr{font-size:calc(var(--k,1)*18px)}}
+b,strong{color:var(--ink);font-weight:700}
+a{color:var(--accent)}
+
+/* one screen, no page scroll: top bar, stage, footer */
+#app{height:100vh;height:var(--app-h,100dvh);max-width:1040px;margin:0 auto;padding:0 14px;display:flex;flex-direction:column}
+.embedded #app{padding:0 10px}
+
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 6px;border-bottom:1px solid var(--rule)}
+.embedded nav{display:none}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;gap:8px}
+.pillbtn{cursor:pointer;text-decoration:none;color:var(--accent-dark);border:1px solid var(--g-line);background:var(--g-bg);font:600 .78rem 'DM Sans',sans-serif;padding:5px 10px;border-radius:100px;white-space:nowrap}
+@media (max-width:420px){.bk-long{display:none}.logo span{display:none}}
+.pts{display:none}
+@media (max-width:340px){.logo{font-size:.92rem}.nav-right{gap:4px}.pillbtn{padding:4px 7px!important;font-size:.74rem}}
+@media (max-width:400px){.ptl{display:none}.pts{display:inline}.nav-right{gap:6px}.pillbtn{padding:5px 9px}}
+
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 0 5px}
+#bar-lbl{flex:1;min-width:0;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar-lbl span{color:var(--eyebrow);letter-spacing:.06em;text-transform:uppercase;font-size:.9em;margin-right:.35em}
+#hints-btn{flex:0 0 auto}
+#track{flex:0 0 3px;background:var(--rule);border-radius:3px;margin-bottom:6px}
+#fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+
+#stage{flex:1 1 auto;min-height:0;position:relative}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;gap:.35em;font-size:calc(var(--k,1)*16px);overflow:hidden;padding:2px 1px 4px}
+.scr.on{display:flex}
+.scr.scrolly{overflow-y:auto}
+.scr.half-l{right:calc(50% + 8px)}
+.scr.half-r{left:calc(50% + 8px)}
+/* wider screens: every pane is a card; two panes share the width equally, a single pane is one centred card */
+#stage.roomy .scr.on{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:#fff}
+#stage.roomy .scr.single{left:max(0px,calc(50% - 340px));right:max(0px,calc(50% - 340px));top:50%;bottom:auto;transform:translateY(-50%);max-height:100%}
+#stage.roomy .scr.single .madeby{margin-top:.8em}
+@media (max-height:600px){#stage.roomy .scr.on{padding:8px 12px}}
+.grow{flex:1 1 auto;min-height:0}
+
+#foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 0 10px;border-top:1px solid var(--rule)}
+#gate{flex:1;text-align:center;font-size:.74rem;color:var(--muted);line-height:1.25}
+#foot .btn{min-width:6.2em}
+#next.ready{animation:nudge 1.6s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(3px)}}
+
+.eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin-bottom:.15em}
+h1{color:var(--ink);font-weight:800;line-height:1.1;letter-spacing:-.025em;font-size:1.6em;margin-bottom:.2em}
+h1 .ac{color:var(--accent)}
+p{margin-bottom:.4em;font-size:.95em}
+.small{font-size:.82em;color:var(--muted)}
+.madeby{margin-top:auto;border-top:1px solid var(--rule);padding-top:.5em;font-size:.78em;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.3em;margin:.15em 0 .35em}
+.chip{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .82em 'DM Sans',sans-serif;padding:.32em .75em;border-radius:100px;cursor:pointer;text-align:left;line-height:1.3}
+.chip:hover{border-color:var(--ink)}
+.chip.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.chip .tick{margin-left:.3em;color:var(--accent)}
+.chips.col{flex-direction:column;align-items:stretch}
+.chips.col .chip{border-radius:8px}
+.ctx{font-size:.9em;color:var(--body);margin:0}
+
+.msg{font-size:.84em;padding:.35em .65em;border-left:3px solid var(--rule);border-radius:0 8px 8px 0}
+.msg.good{border-color:var(--accent);background:var(--g-bg)}
+.msg.near{border-color:var(--orange);background:var(--o-bg)}
+.msg.bad{border-color:var(--red);background:var(--r-bg)}
+.msg p{margin:0;font-size:1em}.msg p+p{margin-top:.25em}
+.q{font-weight:700;color:var(--ink);font-size:.92em;margin:.3em 0 .2em}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:700 .86em 'DM Sans',sans-serif;padding:.42em 1em;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{border-color:var(--rule);color:var(--body);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.2em}
+.work{display:none}
+.work.show{display:block}
+table.w{width:100%;border-collapse:collapse;font-size:.8em}
+table.w th,table.w td{border-bottom:1px solid var(--rule);padding:.25em .4em;text-align:left;vertical-align:top}
+table.w th{font-size:.82em;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* story */
+#story{display:flex;flex-direction:column;gap:.3em;min-height:0}
+.story-head{display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}.dots i.on{background:var(--accent)}
+.scene{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:10px}
+.scene svg{display:block;width:100%;height:auto;max-height:13em}
+.say{font-size:.9em;margin:0;background:var(--g-bg);border-radius:10px;padding:.5em .75em;color:var(--ink);line-height:1.4}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-1.5px)}}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.spin{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sorange{fill:#e2852b}.sorange-h{opacity:1}
+.sclear{fill:#eef3f4}.sclear-h{opacity:0}
+.sclear-anim{fill:#e2852b;animation:toclear 1s 1.6s forwards}.sclear-anim-h{animation:hatchoff 1s 1.6s forwards}
+@keyframes toclear{to{fill:#eef3f4}}@keyframes hatchoff{to{opacity:0}}
+.sdrop{opacity:0;animation:sdrop .7s ease-in .2s 2}
+@keyframes sdrop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(34px)}}
+.slbl{opacity:0;animation:fadein .5s 2.7s forwards}
+@keyframes fadein{to{opacity:1}}
+.ondark path{stroke:#c9d1cb}
+.ondark .tl1,.ondark .tl2{fill:#f2f4f2}.onlight .tl1{fill:#1c2620}.onlight .tl2{fill:#8a4f0c}
+/* hints overlay */
+#hints,#brief,#stp{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#hints.open,#brief.open,#stp.open{display:flex}
+#hints .box,#brief .box,#stp .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:14px 16px;max-height:100%;overflow:auto}
+#hints .top,#brief .top,#stp .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5em}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.idea{font-size:.86em;line-height:1.35;text-align:center}
+.idea svg{display:block;width:100%;height:46px;margin-bottom:.2em}
+.term{background:none;border:none;border-bottom:1.5px dotted var(--accent);color:inherit;font:inherit;padding:0;cursor:help}
+.def{display:block;margin:.2em 0 .3em;padding:.3em .6em;background:var(--g-bg);border-radius:6px;font-size:.92em;color:var(--accent-dark);font-weight:500}
+
+
+/* ---------- shared bench styles (from the TLC bench) ---------- */
+.calc-in{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .6em;margin:.1em 0}
+.num-in{font:600 1em 'DM Sans',sans-serif;width:6.5em;padding:.28em .5em;border:1.5px solid var(--rule);border-radius:8px;color:var(--ink);background:#fff}
+.num-in:focus{outline:none;border-color:var(--accent)}
+.num-in.wrong{border-color:var(--red);background:var(--r-bg);color:var(--red)}
+.num-in.wrong + .unit::after{content:" ✕ check this";color:var(--red);font-weight:700}
+.unit{font-size:.84em;color:var(--muted)}
+.given{background:#f6f7f5;border-radius:8px;padding:.4em .65em;font-size:.86em;margin:.1em 0 .2em}
+.given b{white-space:nowrap}
+.plate-box{flex:1 1 auto;min-height:9em;background:#f4f5f2;border:1px solid var(--rule);border-radius:10px;padding:4px;display:flex;justify-content:center}
+.plate-box svg{height:100%;width:100%;max-width:300px;display:block}
+.runrow{display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
+.runrow .btn{font-size:.78em;padding:.34em .75em}
+.runrow .btn.doneb{border-color:var(--g-line);color:var(--accent-dark);background:var(--g-bg)}
+.pstate{font-size:.8em;color:var(--muted);line-height:1.3}
+.words-box{display:none;font-size:.8em;background:#f6f7f5;border-radius:8px;padding:.35em .6em;color:var(--ink)}
+.words .words-box{display:block}
+.trainee{font-weight:700;color:var(--red)}
+.ptx{font:600 9.5px 'DM Sans',sans-serif;fill:#5c665f}
+.ptx.s{font-size:8.5px;font-weight:500}
+.pen{fill:none;stroke:#7b827d;stroke-width:1;stroke-dasharray:2.5 2}
+.lane-lbl{font:700 10px 'DM Sans',sans-serif;fill:var(--ink);text-anchor:middle}
+.spot-lt{font:700 10px 'DM Sans',sans-serif;fill:var(--accent-dark)}
+.wait-note{font-size:.84em;color:var(--muted);background:#f6f7f5;border-radius:8px;padding:.4em .65em}
+.stuck{font-size:.92em;color:var(--accent-dark)}
+@media (prefers-reduced-motion: reduce){ #plate *{transition:none!important} }
+/* step guide: the footer names the next move; the matching control glows */
+#gate.go{color:#a85f10;font-weight:700}
+.guide{box-shadow:0 0 0 3px rgba(217,130,31,.8);animation:guide 1.4s ease-in-out infinite}
+.chips.guide,.slrow.guide,.btns.guide{border-radius:10px}
+@keyframes guide{0%,100%{box-shadow:0 0 0 2px rgba(217,130,31,.25)}50%{box-shadow:0 0 0 4px rgba(217,130,31,.9)}}
+.sop{padding-left:1.3em;font-size:.9em;margin:.3em 0 .6em}.sop li{margin-bottom:.3em}
+/* STP: the lab's controlled method document */
+#stp .box{max-width:720px;padding-top:0}
+#stp .top{position:sticky;top:0;background:#fff;padding:12px 0 8px;margin-bottom:.2em;z-index:1;border-bottom:1px solid var(--rule)}
+#stp-btn.sec{color:#a85f10;border-color:#efc58f;background:var(--o-bg)}
+.stp-doc{font-size:.86em;color:var(--body)}
+.stp-stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;padding:.15em .5em;border-radius:4px;transform:rotate(-2deg);margin:.5em 0}
+.stp-head{width:100%;border-collapse:collapse;margin-bottom:.6em}
+.stp-head th,.stp-head td{border:1px solid var(--ink);padding:.3em .5em;text-align:left;vertical-align:top}
+.stp-head th{background:var(--ink);color:#fff;letter-spacing:.04em}
+.stp-head td:first-child{width:36%;color:var(--muted);font-weight:600}
+.stp-sec{border-top:1px solid var(--rule);padding:.5em .35em .3em;scroll-margin-top:3.4em;border-radius:6px;transition:background .6s}
+.stp-sec.hit{background:var(--o-bg)}
+.stp-sec h3{font-size:1em;color:var(--ink);margin-bottom:.3em}
+.stp-sec p,.stp-sec li{font-size:1em;margin-bottom:.3em}
+.stp-sec ol,.stp-sec ul{padding-left:1.3em;margin-bottom:.3em}
+.stp-t{width:100%;border-collapse:collapse;margin:.2em 0 .4em}
+.stp-t th,.stp-t td{border:1px solid var(--rule);padding:.25em .45em;text-align:left;vertical-align:top}
+.stp-t th{background:#f6f7f5}
+.stp-f{background:#f6f7f5;border-radius:6px;padding:.4em .6em;font-weight:700;color:var(--ink);margin:.2em 0 .4em;overflow-x:auto}
+.tn{border-left:3px solid var(--accent);background:var(--g-bg);color:var(--accent-dark);border-radius:0 6px 6px 0;padding:.3em .6em;margin:.3em 0}
+.tn b{color:var(--accent-dark)}
+
+
+
+
+/* ---------- additions for Molecule Bench ---------- */
+.stage-wrap{position:relative;width:100%;max-width:520px;margin:.15em auto .1em;flex:0 1 auto}
+canvas.stage{display:block;width:100%;aspect-ratio:400/250;height:auto;max-height:calc(var(--k,1)*21em);touch-action:none;cursor:grab;border-radius:10px;border:1px solid var(--rule)}
+canvas.stage:active{cursor:grabbing}
+.drag-hint{position:absolute;left:8px;top:6px;font:600 .66em 'DM Sans',sans-serif;color:#fff;background:rgba(31,36,34,.55);padding:.12em .5em;border-radius:100px;pointer-events:none}
+.calc-in .num-in{width:5.2em}
+.chips .chip{font-size:.8em}
+@media (max-width:420px){.chips .chip{font-size:.76em;padding:.28em .6em}}
+@media (max-width:640px){canvas.stage{aspect-ratio:400/330}}
+
+/* periodic table (always in the bar, so it works inside the explainer too) */
+#ptov{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:flex-start;justify-content:center;padding:10px;z-index:30;overflow-y:auto}
+#ptov.open{display:flex}
+#ptov .box{background:#fff;border-radius:14px;max-width:1020px;width:100%;padding:0 14px 12px;font-size:16px}
+#ptov .top{position:sticky;top:0;background:#fff;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px}
+#pt-btn{display:inline-flex;align-items:center;gap:.35em}
+#pt-btn svg{width:1.05em;height:1.05em}
+.ptl2{display:inline}.pts2{display:none}
+@media (max-width:440px){.ptl2{display:none}.pts2{display:inline}#bar{gap:6px}#bar .pillbtn{padding:5px 8px}}
+.pt-top{display:flex;align-items:center;gap:.7em;margin-bottom:.2em}
+.nuc{position:relative;display:inline-block;padding-left:1.5em;font-weight:800;color:var(--ink);line-height:1}
+.nuc span{font-size:1.9rem;letter-spacing:-.02em}
+.nuc sup,.nuc sub{position:absolute;left:0;font-size:.72rem;font-weight:800;width:1.35em;text-align:right;color:var(--accent-dark)}
+.nuc sup{top:-.1em}.nuc sub{bottom:-.15em}
+.pt-detail .small{font-size:.86em;color:var(--muted)}
+.pt-detail{position:sticky;top:-2px;z-index:2;background:#fff;border:1px solid var(--g-line);border-radius:10px;padding:.55em .8em;font-size:.86rem;min-height:3.3em;margin-bottom:.5em}
+.pt-detail .big{font-size:1.5rem;font-weight:800;color:var(--ink);margin-right:.35em;letter-spacing:-.02em}
+.pt-detail .nm{font-weight:700;color:var(--ink)}
+.pt-tools{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;margin-bottom:.45em;font-size:.78rem;color:var(--muted);font-weight:600}
+.pt-tools button{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .78rem 'DM Sans',sans-serif;padding:.28em .75em;border-radius:100px;cursor:pointer}
+.pt-tools button.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.ptg{display:grid;grid-template-columns:repeat(18,minmax(2.55rem,1fr));gap:3px;min-width:47rem}
+.ptc{border:1px solid rgba(0,0,0,.08);border-radius:5px;padding:.14rem .1rem .12rem;text-align:center;cursor:pointer;font:inherit;line-height:1.05;color:var(--ink);min-width:0;background:#fff}
+.ptc i{display:block;font-style:normal;font-size:.56rem;color:var(--muted);text-align:left;padding-left:.12rem}
+.ptc b{display:block;font-size:.92rem;font-weight:800}
+.ptc s{display:block;text-decoration:none;font-size:.5rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+.ptc.sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.ptc.ph{background:repeating-linear-gradient(45deg,#fff 0 3px,#f1f2f0 3px 6px);cursor:default;font-size:.55rem;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.ptc.dim{opacity:.32}
+.ptc.dark,.ptc.dark i,.ptc.dark s,.ptc.dark b{color:#fff}
+.pt-gh{font-size:.58rem;color:var(--muted);text-align:center;font-weight:700;align-self:end}
+.pt-legend{display:flex;flex-wrap:wrap;gap:.3em .8em;font-size:.72rem;color:var(--muted);margin:.5em 0}
+.pt-legend span{display:inline-flex;align-items:center;gap:.3em}
+.pt-legend span::before{content:"";width:.8em;height:.8em;border-radius:3px;background:var(--sw);border:1px solid rgba(0,0,0,.08)}
+.pt-scrollhint{display:none;font-size:.72rem;color:var(--muted);margin-bottom:.3em}
+@media (max-width:820px){.pt-scrollhint{display:block}}
+
+/* ---------- additions for Ring Bench ---------- */
+.calc-in .num-in{width:5.2em}
+.chips .chip{font-size:.8em}
+.chips.col .chip{text-align:left}
+@media (max-width:420px){.chips .chip{font-size:.76em;padding:.28em .6em}}
+.draw{display:block;width:100%;max-width:440px;height:auto;max-height:calc(var(--k,1)*14em);margin:.2em auto .1em}
+.draw.two{max-width:520px}
+.part.okd .chips .chip{pointer-events:none}
+.part.okd .chips .chip:not(.on){opacity:.35}
+.part .q .okm{color:var(--accent-dark);font-weight:800;margin-left:.3em}
+.part .q .bdm{color:#c0392b;font-weight:800;margin-left:.3em}
+.chip.wrongpick{border-color:#c0392b !important;background:#fdecea !important;color:#8e2a1f !important}
+.num-in.okd{border-color:var(--accent);background:var(--g-bg)}
+.aina{border-left:3px solid #b25f0c;background:#fff7ee;padding:.35em .6em;border-radius:6px;font-size:.86em;margin:.35em 0}
+.assess{border:1.5px solid var(--accent);border-radius:12px;padding:.6em .8em;background:var(--g-bg);margin-top:.5em}
+.assess h3{margin:0 0 .25em;font-size:1em}
+.assess ul{margin:.2em 0 .4em 1.1em;padding:0;font-size:.88em}
+.assess .att{font-size:.9em;margin:.3em 0}
+.chip.star{border-color:var(--accent);font-weight:700}
+.chip.lockd{opacity:.5}
+.mark{font-weight:800;color:var(--accent-dark)}
+.tube-btn{display:block;margin:.3em auto}
+@media (prefers-reduced-motion: no-preference){
+  .tb-liq{transition:fill 1.4s ease}
+  .shk{animation:shk .18s 6 alternate ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes shk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+}
+
+/* ---------- additions for Alcohol Bench ---------- */
+#wex,#arrows{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#wex.open,#arrows.open{display:flex}
+#wex .box,#arrows .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:14px 16px;max-height:100%;overflow:auto}
+#arrows .box{max-width:640px}
+#wex .top,#arrows .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5em}
+#arrows .mech canvas{max-width:100%;max-height:46vh;width:auto;height:auto;aspect-ratio:var(--mar,1.8)}
+#arrows .mech{font-size:15px}
+.embedded #pt-btn{display:none}
+.draw{max-height:calc(var(--k,1)*11.5em)}
+table.w.res{margin:.2em 0 .3em}
+table.w.res td,table.w.res th{padding:.22em .4em}
+.runrow{margin:.2em 0}
+.route{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.5em 0}
+.rnode{border:1.5px solid var(--ink);border-radius:8px;padding:.35em .8em;font-weight:800;color:var(--ink);background:#fff}
+.rnode.g{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.rarr{font-size:1.4em;color:var(--arrow);font-weight:800}
+/* ---- arrow-pushing player ---- */
+.mech{display:flex;flex-direction:column;align-items:center;gap:.15em;min-width:0;width:100%}
+.mech .mech-name{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.68em;color:var(--muted,#636b65);text-align:center}
+.mech canvas{display:block;width:100%;height:auto;max-width:calc(var(--k,1) * var(--app-h,100vh) * .34 * var(--mar,1.8));border-radius:10px;box-shadow:0 0 0 2px #1f2422,3px 3px 0 2px #1f2422;margin:2px auto 4px}
+.mech .mech-eq{font-size:.8em;font-weight:700;color:var(--ink,#1c2620);text-align:center;min-height:1.3em;line-height:1.3}
+.mech .cap{font-size:.8em;line-height:1.38;text-align:center;min-height:4.1em;margin:.05em auto 0;max-width:54ch;color:var(--ink,#1c2620)}
+.mech .mech-key{font-size:.68em;color:var(--muted,#636b65);margin:0;text-align:center}
+.mech .kdot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#2456c8;border:1px solid #fff;box-shadow:0 0 0 1px #2456c8;vertical-align:-.05em}
+.mech .karr{display:inline-block;width:1.5em;height:.7em;vertical-align:-.05em;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M2 12 Q14 0 24 8' fill='none' stroke='%23c0392b' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M28 11 L20 9 L25 4 Z' fill='%23c0392b'/%3E%3C/svg%3E")}
+.mech .karr.fh{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M2 12 Q14 0 24 8 L20 3' fill='none' stroke='%23c0392b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.mech .anim-ctrl{display:flex;gap:.4em;justify-content:center;flex-wrap:wrap;align-items:center}
+.mech .anim-ctrl button{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.74em;background:#fff;border:1px solid var(--rule,#e4e6e3);border-radius:999px;padding:.25em .9em;color:var(--body,#3f4742);cursor:pointer}
+.mech .anim-ctrl button.pp{background:#2f5d46;border-color:#2f5d46;color:#f6f2e6}
+.mech .anim-ctrl button:disabled{opacity:.45;cursor:default}
+.mech .m-count{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.7em;color:var(--muted,#636b65)}
+.mech.task.ok .mech-name::after{content:" ✓ done";color:var(--accent,#2d6a4f);font-weight:700}
+@media (max-height:700px){.mech .cap{min-height:3.2em}}
+/* ---- alcohols explainer additions ---- */
+svg.mol{display:block;width:100%;height:auto;max-height:calc(var(--k) * 9em)}
+svg.mol.sm{max-height:calc(var(--k) * 5.2em)}
+.molbox svg.mol{max-height:calc(var(--k) * 12em);width:100%}
+.sorter .sname svg.mol{width:auto;height:calc(var(--k) * 4.6em);max-width:11em;max-height:none}
+.sorter .srow{grid-template-columns:10.5em 1fr}
+.molrow{display:flex;flex-wrap:wrap;gap:.5em .9em;justify-content:center;align-items:flex-end;margin:.4em 0}
+.molrow figure{text-align:center;font-size:.8em;margin:0}
+.molrow figure svg.mol{height:calc(var(--k) * 5.2em);width:auto;max-width:9em;margin:0 auto}
+.molrow figcaption{font-weight:600;color:var(--ink)}
+.molrow .arrowfig{font-size:1.6em;color:var(--arrow);align-self:center;font-weight:800}
+.molq{display:block;margin:.3em 0}
+.molq svg.mol{height:calc(var(--k) * 4.6em);width:auto;max-width:100%}
+.eq-box.small-eq{font-size:.92em;margin:.25em 0}
+.rcard svg.mol{height:3.6em;width:auto;max-width:100%;margin:.3em auto}
+.data-table.cmp{margin:.35em 0}
+.si.has-ill .ill .mech{margin:0 auto}
+@media (min-width:760px) and (orientation:landscape){.si.has-ill .ill .mech canvas{max-width:calc(var(--k,1) * var(--app-h,100vh) * .47 * var(--mar,1.8))}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <nav>
+    <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+    <div class="nav-right">
+      <a class="pillbtn" href="index.html" data-umami-event="lab-to-explainer">Explainer</a>
+      <a class="pillbtn" id="btn-kompas" href="../../index.html#labs" data-umami-event="back-to-kompas">← <span class="bk-long">Back to </span>Kompas</a>
+    </div>
+  </nav>
+  <div id="bar"><div id="bar-lbl"></div><button type="button" class="pillbtn" id="pt-btn" data-umami-event="open-periodic-table" title="Periodic table"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="16" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="15" width="12" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="ptl2">Periodic table</span><span class="pts2">Table</span></button><button type="button" class="pillbtn" id="stp-btn" aria-haspopup="dialog" title="Bench card: the method for each station">Card</button><button type="button" class="pillbtn" id="hints-btn" aria-haspopup="dialog">Hints</button></div>
+  <div id="track"><div id="fill"></div></div>
+
+  <main id="stage">
+    <section class="scr" id="s0" data-step="0" data-title="Start">
+      <div class="eyebrow" style="margin:0">Choose a round <span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">· practice rounds completed: <span id="rounds">0</span></span></div>
+      <div class="chips" id="scen-chips"></div>
+      <div id="story"></div>
+    </section>
+
+    <section class="scr" data-step="1" data-pane="a" data-title="Test the bottles"><div id="q1a"></div></section>
+    <section class="scr" data-step="1" data-pane="b" data-title="Boiling points">
+      <div id="q1b"></div>
+      <div class="btns"><button class="btn solid" id="chk1" type="button">Check</button></div>
+      <div class="msg" id="m1">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="2" data-pane="a" data-title="Choose a method"><div id="q2a"></div></section>
+    <section class="scr" data-step="2" data-pane="b" data-title="Your product">
+      <div id="q2b"></div>
+      <div class="btns"><button class="btn solid" id="chk2" type="button">Check</button></div>
+      <div class="msg" id="m2">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="3" data-pane="a" data-title="Choose conditions"><div id="q3a"></div></section>
+    <section class="scr" data-step="3" data-pane="b" data-title="Test the product">
+      <div id="q3b"></div>
+      <div class="btns"><button class="btn solid" id="chk3" type="button">Check</button></div>
+      <div class="msg" id="m3">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="4" data-pane="a" data-title="Pick a route"><div id="q4a"></div></section>
+    <section class="scr" data-step="4" data-pane="b" data-title="Explain it">
+      <div id="q4b"></div>
+      <div class="btns"><button class="btn solid" id="chk4" type="button">Check</button></div>
+      <div class="msg" id="m4">Answer every part, then check.</div>
+      <div class="btns" id="endrow" hidden><button class="btn" id="btn-new" type="button" data-umami-event="lab-new-values">New round</button><button class="btn ghost" id="btn-next" type="button">Next scenario →</button></div>
+    </section>
+  </main>
+
+  <div id="foot">
+    <button class="btn" id="back" type="button">← Back</button>
+    <div id="gate" aria-live="polite"></div>
+    <button class="btn solid" id="next" type="button">Continue →</button>
+  </div>
+</div>
+
+<div id="stp" role="dialog" aria-modal="true" aria-labelledby="stp-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="stp-title">Bench card: the method</div><button type="button" class="btn ghost" id="stp-close">Close</button></div>
+    <div class="stp-doc">
+      <table class="stp-head">
+        <tr><th colspan="2">Alcohol Bench · Pharmacy</th></tr>
+        <tr><td>Based on</td><td>Bruice, <i>Organic Chemistry</i> (4th ed., Ch. 2, 4, 12, 20); Unit 7 lecture notes; OpenStax <i>Organic Chemistry</i>, Ch. 17</td></tr>
+        <tr><td>Data</td><td>Boiling points: standard reference values (±1 °C). Colours and times are simulated.</td></tr>
+      </table>
+      <section class="stp-sec" id="stp-1"><h3>1 · Identify the bottles</h3>
+        <ol><li><b>Bromine water first.</b> Phenol: the orange colour disappears and a <b>white precipitate</b> forms. Alcohols: it stays orange.</li>
+          <li><b>Then warm acidified K₂Cr₂O₇</b> with the alcohols only (phenol also reacts with it). 1° and 2°: orange → <b>green</b>. 3°: stays <b>orange</b>.</li>
+          <li><b>Boiling point</b> separates isomers: the straight-chain 1° alcohol boils highest; more branching, lower boiling point.</li>
+          <li><b>Name it:</b> longest chain with the C–OH carbon; number from the end nearer the OH; -ol.</li></ol></section>
+      <section class="stp-sec" id="stp-2"><h3>2 · Oxidise an alcohol</h3>
+        <table class="stp-t"><tr><th>Want</th><th>From</th><th>Method</th></tr>
+          <tr><td>aldehyde</td><td>1° alcohol</td><td>PCC, or acidified K₂Cr₂O₇ and <b>distil the aldehyde off</b> as it forms</td></tr>
+          <tr><td>carboxylic acid</td><td>1° alcohol</td><td><b>excess</b> acidified K₂Cr₂O₇, heat under <b>reflux</b></td></tr>
+          <tr><td>ketone</td><td>2° alcohol</td><td>PCC or acidified K₂Cr₂O₇ (either set-up)</td></tr></table>
+        <ol><li>NaBH₄ is a <b>reducing</b> agent: it cannot oxidise an alcohol.</li><li>Name: aldehyde -al (C1 is the CHO), ketone -one, acid -oic acid.</li></ol></section>
+      <section class="stp-sec" id="stp-3"><h3>3 · Dehydrate an alcohol</h3>
+        <ol><li><b>Excess</b> concentrated H₂SO₄, about <b>170 °C</b>: one molecule loses water → <b>alkene</b>.</li>
+          <li>Concentrated H₂SO₄ with <b>excess alcohol</b>, about <b>140 °C</b>: two molecules lose one water → <b>ether</b>.</li>
+          <li><b>Bromine water</b> on the product: orange disappears → C=C present (alkene). Stays orange → no C=C.</li></ol></section>
+      <section class="stp-sec" id="stp-4"><h3>4 · Plan a route</h3>
+        <ol><li><b>Alkene + steam</b> (H₃PO₄ catalyst): Markovnikov. H goes to the C=C carbon with more H atoms; OH to the other one.</li>
+          <li><b>NaBH₄, then dilute acid:</b> aldehyde → 1° alcohol; ketone → 2° alcohol. NaBH₄ cannot reduce acids or esters (LiAlH₄ can).</li>
+          <li><b>Fermentation</b> (glucose, yeast, no air) gives ethanol only.</li>
+          <li>3° alcohols cannot come from NaBH₄: the C=O carbon has at most two carbons on it.</li></ol></section>
+      <div class="stp-stamp">Training document</div>
+    </div>
+  </div>
+</div>
+<div id="brief" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="brief-title">Before you start: today’s stations</div></div>
+    <div id="brief-body"></div>
+    <p class="small">The line at the bottom of the screen and the glowing box show your next move. <b>Card</b> holds the method: it opens at the station you are on. <b>Hints</b> explains the ideas. After two wrong checks at a station, a <b>worked example</b> on a different sample appears. When a station is done, <b>See the arrows</b> replays the mechanism.</p>
+    <div class="btns"><button type="button" class="btn solid" id="brief-go">Start the lab</button><button type="button" class="btn ghost" id="brief-stp">Read the card</button></div>
+  </div>
+</div>
+<div id="wex" role="dialog" aria-modal="true" aria-labelledby="wex-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="wex-title">Worked example</div><button type="button" class="btn ghost" id="wex-close">Close</button></div>
+    <div id="wex-body"></div>
+    <p class="small" style="margin-top:.5em">A different sample from yours. Use the same steps on your station.</p>
+  </div>
+</div>
+<div id="arrows" role="dialog" aria-modal="true" aria-labelledby="arrows-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="arrows-title">See the arrows</div><button type="button" class="btn ghost" id="arrows-close">Close</button></div>
+    <div class="chips" id="arrows-tabs"></div>
+    <div id="arrows-host"></div>
+  </div>
+</div>
+<div id="hints" role="dialog" aria-modal="true" aria-labelledby="hints-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="hints-title">Hints: four ideas</div><button type="button" class="btn ghost" id="hints-close">Close</button></div>
+    <div class="ideas">
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><rect x="20" y="8" width="18" height="30" rx="4" fill="#fff" stroke="#1c2620" stroke-width="1.5"/><rect x="22" y="26" width="14" height="10" fill="#f6f7f5"/><circle cx="27" cy="34" r="1.6" fill="#fff" stroke="#9aa19c"/><circle cx="31" cy="33" r="1.6" fill="#fff" stroke="#9aa19c"/><text x="78" y="26" font-size="10" text-anchor="middle" fill="#1c2620" font-weight="800">white solid</text></svg><b>Phenol</b> + bromine water: the orange colour disappears and a white solid forms.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><circle cx="30" cy="22" r="11" fill="#e2852b" stroke="#1c2620" stroke-width="1.5"/><path d="M48 22 H66" stroke="#b25f0c" stroke-width="2.5"/><path d="M66 22 l-6 -4 v8 z" fill="#b25f0c"/><circle cx="88" cy="22" r="11" fill="#4f9a5a" stroke="#1c2620" stroke-width="1.5"/></svg>Dichromate turns <b>green</b> only if the C–OH carbon has an H: 1° and 2°, not 3°.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="18" font-size="10" text-anchor="middle" fill="#1c2620" font-weight="800">170 °C → alkene</text><text x="60" y="36" font-size="10" text-anchor="middle" fill="#2d6a4f" font-weight="800">140 °C, excess → ether</text></svg>Hot acid removes water: one molecule (alkene) or two molecules share it (ether).</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="18" font-size="10" text-anchor="middle" fill="#1c2620" font-weight="800">H to the CH₂ end</text><text x="60" y="36" font-size="10" text-anchor="middle" fill="#2d6a4f" font-weight="800">aldehyde → 1°, ketone → 2°</text></svg><b>Markovnikov</b> for alkene + steam; <b>NaBH₄</b> keeps the carbon skeleton.</div>
+    </div>
+    <div class="madeby"><b>Made by <a href="https://www.aufthority.com/" target="_blank" rel="noopener">Aufthority</a>.</b> Learning material for Diploma in Pharmacy students. Scenarios, colours and times are simulated for training. Always follow your lab’s safety rules: concentrated acids, bromine and phenol are corrosive; work in a fume cupboard.</div>
+  </div>
+</div>
+
+<script>
+/* Mechanism data for Alcohols and Phenols (Bruice 4th ed. Ch. 4, 12, 16–20; Unit 7 notes) */
+window.KM_DEFS = {
+
+/* 1 · acid-catalysed hydration of propene (Markovnikov) */
+hyd:{title:'Hydration of but-1-ene', aria:'Animated mechanism: but-1-ene adds H+ to its end carbon, water bonds to the next carbon, then H+ is lost, giving butan-2-ol',
+ atoms:{Me:'Et',C2:'C',Hm:'H',C1:'C',h1:'H',h2:'H',Oa:'O',Ha:'H',Hb:'H',Hc:'H',Ow:'O',Hw1:'H',Hw2:'H'},
+ dots:['p1','p2','o1','o2','w1','w2','q1','q2'],
+ steps:[
+  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[140,92],Oa:[140,62],Hb:[118,48],Hc:[162,48]},
+   b:[['Me','C2'],['C2','Hm'],['C2','C1',2],['C1','h1'],['C1','h2'],['Ha','Oa'],['Oa','Hb'],['Oa','Hc']],
+   d:{p1:['C2','C1',-4,-10],p2:['C2','C1',4,-10],o1:['Ha','Oa',7,-4],o2:['Ha','Oa',7,4]},
+   ar:[[['C2','C1',-2,-14],['Ha',-6,7],-14,['p1','p2']],[['Ha','Oa',12,5],['Oa',14,-3],-12,['o1','o2']]],
+   ch:{Oa:['+',-18,6]}, eq:'CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sub>3</sub>O<sup>+</sup> → ?',
+   cap:'<b>Step 1 · Add H⁺.</b> The C=C double bond holds an extra pair of electrons (the π bond). It reaches for an H⁺ from the acid catalyst, shown here as H₃O⁺. The O–H pair moves back onto the O.'},
+  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Oa:[204,58],Hb:[184,44],Hc:[226,44]},
+   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['Oa','Hb'],['Oa','Hc']],
+   d:{p1:['C1','Ha',-8,-3],p2:['C1','Ha',-6,4],o1:['Oa',-4,14],o2:['Oa',4,14]},
+   ch:{C2:'+'}, lb:[[100,184,'2° carbocation','g']], eq:'CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sup>+</sup> → CH<sub>3</sub>CH<sub>2</sub>C<sup>+</sup>HCH<sub>3</sub>',
+   cap:'The H bonds to the <b>end</b> carbon, the one that already had more H atoms. The middle carbon has lost its share of the pair, so it is positive: a <b>carbocation</b>. A 2° carbocation is more stable than a 1° one, so this path wins (<b>Markovnikov’s rule</b>).'},
+  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Oa:[204,58],Hb:[184,44],Hc:[226,44],Ow:[96,80],Hw1:[74,66],Hw2:[116,64]},
+   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['Oa','Hb'],['Oa','Hc'],['Ow','Hw1'],['Ow','Hw2']],
+   d:{p1:['C1','Ha',-8,-3],p2:['C1','Ha',-6,4],o1:['Oa',-4,14],o2:['Oa',4,14],w1:['Ow',-4,14],w2:['Ow',4,14]},
+   ar:[[['Ow',0,17],['C2',-2,-14],10,['w1','w2']]],
+   ch:{C2:'+'}, eq:'CH<sub>3</sub>CH<sub>2</sub>C<sup>+</sup>HCH<sub>3</sub> + H<sub>2</sub>O → ?',
+   cap:'<b>Step 2 · Water attacks.</b> A water molecule uses one lone pair (the two dots under its O) to bond to the positive carbon.'},
+  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Ow:[100,96],Hw1:[78,82],Hw2:[124,84],Oa:[178,70],Hb:[194,48],Hc:[198,88]},
+   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['C2','Ow'],['Ow','Hw1'],['Ow','Hw2'],['Oa','Hb'],['Oa','Hc']],
+   d:{w1:['C2','Ow',-8,-4],w2:['C2','Ow',-8,4],q1:['Ow','Hw2',1,-8],q2:['Ow','Hw2',-7,-4],o1:['Oa',-14,-4],o2:['Oa',-14,4]},
+   ar:[[['Oa',-17,0],['Hw2',8,1],-10,['o1','o2']],[['Ow','Hw2',-3,-11],['Ow',-9,-12],-10,['q1','q2']]],
+   ch:{Ow:['+',-17,6]}, eq:'CH<sub>3</sub>CH<sub>2</sub>CH(O<sup>+</sup>H<sub>2</sub>)CH<sub>3</sub> + H<sub>2</sub>O → ?',
+   cap:'<b>Step 3 · Lose H⁺.</b> The O now has three bonds and a + charge. Another water molecule takes an H⁺ from it. The O–H pair stays on the O.'},
+  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Ow:[100,96],Hw1:[78,82],Hw2:[164,70],Oa:[190,64],Hb:[204,42],Hc:[212,80]},
+   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['C2','Ow'],['Ow','Hw1'],['Oa','Hw2'],['Oa','Hb'],['Oa','Hc']],
+   d:{w1:['C2','Ow',-8,-4],w2:['C2','Ow',-8,4],q1:['Ow',6,-13],q2:['Ow',12,-8],o1:['Hw2','Oa',-1,-8],o2:['Hw2','Oa',5,-7]},
+   ch:{Oa:['+',2,17]}, lb:[[100,184,'butan-2-ol','g'],[200,20,'H₃O⁺ (catalyst back)','s']],
+   eq:'CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O → CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>',
+   cap:'<b>Product: butan-2-ol</b>, a 2° alcohol, not butan-1-ol. The H⁺ is given back, so the acid is a <b>catalyst</b>. In industry, phosphoric acid (H₃PO₄) on silica does this job, with steam at about 300 °C.'}
+ ]},
+
+/* 2 · NaBH4 reduction of propanone */
+nabh4:{title:'NaBH₄ reduces propanone', aria:'Animated mechanism: a hydride from BH4- adds to the carbonyl carbon, the C=O pi pair moves to O, then acid adds H+ to give propan-2-ol',
+ atoms:{C:'C',O:'O',Me1:'Me',Me2:'Me',B:'B',Hx:'H',Hy1:'H',Hy2:'H',Hy3:'H',Oa:'O',Ha:'H',Hb:'H',Hc:'H'},
+ dots:['h1','h2','p1','p2','o1','o2'],
+ steps:[
+  {at:{C:[150,110],O:[188,110],Me1:[128,80],Me2:[128,140],B:[56,110],Hx:[86,110],Hy1:[42,86],Hy2:[42,134],Hy3:[30,110]},
+   b:[['C','O',2],['C','Me1'],['C','Me2'],['B','Hx'],['B','Hy1'],['B','Hy2'],['B','Hy3']],
+   d:{h1:['B','Hx',-4,-8],h2:['B','Hx',4,-8],p1:['C','O',-4,-10],p2:['C','O',4,-10]},
+   ar:[[['B','Hx',0,-11],['C',-12,-5],-12,['h1','h2']],[['C','O',0,-13],['O',3,-13],-10,['p1','p2']]],
+   ch:{B:['−',10,14]}, lb:[[164,127,'δ+','d'],[202,126,'δ−','d']], eq:'(CH<sub>3</sub>)<sub>2</sub>C=O + BH<sub>4</sub><sup>−</sup> → ?',
+   cap:'<b>Step 1 · Hydride adds.</b> NaBH₄ supplies BH₄⁻. The pair in one B–H bond moves to the δ+ carbon of C=O, taking the H with it (H⁻, a hydride ion). At the same time the π pair of C=O moves onto the O.'},
+  {at:{C:[150,110],O:[186,110],Me1:[134,80],Me2:[134,140],Hx:[120,110],B:[50,116],Hy1:[36,92],Hy2:[36,140],Hy3:[26,116]},
+   b:[['C','O'],['C','Me1'],['C','Me2'],['C','Hx'],['B','Hy1'],['B','Hy2'],['B','Hy3']],
+   d:{h1:['C','Hx',-4,-8],h2:['C','Hx',4,-8],p1:['O',-4,-13],p2:['O',4,-13]},
+   ch:{O:'−'}, lb:[[160,166,'alkoxide ion','g'],[42,162,'BH₃','s']], eq:'(CH<sub>3</sub>)<sub>2</sub>C=O + H<sup>−</sup> → (CH<sub>3</sub>)<sub>2</sub>CH–O<sup>−</sup>',
+   cap:'The C=O has become C–O⁻: an <b>alkoxide ion</b>. The carbon now carries the new H.'},
+  {at:{C:[150,110],O:[186,110],Me1:[134,80],Me2:[134,140],Hx:[120,110],Ha:[210,84],Oa:[236,66],Hb:[262,74],Hc:[236,40]},
+   b:[['C','O'],['C','Me1'],['C','Me2'],['C','Hx'],['Ha','Oa'],['Oa','Hb'],['Oa','Hc']],
+   d:{h1:['C','Hx',-4,-8],h2:['C','Hx',4,-8],p1:['O',4,-13],p2:['O',10,-9],o1:['Ha','Oa',4,6],o2:['Ha','Oa',-2,8]},
+   ar:[[['O',9,-14],['Ha',-6,4],-6,['p1','p2']],[['Ha','Oa',3,10],['Oa',6,12],8,['o1','o2']]],
+   ch:{O:'−',Oa:['+',-12,-12]}, eq:'(CH<sub>3</sub>)<sub>2</sub>CH–O<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → ?',
+   cap:'<b>Step 2 · Add dilute acid.</b> The O⁻ uses a lone pair to take H⁺ from the acid.'},
+  {at:{C:[150,110],O:[186,110],Me1:[134,80],Me2:[134,140],Hx:[120,110],Ha:[204,90],Oa:[248,70],Hb:[272,80],Hc:[248,44]},
+   b:[['C','O'],['C','Me1'],['C','Me2'],['C','Hx'],['O','Ha'],['Oa','Hb'],['Oa','Hc']],
+   d:{h1:['C','Hx',-4,-8],h2:['C','Hx',4,-8],p1:['O','Ha',-4,-7],p2:['O','Ha',2,-9],o1:['Oa',-8,12],o2:['Oa',-1,14]},
+   lb:[[160,166,'propan-2-ol (2°)','g']], eq:'(CH<sub>3</sub>)<sub>2</sub>C=O + 2[H] → (CH<sub>3</sub>)<sub>2</sub>CHOH',
+   cap:'<b>Product: propan-2-ol.</b> A ketone gives a <b>2°</b> alcohol. An aldehyde gives a <b>1°</b> alcohol the same way: one H⁻ from NaBH₄, then H⁺ from the acid.'}
+ ]},
+
+/* 3 · ethanol is a very weak acid */
+acid_et:{title:'Ethanol gives up H⁺', aria:'Animated mechanism: hydroxide takes H+ from the O-H of ethanol, leaving ethoxide',
+ atoms:{Et:'Et',O:'O',H:'H',Ob:'O',Hb:'H'}, dots:['e1','e2','b1','b2'],
+ steps:[
+  {at:{Et:[80,110],O:[120,110],H:[148,96],Ob:[198,86],Hb:[218,70]}, b:[['Et','O'],['O','H'],['Ob','Hb']],
+   d:{e1:['O','H',7,4],e2:['O','H',-1,8],b1:['Ob',-14,4],b2:['Ob',-12,10]},
+   ar:[[['Ob',-16,8],['H',7,5],8,['b1','b2']],[['O','H',4,12],['O',-3,16],12,['e1','e2']]],
+   ch:{Ob:'−'}, eq:'C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ ?',
+   cap:'A base (here OH⁻) uses a lone pair to take the H⁺ of the O–H group. The O keeps <b>both</b> electrons of the O–H bond.'},
+  {at:{Et:[80,110],O:[120,110],H:[178,104],Ob:[204,96],Hb:[224,80]}, b:[['Et','O'],['Ob','H'],['Ob','Hb']],
+   d:{e1:['O',-4,14],e2:['O',4,14],b1:['H','Ob',-2,-8],b2:['H','Ob',4,-7]},
+   ch:{O:'−'}, lb:[[100,148,'ethoxide ion','g'],[204,134,'water','s']], eq:'C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ C<sub>2</sub>H<sub>5</sub>O<sup>−</sup> + H<sub>2</sub>O',
+   cap:'The result is an <b>ethoxide ion</b>. Its − charge is stuck on one O atom, so it grabs H⁺ back easily. That is why ethanol is a very weak acid (pKa 16, slightly weaker than water).'}
+ ]},
+
+/* 4 · phenol to phenoxide, and where the charge goes */
+phenoxide:{title:'Phenol gives up H⁺', aria:'Animated mechanism: hydroxide takes H+ from phenol; the negative charge of phenoxide spreads to the ortho and para carbons of the ring',
+ atoms:{O:'O',H:'H',Ob:'O',Hb:'H',v0:'c',v1:'c',v2:'c',v3:'c',v4:'c',v5:'c'},
+ dots:['e1','e2','b1','b2','p1','p2','q1','q2','r1','r2'],
+ steps:(function(){
+  const V={v0:[150,96],v1:[181,114],v2:[181,150],v3:[150,168],v4:[119,150],v5:[119,114]};
+  const ring=(dbl)=>{ const pairs=[['v0','v1'],['v1','v2'],['v2','v3'],['v3','v4'],['v4','v5'],['v5','v0']]; return pairs.map((p,j)=>[p[0],p[1],dbl.indexOf(j)>-1?2:1]); };
+  const A=o=>Object.assign({},V,o);
+  return [
+  {at:A({O:[150,62],H:[172,48],Ob:[220,40],Hb:[240,26]}), b:ring([0,2,4]).concat([['O','v0'],['O','H'],['Ob','Hb']]),
+   d:{e1:['O','H',7,4],e2:['O','H',0,8],b1:['Ob',-14,4],b2:['Ob',-12,10]},
+   ar:[[['Ob',-15,9],['H',7,4],8,['b1','b2']],[['O','H',4,12],['O',-3,15],12,['e1','e2']]],
+   ch:{Ob:'−'}, eq:'C<sub>6</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ ?',
+   cap:'Phenol loses H⁺ the same way as ethanol, but much more easily (pKa 9.9). Why? Watch where the − charge can go.'},
+  {at:A({O:[150,62],H:[216,58],Ob:[240,58],Hb:[260,42]}), b:ring([0,2,4]).concat([['O','v0'],['Ob','H'],['Ob','Hb']]),
+   d:{e1:['O',14,1],e2:['O',12,8],p1:['v0','v1',0,8],p2:['v0','v1',-7,4]},
+   ar:[[['O',16,6],['O','v0',7,0],-8,['e1','e2']],[['v0','v1',-3,9],['v1',-9,6],8,['p1','p2']]],
+   ch:{O:'−'}, lb:[[240,92,'water','s']], eq:'C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> (phenoxide ion)',
+   cap:'<b>Phenoxide ion.</b> A lone pair on the O moves in to make a C=O bond, and a ring π pair moves onto the next carbon.'},
+  {at:A({O:[150,62]}), b:ring([2,4]).concat([['O','v0',2]]),
+   d:{e1:['O','v0',8,-4],e2:['O','v0',8,4],p1:['v1',12,-4],p2:['v1',12,3],q1:['v2','v3',-7,-4],q2:['v2','v3',0,-8]},
+   ar:[[['v1',14,2],['v1','v2',8,0],-8,['p1','p2']],[['v2','v3',-3,-10],['v3',-1,-9],-8,['q1','q2']]],
+   ch:{v1:'−'}, eq:'charge on a ring carbon (ortho)',
+   cap:'Now the − charge sits on a ring carbon next to the C–O (the <b>ortho</b> carbon). The ring can pass it on again…'},
+  {at:A({O:[150,62]}), b:[['v0','v1'],['v1','v2',2],['v2','v3'],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0',2]],
+   d:{p1:['v1','v2',9,-4],p2:['v1','v2',9,4],q1:['v3',-5,12],q2:['v3',2,13],r1:['v4','v5',7,-4],r2:['v4','v5',7,4]},
+   ar:[[['v3',-6,15],['v3','v4',-7,7],8,['q1','q2']],[['v4','v5',10,0],['v5',8,7],6,['r1','r2']]],
+   ch:{v3:'−'}, eq:'charge on the carbon opposite the O (para)',
+   cap:'…to the carbon opposite the O (the <b>para</b> carbon)…'},
+  {at:A({O:[150,62]}), b:[['v0','v1'],['v1','v2',2],['v2','v3'],['v3','v4',2],['v4','v5'],['v5','v0'],['O','v0',2]],
+   d:{q1:['v3','v4',-5,9],q2:['v3','v4',2,10],r1:['v5',-12,-4],r2:['v5',-12,3]},
+   ch:{v5:'−'}, eq:'charge on the other ortho carbon',
+   cap:'…and to the other ortho carbon.'},
+  {at:A({O:[150,62]}), b:ring([0,2,4]).concat([['O','v0']]),
+   d:{e1:['O',-6,-12],e2:['O',2,-14]},
+   lb:[[170,54,'δ−','d'],[199,106,'δ−','d'],[150,186,'δ−','d'],[101,106,'δ−','d']],
+   eq:'the − charge is spread over 4 atoms',
+   cap:'The real phenoxide ion is a blend of these pictures: its − charge is <b>spread out</b> over the O and three ring carbons. A spread-out charge is more stable, so phenol gives up H⁺ about a million times more easily than ethanol.'}
+  ]; })()},
+
+/* 5 · sodium and ethanol (fishhook arrows) */
+na:{title:'Ethanol + sodium', fh:true, aria:'Animated mechanism: sodium gives one electron, the O-H bond breaks to give ethoxide and a hydrogen atom; two hydrogen atoms pair up as hydrogen gas',
+ atoms:{Et:'Et',O:'O',H:'H',Na:'Na',H2b:'H'}, dots:['e1','e2','o1','o2'],
+ steps:[
+  {at:{Et:[70,110],O:[110,110],H:[140,110],Na:[214,110]}, b:[['Et','O'],['O','H']],
+   d:{e1:['Na',-18,0],o1:['O','H',-3,8],o2:['O','H',4,8]},
+   ar:[[['Na',-21,-4],['H',7,-7],16,['e1'],'fh'],[['O','H',1,11],['O',-3,15],10,['o1','o2']]],
+   eq:'C<sub>2</sub>H<sub>5</sub>OH + Na → ?',
+   cap:'<b>Step 1.</b> A sodium atom gives away its one outer electron (fishhook arrow: <b>one</b> electron moves). The O–H bond breaks: the O keeps both of its electrons, and the H takes the electron from sodium.'},
+  {at:{Et:[70,110],O:[110,110],Na:[146,146],H:[204,92]}, b:[['Et','O']],
+   d:{e1:['H',0,-13],o1:['O',-4,14],o2:['O',4,14]},
+   ch:{O:'−',Na:'+'}, lb:[[96,180,'sodium ethoxide','g'],[204,64,'H• (one electron)','s']], eq:'C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H•',
+   cap:'You get <b>sodium ethoxide</b>, C₂H₅O⁻Na⁺, and a hydrogen atom with one unpaired electron (H•).'},
+  {at:{Et:[70,110],O:[110,110],Na:[146,146],H:[204,92],H2b:[254,92]}, b:[['Et','O']],
+   d:{e1:['H',0,-13],e2:['H2b',0,-13],o1:['O',-4,14],o2:['O',4,14]},
+   ar:[[['H',5,-16],['H','H2b',-3,-9],-10,['e1'],'fh'],[['H2b',-5,-16],['H','H2b',3,-9],10,['e2'],'fh']],
+   ch:{O:'−',Na:'+'}, eq:'H• + H• → ?',
+   cap:'A second ethanol molecule does the same. Each H atom gives its one electron to make a shared pair…'},
+  {at:{Et:[70,110],O:[110,110],Na:[146,146],H:[216,92],H2b:[242,92]}, b:[['Et','O'],['H','H2b']],
+   d:{e1:['H','H2b',-3,-8],e2:['H','H2b',3,-8],o1:['O',-4,14],o2:['O',4,14]},
+   ch:{O:'−',Na:'+'}, lb:[[229,120,'H₂ gas (bubbles)','g'],[96,180,'sodium ethoxide','g']],
+   eq:'2C<sub>2</sub>H<sub>5</sub>OH + 2Na → 2C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H<sub>2</sub>',
+   cap:'…so <b>hydrogen gas</b> fizzes off. Fizzing with sodium shows an O–H group. Phenol reacts with sodium in the same way.'}
+ ]},
+
+/* 6 · oxidation of ethanol, simplified; a 3° alcohol cannot */
+ox:{title:'Oxidation (simplified)', aria:'Simplified animation: the oxidising agent removes H from the O and H from the carbon, forming C=O; a tertiary alcohol has no H on that carbon and does not react',
+ atoms:{Me:'Me',C:'C',Hc1:'H',Hc2:'H',O:'O',Ho:'H',Ox:'Ox',Me2:'Me',Me3:'Me'}, dots:['o1','o2','h1','h2'],
+ steps:[
+  {at:{Me:[80,120],C:[120,120],Hc2:[120,92],Hc1:[120,148],O:[158,120],Ho:[178,104],Ox:[238,150]},
+   b:[['Me','C'],['C','Hc2'],['C','Hc1'],['C','O'],['O','Ho']],
+   d:{o1:['O','Ho',7,3],o2:['O','Ho',1,8]},
+   ar:[[['O','Ho',4,11],['O',-2,15],12,['o1','o2']]],
+   lb:[[238,178,'[O] = oxidising agent','s']], eq:'CH<sub>3</sub>CH<sub>2</sub>OH + [O] → ?',
+   cap:'<b>SIMPLIFIED VIEW.</b> The oxidising agent, written [O] (for example acidified K₂Cr₂O₇ or PCC), removes <b>two</b> H atoms. First the H on the O leaves as H⁺. The O keeps the bonding pair.'},
+  {at:{Me:[80,120],C:[120,120],Hc2:[120,92],Hc1:[120,148],O:[158,120],Ho:[218,140],Ox:[240,152]},
+   b:[['Me','C'],['C','Hc2'],['C','Hc1'],['C','O'],['Ox','Ho']],
+   d:{o1:['O',2,-14],o2:['O',-5,-13],h1:['C','Hc1',8,-4],h2:['C','Hc1',8,4]},
+   ar:[[['O',-2,-16],['C','O',0,-9],12,['o1','o2']],[['C','Hc1',11,0],['Hc1',10,5],-8,['h1','h2']]],
+   ch:{O:'−'}, lb:[[240,180,'[O] = oxidising agent','s']], eq:'CH<sub>3</sub>CH<sub>2</sub>O<sup>−</sup> → ?',
+   cap:'Next, the O pushes a lone pair back in to make a <b>C=O</b> double bond. The pair in one C–H bond leaves with its H (as H⁻). Both H atoms end up on the [O].'},
+  {at:{Me:[80,120],C:[120,120],Hc2:[120,92],O:[158,120],Ho:[220,140],Ox:[240,152],Hc1:[262,140]},
+   b:[['Me','C'],['C','Hc2'],['C','O',2],['Ox','Ho'],['Ox','Hc1']],
+   d:{o1:['C','O',-4,-10],o2:['C','O',4,-10],h1:['Ox','Hc1',1,-8],h2:['Ox','Hc1',6,-5]},
+   lb:[[110,158,'ethanal','g'],[240,180,'H₂O','g']], eq:'CH<sub>3</sub>CH<sub>2</sub>OH + [O] → CH<sub>3</sub>CHO + H<sub>2</sub>O',
+   cap:'<b>Ethanal</b>, an aldehyde. The C–OH carbon had to give up one H. With excess oxidising agent and heat under reflux, the aldehyde is oxidised again, to a carboxylic acid.'},
+  {at:{Me:[80,120],C:[120,120],Me2:[120,86],Me3:[120,154],O:[158,120],Ho:[178,104],Ox:[240,152]},
+   b:[['Me','C'],['C','Me2'],['C','Me3'],['C','O'],['O','Ho']],
+   lb:[[120,186,'2-methylpropan-2-ol (3°)','g'],[146,92,'✗','x'],[240,180,'no reaction','s']],
+   eq:'(CH<sub>3</sub>)<sub>3</sub>COH + [O] → no reaction',
+   cap:'A <b>3° alcohol</b> has no H on its C–OH carbon. C=O can only form if that carbon loses an H, so a 3° alcohol is <b>not oxidised</b>: the dichromate stays orange.'}
+ ]},
+
+/* 7 · dehydration of propan-2-ol (E1) */
+dehyd:{title:'Dehydration of propan-2-ol', aria:'Animated mechanism: the alcohol O takes H+, water leaves to give a carbocation, then HSO4- removes H+ from the next carbon to form propene',
+ atoms:{Me1:'Me',C2:'C',Hm:'H',C3:'C',h1:'H',h2:'H',h3:'H',O:'O',Ho:'H',Ha:'H',A:'A'},
+ dots:['l1','l2','a1','a2','c1','c2','b1','b2','e1','e2'],
+ steps:[
+  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h1:[168,170],h2:[192,128],h3:[180,114],O:[130,104],Ho:[154,92],Ha:[106,82],A:[84,60]},
+   b:[['Me1','C2'],['C2','Hm'],['C2','C3'],['C3','h1'],['C3','h2'],['C3','h3'],['C2','O'],['O','Ho'],['Ha','A']],
+   d:{l1:['O',-12,-7],l2:['O',-7,-12],a1:['Ha','A',2,-8],a2:['Ha','A',8,-2]},
+   ar:[[['O',-13,-12],['Ha',6,6],-6,['l1','l2']],[['Ha','A',6,-9],['A',13,-6],-8,['a1','a2']]],
+   eq:'CH<sub>3</sub>CH(OH)CH<sub>3</sub> (conc. H<sub>2</sub>SO<sub>4</sub>, heat) → ?',
+   cap:'<b>Step 1 · Add H⁺.</b> Concentrated H₂SO₄ (drawn as H–OSO₃H) gives H⁺. The O of the alcohol uses a lone pair to take it.'},
+  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h1:[168,170],h2:[192,128],h3:[180,114],O:[130,104],Ho:[154,92],Ha:[108,88],A:[70,62]},
+   b:[['Me1','C2'],['C2','Hm'],['C2','C3'],['C3','h1'],['C3','h2'],['C3','h3'],['C2','O'],['O','Ho'],['O','Ha']],
+   d:{l1:['O','Ha',-1,-8],l2:['O','Ha',5,-5],c1:['C2','O',8,-4],c2:['C2','O',8,4]},
+   ar:[[['C2','O',11,2],['O',14,-3],-10,['c1','c2']]],
+   ch:{O:'+',A:'−'}, eq:'CH<sub>3</sub>CH(O<sup>+</sup>H<sub>2</sub>)CH<sub>3</sub>',
+   cap:'Now the O has a + charge. –OH₂⁺ is a good leaving group: it can leave as a neutral water molecule.'},
+  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h1:[168,170],h2:[192,128],h3:[180,114],O:[146,60],Ho:[168,46],Ha:[124,46],A:[206,186]},
+   b:[['Me1','C2'],['C2','Hm'],['C2','C3'],['C3','h1'],['C3','h2'],['C3','h3'],['O','Ho'],['O','Ha']],
+   d:{c1:['O',-4,14],c2:['O',4,14],b1:['A',-14,-8],b2:['A',-9,-13],e1:['C3','h1',-8,-4],e2:['C3','h1',-8,4]},
+   ar:[[['A',-16,-12],['h1',8,4],6,['b1','b2']],[['C3','h1',-11,0],['C2','C3',0,8],10,['e1','e2']]],
+   ch:{C2:'+',A:'−'}, lb:[[146,24,'water leaves','s']], eq:'CH<sub>3</sub>C<sup>+</sup>HCH<sub>3</sub> + H<sub>2</sub>O',
+   cap:'<b>Step 2 · Water leaves</b> with the C–O pair, so the carbon is now positive: a carbocation. <b>Next (red arrows):</b> HSO₄⁻ takes an H⁺ from the carbon next door, and that C–H pair becomes the C=C π bond.'},
+  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h2:[192,128],h3:[180,114],O:[146,60],Ho:[168,46],Ha:[124,46],A:[210,186],h1:[188,170]},
+   b:[['Me1','C2'],['C2','Hm'],['C2','C3',2],['C3','h2'],['C3','h3'],['O','Ho'],['O','Ha'],['A','h1']],
+   d:{e1:['C2','C3',-4,10],e2:['C2','C3',4,10],b1:['A','h1',-1,-8],b2:['A','h1',5,-6]},
+   lb:[[124,192,'propene','g'],[218,210,'H₂SO₄ is returned','s'],[146,24,'H₂O','s']], eq:'CH<sub>3</sub>CH(OH)CH<sub>3</sub> → CH<sub>3</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O',
+   cap:'<b>Product: propene.</b> One molecule of water was removed (<b>dehydration</b>) and the acid is returned. A 1° alcohol such as ethanol needs about 170 °C and loses its water in one step, but the bonds broken and made are the same.'}
+ ]},
+
+/* 8 · ether from methanol at 140 °C */
+ether:{title:'Two ethanols make an ether', aria:'Animated mechanism: one ethanol is protonated, a second ethanol attacks its carbon as water leaves, then H+ is removed to give diethyl ether',
+ atoms:{Me1:'Et',O1:'O',Ho1:'H',Ha:'H',A:'A',Me2:'Et',O2:'O',Ho2:'H'},
+ dots:['l1','l2','a1','a2','m1','m2','c1','c2','b1','b2','q1','q2'],
+ steps:[
+  {at:{Me1:[170,120],O1:[206,120],Ho1:[222,144],Ha:[232,92],A:[258,68],Me2:[70,100],O2:[104,120],Ho2:[92,146]},
+   b:[['Me1','O1'],['O1','Ho1'],['Ha','A'],['Me2','O2'],['O2','Ho2']],
+   d:{l1:['O1',8,-12],l2:['O1',13,-6],a1:['Ha','A',8,2],a2:['Ha','A',2,8]},
+   ar:[[['O1',10,-15],['Ha',-6,6],6,['l1','l2']],[['Ha','A',6,9],['A',9,12],8,['a1','a2']]],
+   eq:'C<sub>2</sub>H<sub>5</sub>OH + C<sub>2</sub>H<sub>5</sub>OH (conc. H<sub>2</sub>SO<sub>4</sub>, 140 °C) → ?',
+   cap:'<b>Step 1.</b> As in dehydration, the acid adds H⁺ to the O of one ethanol molecule.'},
+  {at:{Me1:[170,120],O1:[206,120],Ho1:[222,144],Ha:[226,98],A:[272,52],Me2:[94,100],O2:[124,120],Ho2:[112,146]},
+   b:[['Me1','O1'],['O1','Ho1'],['O1','Ha'],['Me2','O2'],['O2','Ho2']],
+   d:{l1:['O1','Ha',3,-7],l2:['O1','Ha',8,-1],m1:['O2',13,-4],m2:['O2',13,4],c1:['Me1','O1',-4,10],c2:['Me1','O1',4,10]},
+   ar:[[['O2',16,0],['Me1',-16,0],-10,['m1','m2']],[['Me1','O1',-2,13],['O1',5,14],10,['c1','c2']]],
+   ch:{O1:'+',A:'−'}, eq:'C<sub>2</sub>H<sub>5</sub>O<sup>+</sup>H<sub>2</sub> + C<sub>2</sub>H<sub>5</sub>OH → ?',
+   cap:'<b>Step 2.</b> A second ethanol molecule (there is plenty: <b>excess</b> alcohol) uses a lone pair to bond to the CH₂ carbon next to the O. At the same moment the C–O pair leaves with the water.'},
+  {at:{Me2:[94,100],O2:[124,120],Ho2:[112,146],Me1:[160,120],O1:[226,140],Ho1:[244,162],Ha:[246,122],A:[100,194]},
+   b:[['Me2','O2'],['O2','Ho2'],['O2','Me1'],['O1','Ho1'],['O1','Ha']],
+   d:{m1:['O2','Me1',-4,-9],m2:['O2','Me1',4,-9],c1:['O1',-13,-5],c2:['O1',-13,3],b1:['A',4,-16],b2:['A',-3,-16],q1:['O2','Ho2',-8,1],q2:['O2','Ho2',-5,-6]},
+   ar:[[['A',1,-19],['Ho2',-2,9],-6,['b1','b2']],[['O2','Ho2',-11,0],['O2',-14,-5],10,['q1','q2']]],
+   ch:{O2:'+',A:'−'}, lb:[[236,188,'H₂O','s']], eq:'C<sub>2</sub>H<sub>5</sub>O<sup>+</sup>(H)C<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O',
+   cap:'<b>Step 3.</b> The new O–C bond is made and water has left. HSO₄⁻ takes the extra H⁺ off the O.'},
+  {at:{Me2:[92,104],O2:[124,120],Me1:[158,106],O1:[226,140],Ho1:[244,162],Ha:[246,122],A:[100,194],Ho2:[106,168]},
+   b:[['Me2','O2'],['O2','Me1'],['O1','Ho1'],['O1','Ha'],['A','Ho2']],
+   d:{m1:['O2','Me1',-3,-9],m2:['O2','Me1',4,-6],q1:['O2',-4,14],q2:['O2',4,14],b1:['A','Ho2',8,-2],b2:['A','Ho2',8,4],c1:['O1',-13,-5],c2:['O1',-13,3]},
+   lb:[[126,72,'C₂H₅OC₂H₅ (diethyl ether)','g'],[236,188,'H₂O','s']], eq:'2C<sub>2</sub>H<sub>5</sub>OH → C<sub>2</sub>H<sub>5</sub>OC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O',
+   cap:'<b>An ether.</b> Two alcohol molecules lost one water between them. Any small 1° alcohol does the same: methanol gives CH₃OCH₃. With excess acid at about 170 °C, elimination wins and the alkene forms instead.'}
+ ]},
+
+/* 9 · SN1: 2-methylpropan-2-ol + HCl */
+sn1:{title:'3° alcohol + HCl (S<sub>N</sub>1)', aria:'Animated mechanism: the alcohol O takes H+ from HCl, water leaves to give a tertiary carbocation, then chloride bonds to it',
+ atoms:{C:'C',Me1:'Me',Me2:'Me',Me3:'Me',O:'O',Ho:'H',Ha:'H',Cl:'Cl'},
+ dots:['l1','l2','k1','k2','c1','c2'],
+ steps:[
+  {at:{C:[150,140],Me1:[114,152],Me2:[186,152],Me3:[150,178],O:[150,104],Ho:[172,90],Ha:[124,78],Cl:[100,58]},
+   b:[['C','Me1'],['C','Me2'],['C','Me3'],['C','O'],['O','Ho'],['Ha','Cl']],
+   d:{l1:['O',-12,-7],l2:['O',-7,-12],k1:['Ha','Cl',1,-8],k2:['Ha','Cl',8,-3]},
+   ar:[[['O',-13,-11],['Ha',6,6],-6,['l1','l2']],[['Ha','Cl',5,-10],['Cl',13,-6],-8,['k1','k2']]],
+   eq:'(CH<sub>3</sub>)<sub>3</sub>COH + HCl → ?',
+   cap:'<b>Step 1.</b> HCl gives H⁺ to the O of the alcohol. The H–Cl pair stays on the Cl, making Cl⁻.'},
+  {at:{C:[150,140],Me1:[114,152],Me2:[186,152],Me3:[150,178],O:[150,104],Ho:[172,90],Ha:[128,90],Cl:[70,112]},
+   b:[['C','Me1'],['C','Me2'],['C','Me3'],['C','O'],['O','Ho'],['O','Ha']],
+   d:{l1:['O','Ha',-1,-8],l2:['O','Ha',5,-5],k1:['Cl',13,-4],k2:['Cl',13,4],c1:['C','O',8,-4],c2:['C','O',8,4]},
+   ar:[[['C','O',11,2],['O',14,-3],-10,['c1','c2']]],
+   ch:{O:'+',Cl:'−'}, eq:'(CH<sub>3</sub>)<sub>3</sub>C–O<sup>+</sup>H<sub>2</sub> + Cl<sup>−</sup>',
+   cap:'<b>Step 2.</b> The C–O pair leaves with the O, as a water molecule…'},
+  {at:{C:[150,140],Me1:[112,150],Me2:[188,150],Me3:[150,178],O:[176,64],Ho:[198,50],Ha:[154,50],Cl:[90,104]},
+   b:[['C','Me1'],['C','Me2'],['C','Me3'],['O','Ho'],['O','Ha']],
+   d:{c1:['O',-4,14],c2:['O',4,14],k1:['Cl',12,6],k2:['Cl',8,12]},
+   ar:[[['Cl',14,9],['C',-13,-6],8,['k1','k2']]],
+   ch:{C:'+',Cl:'−'}, lb:[[176,28,'water leaves','s']], eq:'(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + H<sub>2</sub>O + Cl<sup>−</sup>',
+   cap:'…leaving a <b>3° carbocation</b>, the most stable kind. Then Cl⁻ uses a lone pair to bond to the positive carbon.'},
+  {at:{C:[150,140],Cl:[118,114],Me1:[114,160],Me2:[188,152],Me3:[152,178],O:[176,64],Ho:[198,50],Ha:[154,50]},
+   b:[['C','Me1'],['C','Me2'],['C','Me3'],['C','Cl'],['O','Ho'],['O','Ha']],
+   d:{k1:['C','Cl',4,-8],k2:['C','Cl',9,-2],c1:['O',-4,14],c2:['O',4,14]},
+   lb:[[150,204,'2-chloro-2-methylpropane','g']], eq:'(CH<sub>3</sub>)<sub>3</sub>COH + HCl → (CH<sub>3</sub>)<sub>3</sub>CCl + H<sub>2</sub>O',
+   cap:'<b>Product: a haloalkane.</b> This route (S<sub>N</sub>1) is fast for 3° alcohols, even at 0 °C, because their carbocation is stable. 1° and 2° alcohols react slowly with HX; PCl₅ or SOCl₂ suit them better.'}
+ ]},
+
+/* 10 · bromination of phenol (electrophilic substitution) */
+brom:{title:'Phenol + bromine', aria:'Animated mechanism: a ring pi pair of phenol attacks bromine, the oxygen lone pair helps spread the positive charge, then water removes H+ and the ring is restored as 4-bromophenol',
+ atoms:{O:'O',Ho:'H',v0:'c',v1:'c',v2:'c',v3:'c',v4:'c',v5:'c',h3:'H',Br1:'Br',Br2:'Br',Ow:'O',Hw1:'H',Hw2:'H'},
+ dots:['p1','p2','k1','k2','r1','r2','l1','l2','e1','e2','w1','w2'],
+ steps:(function(){
+  const V={v0:[126,120],v1:[143,91],v2:[177,91],v3:[194,120],v4:[177,149],v5:[143,149],O:[92,120],Ho:[76,104]};
+  const A=o=>Object.assign({},V,o);
+  const K=[['v0','v1',2],['v1','v2'],['v2','v3',2],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0'],['O','Ho']];
+  const SIG=[['v0','v1',2],['v1','v2'],['v2','v3'],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0'],['O','Ho'],['v3','Br1'],['v3','h3']];
+  return [
+  {at:A({h3:[216,120],Br1:[212,72],Br2:[240,52]}), b:K.concat([['v3','h3'],['Br1','Br2']]),
+   d:{p1:['v2','v3',9,0],p2:['v2','v3',5,-7],k1:['Br1','Br2',7,3],k2:['Br1','Br2',1,8]},
+   ar:[[['v2','v3',11,-6],['Br1',-5,10],-8,['p1','p2']],[['Br1','Br2',5,10],['Br2',9,10],8,['k1','k2']]],
+   lb:[[196,62,'δ+','d'],[256,40,'δ−','d']], eq:'C<sub>6</sub>H<sub>5</sub>OH + Br<sub>2</sub> → ?',
+   cap:'<b>Step 1.</b> The –OH makes the ring rich in electrons, and the Br–Br bond becomes polar (δ+/δ−) as it comes close. A ring π pair attacks the δ+ Br; the Br–Br pair leaves as Br⁻. No catalyst is needed (benzene would need FeBr₃).'},
+  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52]}), b:SIG,
+   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8]},
+   ch:{v2:'+',Br2:'−'}, eq:'intermediate: the ring is positive',
+   cap:'<b>Intermediate.</b> The ring has lost one π pair, so it carries a + charge. The carbon on the right now holds both an H and a Br.'},
+  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52]}), b:SIG,
+   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8],r1:['v0','v1',-5,-7],r2:['v0','v1',-9,0],l1:['O',2,-14],l2:['O',8,-12]},
+   ar:[[['v0','v1',-4,-11],['v1','v2',0,-9],-12,['r1','r2']],[['O',6,-16],['O','v0',0,-8],-8,['l1','l2']]],
+   ch:{v2:'+',Br2:'−'}, eq:'the –OH helps',
+   cap:'Here is why the –OH speeds things up. A ring π pair shifts toward the + carbon, and the O pushes in one of its lone pairs…'},
+  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52]}), b:[['v0','v1'],['v1','v2',2],['v2','v3'],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0',2],['O','Ho'],['v3','Br1'],['v3','h3']],
+   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8],r1:['v1','v2',-4,-9],r2:['v1','v2',4,-9],l1:['O','v0',-4,-9],l2:['O','v0',4,-9]},
+   ch:{O:'+',Br2:'−'}, eq:'the + charge reaches the O',
+   cap:'…so the + charge can sit on the O. Spreading the charge makes this intermediate more stable, so phenol reacts far faster than benzene.'},
+  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52],Ow:[248,170],Hw1:[272,176],Hw2:[246,198]}), b:SIG.concat([['Ow','Hw1'],['Ow','Hw2']]),
+   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8],e1:['v3','h3',7,-3],e2:['v3','h3',1,-8],w1:['Ow',-12,-6],w2:['Ow',-7,-12]},
+   ar:[[['Ow',-13,-10],['h3',6,6],6,['w1','w2']],[['v3','h3',4,-11],['v2','v3',9,3],-10,['e1','e2']]],
+   ch:{v2:'+',Br2:'−'}, eq:'lose H⁺',
+   cap:'Both pictures show the same ion. <b>Step 2.</b> A water molecule takes H⁺ from the carbon holding the Br, and that C–H pair goes back into the ring.'},
+  {at:A({Br1:[226,120],Br2:[264,52],Ow:[252,176],Hw1:[276,182],Hw2:[250,204],h3:[230,160]}), b:K.concat([['v3','Br1'],['Ow','Hw1'],['Ow','Hw2'],['Ow','h3']]),
+   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-8],k1:['Br2',-14,2],k2:['Br2',-12,8],e1:['v2','v3',9,0],e2:['v2','v3',5,-7],w1:['Ow','h3',-6,-3],w2:['Ow','h3',-1,-8]},
+   ch:{Ow:'+',Br2:'−'}, lb:[[150,176,'4-bromophenol','g']], eq:'C<sub>6</sub>H<sub>5</sub>OH + Br<sub>2</sub> → BrC<sub>6</sub>H<sub>4</sub>OH + HBr',
+   cap:'<b>The ring is whole again</b>: 4-bromophenol. The same happens at both ortho carbons, so bromine water gives <b>2,4,6-tribromophenol</b>: the orange colour disappears and a white precipitate forms.'}
+  ]; })()},
+
+/* 11 · phenoxide + benzoyl chloride → phenyl benzoate */
+benzo:{title:'Phenoxide + benzoyl chloride', aria:'Animated mechanism: phenoxide attacks the carbonyl carbon of benzoyl chloride, then the C=O re-forms and chloride leaves, giving phenyl benzoate',
+ atoms:{Ph1:'Ph',O1:'O',Na:'Na',C:'C',O2:'O',Cl:'Cl',Ph2:'Ph'}, dots:['l1','l2','p1','p2','c1','c2'],
+ steps:[
+  {at:{Ph1:[60,120],O1:[100,120],Na:[94,160],C:[160,120],O2:[160,84],Cl:[194,138],Ph2:[134,150]},
+   b:[['Ph1','O1'],['C','O2',2],['C','Cl'],['C','Ph2']],
+   d:{l1:['O1',13,-4],l2:['O1',13,4],p1:['C','O2',10,-4],p2:['C','O2',10,4]},
+   ar:[[['O1',16,-2],['C',-14,-3],-10,['l1','l2']],[['C','O2',13,0],['O2',13,6],-10,['p1','p2']]],
+   ch:{O1:'−',Na:'+'}, lb:[[60,148,'phenoxide','s'],[164,182,'benzoyl chloride','s']], eq:'C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> + C<sub>6</sub>H<sub>5</sub>COCl → ?',
+   cap:'<b>First</b>, phenol is dissolved in NaOH(aq): it becomes phenoxide, a much better attacker. <b>Then</b> the O⁻ uses a lone pair to bond to the C=O carbon, and the π pair moves onto the O.'},
+  {at:{Ph1:[88,120],O1:[126,120],Na:[80,160],C:[160,120],O2:[160,84],Cl:[196,136],Ph2:[146,154]},
+   b:[['Ph1','O1'],['O1','C'],['C','O2'],['C','Cl'],['C','Ph2']],
+   d:{l1:['O1','C',-4,-9],l2:['O1','C',4,-9],p1:['O2',13,-2],p2:['O2',12,6],c1:['C','Cl',7,-5],c2:['C','Cl',-1,-8]},
+   ar:[[['O2',15,4],['C','O2',7,2],8,['p1','p2']],[['C','Cl',4,-11],['Cl',4,-14],-8,['c1','c2']]],
+   ch:{O2:'−',Na:'+'}, eq:'intermediate',
+   cap:'An unstable intermediate with four groups on the carbon. The O⁻ pushes its pair back to re-form C=O, and the C–Cl pair leaves as Cl⁻.'},
+  {at:{Ph1:[70,120],O1:[108,120],C:[144,120],O2:[144,84],Ph2:[176,140],Cl:[230,172],Na:[200,184]},
+   b:[['Ph1','O1'],['O1','C'],['C','O2',2],['C','Ph2']],
+   d:{l1:['O1','C',-4,-9],l2:['O1','C',4,-9],p1:['C','O2',10,-4],p2:['C','O2',10,4],c1:['Cl',-4,-14],c2:['Cl',4,-14]},
+   ch:{Cl:'−',Na:'+'}, lb:[[110,168,'phenyl benzoate (an ester)','g'],[218,208,'NaCl','s']],
+   eq:'C<sub>6</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + C<sub>6</sub>H<sub>5</sub>COCl → C<sub>6</sub>H<sub>5</sub>COOC<sub>6</sub>H<sub>5</sub> + NaCl',
+   cap:'<b>Phenyl benzoate</b>, an ester. Phenol reacts poorly with carboxylic acids, so this two-step route (NaOH, then an acyl chloride) is used instead.'}
+ ]},
+
+/* 12 · esterification, simplified */
+ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O of ethanol bonds to the carbonyl carbon of ethanoic acid, the OH leaves and takes the H of the alcohol as water',
+ atoms:{Et:'Et',O3:'O',H3:'H',C:'C',O1:'O',Me:'Me',O2:'O',H2:'H'}, dots:['l1','l2','c1','c2','q1','q2'],
+ steps:[
+  {at:{Et:[56,120],O3:[96,120],H3:[108,146],C:[156,120],O1:[156,84],Me:[156,158],O2:[194,120],H2:[214,104]},
+   b:[['Et','O3'],['O3','H3'],['C','O1',2],['C','Me'],['C','O2'],['O2','H2']],
+   d:{l1:['O3',12,-7],l2:['O3',14,0],c1:['C','O2',-4,9],c2:['C','O2',4,9]},
+   ar:[[['O3',15,-5],['C',-14,-3],-10,['l1','l2']],[['C','O2',0,12],['O2',0,14],8,['c1','c2']]],
+   lb:[[176,58,'ethanoic acid','s'],[70,92,'ethanol','s']], eq:'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ ?',
+   cap:'<b>SIMPLIFIED VIEW</b> (the real mechanism has six steps and needs H⁺ as a catalyst). The O of ethanol bonds to the C=O carbon of the acid, and the C–OH bond of the acid breaks.'},
+  {at:{Et:[56,120],O3:[96,120],H3:[108,146],C:[132,120],O1:[132,84],Me:[166,136],O2:[146,180],H2:[168,190]},
+   b:[['Et','O3'],['O3','H3'],['O3','C'],['C','O1',2],['C','Me'],['O2','H2']],
+   d:{l1:['O3','C',-4,-9],l2:['O3','C',4,-9],c1:['O2',-13,-6],c2:['O2',-8,-12],q1:['O3','H3',8,1],q2:['O3','H3',5,-6]},
+   ar:[[['O2',-14,-10],['H3',7,5],6,['c1','c2']],[['O3','H3',11,2],['O3',14,-6],-10,['q1','q2']]],
+   ch:{O3:'+',O2:'−'}, eq:'intermediate (simplified)',
+   cap:'The OH that left takes the H from the alcohol’s O. The O–H pair stays on that O.'},
+  {at:{Et:[56,120],O3:[96,120],C:[132,120],O1:[132,84],Me:[166,136],O2:[146,180],H3:[124,190],H2:[168,190]},
+   b:[['Et','O3'],['O3','C'],['C','O1',2],['C','Me'],['O2','H3'],['O2','H2']],
+   d:{l1:['O3','C',-4,-9],l2:['O3','C',4,-9],q1:['O3',-4,14],q2:['O3',4,14],c1:['O2','H3',-2,-8],c2:['O2','H3',4,-7]},
+   lb:[[64,152,'ethyl ethanoate','g'],[146,214,'H₂O','s']], eq:'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O',
+   cap:'<b>Ethyl ethanoate</b> and water. The OH came from the acid and the H from the alcohol: a <b>condensation</b> reaction. It is reversible, so it is warmed with concentrated H₂SO₄ as a catalyst.'}
+ ]}
+};
+
+/* ================= ARROW-PUSHING PLAYER (toon style of the titration lab) =================
+   window.KMech.mount(host, id, opts) draws mechanism KM_DEFS[id] in host (a .mech element).
+   A step lists atom positions (at), bonds (b: [a,b,order]), electron dots (d), arrows
+   (ar: [from, to, bend, [dots that travel along it], 'fh' for a fishhook]), charges (ch),
+   labels (lb: [x,y,text,style]), an equation (eq) and a caption (cap).
+   Going to the next step: each arrow's electrons travel along the arrow, the bond they
+   leave fades, the bond they make draws in, atoms glide and charges change.
+   Position spec: [x,y] · [atom,dx,dy] · [atomA,atomB,dx,dy] (midpoint + offset). */
+(function(){
+  'use strict';
+  const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const OUT='#1f2422', FONT="'DM Sans', system-ui, sans-serif", MONO="'IBM Plex Mono', ui-monospace, monospace";
+  const ARROW='#c0392b', ELEC='#2456c8', BG='#f8f6ee';
+  const cl=(x,a,b)=>Math.min(b==null?1:b,Math.max(a||0,x)), L=(a,b,p)=>a+(b-a)*p;
+  const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const seg=(t,a,b)=>ez(cl((t-a)/(b-a)));
+  function hexRGB(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+  function mix(a,b,p){const x=hexRGB(a),y=hexRGB(b);return '#'+x.map((v,i)=>Math.round(L(v,y[i],cl(p))).toString(16).padStart(2,'0')).join('');}
+  const lumi=h=>{const [r,g,b]=hexRGB(h);return (0.299*r+0.587*g+0.114*b)/255;};
+  function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function txt(c,s,x,y,o){o=o||{};c.save();c.font=(o.w||600)+' '+(o.s||11)+'px '+(o.f||FONT);c.fillStyle=o.c||OUT;c.textAlign=o.a||'center';c.textBaseline='middle';if(o.al!=null)c.globalAlpha*=o.al;c.fillText(s,x,y);c.restore();}
+  /* cel-shaded atom: flat fill, one shadow band, one highlight, ink outline */
+  function ball(c,x,y,r,fill,lab,al,fs){ if(al<=.01) return; c.save(); c.globalAlpha*=al;
+    c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=mix(fill,OUT,.24); c.fill();
+    c.save(); c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.clip(); c.beginPath(); c.arc(x-r*.16,y-r*.2,r*.94,0,Math.PI*2); c.fillStyle=fill; c.fill(); c.restore();
+    if(r>5){ c.beginPath(); c.ellipse(x-r*.38,y-r*.44,r*.26,r*.14,-.6,0,Math.PI*2); c.fillStyle='rgba(255,255,255,.75)'; c.fill(); }
+    c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.lineWidth=r<8?1.4:1.9; c.strokeStyle=OUT; c.stroke();
+    if(lab) txt(c,lab,x,y+.5,{s:fs||Math.max(7.5,r*.78),w:700,c:lumi(fill)>.62?OUT:'#ffffff'});
+    c.restore(); }
+  function hexagon(c,x,y,r,al){ if(al<=.01) return; c.save(); c.globalAlpha*=al;
+    c.beginPath(); for(let i=0;i<6;i++){ const a=Math.PI/6+i*Math.PI/3; const px=x+Math.cos(a)*r, py=y+Math.sin(a)*r; i?c.lineTo(px,py):c.moveTo(px,py); } c.closePath();
+    c.fillStyle='#fffdf6'; c.fill(); c.lineWidth=2; c.strokeStyle=OUT; c.stroke();
+    c.beginPath(); c.arc(x,y,r*.52,0,Math.PI*2); c.lineWidth=1.6; c.stroke(); c.restore(); }
+  /* atom types: radius, fill, label */
+  const AT={
+    C:[9.6,'#4a504c','C'], c:[4.2,'#2b302d',''], H:[6.6,'#fbfaf5','H'], O:[9.6,'#e2574c','O'], N:[9.6,'#5b8fe0','N'],
+    Cl:[10.6,'#45b277','Cl'], Br:[11.4,'#b9563c','Br'], Na:[10.6,'#8b7ae6','Na'], B:[9.6,'#f2a35e','B'],
+    Me:[12,'#9aa8a0','CH₃'], Et:[13.6,'#9aa8a0','C₂H₅'], Ox:[12.6,'#f4c552','[O]'], A:[14.6,'#d6c8f0','OSO₃H'], Ph:[13,'ring','']
+  };
+  const FS={Me:8,Et:7.6,Ox:8,A:6.4};
+  function rad(t){ return AT[t][0]; }
+
+  function mount(host, id, opts){
+    opts=opts||{};
+    const def=(window.KM_DEFS||{})[id]; if(!def) return null;
+    host.classList.add('mech');
+    host.innerHTML='<div class="mech-name">'+(def.title||'Mechanism')+'</div>'+
+      '<canvas role="img" aria-label="'+(def.aria||def.title||'Animated reaction mechanism').replace(/"/g,'&quot;')+'"></canvas>'+
+      '<div class="mech-eq"></div><p class="cap" aria-live="polite"></p>'+
+      '<p class="mech-key"><span class="kdot"></span> electron · <span class="karr"></span> a pair of electrons moves'+(def.fh?' · <span class="karr fh"></span> one electron moves':'')+'</p>'+
+      '<div class="anim-ctrl"><button type="button" class="m-prev">← Back</button><span class="m-count"></span><button type="button" class="m-next pp">Next step →</button><button type="button" class="m-play">Play all</button></div>';
+    const cv=host.querySelector('canvas'), ctx=cv.getContext('2d'), eqEl=host.querySelector('.mech-eq'), capEl=host.querySelector('.cap'),
+          bPrev=host.querySelector('.m-prev'), bNext=host.querySelector('.m-next'), bPlay=host.querySelector('.m-play'), cnt=host.querySelector('.m-count');
+    const N=def.steps.length, atoms=def.atoms, dots=def.dots||[];
+    /* crop the stage to what this mechanism uses */
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const grow=(x,y,r)=>{ x0=Math.min(x0,x-r); x1=Math.max(x1,x+r); y0=Math.min(y0,y-r); y1=Math.max(y1,y+r); };
+    def.steps.forEach(st=>{ for(const a in st.at) grow(st.at[a][0],st.at[a][1],rad(atoms[a])+10);
+      (st.lb||[]).forEach(l=>{ const w=String(l[2]).length*3.2+6; grow(l[0],l[1]-2,0); grow(l[0]-w,l[1],0); grow(l[0]+w,l[1],0); }); });
+    x0-=6; x1+=6; y0-=6; y1+=6;
+    let W=x1-x0, H=y1-y0; if(W/H>2.5){ const h2=W/2.5; y0-=(h2-H)/2; H=h2; } if(W/H<1.25){ const w2=H*1.25; x0-=(w2-W)/2; W=w2; }
+    cv.style.aspectRatio=(W/H).toFixed(3); host.style.setProperty('--mar',(W/H).toFixed(3));
+    let k=1;
+    const S={};  /* live state of atoms and dots */
+    for(const a in atoms) S[a]={x:0,y:0,o:0};
+    dots.forEach(d=>{ S[d]={x:0,y:0,o:0,dot:1}; });
+    const B={};  /* live bonds: key -> {a,b,ord,o} */
+    const CH={}; /* live charges: atom -> {s,o} */
+    let i=0, raf=0, tr=null, arT=1, playing=false, holdT=0, first=true;
+    function P(s,T){
+      if(typeof s[0]==='number') return {x:s[0],y:s[1]};
+      if(typeof s[1]==='string'){ const a=T[s[0]], b=T[s[1]]; return {x:(a.x+b.x)/2+(s[2]||0), y:(a.y+b.y)/2+(s[3]||0)}; }
+      const a=T[s[0]]; return {x:a.x+(s[1]||0), y:a.y+(s[2]||0)};
+    }
+    const bk=b=>[b[0],b[1]].sort().join('|')+':'+(b[2]||1);
+    const cs=v=>Array.isArray(v)?v[0]:v, co=v=>Array.isArray(v)?[v[1],v[2]]:null;
+    function target(n){ /* where everything sits in step n */
+      const st=def.steps[n], T={};
+      for(const a in atoms){ const p=st.at[a]; T[a]=p?{x:p[0],y:p[1],o:1}:{x:S[a].x,y:S[a].y,o:0}; }
+      dots.forEach(d=>{ const p=st.d&&st.d[d]; if(p){ const q=P(p,T); T[d]={x:q.x,y:q.y,o:1}; } else T[d]={x:S[d].x,y:S[d].y,o:0}; });
+      const bt={}; (st.b||[]).forEach(b=>{ bt[bk(b)]={a:b[0],b:b[1],ord:b[2]||1}; });
+      return {T:T,bt:bt,ch:st.ch||{}};
+    }
+    function arrowGeom(a,T){ const p=P(a[0],T), q=P(a[1],T), bend=a[2]||0, dx=q.x-p.x, dy=q.y-p.y, Ln=Math.hypot(dx,dy)||1;
+      return {p:p,q:q,c:{x:(p.x+q.x)/2-dy/Ln*bend, y:(p.y+q.y)/2+dx/Ln*bend}, bend:bend, len:Ln, fh:a[4]==='fh'}; }
+    const qb=(g,t)=>({x:(1-t)*(1-t)*g.p.x+2*(1-t)*t*g.c.x+t*t*g.q.x, y:(1-t)*(1-t)*g.p.y+2*(1-t)*t*g.c.y+t*t*g.q.y});
+    function drawArrow(c,g,f,al){ if(f<=0||al<=.01) return; c.save(); c.globalAlpha*=al; c.strokeStyle=ARROW; c.fillStyle=ARROW; c.lineWidth=2.5; c.lineCap='round';
+      const n=24, m=Math.max(1,Math.round(n*f)); c.beginPath(); for(let j=0;j<=m;j++){ const pt=qb(g,j/n*1); j?c.lineTo(pt.x,pt.y):c.moveTo(pt.x,pt.y); } c.stroke();
+      if(f>=.98){ const e=qb(g,1), b=qb(g,.88), ang=Math.atan2(e.y-b.y,e.x-b.x), h=8;
+        c.beginPath(); c.moveTo(e.x,e.y); c.lineTo(e.x-Math.cos(ang-.42)*h,e.y-Math.sin(ang-.42)*h);
+        if(!g.fh){ c.lineTo(e.x-Math.cos(ang+.42)*h,e.y-Math.sin(ang+.42)*h); c.closePath(); c.fill(); } else { c.lineWidth=2.2; c.stroke(); } }
+      c.restore(); }
+    function trim(a,b,ra,rb){ const dx=b.x-a.x, dy=b.y-a.y, Ln=Math.hypot(dx,dy)||1, ux=dx/Ln, uy=dy/Ln; return [a.x+ux*ra,a.y+uy*ra,b.x-ux*rb,b.y-uy*rb,-uy,ux]; }
+    function drawBond(c,bd){ if(bd.o<=.01) return; const A=S[bd.a], C=S[bd.b]; if(A.o<.02||C.o<.02) return;
+      const ra=atoms[bd.a]==='c'?0:rad(atoms[bd.a])*.55, rb=atoms[bd.b]==='c'?0:rad(atoms[bd.b])*.55;
+      const t=trim(A,C,ra,rb), off=bd.ord===1?[0]:bd.ord===2?[-3.2,3.2]:[-4.6,0,4.6];
+      c.save(); c.globalAlpha*=bd.o*Math.min(A.o,C.o); c.strokeStyle=OUT; c.lineWidth=2.6; c.lineCap='round';
+      off.forEach(o=>{ c.beginPath(); c.moveTo(t[0]+t[4]*o,t[1]+t[5]*o); c.lineTo(t[2]+t[4]*o,t[3]+t[5]*o); c.stroke(); });
+      c.restore(); }
+    function drawCharge(c,a,s,al,off){ if(al<=.01) return; const A=S[a]; if(A.o<.02) return; const r=rad(atoms[a]);
+      const x=A.x+(off?off[0]:r*.82+3), y=A.y+(off?off[1]:-r*.82-3); c.save(); c.globalAlpha*=al;
+      c.beginPath(); c.arc(x,y,6.2,0,Math.PI*2); c.fillStyle=s==='+'?'#fde7e3':'#e4ecfb'; c.fill(); c.lineWidth=1.4; c.strokeStyle=s==='+'?'#c0392b':'#2456c8'; c.stroke();
+      c.strokeStyle=s==='+'?'#c0392b':'#2456c8'; c.lineWidth=1.8; c.beginPath(); c.moveTo(x-3,y); c.lineTo(x+3,y); if(s==='+'){ c.moveTo(x,y-3); c.lineTo(x,y+3); } c.stroke();
+      c.restore(); }
+    function drawDot(c,s,glow){ if(s.o<=.01) return; c.save(); c.globalAlpha*=s.o;
+      if(glow>0){ c.beginPath(); c.arc(s.x,s.y,5.5+glow*2,0,Math.PI*2); c.fillStyle='rgba(36,86,200,'+(.22*glow).toFixed(3)+')'; c.fill(); }
+      c.beginPath(); c.arc(s.x,s.y,3,0,Math.PI*2); c.fillStyle=ELEC; c.fill(); c.lineWidth=1.1; c.strokeStyle='#ffffff'; c.stroke(); c.restore(); }
+    function draw(){
+      const c=ctx; if(!cv.width) return;
+      c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height);
+      c.setTransform(k,0,0,k,-x0*k,-y0*k);
+      c.fillStyle=BG; c.fillRect(x0,y0,W,H);
+      c.fillStyle='rgba(31,36,34,.07)'; for(let gx=Math.ceil(x0/14)*14;gx<x1;gx+=14) for(let gy=Math.ceil(y0/14)*14;gy<y1;gy+=14) c.fillRect(gx,gy,1.3,1.3);
+      for(const key in B) drawBond(c,B[key]);
+      for(const a in atoms){ const s=S[a], t=atoms[a]; if(t==='Ph') hexagon(c,s.x,s.y,rad(t),s.o); else ball(c,s.x,s.y,rad(t),AT[t][1],AT[t][2],s.o,FS[t]); }
+      for(const a in CH) drawCharge(c,a,CH[a].s,CH[a].o,CH[a].off);
+      const st=def.steps[i];
+      (st.lb||[]).forEach(l=>{ const sty=l[3]||'n', al=tr?seg(tr.t,.7,1):1;
+        if(sty==='d') txt(c,l[2],l[0],l[1],{s:9.5,w:700,c:'#8a5d14',al:al});
+        else if(sty==='x') txt(c,l[2],l[0],l[1],{s:22,w:800,c:'#c0392b',al:al});
+        else if(sty==='s') txt(c,l[2],l[0],l[1],{s:8.5,w:500,f:MONO,c:'#5c665f',al:al});
+        else txt(c,l[2],l[0],l[1],{s:10,w:700,c:sty==='g'?'#2d6a4f':OUT,al:al}); });
+      /* arrows: those of the step we are leaving fade while their electrons travel; the new ones draw in */
+      if(tr) tr.arrows.forEach(g=>drawArrow(c,g,1,1-seg(tr.t,.55,.85)));
+      else { const T=cur(); (st.ar||[]).forEach((a,j)=>drawArrow(c,arrowGeom(a,T),cl(arT*1.4-j*.35),1)); }
+      dots.forEach(d=>drawDot(c,S[d],tr&&tr.move[d]?Math.sin(Math.PI*cl(tr.t)):0));
+    }
+    function cur(){ const T={}; for(const a in S) T[a]={x:S[a].x,y:S[a].y}; return T; }
+    function resize(){ const r=cv.getBoundingClientRect(); if(!r.width) return; const dpr=Math.min(2,window.devicePixelRatio||1);
+      const w=Math.round(r.width*dpr), h=Math.round(r.width*H/W*dpr); if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; } k=w/W; draw(); }
+    function snap(n){ const g=target(n); for(const a in g.T){ S[a].x=g.T[a].x; S[a].y=g.T[a].y; S[a].o=g.T[a].o; }
+      for(const key in B) delete B[key]; for(const key in g.bt) B[key]=Object.assign({o:1},g.bt[key]);
+      for(const a in CH) delete CH[a]; for(const a in g.ch) CH[a]={s:cs(g.ch[a]),off:co(g.ch[a]),o:1}; }
+    function ui(){ const st=def.steps[i]; eqEl.innerHTML=st.eq||''; capEl.innerHTML=st.cap||'';
+      cnt.textContent='Step '+(i+1)+' / '+N; bPrev.disabled=i===0||!!tr; bNext.textContent=i===N-1?'Replay ↺':'Next step →';
+      bPlay.textContent=playing?'Pause':'Play all'; if(opts.onStep) opts.onStep(i); }
+    function done(){ if(i===N-1 && !host.dataset.done){ host.dataset.done='1'; host.classList.add('ok'); if(opts.onDone) opts.onDone(); } }
+    function loop(now){ raf=0; let more=false;
+      if(tr){ tr.t=Math.min(1,(now-tr.t0)/tr.dur); step(tr); more=true;
+        if(tr.t>=1){ const g=tr.g; for(const key in B) if(!g.bt[key]) delete B[key]; for(const a in CH) if(cs(g.ch[a])!==CH[a].s) delete CH[a]; tr=null; arT=0; ui(); done(); if(opts.onFit) opts.onFit(); } }
+      else if(arT<1){ arT=Math.min(1,arT+(now-(loop.last||now))/650); more=true; }
+      else if(playing){ holdT+=(now-(loop.last||now)); more=true;
+        if(holdT>2600){ holdT=0; if(i<N-1) go(i+1); else { playing=false; ui(); } } }
+      loop.last=now; draw(); if(more) raf=requestAnimationFrame(loop); }
+    function kick(){ if(!raf){ loop.last=performance.now(); raf=requestAnimationFrame(loop); } }
+    function step(t){ const e=t.t;
+      for(const a in t.T){ const s=S[a], f=t.F[a], g=t.T[a];
+        if(t.move[a]){ /* travel along a curve shaped like its arrow */
+          const m=t.move[a], u=seg(e,.12,.82), pt={x:(1-u)*(1-u)*f.x+2*(1-u)*u*m.cx+u*u*g.x, y:(1-u)*(1-u)*f.y+2*(1-u)*u*m.cy+u*u*g.y};
+          s.x=pt.x; s.y=pt.y; s.o=1; }
+        else { const u=s.dot?seg(e,.2,.85):seg(e,.25,.9); s.x=L(f.x,g.x,u); s.y=L(f.y,g.y,u); s.o=L(f.o,g.o,s.dot?seg(e,.0,.35):u); } }
+      for(const key in t.bonds){ const bd=t.bonds[key]; bd.o=bd.from===1&&bd.to===0?1-seg(e,.15,.5):bd.from===0&&bd.to===1?seg(e,.6,.92):bd.to; }
+      for(const a in t.chg){ const q=t.chg[a]; q.o=q.from===1&&q.to===0?1-seg(e,.1,.4):q.from===0&&q.to===1?seg(e,.7,1):q.to; }
+    }
+    function go(n){
+      if(n===i && !first) return; cancelAnimationFrame(raf); raf=0;
+      const back=n<i, jump=Math.abs(n-i)!==1||back||RM||first;
+      if(jump){ i=n; snap(n); tr=null; arT=(RM||back)?1:0; first=false; ui(); done(); draw(); kick(); if(opts.onFit) opts.onFit(); return; }
+      const from=def.steps[i], g=target(n), F={}; for(const a in S){ const hid=S[a].o<.02; F[a]={x:hid?g.T[a].x:S[a].x, y:hid?g.T[a].y:S[a].y, o:S[a].o}; }
+      const Tn=cur(), arrows=(from.ar||[]).map(a=>arrowGeom(a,Tn)), move={};
+      (from.ar||[]).forEach((a,j)=>{ (a[3]||[]).forEach(d=>{ const f=F[d], tg=g.T[d]; if(!f||!tg) return; const ag=arrows[j];
+        const dx=tg.x-f.x, dy=tg.y-f.y, Ln=Math.hypot(dx,dy)||1, b=ag.bend*Math.min(1.6,Ln/(ag.len||1)+.25);
+        move[d]={cx:(f.x+tg.x)/2-dy/Ln*b, cy:(f.y+tg.y)/2+dx/Ln*b}; }); });
+      /* bonds present before and/or after */
+      const bonds={}; for(const key in B) bonds[key]=B[key];
+      for(const key in g.bt) if(!bonds[key]) bonds[key]=B[key]=Object.assign({o:0},g.bt[key]);
+      for(const key in bonds){ bonds[key].from=B[key].o>.5?1:0; bonds[key].to=g.bt[key]?1:0; }
+      const chg={}; for(const a in CH) chg[a]=CH[a]; for(const a in g.ch){ if(!CH[a]||CH[a].s!==cs(g.ch[a])){ CH[a]={s:cs(g.ch[a]),off:co(g.ch[a]),o:0}; } else CH[a].off=co(g.ch[a]); chg[a]=CH[a]; }
+      for(const a in chg){ chg[a].from=chg[a].o>.5?1:0; chg[a].to=cs(g.ch[a])===chg[a].s?1:0; }
+      i=n; tr={t:0,t0:performance.now(),dur:RM?1:1900,T:g.T,F:F,move:move,arrows:arrows,bonds:bonds,chg:chg,g:g};
+      ui(); kick();
+    }
+    bPrev.addEventListener('click',()=>{ playing=false; if(i>0) go(i-1); if(opts.track) opts.track('mech-back',{mech:id}); });
+    bNext.addEventListener('click',()=>{ playing=false; if(tr) return; go(i===N-1?0:i+1); if(opts.track) opts.track('mech-step',{mech:id, step:i+1}); });
+    bPlay.addEventListener('click',()=>{ playing=!playing; holdT=0; if(playing){ if(i===N-1) go(0); else if(!tr) holdT=2000; } ui(); kick(); if(opts.track) opts.track('mech-play',{mech:id}); });
+    if(window.ResizeObserver) new ResizeObserver(()=>resize()).observe(cv);
+    go(0);
+    return { host:host, enter(){ resize(); if(!host.dataset.seen){ host.dataset.seen='1'; } kick(); }, leave(){ playing=false; ui(); }, reset(){ playing=false; go(0); } };
+  }
+  window.KMech={mount:mount};
+})();
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const $ = s=>document.querySelector(s);
+  const track=(e,d)=>{ try{ if(window.umami) umami.track(e,d); }catch(_){} };
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const SUBS='₀₁₂₃₄₅₆₇₈₉';
+  const fmc=s=>String(s).replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,x=>SUBS[x]));
+  const RMO=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ===================== data (Bruice 4th ed.; Unit 7 notes; boiling points: standard values) ===================== */
+  const FAM=[
+    {id:'c5', f:'C5H11OH', a:[{c:1,n:'pentan-1-ol',bp:138},{c:2,n:'pentan-2-ol',bp:119},{c:3,n:'2-methylbutan-2-ol',bp:102}], badnum:'pentan-4-ol'},
+    {id:'c6', f:'C6H13OH', a:[{c:1,n:'hexan-1-ol',bp:157},{c:2,n:'hexan-2-ol',bp:140},{c:3,n:'2-methylpentan-2-ol',bp:121}], badnum:'hexan-5-ol'}];
+  const OXA=[
+    {n:'ethanol', c:1, ald:'ethanal', acid:'ethanoic acid'},
+    {n:'pentan-1-ol', c:1, ald:'pentanal', acid:'pentanoic acid'},
+    {n:'2-methylpropan-1-ol', c:1, ald:'2-methylpropanal', acid:'2-methylpropanoic acid'},
+    {n:'propan-2-ol', c:2, ket:'propanone', wald:'propanal', wacid:'propanoic acid'},
+    {n:'pentan-2-ol', c:2, ket:'pentan-2-one', wald:'pentanal', wacid:'pentanoic acid'},
+    {n:'cyclohexanol', c:2, ket:'cyclohexanone', wene:'cyclohexene'}];
+  const OXM=[
+    {id:'pcc', t:'PCC in dichloromethane, room temperature'},
+    {id:'dis', t:'Acidified K₂Cr₂O₇ (not in excess); distil the product off as it forms'},
+    {id:'ref', t:'Excess acidified K₂Cr₂O₇; heat under reflux'},
+    {id:'nab', t:'NaBH₄, then dilute acid'}];
+  const oxOut=(m,c)=>m==='nab'?'none':(c===2?'ket':(m==='ref'?'acid':'ald'));
+  const DEH=[
+    {n:'ethanol', f:'C2H5OH', ene:'ethene', eth:'diethyl ether (ethoxyethane)', ane:'ethane', al:'ethanal'},
+    {n:'propan-1-ol', f:'C3H7OH', ene:'propene', eth:'dipropyl ether (1-propoxypropane)', ane:'propane', al:'propanal'}];
+  const DHM=[
+    {id:'c170', t:'Excess concentrated H₂SO₄, about 170 °C'},
+    {id:'c140', t:'Concentrated H₂SO₄ with excess alcohol, about 140 °C'},
+    {id:'dil', t:'Dilute H₂SO₄, room temperature'},
+    {id:'ox', t:'Acidified K₂Cr₂O₇, warm'}];
+  const dhOut=m=>({c170:'ene',c140:'eth',dil:'none',ox:'ox'})[m];
+  const TGT=[
+    {n:'butan-2-ol', c:2, q:'mark', alk:'but-1-ene', r:[['but-1-ene + steam, H₃PO₄ catalyst',1],['butanone + NaBH₄, then dilute acid',1],['butanal + NaBH₄, then dilute acid','R1'],['butane + steam, H₃PO₄ catalyst','R2']]},
+    {n:'propan-1-ol', c:1, q:'hyd', r:[['propanal + NaBH₄, then dilute acid',1],['propene + steam, H₃PO₄ catalyst','R3'],['propanone + NaBH₄, then dilute acid','R4'],['propanoic acid + NaBH₄, then dilute acid','R5']]},
+    {n:'2-methylpropan-2-ol', c:3, q:'mark3', alk:'2-methylpropene', r:[['2-methylpropene + steam, H₃PO₄ catalyst',1],['2-methylpropanal + NaBH₄, then dilute acid','R6'],['propanone + NaBH₄, then dilute acid','R7'],['2-methylpropan-1-ol + acidified K₂Cr₂O₇','R8']]},
+    {n:'cyclohexanol', c:2, q:'hyd', r:[['cyclohexanone + NaBH₄, then dilute acid',1],['cyclohexene + steam, H₃PO₄ catalyst',1],['phenol + NaBH₄, then dilute acid','R9'],['cyclohexane + steam, H₃PO₄ catalyst','R2']]},
+    {n:'pentan-2-ol', c:2, q:'mark', alk:'pent-1-ene', r:[['pent-1-ene + steam, H₃PO₄ catalyst',1],['pentan-2-one + NaBH₄, then dilute acid',1],['pentanal + NaBH₄, then dilute acid','R1'],['pentanoic acid + NaBH₄, then dilute acid','R5']]},
+    {n:'ethanol', c:1, q:'hyd', r:[['ethene + steam, H₃PO₄ catalyst',1],['glucose + yeast, warm, no air',1],['ethanal + NaBH₄, then dilute acid',1],['ethane + steam, H₃PO₄ catalyst','R2']]}];
+  const T={
+    B1:'That bottle stayed orange with bromine water. Phenol makes the orange colour disappear and gives a white precipitate.',
+    B2:'That bottle turned green with dichromate, so its alcohol was oxidised: it is 1° or 2°. A 3° alcohol stays orange.',
+    B3:'Phenol was found with bromine water. Which of the three alcohols stayed orange with dichromate?',
+    B4:'Same formula: the straight-chain 1° alcohol has more surface contact, so it boils higher. Use the boiling points.',
+    N1:'Number from the end nearer the OH, so the OH gets the lowest number.',
+    N2:'That is the 1° isomer: its OH is at the end of the chain.',
+    N3:'That is the 3° isomer: the bottle that stayed orange.',
+    O1:'Under reflux with excess dichromate the aldehyde is oxidised on to the carboxylic acid. To keep the aldehyde, distil it off as it forms, or use PCC.',
+    O2:'Distilling off (or PCC) stops at the aldehyde. To reach the acid, heat under reflux with excess dichromate.',
+    O3:'NaBH₄ adds hydrogen (a reduction). It cannot oxidise an alcohol.',
+    P1:'That is what forms under reflux with excess oxidant: the aldehyde is oxidised again.',
+    P2:'That is the alcohol you started with. The colour change showed it was oxidised.',
+    P3:'Distilling off stops at the aldehyde; the acid needs reflux with excess oxidant.',
+    P4:'A 2° alcohol gives a ketone: the C=O stays inside the chain, so it cannot be an aldehyde or an acid.',
+    P5:'A 2° alcohol is oxidised: the colour changed from orange to green.',
+    P6:'That would need hot concentrated H₂SO₄: dehydration, not oxidation.',
+    W1:'Reflux sends the vapour back into the flask. Think about what excess oxidant and water do to an aldehyde.',
+    W2:'The flask set-up does not change the alcohol. What happens to an aldehyde that stays with the oxidant?',
+    W3:'Look at the C=O carbon of a ketone: does it still have an H to lose?',
+    D1:'At 140 °C with excess alcohol, a second alcohol molecule attacks first: you made the ether. For the alkene, use excess acid at about 170 °C.',
+    D2:'At about 170 °C elimination wins: you made the alkene. For the ether, use excess alcohol at about 140 °C.',
+    D3:'Dilute acid at room temperature is far too mild to remove water from a 1° alcohol.',
+    D4:'Dichromate oxidises the alcohol; it does not remove water.',
+    E1:'Bromine water tests for C=C, not for O–H.',
+    E2:'An ether has no C=C, so the orange colour would stay.',
+    E3:'With a C=C, the orange colour would disappear.',
+    E4:'No oxidising agent was used, so no acid can form.',
+    F1:'That product forms under the other set of conditions.',
+    F2:'Dehydration removes H₂O; it does not add H₂. No alkane forms.',
+    F3:'An aldehyde needs an oxidising agent.',
+    G1:'Count the molecules: does one molecule lose water on its own, or do two share one water?',
+    R1:'NaBH₄ turns an aldehyde into a 1° alcohol (OH at the end of the chain). The target is 2°.',
+    R2:'An alkane has no C=C, so steam has nothing to add across.',
+    R3:'Markovnikov: H adds to the CH₂ end, so propene + steam gives mainly propan-2-ol, not propan-1-ol.',
+    R4:'A ketone gives a 2° alcohol: propanone → propan-2-ol.',
+    R5:'NaBH₄ is too weak to reduce a carboxylic acid. You would need LiAlH₄.',
+    R6:'An aldehyde gives a 1° alcohol: 2-methylpropan-1-ol, not the 3° alcohol.',
+    R7:'Propanone gives propan-2-ol, a 2° alcohol with three carbons. The target has four carbons and is 3°.',
+    R8:'Dichromate oxidises an alcohol to an aldehyde or acid; it does not make a new alcohol.',
+    R9:'NaBH₄ reduces C=O; it does not add hydrogen to a benzene ring.',
+    K1:'Count the carbons bonded to the C–OH carbon.',
+    Q1:'H⁺ adds first: the π pair of C=C takes the H⁺. Water comes second.',
+    Q2:'Size is not the reason. Which carbocation is more stable?',
+    Q3:'H⁺ comes later, from the dilute acid, and goes to the O⁻.',
+    Q4:'No OH is added: the O of C=O becomes the O of the OH.',
+    Q5:'NaBH₄ gives the H with a pair of electrons: a hydride ion.'
+  };
+
+  /* ===================== a round and its answer key ===================== */
+  function rng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const pickR=(r,a)=>a[Math.floor(r()*a.length)];
+  const shuf=(r,a)=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  /* chips: right may be one answer or several (all accepted) */
+  function chip(r,rights,wrongs){
+    rights=Array.isArray(rights)?rights:[rights];
+    const all=shuf(r,rights.map(x=>[x,null]).concat(wrongs.slice(0,4-rights.length)));
+    const a=all.map((x,i)=>x[1]===null?i:-1).filter(i=>i>=0), w={};
+    all.forEach((x,i)=>{ if(x[1]) w[i]=[x[1],T[x[1]]||x[1]]; });
+    return {pub:all.map(x=>x[0]), key:{t:'c', a:a.length===1?a[0]:a, w:w}};
+  }
+  function makeRound(seed,scen){
+    const r=rng(seed), st=[], key={}, aina=[];
+    const part=(s,id,q,c,o)=>{ s.parts.push(Object.assign({id:id,t:'c',q:q,o:c.pub},o||{})); key[id]=c.key; };
+    /* station 1: four unlabelled bottles */
+    const F=pickR(r,FAM), letters=shuf(r,['W','X','Y','Z']);
+    const items=[{k:'phenol',n:'phenol',L:letters[0]}].concat(F.a.map((x,i)=>Object.assign({k:'a'+x.c,L:letters[i+1]},x)));
+    const order=['W','X','Y','Z'].map(L=>items.find(x=>x.L===L));
+    const bp={}; F.a.forEach(x=>{ bp[items.find(y=>y.n===x.n).L]=x.bp+Math.round((r()-.5)*2*10)/10; });
+    const Lof=k=>items.find(x=>x.k===k).L;
+    const s1={n:1, f:F.f, bottles:order.map(x=>({L:x.L,k:x.k})), bp:bp, parts:[]};
+    part(s1,'1a','a. Which bottle holds phenol?',chip(r,'Bottle '+Lof('phenol'),items.filter(x=>x.k!=='phenol').map(x=>['Bottle '+x.L,'B1'])));
+    part(s1,'1b','b. Which bottle holds the 3° alcohol?',chip(r,'Bottle '+Lof('a3'),[['Bottle '+Lof('a1'),'B2'],['Bottle '+Lof('a2'),'B2'],['Bottle '+Lof('phenol'),'B3']]));
+    part(s1,'1c','c. Of the two that turned green, which is the 1° alcohol?',chip(r,'Bottle '+Lof('a1'),[['Bottle '+Lof('a2'),'B4']]));
+    part(s1,'1d','d. Name the 2° alcohol.',chip(r,F.a[1].n,[[F.badnum,'N1'],[F.a[0].n,'N2'],[F.a[2].n,'N3']]));
+    aina.push('Bottle '+Lof('a3')+' stayed orange with dichromate, so it must be phenol');
+    st.push(s1);
+    /* station 2: oxidise an alcohol to order */
+    const A=pickR(r,OXA), tg=A.c===2?'ket':(r()<0.5?'ald':'acid'), prod=A[tg];
+    const okM=OXM.filter(m=>oxOut(m.id,A.c)===tg).map(m=>m.t);
+    const s2={n:2, A:{n:A.n,c:A.c}, tg:tg, prod:prod, parts:[]};
+    part(s2,'2a','a. Choose the reagent and set-up.',chip(r,okM,OXM.filter(m=>oxOut(m.id,A.c)!==tg).map(m=>[m.t, m.id==='nab'?'O3':(tg==='ald'?'O1':'O2')])));
+    s2.parts[0].col=true;
+    let pw;
+    if(tg==='ald') pw=[[A.acid,'P1'],[A.n,'P2']];
+    else if(tg==='acid') pw=[[A.ald,'P3'],[A.n,'P2']];
+    else pw=(A.wald?[[A.wald,'P4'],[A.wacid,'P4']]:[[A.wene,'P6']]).concat([['no reaction','P5']]);
+    part(s2,'2b','b. Name the product you collected.',chip(r,prod,pw));
+    const WHY={ald:['Water and excess oxidant would oxidise the aldehyde on to the acid, so it must leave the flask (or PCC is used, without water)',[['The aldehyde would turn back into the alcohol','W2'],['Distilling makes the colour change faster','W2']]],
+      acid:['The condenser returns the aldehyde vapour, so it is oxidised again, to the acid',[['Reflux stops any further oxidation','W1'],['Heating turns the 1° alcohol into a 2° alcohol','W1']]],
+      ket:['A ketone has no H on its C=O carbon, so it is not oxidised further',[['Ketones boil too high to be oxidised','W3'],['The dichromate is used up by then','W3']]]}[tg];
+    part(s2,'2c','c. Why does it stop at (or go on to) this product?',chip(r,WHY[0],WHY[1]),{col:true});
+    aina.push('to make '+prod+' from '+A.n+', heat under reflux with excess dichromate');
+    st.push(s2);
+    /* station 3: one alcohol, two temperatures */
+    const D=pickR(r,DEH), dt=r()<0.5?'ene':'eth', dprod=D[dt];
+    const s3={n:3, D:D, dt:dt, prod:dprod, parts:[]};
+    part(s3,'3a','a. Choose the conditions.',chip(r,DHM.find(m=>dhOut(m.id)===dt).t,DHM.filter(m=>dhOut(m.id)!==dt).map(m=>[m.t,m.id==='dil'?'D3':m.id==='ox'?'D4':(dt==='ene'?'D1':'D2')])),{col:true});
+    part(s3,'3b','b. Bromine water on your product: what does the result show?',dt==='ene'?chip(r,'It has a C=C double bond: the alkene formed',[['It has an O–H group','E1'],['It is an ether','E2']]):chip(r,'No C=C: the product is not an alkene',[['It contains a C=C bond','E3'],['It is a carboxylic acid','E4']]),{col:true});
+    part(s3,'3c','c. Name the product.',chip(r,dprod,[[dt==='ene'?D.eth:D.ene,'F1'],[D.ane,'F2'],[D.al,'F3']]),{col:true});
+    part(s3,'3d','d. How many alcohol molecules make one molecule of product?',chip(r,dt==='ene'?'One':'Two',[[dt==='ene'?'Two':'One','G1'],['Three','G1']]));
+    aina.push(D.n+' with concentrated H₂SO₄ at 140 °C gives '+D.ene);
+    st.push(s3);
+    /* station 4: plan a route */
+    const G=pickR(r,TGT);
+    const s4={n:4, G:{n:G.n,c:G.c,q:G.q,alk:G.alk}, parts:[]};
+    part(s4,'4a','a. Choose a route that gives '+G.n+' as the main product.',chip(r,G.r.filter(x=>x[1]===1).map(x=>x[0]),G.r.filter(x=>x[1]!==1)),{col:true});
+    part(s4,'4b','b. '+G.n.charAt(0).toUpperCase()+G.n.slice(1)+' is a…',chip(r,G.c+'° alcohol',[1,2,3].filter(k=>k!==G.c).map(k=>[k+'° alcohol','K1'])));
+    if(G.q==='hyd') part(s4,'4c','c. In NaBH₄ reduction, what does the C=O carbon receive first?',chip(r,'H⁻, a hydride ion (an H with a pair of electrons)',[['H⁺, a proton','Q3'],['an OH group','Q4'],['an H atom with one electron','Q5']]),{col:true});
+    else part(s4,'4c','c. With '+G.alk+' and steam, why does the OH go where it does?',chip(r,G.q==='mark3'?'H⁺ adds to the CH₂ end, leaving a stable 3° carbocation for water to attack':'H⁺ adds to the CH₂ end, leaving the more stable 2° carbocation for water to attack',[['The OH adds first, to the carbon with more H atoms','Q1'],['That carbon is bigger, so it is easier to reach','Q2'],['Water always bonds to the second carbon','Q2']]),{col:true});
+    aina.push(G.n+' can be made from '+G.r.find(x=>x[1]!==1)[0]);
+    st.push(s4);
+    const pub={v:1, seed:seed, scen:scen, st:st}; if(scen==='aina') pub.aina=aina;
+    return {pub:pub, key:key};
+  }
+  function checkPart(k,a){
+    if(a==null || a==='') return null;
+    a=+a; if(Array.isArray(k.a)?k.a.includes(a):a===k.a) return {ok:true};
+    const w=k.w[a]||k.w[String(a)]; return {ok:false, code:w?w[0]:'D0', text:w?w[1]:'Check the Card for the method.'};
+  }
+
+  const DONE_KEY='kompas.alcohols.alc-lab.done';
+  const SCN=[{id:'qc', chip:'1 · Pharmacy store'},{id:'synth', chip:'2 · Synthesis lab'},{id:'aina', chip:'3 · Aina’s bench'}];
+  const STEPS=4;
+  const STEP_NAMES=['Alcohol Bench','Identify the bottles','Oxidise an alcohol','Dehydrate an alcohol','Plan a route'];
+  const EXP_PAGE=['','Oxidation: 1°, 2°, 3°','Stop at the aldehyde','Dehydration to alkenes','Alkene + steam'];
+  const PANE_A={1:['1a','1b'],2:['2a'],3:['3a'],4:['4a']};
+  const RUNS={2:'2a',3:'3a'};           /* stations with a run: the method is marked when the run starts */
+  const ARROWS={1:[['brom','Phenol + bromine'],['ox','Oxidation']],2:[['ox','Oxidation']],3:[['dehyd','Dehydration'],['ether','Ether']],4:[['hyd','Alkene + water'],['nabh4','NaBH₄']]};
+  const LETTER=id=>id.slice(1);
+  let sc=0, R=null, solved=Array(STEPS).fill(false), rounds=0;
+  const done=new Set();
+  const DEFAULT={}; for(let n=1;n<=STEPS;n++) DEFAULT[n]=$('#m'+n).innerHTML;
+  function freshR(S){ return {S:S, ans:{}, st:{}, beat:0, storyDone:false, ran:{}, tried:{}, tests:{}, shown:{}, tries:[]}; }
+  function newRound(){ const S=SCN[sc], seed=Math.floor(Math.random()*2e9)+1, r=makeRound(seed,S.id);
+    R=freshR(S); R.pub=r.pub; R.key=r.key; solved=Array(STEPS).fill(false); render(); }
+  const partsOf=n=>R.pub.st[n-1].parts;
+  const allParts=()=>R.pub.st.flatMap(s=>s.parts);
+  const stationOk=n=>partsOf(n).every(p=>R.st[p.id] && R.st[p.id].ok);
+
+  /* ===================== drawings (toon style: cream card, ink outlines, teal bench) ===================== */
+  const INK='#1f2422', CREAM='#f6f2e6', ORANGE='#e2852b', GREEN='#4f9a5a', CLEAR='#eef3f4', BENCH='#4fa59c', BENCHD='#2f7f78';
+  const TX=(x,y,s,o)=>{ o=o||{}; return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||12)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||INK)+'"'+(o.f?' font-family="IBM Plex Mono,monospace"':'')+'>'+s+'</text>'; };
+  /* a small test tube: liquid colour animates from c0 to c1 (CSS transition), optional white precipitate */
+  function tube(x,y,h,c0,c1,ppt,id){ const w=16, bot=y+h;
+    return '<g><path d="M'+(x-w/2)+' '+y+' V'+(bot-w/2)+' a'+(w/2)+' '+(w/2)+' 0 0 0 '+w+' 0 V'+y+'" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+
+      '<path class="tb-liq" data-to="'+c1+'" d="M'+(x-w/2+1.5)+' '+(y+h*.42)+' V'+(bot-w/2)+' a'+(w/2-1.5)+' '+(w/2-1.5)+' 0 0 0 '+(w-3)+' 0 V'+(y+h*.42)+' Z" fill="'+c0+'"/>'+
+      (ppt?'<g class="ppt">'+[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(x-5+(i*3.7)%11).toFixed(1)+'" cy="'+(bot-4-(i%3)*2.6).toFixed(1)+'" r="2" fill="#fff" stroke="#9aa19c" stroke-width=".7"/>').join('')+'</g>':'')+'</g>'; }
+  function bottlesSVG(s1){ const t=R.tests;
+    let s='<rect width="360" height="168" rx="10" fill="'+CREAM+'"/><rect x="0" y="150" width="360" height="18" fill="'+BENCH+'"/><rect x="0" y="150" width="360" height="3" fill="'+BENCHD+'"/>';
+    s+=TX(8,86,'Br₂(aq)',{s:9,w:600,a:'start',f:1})+TX(8,130,'K₂Cr₂O₇',{s:9,w:600,a:'start',f:1});
+    s1.bottles.forEach((b,i)=>{ const x=96+i*72, ph=b.k==='phenol';
+      s+='<rect x="'+(x-9)+'" y="8" width="18" height="7" rx="2" fill="#6f7771" stroke="'+INK+'" stroke-width="1.4"/><rect x="'+(x-15)+'" y="15" width="30" height="36" rx="7" fill="#fbfaf5" stroke="'+INK+'" stroke-width="1.8"/>'+TX(x,39,b.L,{s:15,w:800});
+      const fb=ph?CLEAR:ORANGE, fc=b.k==='a3'?ORANGE:GREEN;
+      if(t.br) s+=tube(x,62,40,R.shown.br?fb:ORANGE,fb,ph,'br'+i); else s+=TX(x,88,'·',{s:16,c:'#b9b29c'});
+      if(t.cr){ if(ph) s+=TX(x,132,'—',{s:12,c:'#9aa19c'}); else s+=tube(x,106,40,R.shown.cr?fc:ORANGE,fc,false,'cr'+i); } else s+=TX(x,132,'·',{s:16,c:'#b9b29c'}); });
+    return '<svg class="draw" viewBox="0 0 360 168" role="img" aria-label="Four unlabelled bottles and the results of the bromine water and dichromate tests">'+s+'</svg>'; }
+  function resTable(s1){ const t=R.tests; const word=(b,test)=>{ if(test==='br') return b.k==='phenol'?'orange disappears, white solid':'stays orange';
+      if(b.k==='phenol') return 'not tested'; return b.k==='a3'?'stays orange':'turns green'; };
+    let h='<table class="w res"><tr><th>Bottle</th><th>Bromine water</th><th>Warm K₂Cr₂O₇/H⁺</th>'+(t.bp?'<th>Boils at</th>':'')+'</tr>';
+    s1.bottles.forEach(b=>{ h+='<tr><td><b>'+b.L+'</b></td><td>'+(t.br?word(b,'br'):'')+'</td><td>'+(t.cr?word(b,'cr'):'')+'</td>'+(t.bp?'<td>'+(b.k==='phenol'?'—':s1.bp[b.L].toFixed(1)+' °C')+'</td>':'')+'</tr>'; });
+    return h+'</table>'; }
+  /* station 2 apparatus: the chosen method decides the drawing and the colours */
+  function oxSVG(m,k){ const out=m?oxOut(m,R.pub.st[1].A.c):'none', heat=m==='dis'||m==='ref', c0=(m==='nab'||!m)?'#eef3f4':m==='pcc'?'#c8743a':ORANGE, c1=(m==='nab'||!m)?'#eef3f4':m==='pcc'?'#4a3a2e':GREEN;
+    const col=k>=1?c1:c0; const f0=k>=2?c1:c0; let s='<rect width="360" height="160" rx="10" fill="'+CREAM+'"/><rect x="0" y="142" width="360" height="18" fill="'+BENCH+'"/><rect x="0" y="142" width="360" height="3" fill="'+BENCHD+'"/>';
+    s+='<rect x="66" y="126" width="84" height="14" rx="4" fill="'+(heat?'#e2574c':'#8d9590')+'" stroke="'+INK+'" stroke-width="1.6"/>';
+    s+='<circle cx="108" cy="100" r="26" fill="#eaf4f3" stroke="'+INK+'" stroke-width="2"/><path class="tb-liq" data-to="'+c1+'" d="M84 106 A26 26 0 0 0 132 106 Z" fill="'+f0+'"/><rect x="102" y="56" width="12" height="20" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>';
+    if(m==='dis'){ s+='<g transform="rotate(16 114 58)"><rect x="118" y="50" width="150" height="16" rx="6" fill="#d6ecf7" stroke="'+INK+'" stroke-width="1.8"/><line x1="114" y1="58" x2="272" y2="58" stroke="'+INK+'" stroke-width="1.4"/></g>';
+      s+='<path d="M274 96 V132 a10 10 0 0 0 20 0 V96" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+(k>=1?'<path d="M276 118 V132 a8 8 0 0 0 16 0 V118 Z" fill="#f3efdf"/>':'')+TX(284,88,'receiver',{s:8.5,w:600,f:1}); }
+    if(m==='ref'){ s+='<rect x="100" y="8" width="16" height="50" rx="5" fill="#d6ecf7" stroke="'+INK+'" stroke-width="1.8"/><line x1="108" y1="6" x2="108" y2="58" stroke="'+INK+'" stroke-width="1.4"/>'+TX(150,30,'condenser up: vapour drips back',{s:8.5,w:600,a:'start',f:1}); }
+    if(m==='pcc'||m==='nab') s+=TX(176,70,m==='pcc'?'stirred at room temperature':'stirred, then dilute acid',{s:8.5,w:600,a:'start',f:1});
+    const AA=OXA.find(a=>a.n===R.pub.st[1].A.n), res=out==='none'?'no oxidation: nothing new forms':'collected: '+AA[out];
+    if(!m) s+=TX(176,70,esc(R.pub.st[1].A.n)+': choose a method',{s:9,w:600,a:'start',f:1});
+    if(k>=1&&m) s+=TX(180,156,esc(res),{s:9.5,w:800,c:'#fff',f:1});
+    return '<svg class="draw" viewBox="0 0 360 160" role="img" aria-label="The reaction flask for the method you chose">'+s+'</svg>'; }
+  function dhSVG(m,k){ const out=m?dhOut(m):'none', D=R.pub.st[2].D; const hot=m==='c170'||m==='c140';
+    let s='<rect width="360" height="160" rx="10" fill="'+CREAM+'"/><rect x="0" y="142" width="360" height="18" fill="'+BENCH+'"/><rect x="0" y="142" width="360" height="3" fill="'+BENCHD+'"/>';
+    s+='<rect x="40" y="126" width="84" height="14" rx="4" fill="'+(hot?'#e2574c':'#8d9590')+'" stroke="'+INK+'" stroke-width="1.6"/>';
+    s+='<circle cx="82" cy="100" r="26" fill="#eaf4f3" stroke="'+INK+'" stroke-width="2"/><path d="M58 106 A26 26 0 0 0 106 106 Z" fill="'+(m==='ox'?'#e2852b':'#f3efdf')+'"/><rect x="76" y="56" width="12" height="20" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>';
+    s+=TX(82,48,!m?esc(D.n):hot?(m==='c170'?'about 170 °C':'about 140 °C'):(m==='dil'?'room temperature':'warm'),{s:9,w:700,f:1});
+    s+='<path d="M88 64 Q150 40 196 70" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+    s+='<path d="M196 70 V132 a10 10 0 0 0 20 0 V70" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+TX(206,62,'product',{s:8.5,w:600,f:1});
+    const tested=k>=1&&!!m, gone=out==='ene';
+    s+='<path d="M278 70 V132 a10 10 0 0 0 20 0 V70" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/><path class="tb-liq" data-to="'+(gone?CLEAR:ORANGE)+'" d="M280 100 V132 a8 8 0 0 0 16 0 V100 Z" fill="'+(k>=2&&gone?CLEAR:ORANGE)+'"/>'+TX(288,62,'+ bromine water',{s:8.5,w:600,f:1});
+    if(tested) s+=TX(180,156,gone?'bromine water: orange disappears':'bromine water: stays orange',{s:9.5,w:800,c:'#fff',f:1});
+    return '<svg class="draw" viewBox="0 0 360 160" role="img" aria-label="Dehydration flask, the product, and a bromine water test on it">'+s+'</svg>'; }
+  function animateTubes(box){ if(!box) return; setTimeout(()=>{ box.querySelectorAll('.tb-liq[data-to]').forEach(p=>p.setAttribute('fill',p.dataset.to)); },RMO?0:60); }
+
+  /* ===================== controls ===================== */
+  function chipGroup(opts,sel,cb,col){
+    const g=document.createElement('div'); g.className='chips'+(col?' col':''); g.setAttribute('role','group');
+    opts.forEach((o,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(sel===i?' on':''); b.innerHTML=o; b.setAttribute('aria-pressed',sel===i?'true':'false');
+      b.addEventListener('click',()=>{ g.querySelectorAll('.chip').forEach(c=>{ c.classList.remove('on','wrongpick'); c.setAttribute('aria-pressed','false'); }); b.classList.add('on'); b.setAttribute('aria-pressed','true'); cb(i); }); g.appendChild(b); });
+    return g;
+  }
+  function msg(n,cls,html){
+    const m=$('#m'+n); m.className='msg '+cls;
+    const tmp=document.createElement('div'); tmp.innerHTML=html; const ps=tmp.querySelectorAll(':scope > p');
+    if(ps.length>2){ for(let i=2;i<ps.length;i++) ps[i].remove(); tmp.insertAdjacentHTML('beforeend','<p>…and '+(ps.length-2)+' more. Fix these first.</p>'); }
+    if(cls==='bad'){ R.tries[n]=(R.tries[n]||0)+1;
+      if(R.tries[n]>=2) tmp.insertAdjacentHTML('beforeend','<p class="stuck"><b>Stuck?</b> See a worked example on a different sample, then try yours again. The <b>Card</b> has the method; the explainer page <b>'+EXP_PAGE[n]+'</b> explains it.</p><div class="btns"><button type="button" class="btn ghost" data-wex="'+n+'">Worked example</button></div>'); }
+    if(cls==='good') tmp.insertAdjacentHTML('beforeend','<div class="btns"><button type="button" class="btn ghost" data-arrows="'+n+'">See the arrows</button></div>');
+    m.innerHTML=tmp.innerHTML;
+    const wb=m.querySelector('[data-wex]'); if(wb) wb.addEventListener('click',()=>openWex(n));
+    const ab=m.querySelector('[data-arrows]'); if(ab) ab.addEventListener('click',()=>openArrows(n));
+    track('lab-step'+n+'-'+({good:'right',near:'incomplete',bad:'wrong'})[cls],{scenario:R.S.id}); fitPage();
+  }
+  function clearMsg(n){ const m=$('#m'+n); m.className='msg'; m.innerHTML=DEFAULT[n]; }
+  function partHTML(box,p,first){
+    const s=R.st[p.id]||{}, d=document.createElement('div'); d.className='part'+(s.ok?' okd':''); d.dataset.qk=p.id;
+    const mark=s.ok?'<span class="okm">✓</span>':(s.t?'<span class="bdm">✗</span>':'');
+    d.innerHTML='<div class="q"'+(first?' style="margin-top:0"':'')+'>'+esc(p.q)+mark+'</div>';
+    const opts=p.o.map(o=>fmc(esc(o)));
+    const sel=R.ans[p.id]!=null?R.ans[p.id]:(s.ok?+s.a:null);
+    const col=p.col||p.o.some(o=>o.length>30);
+    const g=chipGroup(opts,sel,i=>{ R.ans[p.id]=i; if(RUNS[p.id[0]]===p.id) renderRun(+p.id[0]); },col);
+    if(!s.ok && s.t && R.ans[p.id]!=null && String(R.ans[p.id])===String(s.a)) g.children[R.ans[p.id]].classList.add('wrongpick');
+    d.appendChild(g); box.appendChild(d);
+  }
+  const given=(where,html)=>'<div class="eyebrow">'+where+'</div><div class="given">'+html+'</div>';
+  const ainaLine=n=>(R.pub && R.pub.aina)?'<div class="aina"><b>Aina wrote:</b> '+esc(R.pub.aina[n-1])+'. Is she right?</div>':'';
+  function ctxLine(n){
+    const id=R.S.id, st=R.pub.st[n-1];
+    if(n===1) return ({qc:'Four bottles from the store have lost their labels. One is phenol (in water); the other three are alcohols, '+fmc(st.f)+'. Test them in this order.',
+      synth:'Stock check before today’s synthesis: one bottle is phenol, three are isomeric alcohols, '+fmc(st.f)+'. Identify each.',
+      aina:'Aina labelled these four bottles this morning: one phenol and three alcohols, '+fmc(st.f)+'. Do the tests yourself, then check her note.'})[id];
+    if(n===2) return 'Make <b>'+esc(st.prod)+'</b> from <b>'+esc(st.A.n)+'</b> ('+st.A.c+'° alcohol). Choose a method, then run it.';
+    if(n===3) return 'Make <b>'+(st.dt==='ene'?'the alkene':'the ether')+'</b> from <b>'+esc(st.D.n)+'</b> ('+fmc(st.D.f)+'). Choose the conditions, then run it.';
+    if(n===4) return 'A formulation needs <b>'+esc(st.G.n)+'</b>. Plan how to make it.';
+  }
+  function testBtn(id,label,ok,doneTxt){ return '<button type="button" class="btn'+(R.tests[id]?' doneb':' solid')+'" id="t1'+id+'"'+(ok&&!R.tests[id]?'':' disabled')+'>'+(R.tests[id]?doneTxt:label)+'</button>'; }
+  function renderRun(n){
+    const box=$('#runbox'+n); if(!box || !R) return;
+    const id=RUNS[n], st=R.st[id];
+    if(R.ran[n]){ box.innerHTML=''; return; }
+    const picked=R.ans[id]!=null, again=st && st.t && String(R.ans[id])===String(st.a);
+    const lab=n===2?'Run the reaction':'Heat and collect';
+    box.innerHTML='<button type="button" class="btn solid tube-btn" id="run'+n+'"'+(picked&&!again?'':' disabled')+'>'+(st&&st.t?'Run again':lab)+'</button>'+(picked?(again?'<p class="small" style="text-align:center;margin:.2em 0 0">Choose a different method first.</p>':''):'<p class="small" style="text-align:center;margin:.2em 0 0">Choose first.</p>');
+    const b=$('#run'+n); if(b) b.addEventListener('click',()=>runStation(n));
+    guide();
+  }
+  function runStation(n){
+    const id=RUNS[n], a=R.ans[id], r=checkPart(R.key[id],a), t0=(R.st[id]?R.st[id].t:0)+1;
+    R.st[id]={t:t0, ok:r.ok, a:a, p:r.ok?(t0===1?1:t0===2?0.5:0):0, code:r.code, text:r.text};
+    const st=R.pub.st[n-1], m=(n===2?st.parts[0].o:st.parts[0].o)[a];
+    const mid=n===2?OXM.find(x=>x.t===m).id:DHM.find(x=>x.t===m).id;
+    R.tried[n]=mid; if(r.ok) R.ran[n]=true;
+    track('lab-run',{scenario:R.S.id, station:n, right:r.ok});
+    renderStation(n);
+    const host=$('#anim'+n); host.innerHTML=n===2?oxSVG(mid,1):dhSVG(mid,1); animateTubes(host);
+    setTimeout(()=>{ fitPage();
+      if(!r.ok){ const what=n===2?({acid:'the carboxylic acid',ald:'the aldehyde',ket:'the ketone',none:'nothing new'})[oxOut(mid,st.A.c)]:({ene:'the alkene',eth:'the ether',none:'nothing new',ox:'an oxidation product'})[dhOut(mid)];
+        msg(n,'bad','<p><b>You made '+what+'.</b> '+esc(r.text)+' Choose again, then run again.</p>'); }
+      else { clearMsg(n); if(innerWidth<900) msg(n,'near','Done. Press <b>Continue</b> for the questions about your product.'); }
+      updatePager(); },RMO?0:1300);
+  }
+  function renderStation(n){
+    const qa=$('#q'+n+'a'), qb=$('#q'+n+'b'); qa.innerHTML=''; qb.innerHTML='';
+    const st=R.pub.st[n-1];
+    qa.innerHTML=given('Station '+n+' · '+STEP_NAMES[n],ctxLine(n))+ainaLine(n);
+    if(n===1){ const t=R.tests;
+      qa.insertAdjacentHTML('beforeend','<div id="anim1">'+bottlesSVG(st)+'</div><div class="runrow">'+testBtn('br','1 · Add bromine water',true,'Bromine water added ✓')+testBtn('cr','2 · Warm the alcohols with acidified K₂Cr₂O₇',!!t.br,'Dichromate added ✓')+'</div>');
+      ['1a','1b'].forEach((pid,i)=>{ if(i===0&&!t.br) return; if(i===1&&!t.cr) return; partHTML(qa,st.parts[i],false); });
+      if(t.br && t.cr) qb.insertAdjacentHTML('beforeend','<div class="runrow">'+testBtn('bp','3 · Measure the boiling points',true,'Boiling points measured ✓')+'</div>');
+      else qb.insertAdjacentHTML('beforeend','<p class="wait-note">Run tests 1 and 2 first ('+(innerWidth>=900?'left':'previous screen')+').</p>');
+      if(t.br) qb.insertAdjacentHTML('beforeend','<div class="eyebrow">Results</div>'+resTable(st));
+      if(t.bp){ partHTML(qb,st.parts[2],false); partHTML(qb,st.parts[3],false); }
+      [['br',()=>true],['cr',()=>t.br],['bp',()=>t.br&&t.cr]].forEach(([k])=>{ const b=$('#t1'+k); if(b) b.addEventListener('click',()=>{ R.tests[k]=true; track('lab-test',{test:k}); renderStation(1); if(k!=='bp') animateTubes($('#anim1')); R.shown[k]=true; updatePager(); }); });
+      fitPage(); return; }
+    if(n===2||n===3){ const tried=R.tried[n];
+      qa.insertAdjacentHTML('beforeend','<div id="anim'+n+'">'+(tried?(n===2?oxSVG(tried,2):dhSVG(tried,2)):(n===2?oxSVG(null,0):dhSVG(null,0)))+'</div>');
+      partHTML(qa,st.parts[0],false); qa.insertAdjacentHTML('beforeend','<div id="runbox'+n+'"></div>'); renderRun(n);
+      if(!R.ran[n]) qb.insertAdjacentHTML('afterbegin','<p class="wait-note">'+(n===2?'Run the reaction':'Heat and collect')+' with the right '+(n===2?'method':'conditions')+' first ('+(innerWidth>=900?'left':'previous screen')+'): the questions appear with your product.</p>');
+      else st.parts.slice(1).forEach((p,i)=>partHTML(qb,p,i===0));
+      fitPage(); return; }
+    /* station 4 */
+    qa.insertAdjacentHTML('beforeend','<div class="route"><span class="rnode">?</span><span class="rarr">→</span><span class="rnode g">'+esc(st.G.n)+'</span></div>');
+    partHTML(qa,st.parts[0],false);
+    st.parts.slice(1).forEach((p,i)=>partHTML(qb,p,i===0));
+    fitPage();
+  }
+  function render(){
+    const sc0=$('#scen-chips'); sc0.innerHTML='';
+    SCN.forEach((s,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(i===sc?' on':''); b.innerHTML=s.chip+(done.has(s.id)?'<span class="tick">✓</span>':'');
+      b.addEventListener('click',()=>{ if(i===sc) return; sc=i; track('lab-pick',{scenario:s.id}); newRound(); }); sc0.appendChild(b); });
+    R.beat=0; R.storyDone=false;
+    renderStory();
+    for(let n=1;n<=STEPS;n++){ renderStation(n); clearMsg(n); solved[n-1]=stationOk(n); }
+    $('#endrow').hidden=!solved[STEPS-1]; updatePager();
+  }
+  /* ===================== checking ===================== */
+  function check(n){
+    if(n===1 && !(R.tests.br&&R.tests.cr&&R.tests.bp)) return msg(n,'near','Run all three tests first.');
+    if(RUNS[n] && !R.ran[n]) return msg(n,'near',n===2?'Run the reaction with the right method first.':'Heat and collect with the right conditions first.');
+    const ps=partsOf(n), ans={};
+    ps.forEach(p=>{ if(R.st[p.id] && R.st[p.id].ok) return; ans[p.id]=R.ans[p.id]; });
+    const ids=Object.keys(ans);
+    if(ids.some(id=>ans[id]==null)) return msg(n,'near','Answer every part first'+(PANE_A[n].some(id=>ids.includes(id))?' (the first parts are on the '+(innerWidth>=900?'left':'previous screen')+')':'')+'.');
+    const same=ids.filter(id=>R.st[id] && R.st[id].t && String(R.st[id].a)===String(ans[id]));
+    if(same.length) return msg(n,'near','Change the answer'+(same.length>1?'s':'')+' marked ✗ ('+same.map(LETTER).join(', ')+') before checking again.');
+    ids.forEach(id=>{ const r=checkPart(R.key[id],ans[id]); const t=(R.st[id]?R.st[id].t:0)+1; R.st[id]={t:t, ok:r.ok, a:ans[id], p:r.ok?(t===1?1:t===2?0.5:0):0, code:r.code, text:r.text}; });
+    const wrong=ids.filter(id=>!R.st[id].ok);
+    renderStation(n); if(n===1) animateTubes(null);
+    if(wrong.length) return msg(n,'bad',wrong.map(id=>'<p><b>Part '+LETTER(id)+'.</b> '+esc(R.st[id].text||'')+'</p>').join(''));
+    solve(n);
+  }
+  for(let n=1;n<=STEPS;n++) $('#chk'+n).addEventListener('click',()=>check(n));
+  const firstTry=()=>allParts().filter(p=>R.st[p.id] && R.st[p.id].ok && R.st[p.id].t===1).length;
+  function practiceMark(){ const ps=allParts(); const pts=ps.reduce((s,p)=>s+((R.st[p.id]&&R.st[p.id].p)||0),0); return {pts:pts, max:ps.length}; }
+  const SUMMARY={
+    1:()=>'Phenol by bromine water, the 3° alcohol by dichromate, and the 1° and 2° by boiling point.',
+    2:()=>{ const s=R.pub.st[1]; return esc(s.A.n.charAt(0).toUpperCase()+s.A.n.slice(1))+' → '+esc(s.prod)+'.'; },
+    3:()=>{ const s=R.pub.st[2]; return s.dt==='ene'?'170 °C and excess acid: one molecule loses water, giving '+esc(s.prod)+'.':'140 °C and excess alcohol: two molecules share one water, giving '+esc(s.prod)+'.'; }
+  };
+  function solve(k){
+    solved[k-1]=true; track('lab-step'+k+'-solved',{scenario:R.S.id});
+    if(k<STEPS) msg(k,'good','<b>Station done.</b> '+SUMMARY[k]()+' Press <b>Continue</b>.');
+    else { const pm=practiceMark();
+      msg(k,'good','<b>Round complete.</b> Practice mark: <span class="mark">'+pm.pts+' / '+pm.max+'</span>. Right first time: '+firstTry()+' of '+pm.max+'. Try a new round, or the next scenario.');
+      roundComplete(); $('#endrow').hidden=false; }
+    updatePager(); fitPage();
+  }
+  function roundComplete(){
+    rounds++; $('#rounds').textContent=rounds; done.add(R.S.id);
+    const c=$('#scen-chips').children[sc]; if(c && !c.querySelector('.tick')) c.insertAdjacentHTML('beforeend','<span class="tick">✓</span>');
+    track('lab-round-complete',{scenario:R.S.id});
+    try{ localStorage.setItem(DONE_KEY, String(Date.now())); }catch(_){}
+    try{ if(window.parent!==window){ const o=location.origin; window.parent.postMessage({type:'alc-lab', event:'round-complete', reaction:R.S.id}, (o&&o!=='null')?o:'*'); } }catch(_){}
+  }
+  $('#btn-new').addEventListener('click',()=>{ newRound(); goPage(firstPageOfStep(1)); });
+  $('#btn-next').addEventListener('click',()=>{ sc=(sc+1)%SCN.length; track('lab-pick',{scenario:SCN[sc].id}); newRound(); goPage(0); });
+  $('#btn-kompas').addEventListener('click',e=>{ if(history.length>1 && document.referrer && document.referrer.indexOf(location.host)>-1){ e.preventDefault(); location.assign(e.currentTarget.href); } });
+
+  /* ===================== See the arrows ===================== */
+  let arrowsPl=null;
+  function openArrows(n){ const list=ARROWS[n], tabs=$('#arrows-tabs'); tabs.innerHTML='';
+    const show=id=>{ tabs.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===id)); const host=$('#arrows-host'); host.innerHTML='<div class="mech" data-mech="'+id+'"></div>';
+      arrowsPl=window.KMech.mount(host.firstChild,id,{track:track}); if(arrowsPl) arrowsPl.enter(); track('lab-arrows',{mech:id}); };
+    list.forEach(([id,lab])=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.m=id; b.textContent=lab; b.addEventListener('click',()=>show(id)); tabs.appendChild(b); });
+    tabs.hidden=list.length<2; $('#arrows').classList.add('open'); show(list[0][0]); $('#arrows-close').focus({preventScroll:true}); }
+  function closeArrows(){ $('#arrows').classList.remove('open'); if(arrowsPl) arrowsPl.leave(); $('#arrows-host').innerHTML=''; }
+  $('#arrows-close').addEventListener('click',closeArrows);
+  $('#arrows').addEventListener('click',e=>{ if(e.target.id==='arrows') closeArrows(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#arrows').classList.contains('open')) closeArrows(); });
+
+  /* ===================== worked examples: a different sample, the same steps ===================== */
+  function wexHTML(n){
+    const r=rng(Math.floor(Math.random()*1e9)+7);
+    if(n===1){ const F=FAM.find(f=>f.f!==R.pub.st[0].f);
+      return '<p><b>Sample:</b> four bottles: phenol and the three alcohols '+fmc(F.f)+'.</p><ol class="sop">'+
+        '<li><b>Bromine water:</b> the bottle where the orange colour disappears and a white solid forms is <b>phenol</b>.</li>'+
+        '<li><b>Warm acidified K₂Cr₂O₇</b> on the other three: two turn green (1° and 2°); the one that stays orange is the <b>3°</b> alcohol, '+F.a[2].n+'.</li>'+
+        '<li><b>Boiling point:</b> '+F.a[0].n+' ('+F.a[0].bp+' °C) boils higher than '+F.a[1].n+' ('+F.a[1].bp+' °C): the straight-chain <b>1°</b> isomer.</li>'+
+        '<li><b>Name the 2°:</b> OH on C2 of the longest chain: <b>'+F.a[1].n+'</b>.</li></ol>'; }
+    if(n===2){ const A=pickR(r,OXA.filter(a=>a.n!==R.pub.st[1].A.n)), tg=A.c===2?'ket':(r()<.5?'ald':'acid');
+      const how={ald:'PCC, or acidified K₂Cr₂O₇ with the product <b>distilled off</b> as it forms',acid:'<b>excess</b> acidified K₂Cr₂O₇, heated under <b>reflux</b>',ket:'PCC or acidified K₂Cr₂O₇ (either set-up)'}[tg];
+      const why={ald:'Kept with water and oxidant, the aldehyde would be oxidised again to the acid.',acid:'Reflux returns the aldehyde vapour to the flask, so it is oxidised again.',ket:'A ketone has no H on its C=O carbon, so it stops there.'}[tg];
+      return '<p><b>Task:</b> make '+A[tg]+' from '+A.n+' ('+A.c+'° alcohol).</p><ol class="sop"><li><b>Method:</b> '+how+'.</li><li><b>Product:</b> '+A[tg]+'.</li><li><b>Why:</b> '+why+'</li><li>NaBH₄ would not work: it reduces, it does not oxidise.</li></ol>'; }
+    if(n===3){ const D=DEH.find(d=>d.n!==R.pub.st[2].D.n), dt=r()<.5?'ene':'eth';
+      return '<p><b>Task:</b> make '+(dt==='ene'?'the alkene':'the ether')+' from '+D.n+'.</p><ol class="sop"><li><b>Conditions:</b> '+(dt==='ene'?'<b>excess</b> concentrated H₂SO₄, about <b>170 °C</b>':'concentrated H₂SO₄ with <b>excess alcohol</b>, about <b>140 °C</b>')+'.</li>'+
+        '<li><b>Bromine water:</b> '+(dt==='ene'?'orange disappears: a C=C is present.':'stays orange: no C=C.')+'</li><li><b>Product:</b> '+D[dt]+'.</li><li><b>Molecules:</b> '+(dt==='ene'?'one alcohol loses one water.':'two alcohols share one water.')+'</li></ol>'; }
+    const G=pickR(r,TGT.filter(g=>g.n!==R.pub.st[3].G.n));
+    return '<p><b>Target:</b> '+G.n+' ('+G.c+'° alcohol).</p><ol class="sop"><li><b>Routes that work:</b> '+G.r.filter(x=>x[1]===1).map(x=>x[0]).join('; ')+'.</li><li><b>Why not the others:</b> '+G.r.filter(x=>x[1]!==1).map(x=>x[0]+': '+T[x[1]]).join(' ')+'</li></ol>';
+  }
+  function openWex(n){ $('#wex-body').innerHTML=wexHTML(n); $('#wex').classList.add('open'); $('#wex-close').focus({preventScroll:true}); track('lab-worked-example',{station:n}); }
+  function closeWex(){ $('#wex').classList.remove('open'); }
+  $('#wex-close').addEventListener('click',closeWex);
+  $('#wex').addEventListener('click',e=>{ if(e.target.id==='wex') closeWex(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#wex').classList.contains('open')) closeWex(); });
+
+  /* ===================== story ===================== */
+  function person(who,x,y,s,mirror){
+    const skin=who==='aina'?'#e3b48c':'#a9714b';
+    let g='<g class="who-'+who+'" transform="translate('+x+' '+y+') scale('+(mirror?-s:s)+' '+s+')"><g class="bob">';
+    g+='<path d="M-22 0 Q-23 -33 0 -35 Q23 -33 22 0 Z" fill="#fff" stroke="#b9c2bc" stroke-width="1.5"/>';
+    g+='<path d="M-8 -34 L0 -21 L8 -34" fill="none" stroke="#2d6a4f" stroke-width="2.4" stroke-linejoin="round"/>';
+    g+='<rect x="7" y="-25" width="8" height="5" rx="1" fill="#2d6a4f"/>';
+    if(who==='aina'){
+      g+='<path d="M-15 -47 Q-16 -68 0 -68 Q16 -68 15 -47 Q15 -33 0 -31 Q-15 -33 -15 -47 Z" fill="#3f7d63"/>';
+      g+='<ellipse cx="0" cy="-49" rx="10" ry="11.5" fill="'+skin+'"/>';
+    } else {
+      g+='<rect x="-4" y="-40" width="8" height="6" fill="'+skin+'"/>';
+      g+='<circle cx="0" cy="-51" r="12.5" fill="'+skin+'"/>';
+      g+='<path d="M-12.5 -54 Q-12 -66 0 -66 Q12 -66 12.5 -54 Q8 -60 0 -60 Q-7 -60 -12.5 -54 Z" fill="#26201c"/>';
+      g+='<g fill="none" stroke="#26201c" stroke-width="1.3"><circle cx="-4.6" cy="-51" r="3.4"/><circle cx="4.6" cy="-51" r="3.4"/><path d="M-1.2 -51 H1.2"/></g>';
+    }
+    g+='<g class="blink"><circle cx="-4.4" cy="-51" r="1.4" fill="#1c2620"/><circle cx="4.4" cy="-51" r="1.4" fill="#1c2620"/></g>';
+    g+='<path d="M-3.5 -45.5 Q0 -42.5 3.5 -45.5" fill="none" stroke="#1c2620" stroke-width="1.3" stroke-linecap="round"/>';
+    return g+'</g></g>';
+  }
+  const bottle=(x,y,l)=>'<g transform="translate('+x+' '+y+')"><rect x="-8" y="-60" width="16" height="8" rx="2" fill="#6f7771"/><rect x="-15" y="-52" width="30" height="52" rx="7" fill="#fbfaf5" stroke="#1f2422" stroke-width="1.5"/><text x="0" y="-18" text-anchor="middle" font-size="13" font-weight="800" fill="#1c2620">'+l+'</text></g>';
+  const STORY={
+    qc:{who:'ravi', name:'Ravi', role:'senior pharmacist',
+      problem:'Four bottles in the store have lost their labels: one is phenol, three are alcohols. After that, the synthesis team needs three jobs done. You are on the bench with me.',
+      know:'you can identify alcohols and phenol by simple tests, choose the right conditions for oxidation and dehydration, and plan a route to an alcohol.',
+      scene:()=>bottle(196,132,'W')+bottle(232,132,'X')+bottle(268,132,'Y')+bottle(304,132,'Z')},
+    synth:{who:'ravi', name:'Ravi', role:'senior pharmacist',
+      problem:'Our synthesis lab makes small batches of starting materials. Today: check some unlabelled stock, then oxidise an alcohol, dehydrate one, and plan a route to a third.',
+      know:'you choose reagents and conditions that give exactly the product asked for, and explain why.',
+      scene:()=>'<g transform="translate(240 132)"><circle cx="0" cy="-28" r="26" fill="#eaf4f3" stroke="#1f2422" stroke-width="1.6"/><path d="M-24 -20 A26 26 0 0 0 24 -20 Z" fill="#e2852b"/><rect x="-6" y="-86" width="12" height="34" fill="#eaf4f3" stroke="#1f2422" stroke-width="1.6"/></g>'},
+    aina:{who:'aina', name:'Aina', role:'trainee pharmacist',
+      problem:'I worked through the Alcohol Bench this morning. At each station I wrote one note I am not sure about. Can you check them with me?',
+      know:'you find Aina’s mistakes and explain how to fix them.',
+      scene:()=>'<g transform="translate(230 110)"><rect x="-44" y="-58" width="88" height="66" rx="5" fill="#fffef8" stroke="#b9b29c"/><path d="M-34 -42 h52 M-34 -30 h60 M-34 -18 h40" stroke="#1f3a8a" stroke-width="1.3"/><text x="30" y="-4" font-size="14" font-weight="800" fill="#c0392b">?</text></g>'}
+  };
+  function sceneFor(beat){
+    const st=STORY[R.S.id], who=st.who;
+    let s='<svg viewBox="0 0 320 150" role="img" aria-label="'+(['The problem','The method','Your goal'][beat])+'"><rect width="320" height="150" rx="10" fill="#f4f7f5"/>';
+    if(beat===0) s+=st.scene()+person(who,72,140,1.45);
+    if(beat===1){
+      s+='<g transform="translate(160 14)"><rect width="148" height="122" rx="8" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>';
+      ['bromine water?','orange to green?','170 °C or 140 °C?','which route?'].forEach((t,i)=>{ s+='<text x="74" y="'+(26+i*28)+'" text-anchor="middle" font-size="10" font-weight="'+(i===3?800:700)+'" fill="'+(i===3?'#2d6a4f':'#1c2620')+'">'+t+'</text>'; });
+      s+='</g>'+person(who==='aina'?'ravi':'aina',70,140,1.45);
+    }
+    if(beat===2){
+      s+=person('aina',58,140,1.35)+person('ravi',118,140,1.35,true);
+      s+='<g transform="translate(160 10)"><rect width="154" height="130" rx="8" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>';
+      STEP_NAMES.slice(1).forEach((t,i)=>{ s+='<circle cx="18" cy="'+(24+i*28)+'" r="9" fill="#2d6a4f"/><text x="18" y="'+(27.5+i*28)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">'+(i+1)+'</text><text x="34" y="'+(28+i*28)+'" font-size="10" font-weight="700" fill="#1c2620">'+t+'</text>'; });
+      s+='</g>';
+    }
+    return s+'</svg>';
+  }
+  const BEAT_TITLE=['1 · The problem','2 · The method','3 · Your goal'];
+  function renderStory(){
+    const box=$('#story'), st=STORY[R.S.id], b=R.beat||0;
+    let text='';
+    if(b===0) text='<p class="say"><b>'+st.name+'</b> <span class="small">('+st.role+')</span><br>'+st.problem+'</p>';
+    if(b===1) text='<p class="say">One round, four stations: <b>identify</b> four bottles, <b>oxidise</b> an alcohol, <b>dehydrate</b> one, then <b>plan a route</b> to a target alcohol. About 30 minutes. Practice only: nothing is recorded.</p>';
+    if(b===2) text='<p class="say"><b>Objective:</b> a correct answer at every station.<br><b>You succeed when:</b> '+st.know+'</p>';
+    box.innerHTML='<div class="story-head"><span class="eyebrow" style="margin:0">'+BEAT_TITLE[b]+'</span><span class="dots">'+[0,1,2].map(i=>'<i class="'+(i<=b?'on':'')+'"></i>').join('')+'</span></div>'+
+      '<button type="button" class="scene" id="scene" aria-label="Next part of the story">'+sceneFor(b)+'</button>'+text+
+      '<div class="story-nav">'+(b>0?'<button type="button" class="btn ghost" id="story-back">‹ Back</button>':'<span></span>')+
+      (b<2?'<button type="button" class="btn solid" id="story-next">Tap to continue ›</button>':'<span class="small">Ready? Press <b>Continue</b> below.</span>')+'</div>';
+    const nx=$('#story-next'); if(nx) nx.addEventListener('click',storyNext);
+    $('#scene').addEventListener('click',storyNext);
+    const bk=$('#story-back'); if(bk) bk.addEventListener('click',()=>{ R.beat=Math.max(0,b-1); renderStory(); });
+    if(b===2 && !R.storyDone){ R.storyDone=true; track('lab-story-done',{scenario:R.S.id}); }
+    updatePager(); fitPage();
+  }
+  function storyNext(){ if((R.beat||0)<2){ R.beat=(R.beat||0)+1; track('lab-story-beat',{scenario:R.S.id, beat:R.beat}); renderStory(); } }
+  /* ===================== hints ===================== */
+  const hints=$('#hints');
+  $('#hints-btn').addEventListener('click',()=>{ hints.classList.add('open'); $('#hints-close').focus(); track('lab-hints',{page:page}); });
+  $('#hints-close').addEventListener('click',()=>{ hints.classList.remove('open'); $('#hints-btn').focus(); });
+  hints.addEventListener('click',e=>{ if(e.target===hints) hints.classList.remove('open'); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hints.classList.remove('open'); });
+  $('#pt-btn').addEventListener('click',()=>{ if(window.KompasPT) KompasPT.open(); });
+  /* ===================== pager: one screen at a time; wide screens show both panes side by side ===================== */
+  const SCR=[...document.querySelectorAll('.scr')];
+  let pages=[], page=0, wide=null;
+  function isWide(){ return innerWidth>=900 && innerHeight>=560; }
+  function buildPages(){
+    const w=isWide(); if(w===wide && pages.length) return; wide=w;
+    const cur=pages.length?pages[page][0]:SCR[0];
+    pages=[];
+    SCR.forEach(s=>{ const last=pages[pages.length-1];
+      if(w && last && s.dataset.pane==='b' && last[0].dataset.step===s.dataset.step) last.push(s); else pages.push([s]); });
+    page=Math.max(0,pages.findIndex(p=>p.includes(cur)));
+  }
+  const stepOf=p=>+pages[p][0].dataset.step;
+  const firstPageOfStep=k=>pages.findIndex(p=>+p[0].dataset.step===k);
+  function lastPaneOfStep(p){ const k=stepOf(p); return p+1>=pages.length || stepOf(p+1)!==k; }
+  function canLeave(p){ const k=stepOf(p); if(k===0) return !!(R&&R.storyDone); if(!lastPaneOfStep(p)) return true; return solved[k-1]; }
+  function goPage(n){
+    page=Math.max(0,Math.min(pages.length-1,n));
+    SCR.forEach(s=>{ s.classList.remove('on','half-l','half-r','single','scrolly'); s.style.setProperty('--k',1); });
+    $('#stage').classList.toggle('roomy', innerWidth>=640);
+    const P=pages[page]; P.forEach((s,i)=>{ s.classList.add('on'); if(P.length===2) s.classList.add(i?'half-r':'half-l'); else s.classList.add('single'); });
+    updatePager(); fitPage();
+    if(stepOf(page)===1 && R && !briefed.has(R.S.id)) openBrief();
+    track('lab-page',{page:STEP_NAMES[stepOf(page)]+(P.length===1&&P[0].dataset.pane?' '+P[0].dataset.pane:'')});
+  }
+  function updatePager(){
+    if(!pages.length) return;
+    const k=stepOf(page), P=pages[page], same=pages.filter(p=>stepOf(pages.indexOf(p))===k);
+    const part=(P.length===1 && same.length>1)?' ('+(same.indexOf(P)+1)+'/'+same.length+')':'';
+    $('#bar-lbl').innerHTML=(k?'<span>Station '+k+' of '+STEPS+'</span>':'')+STEP_NAMES[k]+part;
+    $('#fill').style.width=(page/(pages.length-1)*100)+'%';
+    $('#back').disabled=page===0;
+    const last=page===pages.length-1, ok=canLeave(page), nx=$('#next');
+    nx.textContent=last?(solved[STEPS-1]?'New round ↺':'Continue →'):'Continue →';
+    nx.disabled=!ok || (last && !solved[STEPS-1]);
+    nx.classList.toggle('ready', ok && k>0 && lastPaneOfStep(page) && solved[k-1]);
+    guide();
+  }
+  $('#back').addEventListener('click',()=>goPage(page-1));
+  $('#next').addEventListener('click',()=>{ if(page===pages.length-1){ if(solved[STEPS-1]){ newRound(); goPage(firstPageOfStep(1)); } return; } if(canLeave(page)) goPage(page+1); });
+  function fitPage(){
+    if(!pages.length) return;
+    pages[page].forEach(s=>{
+      s.classList.remove('scrolly'); let k=1; s.style.setProperty('--k',k);
+      const over=()=>s.scrollHeight>s.clientHeight+1;
+      let g=0; while(over() && k>0.8 && g++<10){ k=+(k-0.04).toFixed(2); s.style.setProperty('--k',k); }
+      if(over()){ s.classList.add('scrolly'); track('lab-overflow',{page:s.dataset.title, w:innerWidth, h:innerHeight}); }
+      s.dataset.k=k;
+    });
+    guide();
+  }
+  function setAppH(){ document.documentElement.style.setProperty('--app-h', innerHeight+'px'); }
+  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>{ setAppH(); buildPages(); goPage(page); },120); });
+  /* ===================== step guide: names the next move and makes that control glow; never points at an answer ===================== */
+  const briefed=new Set(); let glowEl=null;
+  const checkMove=n=>({t:$('#m'+n).classList.contains('bad')?'Fix what the feedback says, then press Check again':'Press Check', e:$('#chk'+n)});
+  const storyMove=()=>R.storyDone?{t:'Press Continue to start the lab',e:$('#next')}:{t:'Tap the picture to read the story',e:$('#story-next')};
+  const doneMove=k=>k<STEPS?{t:'Station done. Press Continue',e:$('#next')}:{t:'Round complete. Try a new round or the next scenario',e:$('#endrow')};
+  function guide(){
+    if(!pages.length || !R) return;
+    const g=nextMove(); let t=g.t||'', e=g.e||null;
+    if(e){ const s=e.closest('.scr'); if(s && !pages[page].includes(s)){ const j=pages.findIndex(p=>p.includes(s));
+      if(j>page){ t='Next screen: '+t; e=$('#next'); } else { t='Back a screen: '+t; e=$('#back'); } } }
+    const gate=$('#gate'); gate.textContent=t; gate.classList.toggle('go',!!t);
+    if(glowEl!==e){ if(glowEl) glowEl.classList.remove('guide'); glowEl=e; if(e) e.classList.add('guide'); }
+    const sb=$('#stp-btn'), sl=g.s?'Card §'+g.s:'Card';
+    if(sb.textContent!==sl){ sb.textContent=sl; sb.classList.toggle('sec',!!g.s); sb.dataset.s=g.s||''; }
+  }
+  function openBrief(){ briefed.add(R.S.id); $('#brief-body').innerHTML=briefHTML(); $('#brief').classList.add('open'); $('#brief-go').focus(); }
+  function closeBrief(){ $('#brief').classList.remove('open'); guide(); }
+  $('#brief-go').addEventListener('click',closeBrief);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#brief').classList.contains('open')) closeBrief(); });
+  document.addEventListener('click',()=>setTimeout(guide,0));
+  function nextMove(){
+    const k=stepOf(page);
+    if(k===0) return storyMove();
+    if(solved[k-1]) return doneMove(k);
+    if(k===1){ const t=R.tests;
+      if(!t.br) return {t:'Add bromine water to the four bottles',e:$('#t1br'),s:1};
+      if(R.ans['1a']==null && !(R.st['1a']&&R.st['1a'].ok)) return {t:'a. Choose an answer',e:document.querySelector('[data-qk="1a"] .chips'),s:1};
+      if(!t.cr) return {t:'Warm the alcohols with dichromate',e:$('#t1cr'),s:1};
+      if(R.ans['1b']==null && !(R.st['1b']&&R.st['1b'].ok)) return {t:'b. Choose an answer',e:document.querySelector('[data-qk="1b"] .chips'),s:1};
+      if(!t.bp) return {t:'Measure the boiling points',e:$('#t1bp'),s:1}; }
+    const els=[...document.querySelectorAll('#q'+k+'a .part, #q'+k+'b .part')];
+    for(const el of els){ const id=el.dataset.qk; if(R.st[id] && R.st[id].ok) continue;
+      if(RUNS[k]===id && R.ran[k]) continue;
+      if(R.ans[id]==null) return {t:LETTER(id)+'. Choose an answer',e:el.querySelector('.chips'),s:k};
+      if(RUNS[k]===id && !R.ran[k]){ const b=$('#run'+k); if(b && !b.disabled) return {t:k===2?'Run the reaction':'Heat and collect',e:b,s:k}; return {t:'Choose a different '+(k===2?'method':'set of conditions'),e:el.querySelector('.chips'),s:k}; } }
+    return Object.assign(checkMove(k),{s:k});
+  }
+  function briefHTML(){
+    return '<p class="small" style="margin:0">'+(R.S.id==='aina'?'Aina has written one note at each station. Check it.':'A practice round: you get a practice mark at the end. Nothing is recorded.')+'</p><ol class="sop">'+
+      '<li><b>Identify the bottles.</b> Bromine water, then dichromate, then boiling points.</li>'+
+      '<li><b>Oxidise an alcohol.</b> Choose the reagent and set-up, run it, name the product.</li>'+
+      '<li><b>Dehydrate an alcohol.</b> 170 °C or 140 °C? Test the product with bromine water.</li>'+
+      '<li><b>Plan a route.</b> Which starting material and reagent give the target alcohol?</li></ol>';
+  }
+  /* ===================== bench card ===================== */
+  function openSTP(s){
+    const d=$('#stp'); d.classList.add('open');
+    d.querySelectorAll('.stp-sec.hit').forEach(x=>x.classList.remove('hit'));
+    const sec=s?$('#stp-'+s):null;
+    if(sec){ sec.scrollIntoView({block:'start'}); sec.classList.add('hit'); } else d.querySelector('.box').scrollTop=0;
+    $('#stp-close').focus({preventScroll:true}); track('lab-card',{s:s||''});
+  }
+  function closeSTP(){ $('#stp').classList.remove('open'); $('#stp-btn').focus({preventScroll:true}); }
+  $('#stp-btn').addEventListener('click',()=>openSTP($('#stp-btn').dataset.s));
+  $('#stp-close').addEventListener('click',closeSTP);
+  $('#stp').addEventListener('click',e=>{ if(e.target.id==='stp') closeSTP(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#stp').classList.contains('open')) closeSTP(); });
+  $('#brief-stp').addEventListener('click',()=>{ closeBrief(); openSTP(''); });
+
+  /* test hook: lets the automated checks read the round (no effect for students) */
+  window.__lab={get R(){ return R; }, makeRound:makeRound, checkPart:checkPart, get solved(){ return solved; }};
+
+  setAppH(); buildPages(); newRound(); goPage(0);
+})();
+</script>
+
+</body>
+</html>
