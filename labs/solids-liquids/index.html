@@ -362,6 +362,10 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
 .poll .calc-out{margin-top:.35em}
 .ill .chips2{justify-content:center}
 .rcard .photo{display:block;width:100%;height:calc(var(--k) * 4.4em);object-fit:cover;border-radius:calc(var(--radius) - 2px);background:var(--g-bg);margin:0 0 .3em;pointer-events:none}
+#sp-svg{max-height:calc(var(--k) * 14em)}
+.sp-ctrl{display:flex;align-items:center;gap:.5em;font-size:.8em;color:var(--muted);flex-wrap:wrap;justify-content:center}
+.sp-ctrl .range{flex:1;min-width:8em;margin:.1em 0}
+.sp-ctrl .anim-ctrl button{font-size:.95em}
 .rcard.ph{display:flex;flex-direction:column;justify-content:flex-start}
 @media (min-width:700px){.rcard .photo{height:calc(var(--k) * 6em)}}
 .rcard .pcap{display:block;font-size:.82em;color:var(--muted,#5b6b66);margin:0 0 .25em}
@@ -641,6 +645,24 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
     <button type="button" class="rcard"><span class="rt">Hydrogen bond</span><span class="rb">H on <b>N, O or F</b>, attracted to a lone pair on N, O or F of another molecule. The strongest of the three. Example: water.</span></button>
    </div>
    <p class="small">Want the full story? See the <a href="../chemical-bonding/index.html" target="_blank" rel="noopener" data-umami-event="link-chemical-bonding">Chemical Bonding explainer</a>. <span class="cite">(Chang, 11.2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="liquid" data-title="Sticky pages: contacts add up">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="sp-svg" viewBox="0 0 380 210" role="img" aria-label="Interactive: two stacks of interleaved pages, or two neighbouring hydrocarbon chains with dispersion contacts between them"></svg>
+   <div class="chips2" id="sp-chips"><button type="button" class="chip2 on" data-m="pages">1 · Pages</button><button type="button" class="chip2" data-m="chain">2 · Molecules</button></div>
+   <div class="sp-ctrl"><span id="sp-lab">Pages each side</span><input type="range" class="range" id="sp-range" min="1" max="40" step="1" value="3" aria-label="Pages each side"><div class="anim-ctrl"><button type="button" class="add" id="sp-pull">Pull →</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Liquids · dispersion</div>
+   <h2>One page is weak. <span class="ac">Hundreds are not.</span></h2>
+   <p>Interleave the pages of two books and you cannot pull them apart. Each contact is weak, but many contacts add up. Dispersion forces work the same way: a longer molecule touches its neighbours in more places.</p>
+   <p id="sp-out" class="calc-out"></p>
+   <p class="lab-status task" id="sp-task">Get a pull that won’t budge, then grow the chain to C₂₀.</p>
+   <p class="small">The books are held by friction, not intermolecular forces. The idea that many weak contacts add up is the same. <span class="cite">(Chang, 11.2)</span></p>
   </div>
  </div>
 </section>
@@ -1653,6 +1675,53 @@ function lens(c,ox,oy,open,micro,o={}){if(open<=.01)return;const e=ez(cl(open)),
       }));
     });
   });
+
+
+  /* sticky pages: interleaved books as an analogy for dispersion adding up, then hydrocarbon chain length */
+  (function(){
+    const svg=document.getElementById('sp-svg'), out=document.getElementById('sp-out'), task=document.getElementById('sp-task'),
+      rng=document.getElementById('sp-range'), pull=document.getElementById('sp-pull'), lab=document.getElementById('sp-lab'); if(!svg) return;
+    const CH=[{c:1,n:'Methane',f:'CH₄',bp:'−162',st:'a gas',note:'Only a few points of contact with a neighbour.'},
+      {c:4,n:'Butane',f:'C₄H₁₀',bp:'−1',st:'a gas',note:'Lighter fuel. Longer chain, more contact.'},
+      {c:6,n:'Hexane',f:'C₆H₁₄',bp:'69',st:'a liquid',note:'A common extraction solvent.'},
+      {c:8,n:'Octane',f:'C₈H₁₈',bp:'126',st:'a liquid',note:'Part of petrol.'},
+      {c:20,n:'Icosane',f:'C₂₀H₄₂',bp:'343',st:'a waxy solid',note:'The same family as the hard paraffin in ointment bases.'}];
+    let mode='pages', dx=0, busy=false, stuck=false, maxC=false, R=null;
+    function check(){ if(stuck&&maxC&&!task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='Done. More contact, stronger dispersion, higher boiling point.'; updateGate(false); } }
+    function pages(){ while(svg.firstChild) svg.removeChild(svg.firstChild); const n=+rng.value, W=380;
+      E('rect',{width:W,height:210,rx:10,fill:'#f4f7f5'},svg);
+      const top=28,h=134,sw=Math.max(1,Math.min(3,70/(2*n)));
+      const Lg=E('g',{},svg); R=E('g',{transform:'translate('+dx+',0)'},svg);
+      E('rect',{x:30,y:22,width:10,height:146,rx:3,fill:COL.muted},Lg);
+      for(let i=0;i<2*n;i++){ const y=top+(i+.5)*h/(2*n); if(i%2===0) E('line',{x1:40,x2:250,y1:y,y2:y,stroke:'#9aa39d','stroke-width':sw},Lg); else E('line',{x1:130,x2:340,y1:y,y2:y,stroke:COL.g,'stroke-width':sw},R); }
+      E('rect',{x:340,y:22,width:10,height:146,rx:3,fill:COL.g},R);
+      const c=2*n-1, pct=Math.min(1,c/79);
+      E('rect',{x:30,y:184,width:320,height:8,rx:4,fill:COL.rule},svg); E('rect',{x:30,y:184,width:Math.max(4,320*pct),height:8,rx:4,fill:COL.g},svg);
+      txt(svg,30,178,'Grip: '+c+' contact'+(c>1?'s':''),{'font-size':10.5,'font-weight':700,fill:COL.ink}); }
+    function chain(){ while(svg.firstChild) svg.removeChild(svg.firstChild); const m=CH[+rng.value], n=m.c;
+      E('rect',{width:380,height:210,rx:10,fill:'#f4f7f5'},svg);
+      const step=n>1?Math.min(34,320/(n-1)):0, x0=190-step*(n-1)/2;
+      const pts=yb=>Array.from({length:n},(_,i)=>[x0+i*step,yb+(i%2?9:-9)]); const a=pts(78), b=pts(148);
+      for(let i=0;i<n;i++) E('line',{x1:a[i][0],y1:a[i][1]+8,x2:b[i][0],y2:b[i][1]-8,stroke:COL.o,'stroke-width':2,'stroke-dasharray':'3 4'},svg);
+      [a,b].forEach(p=>{ for(let i=1;i<n;i++) E('line',{x1:p[i-1][0],y1:p[i-1][1],x2:p[i][0],y2:p[i][1],stroke:'#9aa39d','stroke-width':3},svg); p.forEach(q=>E('circle',{cx:q[0],cy:q[1],r:6.5,fill:COL.ink},svg)); });
+      txt(svg,16,26,m.n+', '+m.f,{'font-size':12,'font-weight':700,fill:COL.ink});
+      txt(svg,364,26,'bp '+m.bp+' °C',{'text-anchor':'end','font-size':12,'font-weight':700,fill:COL.g});
+      txt(svg,364,196,'dashed = dispersion contact',{'text-anchor':'end','font-size':10,fill:COL.o});
+      out.innerHTML='<b>'+m.n+'</b> boils at <b>'+m.bp+' °C</b> and is '+m.st+' at room temperature. '+m.note;
+      if(n===20&&!maxC){ maxC=true; check(); } }
+    function setMode(k){ mode=k; document.querySelectorAll('#sp-chips .chip2').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+      if(k==='pages'){ rng.min=1; rng.max=40; rng.value=3; lab.textContent='Pages each side'; rng.setAttribute('aria-label','Pages each side'); pull.parentElement.style.display=''; dx=0; pages(); out.innerHTML='Add pages, then pull the green stack.'; }
+      else { rng.min=0; rng.max=4; rng.value=0; lab.textContent='Chain length'; rng.setAttribute('aria-label','Chain length'); pull.parentElement.style.display='none'; chain(); }
+      refit(); }
+    rng.addEventListener('input',()=>{ if(mode==='pages'){ if(busy) return; dx=0; pages(); out.innerHTML=(+rng.value)+' pages each side. Pull to test.'; } else { chain(); trk('sticky-chain',{c:CH[+rng.value].c}); } refit(); });
+    function anim(fr,done){ let i=0; (function st(){ dx=fr[i++]; if(R) R.setAttribute('transform','translate('+dx+',0)'); if(i<fr.length) requestAnimationFrame(st); else done&&done(); })(); }
+    pull.addEventListener('click',()=>{ if(busy||mode!=='pages') return; busy=true; const n=+rng.value; dx=0; pages();
+      if(n<=8){ const fr=[]; for(let t=0;t<=30;t++) fr.push(t*t/900*170); anim(fr,()=>{ out.innerHTML='It slides right out. Too few contacts. Add more pages.'; trk('sticky-pull',{pages:n,stuck:false}); refit(); setTimeout(()=>{ dx=0; if(mode==='pages') pages(); busy=false; },900); }); }
+      else { const fr=[]; for(let t=0;t<36;t++) fr.push(Math.sin(t*.9)*Math.max(0,6-t/6)); fr.push(0);
+        anim(fr,()=>{ out.innerHTML='<b>It won’t budge.</b> Each contact is weak, but '+(2*n-1)+' of them together hold. Now try <b>2 · Molecules</b>.'; trk('sticky-pull',{pages:n,stuck:true}); if(!stuck){ stuck=true; check(); } busy=false; refit(); }); } });
+    document.querySelectorAll('#sp-chips .chip2').forEach(b=>b.addEventListener('click',()=>{ if(busy) return; setMode(b.dataset.m); trk('sticky-mode',{mode:b.dataset.m}); }));
+    setTimeout(()=>setMode('pages'),0);
+  })();
 
   /* bar chart: melting points of CX4 (dispersion) and boiling points of group 16 hydrides (H-bonds) */
   (function(){
