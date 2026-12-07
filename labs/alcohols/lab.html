@@ -299,6 +299,7 @@ canvas.stage:active{cursor:grabbing}
 .draw{max-height:calc(var(--k,1)*11.5em)}
 table.w.res{margin:.2em 0 .3em}
 table.w.res td,table.w.res th{padding:.22em .4em}
+table.w.res th{text-transform:none;letter-spacing:0}
 .runrow{margin:.2em 0}
 .route{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.5em 0}
 .rnode{border:1.5px solid var(--ink);border-radius:8px;padding:.35em .8em;font-weight:800;color:var(--ink);background:#fff}
@@ -339,6 +340,7 @@ svg.mol.sm{max-height:calc(var(--k) * 5.2em)}
 .data-table.cmp{margin:.35em 0}
 .si.has-ill .ill .mech{margin:0 auto}
 @media (min-width:760px) and (orientation:landscape){.si.has-ill .ill .mech canvas{max-width:calc(var(--k,1) * var(--app-h,100vh) * .47 * var(--mar,1.8))}}
+@media (max-height:700px){.mech canvas{max-width:calc(var(--k,1) * var(--app-h,100vh) * .28 * var(--mar,1.8))}.mech .mech-key{display:none}}
 
 </style>
 </head>
@@ -467,357 +469,21 @@ svg.mol.sm{max-height:calc(var(--k) * 5.2em)}
 </div>
 
 <script>
-/* Mechanism data for Alcohols and Phenols (Bruice 4th ed. Ch. 4, 12, 16–20; Unit 7 notes) */
+/* Mechanism data for Alcohols and Phenols (Bruice 4th ed. Ch. 4, 12, 16–20; Unit 7 notes).
+   Generated from the hand-authored layouts, then cleared of overlaps by fixgeom.py. */
 window.KM_DEFS = {
-
-/* 1 · acid-catalysed hydration of propene (Markovnikov) */
-hyd:{title:'Hydration of but-1-ene', aria:'Animated mechanism: but-1-ene adds H+ to its end carbon, water bonds to the next carbon, then H+ is lost, giving butan-2-ol',
- atoms:{Me:'Et',C2:'C',Hm:'H',C1:'C',h1:'H',h2:'H',Oa:'O',Ha:'H',Hb:'H',Hc:'H',Ow:'O',Hw1:'H',Hw2:'H'},
- dots:['p1','p2','o1','o2','w1','w2','q1','q2'],
- steps:[
-  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[140,92],Oa:[140,62],Hb:[118,48],Hc:[162,48]},
-   b:[['Me','C2'],['C2','Hm'],['C2','C1',2],['C1','h1'],['C1','h2'],['Ha','Oa'],['Oa','Hb'],['Oa','Hc']],
-   d:{p1:['C2','C1',-4,-10],p2:['C2','C1',4,-10],o1:['Ha','Oa',7,-4],o2:['Ha','Oa',7,4]},
-   ar:[[['C2','C1',-2,-14],['Ha',-6,7],-14,['p1','p2']],[['Ha','Oa',12,5],['Oa',14,-3],-12,['o1','o2']]],
-   ch:{Oa:['+',-18,6]}, eq:'CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sub>3</sub>O<sup>+</sup> → ?',
-   cap:'<b>Step 1 · Add H⁺.</b> The C=C double bond holds an extra pair of electrons (the π bond). It reaches for an H⁺ from the acid catalyst, shown here as H₃O⁺. The O–H pair moves back onto the O.'},
-  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Oa:[204,58],Hb:[184,44],Hc:[226,44]},
-   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['Oa','Hb'],['Oa','Hc']],
-   d:{p1:['C1','Ha',-8,-3],p2:['C1','Ha',-6,4],o1:['Oa',-4,14],o2:['Oa',4,14]},
-   ch:{C2:'+'}, lb:[[100,184,'2° carbocation','g']], eq:'CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sup>+</sup> → CH<sub>3</sub>CH<sub>2</sub>C<sup>+</sup>HCH<sub>3</sub>',
-   cap:'The H bonds to the <b>end</b> carbon, the one that already had more H atoms. The middle carbon has lost its share of the pair, so it is positive: a <b>carbocation</b>. A 2° carbocation is more stable than a 1° one, so this path wins (<b>Markovnikov’s rule</b>).'},
-  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Oa:[204,58],Hb:[184,44],Hc:[226,44],Ow:[96,80],Hw1:[74,66],Hw2:[116,64]},
-   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['Oa','Hb'],['Oa','Hc'],['Ow','Hw1'],['Ow','Hw2']],
-   d:{p1:['C1','Ha',-8,-3],p2:['C1','Ha',-6,4],o1:['Oa',-4,14],o2:['Oa',4,14],w1:['Ow',-4,14],w2:['Ow',4,14]},
-   ar:[[['Ow',0,17],['C2',-2,-14],10,['w1','w2']]],
-   ch:{C2:'+'}, eq:'CH<sub>3</sub>CH<sub>2</sub>C<sup>+</sup>HCH<sub>3</sub> + H<sub>2</sub>O → ?',
-   cap:'<b>Step 2 · Water attacks.</b> A water molecule uses one lone pair (the two dots under its O) to bond to the positive carbon.'},
-  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Ow:[100,96],Hw1:[78,82],Hw2:[124,84],Oa:[178,70],Hb:[194,48],Hc:[198,88]},
-   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['C2','Ow'],['Ow','Hw1'],['Ow','Hw2'],['Oa','Hb'],['Oa','Hc']],
-   d:{w1:['C2','Ow',-8,-4],w2:['C2','Ow',-8,4],q1:['Ow','Hw2',1,-8],q2:['Ow','Hw2',-7,-4],o1:['Oa',-14,-4],o2:['Oa',-14,4]},
-   ar:[[['Oa',-17,0],['Hw2',8,1],-10,['o1','o2']],[['Ow','Hw2',-3,-11],['Ow',-9,-12],-10,['q1','q2']]],
-   ch:{Ow:['+',-17,6]}, eq:'CH<sub>3</sub>CH<sub>2</sub>CH(O<sup>+</sup>H<sub>2</sub>)CH<sub>3</sub> + H<sub>2</sub>O → ?',
-   cap:'<b>Step 3 · Lose H⁺.</b> The O now has three bonds and a + charge. Another water molecule takes an H⁺ from it. The O–H pair stays on the O.'},
-  {at:{Me:[58,130],C2:[100,130],Hm:[100,160],C1:[138,130],h1:[158,112],h2:[158,150],Ha:[136,100],Ow:[100,96],Hw1:[78,82],Hw2:[164,70],Oa:[190,64],Hb:[204,42],Hc:[212,80]},
-   b:[['Me','C2'],['C2','Hm'],['C2','C1'],['C1','h1'],['C1','h2'],['C1','Ha'],['C2','Ow'],['Ow','Hw1'],['Oa','Hw2'],['Oa','Hb'],['Oa','Hc']],
-   d:{w1:['C2','Ow',-8,-4],w2:['C2','Ow',-8,4],q1:['Ow',6,-13],q2:['Ow',12,-8],o1:['Hw2','Oa',-1,-8],o2:['Hw2','Oa',5,-7]},
-   ch:{Oa:['+',2,17]}, lb:[[100,184,'butan-2-ol','g'],[200,20,'H₃O⁺ (catalyst back)','s']],
-   eq:'CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O → CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>',
-   cap:'<b>Product: butan-2-ol</b>, a 2° alcohol, not butan-1-ol. The H⁺ is given back, so the acid is a <b>catalyst</b>. In industry, phosphoric acid (H₃PO₄) on silica does this job, with steam at about 300 °C.'}
- ]},
-
-/* 2 · NaBH4 reduction of propanone */
-nabh4:{title:'NaBH₄ reduces propanone', aria:'Animated mechanism: a hydride from BH4- adds to the carbonyl carbon, the C=O pi pair moves to O, then acid adds H+ to give propan-2-ol',
- atoms:{C:'C',O:'O',Me1:'Me',Me2:'Me',B:'B',Hx:'H',Hy1:'H',Hy2:'H',Hy3:'H',Oa:'O',Ha:'H',Hb:'H',Hc:'H'},
- dots:['h1','h2','p1','p2','o1','o2'],
- steps:[
-  {at:{C:[150,110],O:[188,110],Me1:[128,80],Me2:[128,140],B:[56,110],Hx:[86,110],Hy1:[42,86],Hy2:[42,134],Hy3:[30,110]},
-   b:[['C','O',2],['C','Me1'],['C','Me2'],['B','Hx'],['B','Hy1'],['B','Hy2'],['B','Hy3']],
-   d:{h1:['B','Hx',-4,-8],h2:['B','Hx',4,-8],p1:['C','O',-4,-10],p2:['C','O',4,-10]},
-   ar:[[['B','Hx',0,-11],['C',-12,-5],-12,['h1','h2']],[['C','O',0,-13],['O',3,-13],-10,['p1','p2']]],
-   ch:{B:['−',10,14]}, lb:[[164,127,'δ+','d'],[202,126,'δ−','d']], eq:'(CH<sub>3</sub>)<sub>2</sub>C=O + BH<sub>4</sub><sup>−</sup> → ?',
-   cap:'<b>Step 1 · Hydride adds.</b> NaBH₄ supplies BH₄⁻. The pair in one B–H bond moves to the δ+ carbon of C=O, taking the H with it (H⁻, a hydride ion). At the same time the π pair of C=O moves onto the O.'},
-  {at:{C:[150,110],O:[186,110],Me1:[134,80],Me2:[134,140],Hx:[120,110],B:[50,116],Hy1:[36,92],Hy2:[36,140],Hy3:[26,116]},
-   b:[['C','O'],['C','Me1'],['C','Me2'],['C','Hx'],['B','Hy1'],['B','Hy2'],['B','Hy3']],
-   d:{h1:['C','Hx',-4,-8],h2:['C','Hx',4,-8],p1:['O',-4,-13],p2:['O',4,-13]},
-   ch:{O:'−'}, lb:[[160,166,'alkoxide ion','g'],[42,162,'BH₃','s']], eq:'(CH<sub>3</sub>)<sub>2</sub>C=O + H<sup>−</sup> → (CH<sub>3</sub>)<sub>2</sub>CH–O<sup>−</sup>',
-   cap:'The C=O has become C–O⁻: an <b>alkoxide ion</b>. The carbon now carries the new H.'},
-  {at:{C:[150,110],O:[186,110],Me1:[134,80],Me2:[134,140],Hx:[120,110],Ha:[210,84],Oa:[236,66],Hb:[262,74],Hc:[236,40]},
-   b:[['C','O'],['C','Me1'],['C','Me2'],['C','Hx'],['Ha','Oa'],['Oa','Hb'],['Oa','Hc']],
-   d:{h1:['C','Hx',-4,-8],h2:['C','Hx',4,-8],p1:['O',4,-13],p2:['O',10,-9],o1:['Ha','Oa',4,6],o2:['Ha','Oa',-2,8]},
-   ar:[[['O',9,-14],['Ha',-6,4],-6,['p1','p2']],[['Ha','Oa',3,10],['Oa',6,12],8,['o1','o2']]],
-   ch:{O:'−',Oa:['+',-12,-12]}, eq:'(CH<sub>3</sub>)<sub>2</sub>CH–O<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → ?',
-   cap:'<b>Step 2 · Add dilute acid.</b> The O⁻ uses a lone pair to take H⁺ from the acid.'},
-  {at:{C:[150,110],O:[186,110],Me1:[134,80],Me2:[134,140],Hx:[120,110],Ha:[204,90],Oa:[248,70],Hb:[272,80],Hc:[248,44]},
-   b:[['C','O'],['C','Me1'],['C','Me2'],['C','Hx'],['O','Ha'],['Oa','Hb'],['Oa','Hc']],
-   d:{h1:['C','Hx',-4,-8],h2:['C','Hx',4,-8],p1:['O','Ha',-4,-7],p2:['O','Ha',2,-9],o1:['Oa',-8,12],o2:['Oa',-1,14]},
-   lb:[[160,166,'propan-2-ol (2°)','g']], eq:'(CH<sub>3</sub>)<sub>2</sub>C=O + 2[H] → (CH<sub>3</sub>)<sub>2</sub>CHOH',
-   cap:'<b>Product: propan-2-ol.</b> A ketone gives a <b>2°</b> alcohol. An aldehyde gives a <b>1°</b> alcohol the same way: one H⁻ from NaBH₄, then H⁺ from the acid.'}
- ]},
-
-/* 3 · ethanol is a very weak acid */
-acid_et:{title:'Ethanol gives up H⁺', aria:'Animated mechanism: hydroxide takes H+ from the O-H of ethanol, leaving ethoxide',
- atoms:{Et:'Et',O:'O',H:'H',Ob:'O',Hb:'H'}, dots:['e1','e2','b1','b2'],
- steps:[
-  {at:{Et:[80,110],O:[120,110],H:[148,96],Ob:[198,86],Hb:[218,70]}, b:[['Et','O'],['O','H'],['Ob','Hb']],
-   d:{e1:['O','H',7,4],e2:['O','H',-1,8],b1:['Ob',-14,4],b2:['Ob',-12,10]},
-   ar:[[['Ob',-16,8],['H',7,5],8,['b1','b2']],[['O','H',4,12],['O',-3,16],12,['e1','e2']]],
-   ch:{Ob:'−'}, eq:'C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ ?',
-   cap:'A base (here OH⁻) uses a lone pair to take the H⁺ of the O–H group. The O keeps <b>both</b> electrons of the O–H bond.'},
-  {at:{Et:[80,110],O:[120,110],H:[178,104],Ob:[204,96],Hb:[224,80]}, b:[['Et','O'],['Ob','H'],['Ob','Hb']],
-   d:{e1:['O',-4,14],e2:['O',4,14],b1:['H','Ob',-2,-8],b2:['H','Ob',4,-7]},
-   ch:{O:'−'}, lb:[[100,148,'ethoxide ion','g'],[204,134,'water','s']], eq:'C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ C<sub>2</sub>H<sub>5</sub>O<sup>−</sup> + H<sub>2</sub>O',
-   cap:'The result is an <b>ethoxide ion</b>. Its − charge is stuck on one O atom, so it grabs H⁺ back easily. That is why ethanol is a very weak acid (pKa 16, slightly weaker than water).'}
- ]},
-
-/* 4 · phenol to phenoxide, and where the charge goes */
-phenoxide:{title:'Phenol gives up H⁺', aria:'Animated mechanism: hydroxide takes H+ from phenol; the negative charge of phenoxide spreads to the ortho and para carbons of the ring',
- atoms:{O:'O',H:'H',Ob:'O',Hb:'H',v0:'c',v1:'c',v2:'c',v3:'c',v4:'c',v5:'c'},
- dots:['e1','e2','b1','b2','p1','p2','q1','q2','r1','r2'],
- steps:(function(){
-  const V={v0:[150,96],v1:[181,114],v2:[181,150],v3:[150,168],v4:[119,150],v5:[119,114]};
-  const ring=(dbl)=>{ const pairs=[['v0','v1'],['v1','v2'],['v2','v3'],['v3','v4'],['v4','v5'],['v5','v0']]; return pairs.map((p,j)=>[p[0],p[1],dbl.indexOf(j)>-1?2:1]); };
-  const A=o=>Object.assign({},V,o);
-  return [
-  {at:A({O:[150,62],H:[172,48],Ob:[220,40],Hb:[240,26]}), b:ring([0,2,4]).concat([['O','v0'],['O','H'],['Ob','Hb']]),
-   d:{e1:['O','H',7,4],e2:['O','H',0,8],b1:['Ob',-14,4],b2:['Ob',-12,10]},
-   ar:[[['Ob',-15,9],['H',7,4],8,['b1','b2']],[['O','H',4,12],['O',-3,15],12,['e1','e2']]],
-   ch:{Ob:'−'}, eq:'C<sub>6</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ ?',
-   cap:'Phenol loses H⁺ the same way as ethanol, but much more easily (pKa 9.9). Why? Watch where the − charge can go.'},
-  {at:A({O:[150,62],H:[216,58],Ob:[240,58],Hb:[260,42]}), b:ring([0,2,4]).concat([['O','v0'],['Ob','H'],['Ob','Hb']]),
-   d:{e1:['O',14,1],e2:['O',12,8],p1:['v0','v1',0,8],p2:['v0','v1',-7,4]},
-   ar:[[['O',16,6],['O','v0',7,0],-8,['e1','e2']],[['v0','v1',-3,9],['v1',-9,6],8,['p1','p2']]],
-   ch:{O:'−'}, lb:[[240,92,'water','s']], eq:'C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> (phenoxide ion)',
-   cap:'<b>Phenoxide ion.</b> A lone pair on the O moves in to make a C=O bond, and a ring π pair moves onto the next carbon.'},
-  {at:A({O:[150,62]}), b:ring([2,4]).concat([['O','v0',2]]),
-   d:{e1:['O','v0',8,-4],e2:['O','v0',8,4],p1:['v1',12,-4],p2:['v1',12,3],q1:['v2','v3',-7,-4],q2:['v2','v3',0,-8]},
-   ar:[[['v1',14,2],['v1','v2',8,0],-8,['p1','p2']],[['v2','v3',-3,-10],['v3',-1,-9],-8,['q1','q2']]],
-   ch:{v1:'−'}, eq:'charge on a ring carbon (ortho)',
-   cap:'Now the − charge sits on a ring carbon next to the C–O (the <b>ortho</b> carbon). The ring can pass it on again…'},
-  {at:A({O:[150,62]}), b:[['v0','v1'],['v1','v2',2],['v2','v3'],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0',2]],
-   d:{p1:['v1','v2',9,-4],p2:['v1','v2',9,4],q1:['v3',-5,12],q2:['v3',2,13],r1:['v4','v5',7,-4],r2:['v4','v5',7,4]},
-   ar:[[['v3',-6,15],['v3','v4',-7,7],8,['q1','q2']],[['v4','v5',10,0],['v5',8,7],6,['r1','r2']]],
-   ch:{v3:'−'}, eq:'charge on the carbon opposite the O (para)',
-   cap:'…to the carbon opposite the O (the <b>para</b> carbon)…'},
-  {at:A({O:[150,62]}), b:[['v0','v1'],['v1','v2',2],['v2','v3'],['v3','v4',2],['v4','v5'],['v5','v0'],['O','v0',2]],
-   d:{q1:['v3','v4',-5,9],q2:['v3','v4',2,10],r1:['v5',-12,-4],r2:['v5',-12,3]},
-   ch:{v5:'−'}, eq:'charge on the other ortho carbon',
-   cap:'…and to the other ortho carbon.'},
-  {at:A({O:[150,62]}), b:ring([0,2,4]).concat([['O','v0']]),
-   d:{e1:['O',-6,-12],e2:['O',2,-14]},
-   lb:[[170,54,'δ−','d'],[199,106,'δ−','d'],[150,186,'δ−','d'],[101,106,'δ−','d']],
-   eq:'the − charge is spread over 4 atoms',
-   cap:'The real phenoxide ion is a blend of these pictures: its − charge is <b>spread out</b> over the O and three ring carbons. A spread-out charge is more stable, so phenol gives up H⁺ about a million times more easily than ethanol.'}
-  ]; })()},
-
-/* 5 · sodium and ethanol (fishhook arrows) */
-na:{title:'Ethanol + sodium', fh:true, aria:'Animated mechanism: sodium gives one electron, the O-H bond breaks to give ethoxide and a hydrogen atom; two hydrogen atoms pair up as hydrogen gas',
- atoms:{Et:'Et',O:'O',H:'H',Na:'Na',H2b:'H'}, dots:['e1','e2','o1','o2'],
- steps:[
-  {at:{Et:[70,110],O:[110,110],H:[140,110],Na:[214,110]}, b:[['Et','O'],['O','H']],
-   d:{e1:['Na',-18,0],o1:['O','H',-3,8],o2:['O','H',4,8]},
-   ar:[[['Na',-21,-4],['H',7,-7],16,['e1'],'fh'],[['O','H',1,11],['O',-3,15],10,['o1','o2']]],
-   eq:'C<sub>2</sub>H<sub>5</sub>OH + Na → ?',
-   cap:'<b>Step 1.</b> A sodium atom gives away its one outer electron (fishhook arrow: <b>one</b> electron moves). The O–H bond breaks: the O keeps both of its electrons, and the H takes the electron from sodium.'},
-  {at:{Et:[70,110],O:[110,110],Na:[146,146],H:[204,92]}, b:[['Et','O']],
-   d:{e1:['H',0,-13],o1:['O',-4,14],o2:['O',4,14]},
-   ch:{O:'−',Na:'+'}, lb:[[96,180,'sodium ethoxide','g'],[204,64,'H• (one electron)','s']], eq:'C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H•',
-   cap:'You get <b>sodium ethoxide</b>, C₂H₅O⁻Na⁺, and a hydrogen atom with one unpaired electron (H•).'},
-  {at:{Et:[70,110],O:[110,110],Na:[146,146],H:[204,92],H2b:[254,92]}, b:[['Et','O']],
-   d:{e1:['H',0,-13],e2:['H2b',0,-13],o1:['O',-4,14],o2:['O',4,14]},
-   ar:[[['H',5,-16],['H','H2b',-3,-9],-10,['e1'],'fh'],[['H2b',-5,-16],['H','H2b',3,-9],10,['e2'],'fh']],
-   ch:{O:'−',Na:'+'}, eq:'H• + H• → ?',
-   cap:'A second ethanol molecule does the same. Each H atom gives its one electron to make a shared pair…'},
-  {at:{Et:[70,110],O:[110,110],Na:[146,146],H:[216,92],H2b:[242,92]}, b:[['Et','O'],['H','H2b']],
-   d:{e1:['H','H2b',-3,-8],e2:['H','H2b',3,-8],o1:['O',-4,14],o2:['O',4,14]},
-   ch:{O:'−',Na:'+'}, lb:[[229,120,'H₂ gas (bubbles)','g'],[96,180,'sodium ethoxide','g']],
-   eq:'2C<sub>2</sub>H<sub>5</sub>OH + 2Na → 2C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H<sub>2</sub>',
-   cap:'…so <b>hydrogen gas</b> fizzes off. Fizzing with sodium shows an O–H group. Phenol reacts with sodium in the same way.'}
- ]},
-
-/* 6 · oxidation of ethanol, simplified; a 3° alcohol cannot */
-ox:{title:'Oxidation (simplified)', aria:'Simplified animation: the oxidising agent removes H from the O and H from the carbon, forming C=O; a tertiary alcohol has no H on that carbon and does not react',
- atoms:{Me:'Me',C:'C',Hc1:'H',Hc2:'H',O:'O',Ho:'H',Ox:'Ox',Me2:'Me',Me3:'Me'}, dots:['o1','o2','h1','h2'],
- steps:[
-  {at:{Me:[80,120],C:[120,120],Hc2:[120,92],Hc1:[120,148],O:[158,120],Ho:[178,104],Ox:[238,150]},
-   b:[['Me','C'],['C','Hc2'],['C','Hc1'],['C','O'],['O','Ho']],
-   d:{o1:['O','Ho',7,3],o2:['O','Ho',1,8]},
-   ar:[[['O','Ho',4,11],['O',-2,15],12,['o1','o2']]],
-   lb:[[238,178,'[O] = oxidising agent','s']], eq:'CH<sub>3</sub>CH<sub>2</sub>OH + [O] → ?',
-   cap:'<b>SIMPLIFIED VIEW.</b> The oxidising agent, written [O] (for example acidified K₂Cr₂O₇ or PCC), removes <b>two</b> H atoms. First the H on the O leaves as H⁺. The O keeps the bonding pair.'},
-  {at:{Me:[80,120],C:[120,120],Hc2:[120,92],Hc1:[120,148],O:[158,120],Ho:[218,140],Ox:[240,152]},
-   b:[['Me','C'],['C','Hc2'],['C','Hc1'],['C','O'],['Ox','Ho']],
-   d:{o1:['O',2,-14],o2:['O',-5,-13],h1:['C','Hc1',8,-4],h2:['C','Hc1',8,4]},
-   ar:[[['O',-2,-16],['C','O',0,-9],12,['o1','o2']],[['C','Hc1',11,0],['Hc1',10,5],-8,['h1','h2']]],
-   ch:{O:'−'}, lb:[[240,180,'[O] = oxidising agent','s']], eq:'CH<sub>3</sub>CH<sub>2</sub>O<sup>−</sup> → ?',
-   cap:'Next, the O pushes a lone pair back in to make a <b>C=O</b> double bond. The pair in one C–H bond leaves with its H (as H⁻). Both H atoms end up on the [O].'},
-  {at:{Me:[80,120],C:[120,120],Hc2:[120,92],O:[158,120],Ho:[220,140],Ox:[240,152],Hc1:[262,140]},
-   b:[['Me','C'],['C','Hc2'],['C','O',2],['Ox','Ho'],['Ox','Hc1']],
-   d:{o1:['C','O',-4,-10],o2:['C','O',4,-10],h1:['Ox','Hc1',1,-8],h2:['Ox','Hc1',6,-5]},
-   lb:[[110,158,'ethanal','g'],[240,180,'H₂O','g']], eq:'CH<sub>3</sub>CH<sub>2</sub>OH + [O] → CH<sub>3</sub>CHO + H<sub>2</sub>O',
-   cap:'<b>Ethanal</b>, an aldehyde. The C–OH carbon had to give up one H. With excess oxidising agent and heat under reflux, the aldehyde is oxidised again, to a carboxylic acid.'},
-  {at:{Me:[80,120],C:[120,120],Me2:[120,86],Me3:[120,154],O:[158,120],Ho:[178,104],Ox:[240,152]},
-   b:[['Me','C'],['C','Me2'],['C','Me3'],['C','O'],['O','Ho']],
-   lb:[[120,186,'2-methylpropan-2-ol (3°)','g'],[146,92,'✗','x'],[240,180,'no reaction','s']],
-   eq:'(CH<sub>3</sub>)<sub>3</sub>COH + [O] → no reaction',
-   cap:'A <b>3° alcohol</b> has no H on its C–OH carbon. C=O can only form if that carbon loses an H, so a 3° alcohol is <b>not oxidised</b>: the dichromate stays orange.'}
- ]},
-
-/* 7 · dehydration of propan-2-ol (E1) */
-dehyd:{title:'Dehydration of propan-2-ol', aria:'Animated mechanism: the alcohol O takes H+, water leaves to give a carbocation, then HSO4- removes H+ from the next carbon to form propene',
- atoms:{Me1:'Me',C2:'C',Hm:'H',C3:'C',h1:'H',h2:'H',h3:'H',O:'O',Ho:'H',Ha:'H',A:'A'},
- dots:['l1','l2','a1','a2','c1','c2','b1','b2','e1','e2'],
- steps:[
-  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h1:[168,170],h2:[192,128],h3:[180,114],O:[130,104],Ho:[154,92],Ha:[106,82],A:[84,60]},
-   b:[['Me1','C2'],['C2','Hm'],['C2','C3'],['C3','h1'],['C3','h2'],['C3','h3'],['C2','O'],['O','Ho'],['Ha','A']],
-   d:{l1:['O',-12,-7],l2:['O',-7,-12],a1:['Ha','A',2,-8],a2:['Ha','A',8,-2]},
-   ar:[[['O',-13,-12],['Ha',6,6],-6,['l1','l2']],[['Ha','A',6,-9],['A',13,-6],-8,['a1','a2']]],
-   eq:'CH<sub>3</sub>CH(OH)CH<sub>3</sub> (conc. H<sub>2</sub>SO<sub>4</sub>, heat) → ?',
-   cap:'<b>Step 1 · Add H⁺.</b> Concentrated H₂SO₄ (drawn as H–OSO₃H) gives H⁺. The O of the alcohol uses a lone pair to take it.'},
-  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h1:[168,170],h2:[192,128],h3:[180,114],O:[130,104],Ho:[154,92],Ha:[108,88],A:[70,62]},
-   b:[['Me1','C2'],['C2','Hm'],['C2','C3'],['C3','h1'],['C3','h2'],['C3','h3'],['C2','O'],['O','Ho'],['O','Ha']],
-   d:{l1:['O','Ha',-1,-8],l2:['O','Ha',5,-5],c1:['C2','O',8,-4],c2:['C2','O',8,4]},
-   ar:[[['C2','O',11,2],['O',14,-3],-10,['c1','c2']]],
-   ch:{O:'+',A:'−'}, eq:'CH<sub>3</sub>CH(O<sup>+</sup>H<sub>2</sub>)CH<sub>3</sub>',
-   cap:'Now the O has a + charge. –OH₂⁺ is a good leaving group: it can leave as a neutral water molecule.'},
-  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h1:[168,170],h2:[192,128],h3:[180,114],O:[146,60],Ho:[168,46],Ha:[124,46],A:[206,186]},
-   b:[['Me1','C2'],['C2','Hm'],['C2','C3'],['C3','h1'],['C3','h2'],['C3','h3'],['O','Ho'],['O','Ha']],
-   d:{c1:['O',-4,14],c2:['O',4,14],b1:['A',-14,-8],b2:['A',-9,-13],e1:['C3','h1',-8,-4],e2:['C3','h1',-8,4]},
-   ar:[[['A',-16,-12],['h1',8,4],6,['b1','b2']],[['C3','h1',-11,0],['C2','C3',0,8],10,['e1','e2']]],
-   ch:{C2:'+',A:'−'}, lb:[[146,24,'water leaves','s']], eq:'CH<sub>3</sub>C<sup>+</sup>HCH<sub>3</sub> + H<sub>2</sub>O',
-   cap:'<b>Step 2 · Water leaves</b> with the C–O pair, so the carbon is now positive: a carbocation. <b>Next (red arrows):</b> HSO₄⁻ takes an H⁺ from the carbon next door, and that C–H pair becomes the C=C π bond.'},
-  {at:{Me1:[92,140],C2:[130,140],Hm:[130,170],C3:[168,140],h2:[192,128],h3:[180,114],O:[146,60],Ho:[168,46],Ha:[124,46],A:[210,186],h1:[188,170]},
-   b:[['Me1','C2'],['C2','Hm'],['C2','C3',2],['C3','h2'],['C3','h3'],['O','Ho'],['O','Ha'],['A','h1']],
-   d:{e1:['C2','C3',-4,10],e2:['C2','C3',4,10],b1:['A','h1',-1,-8],b2:['A','h1',5,-6]},
-   lb:[[124,192,'propene','g'],[218,210,'H₂SO₄ is returned','s'],[146,24,'H₂O','s']], eq:'CH<sub>3</sub>CH(OH)CH<sub>3</sub> → CH<sub>3</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O',
-   cap:'<b>Product: propene.</b> One molecule of water was removed (<b>dehydration</b>) and the acid is returned. A 1° alcohol such as ethanol needs about 170 °C and loses its water in one step, but the bonds broken and made are the same.'}
- ]},
-
-/* 8 · ether from methanol at 140 °C */
-ether:{title:'Two ethanols make an ether', aria:'Animated mechanism: one ethanol is protonated, a second ethanol attacks its carbon as water leaves, then H+ is removed to give diethyl ether',
- atoms:{Me1:'Et',O1:'O',Ho1:'H',Ha:'H',A:'A',Me2:'Et',O2:'O',Ho2:'H'},
- dots:['l1','l2','a1','a2','m1','m2','c1','c2','b1','b2','q1','q2'],
- steps:[
-  {at:{Me1:[170,120],O1:[206,120],Ho1:[222,144],Ha:[232,92],A:[258,68],Me2:[70,100],O2:[104,120],Ho2:[92,146]},
-   b:[['Me1','O1'],['O1','Ho1'],['Ha','A'],['Me2','O2'],['O2','Ho2']],
-   d:{l1:['O1',8,-12],l2:['O1',13,-6],a1:['Ha','A',8,2],a2:['Ha','A',2,8]},
-   ar:[[['O1',10,-15],['Ha',-6,6],6,['l1','l2']],[['Ha','A',6,9],['A',9,12],8,['a1','a2']]],
-   eq:'C<sub>2</sub>H<sub>5</sub>OH + C<sub>2</sub>H<sub>5</sub>OH (conc. H<sub>2</sub>SO<sub>4</sub>, 140 °C) → ?',
-   cap:'<b>Step 1.</b> As in dehydration, the acid adds H⁺ to the O of one ethanol molecule.'},
-  {at:{Me1:[170,120],O1:[206,120],Ho1:[222,144],Ha:[226,98],A:[272,52],Me2:[94,100],O2:[124,120],Ho2:[112,146]},
-   b:[['Me1','O1'],['O1','Ho1'],['O1','Ha'],['Me2','O2'],['O2','Ho2']],
-   d:{l1:['O1','Ha',3,-7],l2:['O1','Ha',8,-1],m1:['O2',13,-4],m2:['O2',13,4],c1:['Me1','O1',-4,10],c2:['Me1','O1',4,10]},
-   ar:[[['O2',16,0],['Me1',-16,0],-10,['m1','m2']],[['Me1','O1',-2,13],['O1',5,14],10,['c1','c2']]],
-   ch:{O1:'+',A:'−'}, eq:'C<sub>2</sub>H<sub>5</sub>O<sup>+</sup>H<sub>2</sub> + C<sub>2</sub>H<sub>5</sub>OH → ?',
-   cap:'<b>Step 2.</b> A second ethanol molecule (there is plenty: <b>excess</b> alcohol) uses a lone pair to bond to the CH₂ carbon next to the O. At the same moment the C–O pair leaves with the water.'},
-  {at:{Me2:[94,100],O2:[124,120],Ho2:[112,146],Me1:[160,120],O1:[226,140],Ho1:[244,162],Ha:[246,122],A:[100,194]},
-   b:[['Me2','O2'],['O2','Ho2'],['O2','Me1'],['O1','Ho1'],['O1','Ha']],
-   d:{m1:['O2','Me1',-4,-9],m2:['O2','Me1',4,-9],c1:['O1',-13,-5],c2:['O1',-13,3],b1:['A',4,-16],b2:['A',-3,-16],q1:['O2','Ho2',-8,1],q2:['O2','Ho2',-5,-6]},
-   ar:[[['A',1,-19],['Ho2',-2,9],-6,['b1','b2']],[['O2','Ho2',-11,0],['O2',-14,-5],10,['q1','q2']]],
-   ch:{O2:'+',A:'−'}, lb:[[236,188,'H₂O','s']], eq:'C<sub>2</sub>H<sub>5</sub>O<sup>+</sup>(H)C<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O',
-   cap:'<b>Step 3.</b> The new O–C bond is made and water has left. HSO₄⁻ takes the extra H⁺ off the O.'},
-  {at:{Me2:[92,104],O2:[124,120],Me1:[158,106],O1:[226,140],Ho1:[244,162],Ha:[246,122],A:[100,194],Ho2:[106,168]},
-   b:[['Me2','O2'],['O2','Me1'],['O1','Ho1'],['O1','Ha'],['A','Ho2']],
-   d:{m1:['O2','Me1',-3,-9],m2:['O2','Me1',4,-6],q1:['O2',-4,14],q2:['O2',4,14],b1:['A','Ho2',8,-2],b2:['A','Ho2',8,4],c1:['O1',-13,-5],c2:['O1',-13,3]},
-   lb:[[126,72,'C₂H₅OC₂H₅ (diethyl ether)','g'],[236,188,'H₂O','s']], eq:'2C<sub>2</sub>H<sub>5</sub>OH → C<sub>2</sub>H<sub>5</sub>OC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O',
-   cap:'<b>An ether.</b> Two alcohol molecules lost one water between them. Any small 1° alcohol does the same: methanol gives CH₃OCH₃. With excess acid at about 170 °C, elimination wins and the alkene forms instead.'}
- ]},
-
-/* 9 · SN1: 2-methylpropan-2-ol + HCl */
-sn1:{title:'3° alcohol + HCl (S<sub>N</sub>1)', aria:'Animated mechanism: the alcohol O takes H+ from HCl, water leaves to give a tertiary carbocation, then chloride bonds to it',
- atoms:{C:'C',Me1:'Me',Me2:'Me',Me3:'Me',O:'O',Ho:'H',Ha:'H',Cl:'Cl'},
- dots:['l1','l2','k1','k2','c1','c2'],
- steps:[
-  {at:{C:[150,140],Me1:[114,152],Me2:[186,152],Me3:[150,178],O:[150,104],Ho:[172,90],Ha:[124,78],Cl:[100,58]},
-   b:[['C','Me1'],['C','Me2'],['C','Me3'],['C','O'],['O','Ho'],['Ha','Cl']],
-   d:{l1:['O',-12,-7],l2:['O',-7,-12],k1:['Ha','Cl',1,-8],k2:['Ha','Cl',8,-3]},
-   ar:[[['O',-13,-11],['Ha',6,6],-6,['l1','l2']],[['Ha','Cl',5,-10],['Cl',13,-6],-8,['k1','k2']]],
-   eq:'(CH<sub>3</sub>)<sub>3</sub>COH + HCl → ?',
-   cap:'<b>Step 1.</b> HCl gives H⁺ to the O of the alcohol. The H–Cl pair stays on the Cl, making Cl⁻.'},
-  {at:{C:[150,140],Me1:[114,152],Me2:[186,152],Me3:[150,178],O:[150,104],Ho:[172,90],Ha:[128,90],Cl:[70,112]},
-   b:[['C','Me1'],['C','Me2'],['C','Me3'],['C','O'],['O','Ho'],['O','Ha']],
-   d:{l1:['O','Ha',-1,-8],l2:['O','Ha',5,-5],k1:['Cl',13,-4],k2:['Cl',13,4],c1:['C','O',8,-4],c2:['C','O',8,4]},
-   ar:[[['C','O',11,2],['O',14,-3],-10,['c1','c2']]],
-   ch:{O:'+',Cl:'−'}, eq:'(CH<sub>3</sub>)<sub>3</sub>C–O<sup>+</sup>H<sub>2</sub> + Cl<sup>−</sup>',
-   cap:'<b>Step 2.</b> The C–O pair leaves with the O, as a water molecule…'},
-  {at:{C:[150,140],Me1:[112,150],Me2:[188,150],Me3:[150,178],O:[176,64],Ho:[198,50],Ha:[154,50],Cl:[90,104]},
-   b:[['C','Me1'],['C','Me2'],['C','Me3'],['O','Ho'],['O','Ha']],
-   d:{c1:['O',-4,14],c2:['O',4,14],k1:['Cl',12,6],k2:['Cl',8,12]},
-   ar:[[['Cl',14,9],['C',-13,-6],8,['k1','k2']]],
-   ch:{C:'+',Cl:'−'}, lb:[[176,28,'water leaves','s']], eq:'(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + H<sub>2</sub>O + Cl<sup>−</sup>',
-   cap:'…leaving a <b>3° carbocation</b>, the most stable kind. Then Cl⁻ uses a lone pair to bond to the positive carbon.'},
-  {at:{C:[150,140],Cl:[118,114],Me1:[114,160],Me2:[188,152],Me3:[152,178],O:[176,64],Ho:[198,50],Ha:[154,50]},
-   b:[['C','Me1'],['C','Me2'],['C','Me3'],['C','Cl'],['O','Ho'],['O','Ha']],
-   d:{k1:['C','Cl',4,-8],k2:['C','Cl',9,-2],c1:['O',-4,14],c2:['O',4,14]},
-   lb:[[150,204,'2-chloro-2-methylpropane','g']], eq:'(CH<sub>3</sub>)<sub>3</sub>COH + HCl → (CH<sub>3</sub>)<sub>3</sub>CCl + H<sub>2</sub>O',
-   cap:'<b>Product: a haloalkane.</b> This route (S<sub>N</sub>1) is fast for 3° alcohols, even at 0 °C, because their carbocation is stable. 1° and 2° alcohols react slowly with HX; PCl₅ or SOCl₂ suit them better.'}
- ]},
-
-/* 10 · bromination of phenol (electrophilic substitution) */
-brom:{title:'Phenol + bromine', aria:'Animated mechanism: a ring pi pair of phenol attacks bromine, the oxygen lone pair helps spread the positive charge, then water removes H+ and the ring is restored as 4-bromophenol',
- atoms:{O:'O',Ho:'H',v0:'c',v1:'c',v2:'c',v3:'c',v4:'c',v5:'c',h3:'H',Br1:'Br',Br2:'Br',Ow:'O',Hw1:'H',Hw2:'H'},
- dots:['p1','p2','k1','k2','r1','r2','l1','l2','e1','e2','w1','w2'],
- steps:(function(){
-  const V={v0:[126,120],v1:[143,91],v2:[177,91],v3:[194,120],v4:[177,149],v5:[143,149],O:[92,120],Ho:[76,104]};
-  const A=o=>Object.assign({},V,o);
-  const K=[['v0','v1',2],['v1','v2'],['v2','v3',2],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0'],['O','Ho']];
-  const SIG=[['v0','v1',2],['v1','v2'],['v2','v3'],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0'],['O','Ho'],['v3','Br1'],['v3','h3']];
-  return [
-  {at:A({h3:[216,120],Br1:[212,72],Br2:[240,52]}), b:K.concat([['v3','h3'],['Br1','Br2']]),
-   d:{p1:['v2','v3',9,0],p2:['v2','v3',5,-7],k1:['Br1','Br2',7,3],k2:['Br1','Br2',1,8]},
-   ar:[[['v2','v3',11,-6],['Br1',-5,10],-8,['p1','p2']],[['Br1','Br2',5,10],['Br2',9,10],8,['k1','k2']]],
-   lb:[[196,62,'δ+','d'],[256,40,'δ−','d']], eq:'C<sub>6</sub>H<sub>5</sub>OH + Br<sub>2</sub> → ?',
-   cap:'<b>Step 1.</b> The –OH makes the ring rich in electrons, and the Br–Br bond becomes polar (δ+/δ−) as it comes close. A ring π pair attacks the δ+ Br; the Br–Br pair leaves as Br⁻. No catalyst is needed (benzene would need FeBr₃).'},
-  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52]}), b:SIG,
-   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8]},
-   ch:{v2:'+',Br2:'−'}, eq:'intermediate: the ring is positive',
-   cap:'<b>Intermediate.</b> The ring has lost one π pair, so it carries a + charge. The carbon on the right now holds both an H and a Br.'},
-  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52]}), b:SIG,
-   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8],r1:['v0','v1',-5,-7],r2:['v0','v1',-9,0],l1:['O',2,-14],l2:['O',8,-12]},
-   ar:[[['v0','v1',-4,-11],['v1','v2',0,-9],-12,['r1','r2']],[['O',6,-16],['O','v0',0,-8],-8,['l1','l2']]],
-   ch:{v2:'+',Br2:'−'}, eq:'the –OH helps',
-   cap:'Here is why the –OH speeds things up. A ring π pair shifts toward the + carbon, and the O pushes in one of its lone pairs…'},
-  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52]}), b:[['v0','v1'],['v1','v2',2],['v2','v3'],['v3','v4'],['v4','v5',2],['v5','v0'],['O','v0',2],['O','Ho'],['v3','Br1'],['v3','h3']],
-   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8],r1:['v1','v2',-4,-9],r2:['v1','v2',4,-9],l1:['O','v0',-4,-9],l2:['O','v0',4,-9]},
-   ch:{O:'+',Br2:'−'}, eq:'the + charge reaches the O',
-   cap:'…so the + charge can sit on the O. Spreading the charge makes this intermediate more stable, so phenol reacts far faster than benzene.'},
-  {at:A({h3:[214,140],Br1:[216,100],Br2:[264,52],Ow:[248,170],Hw1:[272,176],Hw2:[246,198]}), b:SIG.concat([['Ow','Hw1'],['Ow','Hw2']]),
-   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-5],k1:['Br2',-14,2],k2:['Br2',-12,8],e1:['v3','h3',7,-3],e2:['v3','h3',1,-8],w1:['Ow',-12,-6],w2:['Ow',-7,-12]},
-   ar:[[['Ow',-13,-10],['h3',6,6],6,['w1','w2']],[['v3','h3',4,-11],['v2','v3',9,3],-10,['e1','e2']]],
-   ch:{v2:'+',Br2:'−'}, eq:'lose H⁺',
-   cap:'Both pictures show the same ion. <b>Step 2.</b> A water molecule takes H⁺ from the carbon holding the Br, and that C–H pair goes back into the ring.'},
-  {at:A({Br1:[226,120],Br2:[264,52],Ow:[252,176],Hw1:[276,182],Hw2:[250,204],h3:[230,160]}), b:K.concat([['v3','Br1'],['Ow','Hw1'],['Ow','Hw2'],['Ow','h3']]),
-   d:{p1:['v3','Br1',-1,-8],p2:['v3','Br1',5,-8],k1:['Br2',-14,2],k2:['Br2',-12,8],e1:['v2','v3',9,0],e2:['v2','v3',5,-7],w1:['Ow','h3',-6,-3],w2:['Ow','h3',-1,-8]},
-   ch:{Ow:'+',Br2:'−'}, lb:[[150,176,'4-bromophenol','g']], eq:'C<sub>6</sub>H<sub>5</sub>OH + Br<sub>2</sub> → BrC<sub>6</sub>H<sub>4</sub>OH + HBr',
-   cap:'<b>The ring is whole again</b>: 4-bromophenol. The same happens at both ortho carbons, so bromine water gives <b>2,4,6-tribromophenol</b>: the orange colour disappears and a white precipitate forms.'}
-  ]; })()},
-
-/* 11 · phenoxide + benzoyl chloride → phenyl benzoate */
-benzo:{title:'Phenoxide + benzoyl chloride', aria:'Animated mechanism: phenoxide attacks the carbonyl carbon of benzoyl chloride, then the C=O re-forms and chloride leaves, giving phenyl benzoate',
- atoms:{Ph1:'Ph',O1:'O',Na:'Na',C:'C',O2:'O',Cl:'Cl',Ph2:'Ph'}, dots:['l1','l2','p1','p2','c1','c2'],
- steps:[
-  {at:{Ph1:[60,120],O1:[100,120],Na:[94,160],C:[160,120],O2:[160,84],Cl:[194,138],Ph2:[134,150]},
-   b:[['Ph1','O1'],['C','O2',2],['C','Cl'],['C','Ph2']],
-   d:{l1:['O1',13,-4],l2:['O1',13,4],p1:['C','O2',10,-4],p2:['C','O2',10,4]},
-   ar:[[['O1',16,-2],['C',-14,-3],-10,['l1','l2']],[['C','O2',13,0],['O2',13,6],-10,['p1','p2']]],
-   ch:{O1:'−',Na:'+'}, lb:[[60,148,'phenoxide','s'],[164,182,'benzoyl chloride','s']], eq:'C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> + C<sub>6</sub>H<sub>5</sub>COCl → ?',
-   cap:'<b>First</b>, phenol is dissolved in NaOH(aq): it becomes phenoxide, a much better attacker. <b>Then</b> the O⁻ uses a lone pair to bond to the C=O carbon, and the π pair moves onto the O.'},
-  {at:{Ph1:[88,120],O1:[126,120],Na:[80,160],C:[160,120],O2:[160,84],Cl:[196,136],Ph2:[146,154]},
-   b:[['Ph1','O1'],['O1','C'],['C','O2'],['C','Cl'],['C','Ph2']],
-   d:{l1:['O1','C',-4,-9],l2:['O1','C',4,-9],p1:['O2',13,-2],p2:['O2',12,6],c1:['C','Cl',7,-5],c2:['C','Cl',-1,-8]},
-   ar:[[['O2',15,4],['C','O2',7,2],8,['p1','p2']],[['C','Cl',4,-11],['Cl',4,-14],-8,['c1','c2']]],
-   ch:{O2:'−',Na:'+'}, eq:'intermediate',
-   cap:'An unstable intermediate with four groups on the carbon. The O⁻ pushes its pair back to re-form C=O, and the C–Cl pair leaves as Cl⁻.'},
-  {at:{Ph1:[70,120],O1:[108,120],C:[144,120],O2:[144,84],Ph2:[176,140],Cl:[230,172],Na:[200,184]},
-   b:[['Ph1','O1'],['O1','C'],['C','O2',2],['C','Ph2']],
-   d:{l1:['O1','C',-4,-9],l2:['O1','C',4,-9],p1:['C','O2',10,-4],p2:['C','O2',10,4],c1:['Cl',-4,-14],c2:['Cl',4,-14]},
-   ch:{Cl:'−',Na:'+'}, lb:[[110,168,'phenyl benzoate (an ester)','g'],[218,208,'NaCl','s']],
-   eq:'C<sub>6</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + C<sub>6</sub>H<sub>5</sub>COCl → C<sub>6</sub>H<sub>5</sub>COOC<sub>6</sub>H<sub>5</sub> + NaCl',
-   cap:'<b>Phenyl benzoate</b>, an ester. Phenol reacts poorly with carboxylic acids, so this two-step route (NaOH, then an acyl chloride) is used instead.'}
- ]},
-
-/* 12 · esterification, simplified */
-ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O of ethanol bonds to the carbonyl carbon of ethanoic acid, the OH leaves and takes the H of the alcohol as water',
- atoms:{Et:'Et',O3:'O',H3:'H',C:'C',O1:'O',Me:'Me',O2:'O',H2:'H'}, dots:['l1','l2','c1','c2','q1','q2'],
- steps:[
-  {at:{Et:[56,120],O3:[96,120],H3:[108,146],C:[156,120],O1:[156,84],Me:[156,158],O2:[194,120],H2:[214,104]},
-   b:[['Et','O3'],['O3','H3'],['C','O1',2],['C','Me'],['C','O2'],['O2','H2']],
-   d:{l1:['O3',12,-7],l2:['O3',14,0],c1:['C','O2',-4,9],c2:['C','O2',4,9]},
-   ar:[[['O3',15,-5],['C',-14,-3],-10,['l1','l2']],[['C','O2',0,12],['O2',0,14],8,['c1','c2']]],
-   lb:[[176,58,'ethanoic acid','s'],[70,92,'ethanol','s']], eq:'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ ?',
-   cap:'<b>SIMPLIFIED VIEW</b> (the real mechanism has six steps and needs H⁺ as a catalyst). The O of ethanol bonds to the C=O carbon of the acid, and the C–OH bond of the acid breaks.'},
-  {at:{Et:[56,120],O3:[96,120],H3:[108,146],C:[132,120],O1:[132,84],Me:[166,136],O2:[146,180],H2:[168,190]},
-   b:[['Et','O3'],['O3','H3'],['O3','C'],['C','O1',2],['C','Me'],['O2','H2']],
-   d:{l1:['O3','C',-4,-9],l2:['O3','C',4,-9],c1:['O2',-13,-6],c2:['O2',-8,-12],q1:['O3','H3',8,1],q2:['O3','H3',5,-6]},
-   ar:[[['O2',-14,-10],['H3',7,5],6,['c1','c2']],[['O3','H3',11,2],['O3',14,-6],-10,['q1','q2']]],
-   ch:{O3:'+',O2:'−'}, eq:'intermediate (simplified)',
-   cap:'The OH that left takes the H from the alcohol’s O. The O–H pair stays on that O.'},
-  {at:{Et:[56,120],O3:[96,120],C:[132,120],O1:[132,84],Me:[166,136],O2:[146,180],H3:[124,190],H2:[168,190]},
-   b:[['Et','O3'],['O3','C'],['C','O1',2],['C','Me'],['O2','H3'],['O2','H2']],
-   d:{l1:['O3','C',-4,-9],l2:['O3','C',4,-9],q1:['O3',-4,14],q2:['O3',4,14],c1:['O2','H3',-2,-8],c2:['O2','H3',4,-7]},
-   lb:[[64,152,'ethyl ethanoate','g'],[146,214,'H₂O','s']], eq:'CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O',
-   cap:'<b>Ethyl ethanoate</b> and water. The OH came from the acid and the H from the alcohol: a <b>condensation</b> reaction. It is reversible, so it is warmed with concentrated H₂SO₄ as a catalyst.'}
- ]}
+"hyd":{"title": "Hydration of but-1-ene", "aria": "Animated mechanism: but-1-ene adds H+ to its end carbon, water bonds to the next carbon, then H+ is lost, giving butan-2-ol", "atoms": {"Me": "Et", "C2": "C", "Hm": "H", "C1": "C", "h1": "H", "h2": "H", "Oa": "O", "Ha": "H", "Hb": "H", "Hc": "H", "Ow": "O", "Hw1": "H", "Hw2": "H"}, "dots": ["p1", "p2", "o1", "o2", "w1", "w2", "q1", "q2"], "steps": [{"at": {"Me": [58, 130], "C2": [100, 130], "Hm": [100, 160], "C1": [138, 130], "h1": [158, 112], "h2": [158, 150], "Ha": [140, 92], "Oa": [140, 62], "Hb": [118, 48], "Hc": [162, 48]}, "b": [["Me", "C2"], ["C2", "Hm"], ["C2", "C1", 2], ["C1", "h1"], ["C1", "h2"], ["Ha", "Oa"], ["Oa", "Hb"], ["Oa", "Hc"]], "d": {"p1": ["C2", "C1", -4, -10], "p2": ["C2", "C1", 4, -10], "o1": ["Ha", "Oa", 7, -4], "o2": ["Ha", "Oa", 7, 4]}, "ar": [[["C2", "C1", -2, -14], ["Ha", -10.5, 3.7], -22, ["p1", "p2"]], [["Ha", "Oa", 12, 5], ["Oa", 13.4, 4.3], 22, ["o1", "o2"]]], "ch": {"Oa": ["+", -13.9, 8.0]}, "eq": "CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sub>3</sub>O<sup>+</sup> → ?", "cap": "<b>Step 1 · Add H⁺.</b> The C=C double bond holds an extra pair of electrons (the π bond). It reaches for an H⁺ from the acid catalyst, shown here as H₃O⁺. The O–H pair moves back onto the O."}, {"at": {"Me": [58, 130], "C2": [100, 130], "Hm": [100, 160], "C1": [138, 130], "h1": [158, 112], "h2": [158, 150], "Ha": [136, 100], "Oa": [204, 58], "Hb": [184, 44], "Hc": [226, 44]}, "b": [["Me", "C2"], ["C2", "Hm"], ["C2", "C1"], ["C1", "h1"], ["C1", "h2"], ["C1", "Ha"], ["Oa", "Hb"], ["Oa", "Hc"]], "d": {"p1": ["C1", "Ha", -8, -3], "p2": ["C1", "Ha", -6, 4], "o1": ["Oa", -4, 14], "o2": ["Oa", 4, 14]}, "ch": {"C2": ["+", -4.2, -15.6]}, "lb": [[100, 184, "2° carbocation", "g"]], "eq": "CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sup>+</sup> → CH<sub>3</sub>CH<sub>2</sub>C<sup>+</sup>HCH<sub>3</sub>", "cap": "The H bonds to the <b>end</b> carbon, the one that already had more H atoms. The middle carbon has lost its share of the pair, so it is positive: a <b>carbocation</b>. A 2° carbocation is more stable than a 1° one, so this path wins (<b>Markovnikov’s rule</b>)."}, {"at": {"Me": [58, 130], "C2": [100, 130], "Hm": [100, 160], "C1": [138, 130], "h1": [158, 112], "h2": [158, 150], "Ha": [136, 100], "Oa": [204, 58], "Hb": [184, 44], "Hc": [226, 44], "Ow": [96, 80], "Hw1": [74, 66], "Hw2": [116, 64]}, "b": [["Me", "C2"], ["C2", "Hm"], ["C2", "C1"], ["C1", "h1"], ["C1", "h2"], ["C1", "Ha"], ["Oa", "Hb"], ["Oa", "Hc"], ["Ow", "Hw1"], ["Ow", "Hw2"]], "d": {"p1": ["C1", "Ha", -8, -3], "p2": ["C1", "Ha", -6, 4], "o1": ["Oa", -4, 14], "o2": ["Oa", 4, 14], "w1": ["Ow", -4, 14], "w2": ["Ow", 4, 14]}, "ar": [[["Ow", 0, 17], ["C2", -5.5, -13.0], 22, ["w1", "w2"]]], "ch": {"C2": ["+", 13.9, 8.1]}, "eq": "CH<sub>3</sub>CH<sub>2</sub>C<sup>+</sup>HCH<sub>3</sub> + H<sub>2</sub>O → ?", "cap": "<b>Step 2 · Water attacks.</b> A water molecule uses one lone pair (the two dots under its O) to bond to the positive carbon."}, {"at": {"Me": [58, 130], "C2": [100, 130], "Hm": [100, 160], "C1": [138, 130], "h1": [158, 112], "h2": [158, 150], "Ha": [136, 100], "Ow": [100, 96], "Hw1": [78, 82], "Hw2": [124, 84], "Oa": [178, 70], "Hb": [194, 48], "Hc": [198, 88]}, "b": [["Me", "C2"], ["C2", "Hm"], ["C2", "C1"], ["C1", "h1"], ["C1", "h2"], ["C1", "Ha"], ["C2", "Ow"], ["Ow", "Hw1"], ["Ow", "Hw2"], ["Oa", "Hb"], ["Oa", "Hc"]], "d": {"w1": ["C2", "Ow", -8, -4], "w2": ["C2", "Ow", -8, 4], "q1": ["@", "Ow", "Hw2", 0.5559016994374948, 7.5, 3.8], "q2": ["@", "Ow", "Hw2", 0.5559016994374948, 7.5, -3.8], "o1": ["Oa", -14, -4], "o2": ["Oa", -14, 4]}, "ar": [[["Oa", -17, 0], ["Hw2", 6.7, -8.9], 22, ["o1", "o2"]], [["Ow", "Hw2", -3, -11], ["Ow", -8.5, -11.3], 14, ["q1", "q2"]]], "ch": {"Ow": ["+", 13.9, 8.0]}, "eq": "CH<sub>3</sub>CH<sub>2</sub>CH(O<sup>+</sup>H<sub>2</sub>)CH<sub>3</sub> + H<sub>2</sub>O → ?", "cap": "<b>Step 3 · Lose H⁺.</b> The O now has three bonds and a + charge. Another water molecule takes an H⁺ from it. The O–H pair stays on the O."}, {"at": {"Me": [58, 130], "C2": [100, 130], "Hm": [100, 160], "C1": [138, 130], "h1": [158, 112], "h2": [158, 150], "Ha": [136, 100], "Ow": [100, 96], "Hw1": [78, 82], "Hw2": [164, 70], "Oa": [190, 64], "Hb": [204, 42], "Hc": [212, 80]}, "b": [["Me", "C2"], ["C2", "Hm"], ["C2", "C1"], ["C1", "h1"], ["C1", "h2"], ["C1", "Ha"], ["C2", "Ow"], ["Ow", "Hw1"], ["Oa", "Hw2"], ["Oa", "Hb"], ["Oa", "Hc"]], "d": {"w1": ["C2", "Ow", -8, -4], "w2": ["C2", "Ow", -8, 4], "q1": ["Ow", 6, -13], "q2": ["Ow", 12, -8], "o1": ["@", "Hw2", "Oa", 0.4437851233253104, 7.5, 3.8], "o2": ["@", "Hw2", "Oa", 0.4437851233253104, 7.5, -3.8]}, "ch": {"Oa": ["+", -4.2, 15.6]}, "lb": [[100, 184, "butan-2-ol", "g"], [200, 20, "H₃O⁺ (catalyst back)", "s"]], "eq": "CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O → CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>", "cap": "<b>Product: butan-2-ol</b>, a 2° alcohol, not butan-1-ol. The H⁺ is given back, so the acid is a <b>catalyst</b>. In industry, phosphoric acid (H₃PO₄) on silica does this job, with steam at about 300 °C."}]},
+"nabh4":{"title": "NaBH₄ reduces propanone", "aria": "Animated mechanism: a hydride from BH4- adds to the carbonyl carbon, the C=O pi pair moves to O, then acid adds H+ to give propan-2-ol", "atoms": {"C": "C", "O": "O", "Me1": "Me", "Me2": "Me", "B": "B", "Hx": "H", "Hy1": "H", "Hy2": "H", "Hy3": "H", "Oa": "O", "Ha": "H", "Hb": "H", "Hc": "H"}, "dots": ["h1", "h2", "p1", "p2", "o1", "o2"], "steps": [{"at": {"C": [150, 110], "O": [188, 110], "Me1": [128, 80], "Me2": [128, 140], "B": [56, 110], "Hx": [86, 110], "Hy1": [42, 86], "Hy2": [42, 134], "Hy3": [30, 110]}, "b": [["C", "O", 2], ["C", "Me1"], ["C", "Me2"], ["B", "Hx"], ["B", "Hy1"], ["B", "Hy2"], ["B", "Hy3"]], "d": {"h1": ["B", "Hx", -4, -8], "h2": ["B", "Hx", 4, -8], "p1": ["C", "O", -4, -10], "p2": ["C", "O", 4, -10]}, "ar": [[["B", "Hx", 0, -11], ["C", -14.0, -1.9], -18, ["h1", "h2"]], [["C", "O", 0, -13], ["O", -0.5, -14.1], -22, ["p1", "p2"]]], "ch": {"B": ["−", 8.0, 13.9]}, "lb": [[164, 127, "δ+", "d"], [202, 126, "δ−", "d"]], "eq": "(CH<sub>3</sub>)<sub>2</sub>C=O + BH<sub>4</sub><sup>−</sup> → ?", "cap": "<b>Step 1 · Hydride adds.</b> NaBH₄ supplies BH₄⁻. The pair in one B–H bond moves to the δ+ carbon of C=O, taking the H with it (H⁻, a hydride ion). At the same time the π pair of C=O moves onto the O."}, {"at": {"C": [150, 110], "O": [186, 110], "Me1": [134, 80], "Me2": [134, 140], "Hx": [120, 110], "B": [50, 116], "Hy1": [36, 92], "Hy2": [36, 140], "Hy3": [26, 116]}, "b": [["C", "O"], ["C", "Me1"], ["C", "Me2"], ["C", "Hx"], ["B", "Hy1"], ["B", "Hy2"], ["B", "Hy3"]], "d": {"h1": ["C", "Hx", -4, -8], "h2": ["C", "Hx", 4, -8], "p1": ["O", -4, -13], "p2": ["O", 4, -13]}, "ch": {"O": ["−", 0.0, 16.1]}, "lb": [[160, 166, "alkoxide ion", "g"], [42, 162, "BH₃", "s"]], "eq": "(CH<sub>3</sub>)<sub>2</sub>C=O + H<sup>−</sup> → (CH<sub>3</sub>)<sub>2</sub>CH–O<sup>−</sup>", "cap": "The C=O has become C–O⁻: an <b>alkoxide ion</b>. The carbon now carries the new H."}, {"at": {"C": [150, 110], "O": [186, 110], "Me1": [134, 80], "Me2": [134, 140], "Hx": [120, 110], "Ha": [210, 84], "Oa": [236, 66], "Hb": [262, 74], "Hc": [236, 40]}, "b": [["C", "O"], ["C", "Me1"], ["C", "Me2"], ["C", "Hx"], ["Ha", "Oa"], ["Oa", "Hb"], ["Oa", "Hc"]], "d": {"h1": ["C", "Hx", -4, -8], "h2": ["C", "Hx", 4, -8], "p1": ["O", 4, -13], "p2": ["O", 10, -9], "o1": ["Ha", "Oa", 4, 6], "o2": ["Ha", "Oa", -2, 8]}, "ar": [[["O", 9, -14], ["Ha", -8.3, -7.3], -22, ["p1", "p2"]], [["Ha", "Oa", 3, 10], ["Oa", 6.3, 12.6], 22, ["o1", "o2"]]], "ch": {"O": ["−", -4.2, 15.6], "Oa": ["+", -15.6, -4.2]}, "eq": "(CH<sub>3</sub>)<sub>2</sub>CH–O<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → ?", "cap": "<b>Step 2 · Add dilute acid.</b> The O⁻ uses a lone pair to take H⁺ from the acid."}, {"at": {"C": [150, 110], "O": [186, 110], "Me1": [134, 80], "Me2": [134, 140], "Hx": [120, 110], "Ha": [204, 90], "Oa": [248, 70], "Hb": [272, 80], "Hc": [248, 44]}, "b": [["C", "O"], ["C", "Me1"], ["C", "Me2"], ["C", "Hx"], ["O", "Ha"], ["Oa", "Hb"], ["Oa", "Hc"]], "d": {"h1": ["C", "Hx", -4, -8], "h2": ["C", "Hx", 4, -8], "p1": ["@", "O", "Ha", 0.5557470609685374, 7.5, 3.8], "p2": ["@", "O", "Ha", 0.5557470609685374, 7.5, -3.8], "o1": ["Oa", -8, 12], "o2": ["Oa", -1, 14]}, "lb": [[160, 166, "propan-2-ol (2°)", "g"]], "eq": "(CH<sub>3</sub>)<sub>2</sub>C=O + 2[H] → (CH<sub>3</sub>)<sub>2</sub>CHOH", "cap": "<b>Product: propan-2-ol.</b> A ketone gives a <b>2°</b> alcohol. An aldehyde gives a <b>1°</b> alcohol the same way: one H⁻ from NaBH₄, then H⁺ from the acid."}]},
+"acid_et":{"title": "Ethanol gives up H⁺", "aria": "Animated mechanism: hydroxide takes H+ from the O-H of ethanol, leaving ethoxide", "atoms": {"Et": "Et", "O": "O", "H": "H", "Ob": "O", "Hb": "H"}, "dots": ["e1", "e2", "b1", "b2"], "steps": [{"at": {"Et": [80, 110], "O": [120, 110], "H": [148, 96], "Ob": [198, 86], "Hb": [218, 70]}, "b": [["Et", "O"], ["O", "H"], ["Ob", "Hb"]], "d": {"e1": ["O", "H", 7, 4], "e2": ["O", "H", -1, 8], "b1": ["Ob", -14, 4], "b2": ["Ob", -12, 10]}, "ar": [[["Ob", -16, 8], ["H", 9.0, 6.5], -22, ["b1", "b2"]], [["O", "H", 4, 12], ["O", 4.7, 13.3], -22, ["e1", "e2"]]], "ch": {"Ob": ["−", 11.4, 11.4]}, "eq": "C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ ?", "cap": "A base (here OH⁻) uses a lone pair to take the H⁺ of the O–H group. The O keeps <b>both</b> electrons of the O–H bond."}, {"at": {"Et": [80, 110], "O": [120, 110], "H": [178, 104], "Ob": [204, 96], "Hb": [224, 80]}, "b": [["Et", "O"], ["Ob", "H"], ["Ob", "Hb"]], "d": {"e1": ["O", -4, 14], "e2": ["O", 4, 14], "b1": ["@", "H", "Ob", 0.44485890334296446, 7.5, 3.8], "b2": ["@", "H", "Ob", 0.44485890334296446, 7.5, -3.8]}, "ch": {"O": ["−", 0.0, -16.1]}, "lb": [[100, 148, "ethoxide ion", "g"], [204, 134, "water", "s"]], "eq": "C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ C<sub>2</sub>H<sub>5</sub>O<sup>−</sup> + H<sub>2</sub>O", "cap": "The result is an <b>ethoxide ion</b>. Its − charge is stuck on one O atom, so it grabs H⁺ back easily. That is why ethanol is a very weak acid (pKa 16, slightly weaker than water)."}]},
+"phenoxide":{"title": "Phenol gives up H⁺", "aria": "Animated mechanism: hydroxide takes H+ from phenol; the negative charge of phenoxide spreads to the ortho and para carbons of the ring", "atoms": {"O": "O", "H": "H", "Ob": "O", "Hb": "H", "v0": "c", "v1": "c", "v2": "c", "v3": "c", "v4": "c", "v5": "c"}, "dots": ["e1", "e2", "b1", "b2", "p1", "p2", "q1", "q2", "r1", "r2"], "steps": [{"at": {"v0": [150, 96], "v1": [181, 114], "v2": [181, 150], "v3": [150, 168], "v4": [119, 150], "v5": [119, 114], "O": [150, 62], "H": [172, 48], "Ob": [220, 40], "Hb": [240, 26]}, "b": [["v0", "v1", 2], ["v1", "v2", 1], ["v2", "v3", 2], ["v3", "v4", 1], ["v4", "v5", 2], ["v5", "v0", 1], ["O", "v0"], ["O", "H"], ["Ob", "Hb"]], "d": {"e1": ["@", "O", "H", 0.5575223741635529, -7.5, 3.8], "e2": ["@", "O", "H", 0.5575223741635529, -7.5, -3.8], "b1": ["Ob", -14, 4], "b2": ["Ob", -12, 10]}, "ar": [[["Ob", -15, 9], ["H", 9.6, 5.5], -22, ["b1", "b2"]], [["O", "H", 4, 12], ["O", 0.9, 14.1], -22, ["e1", "e2"]]], "ch": {"Ob": ["−", 11.4, 11.4]}, "eq": "C<sub>6</sub>H<sub>5</sub>OH + OH<sup>−</sup> ⇌ ?", "cap": "Phenol loses H⁺ the same way as ethanol, but much more easily (pKa 9.9). Why? Watch where the − charge can go."}, {"at": {"v0": [150, 96], "v1": [181, 114], "v2": [181, 150], "v3": [150, 168], "v4": [119, 150], "v5": [119, 114], "O": [150, 62], "H": [216, 58], "Ob": [240, 58], "Hb": [260, 42]}, "b": [["v0", "v1", 2], ["v1", "v2", 1], ["v2", "v3", 2], ["v3", "v4", 1], ["v4", "v5", 2], ["v5", "v0", 1], ["O", "v0"], ["Ob", "H"], ["Ob", "Hb"]], "d": {"e1": ["O", 14, 1], "e2": ["O", 12, 8], "p1": ["v0", "v1", 0, 8], "p2": ["v0", "v1", -7, 4]}, "ar": [[["O", 16, 6], ["O", "v0", 7, 0], -22, ["e1", "e2"]], [["v0", "v1", -3, 9], ["v1", -3.9, 7.8], 22, ["p1", "p2"]]], "ch": {"O": ["−", -15.6, -4.2]}, "lb": [[240, 92, "water", "s"]], "eq": "C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> (phenoxide ion)", "cap": "<b>Phenoxide ion.</b> A lone pair on the O moves in to make a C=O bond, and a ring π pair moves onto the next carbon."}, {"at": {"v0": [150, 96], "v1": [181, 114], "v2": [181, 150], "v3": [150, 168], "v4": [119, 150], "v5": [119, 114], "O": [150, 62]}, "b": [["v0", "v1", 1], ["v1", "v2", 1], ["v2", "v3", 2], ["v3", "v4", 1], ["v4", "v5", 2], ["v5", "v0", 1], ["O", "v0", 2]], "d": {"e1": ["O", "v0", 8, -4], "e2": ["O", "v0", 8, 4], "p1": ["v1", 12, -4], "p2": ["v1", 12, 3], "q1": ["v2", "v3", -7, -4], "q2": ["v2", "v3", 0, -8]}, "ar": [[["v1", 14, 2], ["v1", "v2", 8, 0], -22, ["p1", "p2"]], [["v2", "v3", -3, -10], ["v3", -1.0, -8.6], 22, ["q1", "q2"]]], "ch": {"v1": ["−", -10.7, 0.0]}, "eq": "charge on a ring carbon (ortho)", "cap": "Now the − charge sits on a ring carbon next to the C–O (the <b>ortho</b> carbon). The ring can pass it on again…"}, {"at": {"v0": [150, 96], "v1": [181, 114], "v2": [181, 150], "v3": [150, 168], "v4": [119, 150], "v5": [119, 114], "O": [150, 62]}, "b": [["v0", "v1"], ["v1", "v2", 2], ["v2", "v3"], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0", 2]], "d": {"p1": ["v1", "v2", 9, -4], "p2": ["v1", "v2", 9, 4], "q1": ["v3", -5, 12], "q2": ["v3", 2, 13], "r1": ["v4", "v5", 7, -4], "r2": ["v4", "v5", 7, 4]}, "ar": [[["v3", -6, 15], ["v3", "v4", -7, 7], -22, ["q1", "q2"]], [["v4", "v5", 10, 0], ["v5", 8.5, 1.7], 22, ["r1", "r2"]]], "ch": {"v3": ["−", 2.8, -10.3]}, "eq": "charge on the carbon opposite the O (para)", "cap": "…to the carbon opposite the O (the <b>para</b> carbon)…"}, {"at": {"v0": [150, 96], "v1": [181, 114], "v2": [181, 150], "v3": [150, 168], "v4": [119, 150], "v5": [119, 114], "O": [150, 62]}, "b": [["v0", "v1"], ["v1", "v2", 2], ["v2", "v3"], ["v3", "v4", 2], ["v4", "v5"], ["v5", "v0"], ["O", "v0", 2]], "d": {"q1": ["v3", "v4", -5, 9], "q2": ["v3", "v4", 2, 10], "r1": ["v5", -12, -4], "r2": ["v5", -12, 3]}, "ch": {"v5": ["−", 10.7, 0.0]}, "eq": "charge on the other ortho carbon", "cap": "…and to the other ortho carbon."}, {"at": {"v0": [150, 96], "v1": [181, 114], "v2": [181, 150], "v3": [150, 168], "v4": [119, 150], "v5": [119, 114], "O": [150, 62]}, "b": [["v0", "v1", 2], ["v1", "v2", 1], ["v2", "v3", 2], ["v3", "v4", 1], ["v4", "v5", 2], ["v5", "v0", 1], ["O", "v0"]], "d": {"e1": ["O", -6, -12], "e2": ["O", 2, -14]}, "lb": [[170, 54, "δ−", "d"], [199, 106, "δ−", "d"], [150, 186, "δ−", "d"], [101, 106, "δ−", "d"]], "eq": "the − charge is spread over 4 atoms", "cap": "The real phenoxide ion is a blend of these pictures: its − charge is <b>spread out</b> over the O and three ring carbons. A spread-out charge is more stable, so phenol gives up H⁺ about a million times more easily than ethanol."}]},
+"na":{"title": "Ethanol + sodium", "fh": true, "aria": "Animated mechanism: sodium gives one electron, the O-H bond breaks to give ethoxide and a hydrogen atom; two hydrogen atoms pair up as hydrogen gas", "atoms": {"Et": "Et", "O": "O", "H": "H", "Na": "Na", "H2b": "H"}, "dots": ["e1", "e2", "o1", "o2"], "steps": [{"at": {"Et": [70, 110], "O": [110, 110], "H": [140, 110], "Na": [214, 110]}, "b": [["Et", "O"], ["O", "H"]], "d": {"e1": ["Na", -18, 0], "o1": ["O", "H", -3, 8], "o2": ["O", "H", 4, 8]}, "ar": [[["Na", -21, -4], ["H", 7.8, -7.8], 22, ["e1"], "fh"], [["O", "H", 1, 11], ["O", 0.9, 14.1], -22, ["o1", "o2"]]], "eq": "C<sub>2</sub>H<sub>5</sub>OH + Na → ?", "cap": "<b>Step 1.</b> A sodium atom gives away its one outer electron (fishhook arrow: <b>one</b> electron moves). The O–H bond breaks: the O keeps both of its electrons, and the H takes the electron from sodium."}, {"at": {"Et": [70, 110], "O": [110, 110], "Na": [146, 146], "H": [204, 92]}, "b": [["Et", "O"]], "d": {"e1": ["H", 0, -13], "o1": ["O", -4, 14], "o2": ["O", 4, 14]}, "ch": {"O": ["−", 0.0, -16.1], "Na": ["+", 14.8, 8.6]}, "lb": [[96, 180, "sodium ethoxide", "g"], [204, 64, "H• (one electron)", "s"]], "eq": "C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H•", "cap": "You get <b>sodium ethoxide</b>, C₂H₅O⁻Na⁺, and a hydrogen atom with one unpaired electron (H•)."}, {"at": {"Et": [70, 110], "O": [110, 110], "Na": [146, 146], "H": [204, 92], "H2b": [254, 92]}, "b": [["Et", "O"]], "d": {"e1": ["H", 0, -13], "e2": ["H2b", 0, -13], "o1": ["O", -4, 14], "o2": ["O", 4, 14]}, "ar": [[["H", 5, -16], ["H", "H2b", -3, -9], -22, ["e1"], "fh"], [["H2b", -5, -16], ["H", "H2b", 3, -9], 22, ["e2"], "fh"]], "ch": {"O": ["−", 0.0, -16.1], "Na": ["+", 14.8, 8.6]}, "eq": "H• + H• → ?", "cap": "A second ethanol molecule does the same. Each H atom gives its one electron to make a shared pair…"}, {"at": {"Et": [70, 110], "O": [110, 110], "Na": [146, 146], "H": [216, 92], "H2b": [242, 92]}, "b": [["Et", "O"], ["H", "H2b"]], "d": {"e1": ["H", "H2b", -3, -8], "e2": ["H", "H2b", 3, -8], "o1": ["O", -4, 14], "o2": ["O", 4, 14]}, "ch": {"O": ["−", 0.0, -16.1], "Na": ["+", 14.8, 8.6]}, "lb": [[229, 120, "H₂ gas (bubbles)", "g"], [96, 180, "sodium ethoxide", "g"]], "eq": "2C<sub>2</sub>H<sub>5</sub>OH + 2Na → 2C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H<sub>2</sub>", "cap": "…so <b>hydrogen gas</b> fizzes off. Fizzing with sodium shows an O–H group. Phenol reacts with sodium in the same way."}]},
+"ox":{"title": "Oxidation (simplified)", "aria": "Simplified animation: the oxidising agent removes H from the O and H from the carbon, forming C=O; a tertiary alcohol has no H on that carbon and does not react", "atoms": {"Me": "Me", "C": "C", "Hc1": "H", "Hc2": "H", "O": "O", "Ho": "H", "Ox": "Ox", "Me2": "Me", "Me3": "Me"}, "dots": ["o1", "o2", "h1", "h2"], "steps": [{"at": {"Me": [80, 120], "C": [120, 120], "Hc2": [120, 92], "Hc1": [120, 148], "O": [158, 120], "Ho": [178, 104], "Ox": [238, 150]}, "b": [["Me", "C"], ["C", "Hc2"], ["C", "Hc1"], ["C", "O"], ["O", "Ho"]], "d": {"o1": ["@", "O", "Ho", 0.5585651607082273, -7.5, 3.8], "o2": ["@", "O", "Ho", 0.5585651607082273, -7.5, -3.8]}, "ar": [[["O", "Ho", 4, 11], ["O", 1.8, 14.0], -22, ["o1", "o2"]]], "lb": [[238, 178, "[O] = oxidising agent", "s"]], "eq": "CH<sub>3</sub>CH<sub>2</sub>OH + [O] → ?", "cap": "<b>SIMPLIFIED VIEW.</b> The oxidising agent, written [O] (for example acidified K₂Cr₂O₇ or PCC), removes <b>two</b> H atoms. First the H on the O leaves as H⁺. The O keeps the bonding pair."}, {"at": {"Me": [80, 120], "C": [120, 120], "Hc2": [120, 92], "Hc1": [120, 148], "O": [158, 120], "Ho": [218, 140], "Ox": [240, 152]}, "b": [["Me", "C"], ["C", "Hc2"], ["C", "Hc1"], ["C", "O"], ["Ox", "Ho"]], "d": {"o1": ["O", 2, -14], "o2": ["O", -5, -13], "h1": ["C", "Hc1", 8, -4], "h2": ["C", "Hc1", 8, 4]}, "ar": [[["O", -2, -16], ["C", "O", 0, -9], 22, ["o1", "o2"]], [["C", "Hc1", 11, 0], ["Hc1", 10.9, 2.2], -22, ["h1", "h2"]]], "ch": {"O": ["−", 11.4, 11.4]}, "lb": [[240, 180, "[O] = oxidising agent", "s"]], "eq": "CH<sub>3</sub>CH<sub>2</sub>O<sup>−</sup> → ?", "cap": "Next, the O pushes a lone pair back in to make a <b>C=O</b> double bond. The pair in one C–H bond leaves with its H (as H⁻). Both H atoms end up on the [O]."}, {"at": {"Me": [80, 120], "C": [120, 120], "Hc2": [120, 92], "O": [158, 120], "Ho": [220, 140], "Ox": [240, 152], "Hc1": [267, 137]}, "b": [["Me", "C"], ["C", "Hc2"], ["C", "O", 2], ["Ox", "Ho"], ["Ox", "Hc1"]], "d": {"o1": ["C", "O", -4, -10], "o2": ["C", "O", 4, -10], "h1": ["@", "Ox", "Hc1", 0.6, 7.5, -3.4], "h2": ["@", "Ox", "Hc1", 0.6, 7.5, 3.4]}, "lb": [[110, 158, "ethanal", "g"], [240, 180, "H₂O", "g"]], "eq": "CH<sub>3</sub>CH<sub>2</sub>OH + [O] → CH<sub>3</sub>CHO + H<sub>2</sub>O", "cap": "<b>Ethanal</b>, an aldehyde. The C–OH carbon had to give up one H. With excess oxidising agent and heat under reflux, the aldehyde is oxidised again, to a carboxylic acid."}, {"at": {"Me": [80, 120], "C": [120, 120], "Me2": [120, 86], "Me3": [120, 154], "O": [158, 120], "Ho": [178, 104], "Ox": [240, 152]}, "b": [["Me", "C"], ["C", "Me2"], ["C", "Me3"], ["C", "O"], ["O", "Ho"]], "lb": [[120, 186, "2-methylpropan-2-ol (3°)", "g"], [146, 92, "✗", "x"], [240, 180, "no reaction", "s"]], "eq": "(CH<sub>3</sub>)<sub>3</sub>COH + [O] → no reaction", "cap": "A <b>3° alcohol</b> has no H on its C–OH carbon. C=O can only form if that carbon loses an H, so a 3° alcohol is <b>not oxidised</b>: the dichromate stays orange."}]},
+"dehyd":{"title": "Dehydration of propan-2-ol", "aria": "Animated mechanism: the alcohol O takes H+, water leaves to give a carbocation, then HSO4- removes H+ from the next carbon to form propene", "atoms": {"Me1": "Me", "C2": "C", "Hm": "H", "C3": "C", "h1": "H", "h2": "H", "h3": "H", "O": "O", "Ho": "H", "Ha": "H", "A": "A"}, "dots": ["l1", "l2", "a1", "a2", "c1", "c2", "b1", "b2", "e1", "e2"], "steps": [{"at": {"Me1": [92, 140], "C2": [130, 140], "Hm": [130, 170], "C3": [168, 140], "h1": [168, 170], "h2": [192, 128], "h3": [180, 114], "O": [130, 104], "Ho": [154, 92], "Ha": [106, 82], "A": [84, 60]}, "b": [["Me1", "C2"], ["C2", "Hm"], ["C2", "C3"], ["C3", "h1"], ["C3", "h2"], ["C3", "h3"], ["C2", "O"], ["O", "Ho"], ["Ha", "A"]], "d": {"l1": ["O", -12, -7], "l2": ["O", -7, -12], "a1": ["@", "Ha", "A", 0.37143513069335504, -7.5, -3.8], "a2": ["@", "Ha", "A", 0.37143513069335504, -7.5, 3.8]}, "ar": [[["O", -13, -12], ["Ha", -5.5, 9.6], -16, ["l1", "l2"]], [["Ha", "A", 6, -9], ["A", 11.0, -15.6], 22, ["a1", "a2"]]], "eq": "CH<sub>3</sub>CH(OH)CH<sub>3</sub> (conc. H<sub>2</sub>SO<sub>4</sub>, heat) → ?", "cap": "<b>Step 1 · Add H⁺.</b> Concentrated H₂SO₄ (drawn as H–OSO₃H) gives H⁺. The O of the alcohol uses a lone pair to take it."}, {"at": {"Me1": [92, 140], "C2": [130, 140], "Hm": [130, 170], "C3": [168, 140], "h1": [168, 170], "h2": [192, 128], "h3": [180, 114], "O": [130, 104], "Ho": [154, 92], "Ha": [108, 88], "A": [70, 62]}, "b": [["Me1", "C2"], ["C2", "Hm"], ["C2", "C3"], ["C3", "h1"], ["C3", "h2"], ["C3", "h3"], ["C2", "O"], ["O", "Ho"], ["O", "Ha"]], "d": {"l1": ["O", "Ha", -1, -8], "l2": ["O", "Ha", 5, -5], "c1": ["C2", "O", 8, -4], "c2": ["C2", "O", 8, 4]}, "ar": [[["C2", "O", 11, 2], ["O", 13.4, 4.3], 22, ["c1", "c2"]]], "ch": {"O": ["+", -13.9, 8.0], "A": ["−", -18.3, -10.6]}, "eq": "CH<sub>3</sub>CH(O<sup>+</sup>H<sub>2</sub>)CH<sub>3</sub>", "cap": "Now the O has a + charge. –OH₂⁺ is a good leaving group: it can leave as a neutral water molecule."}, {"at": {"Me1": [92, 140], "C2": [130, 140], "Hm": [130, 170], "C3": [168, 140], "h1": [168, 170], "h2": [192, 128], "h3": [180, 114], "O": [146, 60], "Ho": [168, 46], "Ha": [124, 46], "A": [206, 186]}, "b": [["Me1", "C2"], ["C2", "Hm"], ["C2", "C3"], ["C3", "h1"], ["C3", "h2"], ["C3", "h3"], ["O", "Ho"], ["O", "Ha"]], "d": {"c1": ["O", -4, 14], "c2": ["O", 4, 14], "b1": ["A", -17.2, -9.8], "b2": ["A", -11.3, -16.3], "e1": ["C3", "h1", -8, -4], "e2": ["C3", "h1", -8, 4]}, "ar": [[["A", -16, -12], ["h1", 9.3, -6.1], 22, ["b1", "b2"]], [["C3", "h1", -12, 4], ["C2", "C3", -2, 11], -10, ["e1", "e2"]]], "ch": {"C2": ["+", 0.0, -16.1], "A": ["−", 14.9, 14.9]}, "lb": [[146, 24, "water leaves", "s"]], "eq": "CH<sub>3</sub>C<sup>+</sup>HCH<sub>3</sub> + H<sub>2</sub>O", "cap": "<b>Step 2 · Water leaves</b> with the C–O pair, so the carbon is now positive: a carbocation. <b>Next (red arrows):</b> HSO₄⁻ takes an H⁺ from the carbon next door, and that C–H pair becomes the C=C π bond."}, {"at": {"Me1": [92, 140], "C2": [130, 140], "Hm": [130, 170], "C3": [168, 140], "h2": [192, 128], "h3": [180, 114], "O": [146, 60], "Ho": [168, 46], "Ha": [124, 46], "A": [210, 186], "h1": [184, 165]}, "b": [["Me1", "C2"], ["C2", "Hm"], ["C2", "C3", 2], ["C3", "h2"], ["C3", "h3"], ["O", "Ho"], ["O", "Ha"], ["A", "h1"]], "d": {"e1": ["C2", "C3", -4, 10], "e2": ["C2", "C3", 4, 10], "b1": ["@", "A", "h1", 0.66, 8, -3.4], "b2": ["@", "A", "h1", 0.66, 8, 3.4]}, "lb": [[124, 192, "propene", "g"], [218, 210, "H₂SO₄ is returned", "s"], [146, 24, "H₂O", "s"]], "eq": "CH<sub>3</sub>CH(OH)CH<sub>3</sub> → CH<sub>3</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O", "cap": "<b>Product: propene.</b> One molecule of water was removed (<b>dehydration</b>) and the acid is returned. A 1° alcohol such as ethanol needs about 170 °C and loses its water in one step, but the bonds broken and made are the same."}]},
+"ether":{"title": "Two ethanols make an ether", "aria": "Animated mechanism: one ethanol is protonated, a second ethanol attacks its carbon as water leaves, then H+ is removed to give diethyl ether", "atoms": {"Me1": "Et", "O1": "O", "Ho1": "H", "Ha": "H", "A": "A", "Me2": "Et", "O2": "O", "Ho2": "H"}, "dots": ["l1", "l2", "a1", "a2", "m1", "m2", "c1", "c2", "b1", "b2", "q1", "q2"], "steps": [{"at": {"Me1": [170, 120], "O1": [206, 120], "Ho1": [222, 144], "Ha": [232, 92], "A": [258, 68], "Me2": [70, 100], "O2": [104, 120], "Ho2": [92, 146]}, "b": [["Me1", "O1"], ["O1", "Ho1"], ["Ha", "A"], ["Me2", "O2"], ["O2", "Ho2"]], "d": {"l1": ["O1", 8, -12], "l2": ["O1", 13, -6], "a1": ["@", "Ha", "A", 0.3869533162111557, -7.5, -3.8], "a2": ["@", "Ha", "A", 0.3869533162111557, -7.5, 3.8]}, "ar": [[["O1", 10, -15], ["Ha", -9.6, -5.5], -22, ["l1", "l2"]], [["Ha", "A", 6, 9], ["A", 11.5, 15.3], 22, ["a1", "a2"]]], "eq": "C<sub>2</sub>H<sub>5</sub>OH + C<sub>2</sub>H<sub>5</sub>OH (conc. H<sub>2</sub>SO<sub>4</sub>, 140 °C) → ?", "cap": "<b>Step 1.</b> As in dehydration, the acid adds H⁺ to the O of one ethanol molecule."}, {"at": {"Me1": [170, 120], "O1": [206, 120], "Ho1": [222, 144], "Ha": [226, 98], "A": [272, 52], "Me2": [94, 100], "O2": [124, 120], "Ho2": [112, 146]}, "b": [["Me1", "O1"], ["O1", "Ho1"], ["O1", "Ha"], ["Me2", "O2"], ["O2", "Ho2"]], "d": {"l1": ["@", "O1", "Ha", 0.5504504595497235, 7.5, -3.8], "l2": ["@", "O1", "Ha", 0.5504504595497235, 7.5, 3.8], "m1": ["O2", 13, -4], "m2": ["O2", 13, 4], "c1": ["Me1", "O1", -4, 10], "c2": ["Me1", "O1", 4, 10]}, "ar": [[["O2", 16, 0], ["Me1", -15.7, -9.0], -8, ["m1", "m2"]], [["Me1", "O1", -2, 13], ["O1", -2.5, 13.9], 22, ["c1", "c2"]]], "ch": {"O1": ["+", -8.1, -13.9], "A": ["−", 14.9, -14.9]}, "eq": "C<sub>2</sub>H<sub>5</sub>O<sup>+</sup>H<sub>2</sub> + C<sub>2</sub>H<sub>5</sub>OH → ?", "cap": "<b>Step 2.</b> A second ethanol molecule (there is plenty: <b>excess</b> alcohol) uses a lone pair to bond to the CH₂ carbon next to the O. At the same moment the C–O pair leaves with the water."}, {"at": {"Me2": [94, 100], "O2": [124, 120], "Ho2": [112, 146], "Me1": [160, 120], "O1": [226, 140], "Ho1": [244, 162], "Ha": [246, 122], "A": [100, 194]}, "b": [["Me2", "O2"], ["O2", "Ho2"], ["O2", "Me1"], ["O1", "Ho1"], ["O1", "Ha"]], "d": {"m1": ["O2", "Me1", -4, -9], "m2": ["O2", "Me1", 4, -9], "c1": ["O1", -13, -5], "c2": ["O1", -13, 3], "b1": ["A", 4.8, -19.2], "b2": ["A", -3.6, -19.5], "q1": ["O2", "Ho2", -8, 1], "q2": ["O2", "Ho2", -5, -6]}, "ar": [[["A", 1, -19], ["Ho2", -5.1, 9.8], -22, ["b1", "b2"]], [["O2", "Ho2", -11, 0], ["O2", -13.3, -4.7], -12, ["q1", "q2"]]], "ch": {"O2": ["+", 8.1, 13.9], "A": ["−", 0.0, 21.1]}, "lb": [[236, 188, "H₂O", "s"]], "eq": "C<sub>2</sub>H<sub>5</sub>O<sup>+</sup>(H)C<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O", "cap": "<b>Step 3.</b> The new O–C bond is made and water has left. HSO₄⁻ takes the extra H⁺ off the O."}, {"at": {"Me2": [92, 104], "O2": [124, 120], "Me1": [158, 106], "O1": [226, 140], "Ho1": [244, 162], "Ha": [246, 122], "A": [100, 194], "Ho2": [108, 162]}, "b": [["Me2", "O2"], ["O2", "Me1"], ["O1", "Ho1"], ["O1", "Ha"], ["A", "Ho2"]], "d": {"m1": ["@", "O2", "Me1", 0.44560717067795785, 7.5, 3.8], "m2": ["@", "O2", "Me1", 0.44560717067795785, 7.5, -3.8], "q1": ["O2", -4, 14], "q2": ["O2", 4, 14], "b1": ["@", "A", "Ho2", 0.66, 8, -3.4], "b2": ["@", "A", "Ho2", 0.66, 8, 3.4], "c1": ["O1", -13, -5], "c2": ["O1", -13, 3]}, "lb": [[126, 72, "C₂H₅OC₂H₅ (diethyl ether)", "g"], [236, 188, "H₂O", "s"]], "eq": "2C<sub>2</sub>H<sub>5</sub>OH → C<sub>2</sub>H<sub>5</sub>OC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O", "cap": "<b>An ether.</b> Two alcohol molecules lost one water between them. Any small 1° alcohol does the same: methanol gives CH₃OCH₃. With excess acid at about 170 °C, elimination wins and the alkene forms instead."}]},
+"sn1":{"title": "3° alcohol + HCl (S<sub>N</sub>1)", "aria": "Animated mechanism: the alcohol O takes H+ from HCl, water leaves to give a tertiary carbocation, then chloride bonds to it", "atoms": {"C": "C", "Me1": "Me", "Me2": "Me", "Me3": "Me", "O": "O", "Ho": "H", "Ha": "H", "Cl": "Cl"}, "dots": ["l1", "l2", "k1", "k2", "c1", "c2"], "steps": [{"at": {"C": [150, 140], "Me1": [114, 152], "Me2": [186, 152], "Me3": [150, 178], "O": [150, 104], "Ho": [172, 90], "Ha": [124, 78], "Cl": [100, 58]}, "b": [["C", "Me1"], ["C", "Me2"], ["C", "Me3"], ["C", "O"], ["O", "Ho"], ["Ha", "Cl"]], "d": {"l1": ["O", -12, -7], "l2": ["O", -7, -12], "k1": ["Ha", "Cl", 1, -8], "k2": ["Ha", "Cl", 8, -3]}, "ar": [[["O", -13, -11], ["Ha", -2.9, 10.7], -14, ["l1", "l2"]], [["Ha", "Cl", 5, -10], ["Cl", 5.2, -14.2], 22, ["k1", "k2"]]], "eq": "(CH<sub>3</sub>)<sub>3</sub>COH + HCl → ?", "cap": "<b>Step 1.</b> HCl gives H⁺ to the O of the alcohol. The H–Cl pair stays on the Cl, making Cl⁻."}, {"at": {"C": [150, 140], "Me1": [114, 152], "Me2": [186, 152], "Me3": [150, 178], "O": [150, 104], "Ho": [172, 90], "Ha": [128, 90], "Cl": [70, 112]}, "b": [["C", "Me1"], ["C", "Me2"], ["C", "Me3"], ["C", "O"], ["O", "Ho"], ["O", "Ha"]], "d": {"l1": ["O", "Ha", -1, -8], "l2": ["O", "Ha", 5, -5], "k1": ["Cl", 13, -4], "k2": ["Cl", 13, 4], "c1": ["C", "O", 8, -4], "c2": ["C", "O", 8, 4]}, "ar": [[["C", "O", 11, 2], ["O", 13.4, 4.3], 22, ["c1", "c2"]]], "ch": {"O": ["+", -11.4, 11.4], "Cl": ["−", -17.1, 0.0]}, "eq": "(CH<sub>3</sub>)<sub>3</sub>C–O<sup>+</sup>H<sub>2</sub> + Cl<sup>−</sup>", "cap": "<b>Step 2.</b> The C–O pair leaves with the O, as a water molecule…"}, {"at": {"C": [150, 140], "Me1": [112, 150], "Me2": [188, 150], "Me3": [150, 178], "O": [176, 64], "Ho": [198, 50], "Ha": [154, 50], "Cl": [90, 104]}, "b": [["C", "Me1"], ["C", "Me2"], ["C", "Me3"], ["O", "Ho"], ["O", "Ha"]], "d": {"c1": ["O", -4, 14], "c2": ["O", 4, 14], "k1": ["Cl", 12, 6], "k2": ["Cl", 8, 12]}, "ar": [[["Cl", 14, 9], ["C", -12.8, -5.9], 4, ["k1", "k2"]]], "ch": {"C": ["+", 11.4, -11.4], "Cl": ["−", -14.8, -8.5]}, "lb": [[176, 28, "water leaves", "s"]], "eq": "(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + H<sub>2</sub>O + Cl<sup>−</sup>", "cap": "…leaving a <b>3° carbocation</b>, the most stable kind. Then Cl⁻ uses a lone pair to bond to the positive carbon."}, {"at": {"C": [150, 140], "Cl": [118, 114], "Me1": [114, 160], "Me2": [188, 152], "Me3": [152, 178], "O": [176, 64], "Ho": [198, 50], "Ha": [154, 50]}, "b": [["C", "Me1"], ["C", "Me2"], ["C", "Me3"], ["C", "Cl"], ["O", "Ho"], ["O", "Ha"]], "d": {"k1": ["C", "Cl", 4, -8], "k2": ["C", "Cl", 9, -2], "c1": ["O", -4, 14], "c2": ["O", 4, 14]}, "lb": [[150, 204, "2-chloro-2-methylpropane", "g"]], "eq": "(CH<sub>3</sub>)<sub>3</sub>COH + HCl → (CH<sub>3</sub>)<sub>3</sub>CCl + H<sub>2</sub>O", "cap": "<b>Product: a haloalkane.</b> This route (S<sub>N</sub>1) is fast for 3° alcohols, even at 0 °C, because their carbocation is stable. 1° and 2° alcohols react slowly with HX; PCl₅ or SOCl₂ suit them better."}]},
+"brom":{"title": "Phenol + bromine", "aria": "Animated mechanism: a ring pi pair of phenol attacks bromine, the oxygen lone pair helps spread the positive charge, then water removes H+ and the ring is restored as 4-bromophenol", "atoms": {"O": "O", "Ho": "H", "v0": "c", "v1": "c", "v2": "c", "v3": "c", "v4": "c", "v5": "c", "h3": "H", "Br1": "Br", "Br2": "Br", "Ow": "O", "Hw1": "H", "Hw2": "H"}, "dots": ["p1", "p2", "k1", "k2", "r1", "r2", "l1", "l2", "e1", "e2", "w1", "w2"], "steps": [{"at": {"v0": [126, 120], "v1": [143, 91], "v2": [177, 91], "v3": [194, 120], "v4": [177, 149], "v5": [143, 149], "O": [92, 120], "Ho": [76, 104], "h3": [216, 120], "Br1": [212, 72], "Br2": [240, 52]}, "b": [["v0", "v1", 2], ["v1", "v2"], ["v2", "v3", 2], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0"], ["O", "Ho"], ["v3", "h3"], ["Br1", "Br2"]], "d": {"p1": ["v2", "v3", 9, 0], "p2": ["v2", "v3", 5, -7], "k1": ["Br1", "Br2", 7, 3], "k2": ["Br1", "Br2", 1, 8]}, "ar": [[["v2", "v3", 11, -6], ["Br1", 1.0, 15.9], 20, ["p1", "p2"]], [["Br1", "Br2", 5, 10], ["Br2", 7.2, 14.2], 22, ["k1", "k2"]]], "lb": [[228, 88, "δ+", "d"], [260, 38, "δ−", "d"]], "eq": "C<sub>6</sub>H<sub>5</sub>OH + Br<sub>2</sub> → ?", "cap": "<b>Step 1.</b> The –OH makes the ring rich in electrons, and the Br–Br bond becomes polar (δ+/δ−) as it comes close. A ring π pair attacks the δ+ Br; the Br–Br pair leaves as Br⁻. No catalyst is needed (benzene would need FeBr₃)."}, {"at": {"v0": [126, 120], "v1": [143, 91], "v2": [177, 91], "v3": [194, 120], "v4": [177, 149], "v5": [143, 149], "O": [92, 120], "Ho": [76, 104], "h3": [214, 140], "Br1": [216, 100], "Br2": [264, 52]}, "b": [["v0", "v1", 2], ["v1", "v2"], ["v2", "v3"], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0"], ["O", "Ho"], ["v3", "Br1"], ["v3", "h3"]], "d": {"p1": ["@", "v3", "Br1", 0.379, 7.5, -3.8], "p2": ["@", "v3", "Br1", 0.379, 7.5, 3.8], "k1": ["Br2", -14, 2], "k2": ["Br2", -12, 8]}, "ch": {"v2": ["+", 0.0, -10.7], "Br2": ["−", 17.3, -4.6]}, "eq": "intermediate: the ring is positive", "cap": "<b>Intermediate.</b> The ring has lost one π pair, so it carries a + charge. The carbon on the right now holds both an H and a Br."}, {"at": {"v0": [126, 120], "v1": [143, 91], "v2": [177, 91], "v3": [194, 120], "v4": [177, 149], "v5": [143, 149], "O": [92, 120], "Ho": [76, 104], "h3": [214, 140], "Br1": [216, 100], "Br2": [264, 52]}, "b": [["v0", "v1", 2], ["v1", "v2"], ["v2", "v3"], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0"], ["O", "Ho"], ["v3", "Br1"], ["v3", "h3"]], "d": {"p1": ["@", "v3", "Br1", 0.379, 7.5, -3.8], "p2": ["@", "v3", "Br1", 0.379, 7.5, 3.8], "k1": ["Br2", -14, 2], "k2": ["Br2", -12, 8], "r1": ["v0", "v1", -5, -7], "r2": ["v0", "v1", -9, 0], "l1": ["O", 2, -14], "l2": ["O", 8, -12]}, "ar": [[["v0", "v1", -4, -11], ["v1", "v2", 0, -9], -22, ["r1", "r2"]], [["O", 6, -16], ["O", "v0", 0, -8], -18, ["l1", "l2"]]], "ch": {"v2": ["+", 7.6, -7.6], "Br2": ["−", 17.3, -4.6]}, "eq": "the –OH helps", "cap": "Here is why the –OH speeds things up. A ring π pair shifts toward the + carbon, and the O pushes in one of its lone pairs…"}, {"at": {"v0": [126, 120], "v1": [143, 91], "v2": [177, 91], "v3": [194, 120], "v4": [177, 149], "v5": [143, 149], "O": [92, 120], "Ho": [76, 104], "h3": [214, 140], "Br1": [216, 100], "Br2": [264, 52]}, "b": [["v0", "v1"], ["v1", "v2", 2], ["v2", "v3"], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0", 2], ["O", "Ho"], ["v3", "Br1"], ["v3", "h3"]], "d": {"p1": ["@", "v3", "Br1", 0.379, 7.5, -3.8], "p2": ["@", "v3", "Br1", 0.379, 7.5, 3.8], "k1": ["Br2", -14, 2], "k2": ["Br2", -12, 8], "r1": ["v1", "v2", -4, -9], "r2": ["v1", "v2", 4, -9], "l1": ["O", "v0", -4, -9], "l2": ["O", "v0", 4, -9]}, "ch": {"O": ["+", -4.2, 15.6], "Br2": ["−", 17.3, -4.6]}, "eq": "the + charge reaches the O", "cap": "…so the + charge can sit on the O. Spreading the charge makes this intermediate more stable, so phenol reacts far faster than benzene."}, {"at": {"v0": [126, 120], "v1": [143, 91], "v2": [177, 91], "v3": [194, 120], "v4": [177, 149], "v5": [143, 149], "O": [92, 120], "Ho": [76, 104], "h3": [214, 140], "Br1": [216, 100], "Br2": [264, 52], "Ow": [248, 170], "Hw1": [272, 176], "Hw2": [246, 198]}, "b": [["v0", "v1", 2], ["v1", "v2"], ["v2", "v3"], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0"], ["O", "Ho"], ["v3", "Br1"], ["v3", "h3"], ["Ow", "Hw1"], ["Ow", "Hw2"]], "d": {"p1": ["@", "v3", "Br1", 0.379, 7.5, -3.8], "p2": ["@", "v3", "Br1", 0.379, 7.5, 3.8], "k1": ["Br2", -14, 2], "k2": ["Br2", -12, 8], "e1": ["@", "v3", "h3", 0.5, -7.5, -3.4], "e2": ["@", "v3", "h3", 0.5, -7.5, 3.4], "w1": ["Ow", -12, -6], "w2": ["Ow", -7, -12]}, "ar": [[["Ow", -13, -10], ["h3", 5.6, 9.6], -22, ["w1", "w2"]], [["@", "v3", "h3", 0.5, -11.25, 0], ["v2", "v3", -7, -4], -14, ["e1", "e2"]]], "ch": {"v2": ["+", 0.0, -10.7], "Br2": ["−", 17.3, -4.6]}, "eq": "lose H⁺", "cap": "Both pictures show the same ion. <b>Step 2.</b> A water molecule takes H⁺ from the carbon holding the Br, and that C–H pair goes back into the ring."}, {"at": {"v0": [126, 120], "v1": [143, 91], "v2": [177, 91], "v3": [194, 120], "v4": [177, 149], "v5": [143, 149], "O": [92, 120], "Ho": [76, 104], "Br1": [226, 120], "Br2": [264, 52], "Ow": [252, 176], "Hw1": [276, 182], "Hw2": [250, 204], "h3": [230, 160]}, "b": [["v0", "v1", 2], ["v1", "v2"], ["v2", "v3", 2], ["v3", "v4"], ["v4", "v5", 2], ["v5", "v0"], ["O", "v0"], ["O", "Ho"], ["v3", "Br1"], ["Ow", "Hw1"], ["Ow", "Hw2"], ["Ow", "h3"]], "d": {"p1": ["@", "v3", "Br1", 0.38749999999999996, 7.5, 3.8], "p2": ["@", "v3", "Br1", 0.38749999999999996, 7.5, -3.8], "k1": ["Br2", -14, 2], "k2": ["Br2", -12, 8], "e1": ["v2", "v3", 9, 0], "e2": ["v2", "v3", 5, -7], "w1": ["@", "Ow", "h3", 0.5551410966570356, 7.5, -3.8], "w2": ["@", "Ow", "h3", 0.5551410966570356, 7.5, 3.8]}, "ch": {"Ow": ["+", 8.1, -13.9], "Br2": ["−", 17.3, -4.6]}, "lb": [[150, 176, "4-bromophenol", "g"]], "eq": "C<sub>6</sub>H<sub>5</sub>OH + Br<sub>2</sub> → BrC<sub>6</sub>H<sub>4</sub>OH + HBr", "cap": "<b>The ring is whole again</b>: 4-bromophenol. The same happens at both ortho carbons, so bromine water gives <b>2,4,6-tribromophenol</b>: the orange colour disappears and a white precipitate forms."}]},
+"benzo":{"title": "Phenoxide + benzoyl chloride", "aria": "Animated mechanism: phenoxide attacks the carbonyl carbon of benzoyl chloride, then the C=O re-forms and chloride leaves, giving phenyl benzoate", "atoms": {"Ph1": "Ph", "O1": "O", "Na": "Na", "C": "C", "O2": "O", "Cl": "Cl", "Ph2": "Ph"}, "dots": ["l1", "l2", "p1", "p2", "c1", "c2"], "steps": [{"at": {"Ph1": [60, 120], "O1": [100, 120], "Na": [94, 160], "C": [160, 120], "O2": [160, 84], "Cl": [194, 138], "Ph2": [134, 150]}, "b": [["Ph1", "O1"], ["C", "O2", 2], ["C", "Cl"], ["C", "Ph2"]], "d": {"l1": ["O1", 13, -4], "l2": ["O1", 13, 4], "p1": ["C", "O2", 10, -4], "p2": ["C", "O2", 10, 4]}, "ar": [[["O1", 16, -2], ["C", -13.8, -3.0], -22, ["l1", "l2"]], [["C", "O2", 13, 0], ["O2", 13.9, 2.4], 22, ["p1", "p2"]]], "ch": {"O1": ["−", -8.1, -13.9], "Na": ["+", -4.4, 16.5]}, "lb": [[60, 99, "phenoxide", "s"], [164, 182, "benzoyl chloride", "s"]], "eq": "C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> + C<sub>6</sub>H<sub>5</sub>COCl → ?", "cap": "<b>First</b>, phenol is dissolved in NaOH(aq): it becomes phenoxide, a much better attacker. <b>Then</b> the O⁻ uses a lone pair to bond to the C=O carbon, and the π pair moves onto the O."}, {"at": {"Ph1": [88, 120], "O1": [126, 120], "Na": [80, 160], "C": [160, 120], "O2": [160, 84], "Cl": [196, 136], "Ph2": [146, 154]}, "b": [["Ph1", "O1"], ["O1", "C"], ["C", "O2"], ["C", "Cl"], ["C", "Ph2"]], "d": {"l1": ["O1", "C", -4, -9], "l2": ["O1", "C", 4, -9], "p1": ["O2", 13, -2], "p2": ["O2", 12, 6], "c1": ["C", "Cl", 7, -5], "c2": ["C", "Cl", -1, -8]}, "ar": [[["O2", 15, 4], ["C", "O2", 7, 2], -22, ["p1", "p2"]], [["C", "Cl", 4, -11], ["Cl", 4.1, -14.5], -22, ["c1", "c2"]]], "ch": {"O2": ["−", -15.6, -4.2], "Na": ["+", -4.4, 16.5]}, "eq": "intermediate", "cap": "An unstable intermediate with four groups on the carbon. The O⁻ pushes its pair back to re-form C=O, and the C–Cl pair leaves as Cl⁻."}, {"at": {"Ph1": [70, 120], "O1": [108, 120], "C": [144, 120], "O2": [144, 84], "Ph2": [176, 140], "Cl": [230, 172], "Na": [200, 184]}, "b": [["Ph1", "O1"], ["O1", "C"], ["C", "O2", 2], ["C", "Ph2"]], "d": {"l1": ["O1", "C", -4, -9], "l2": ["O1", "C", 4, -9], "p1": ["C", "O2", 10, -4], "p2": ["C", "O2", 10, 4], "c1": ["Cl", -4, -14], "c2": ["Cl", 4, -14]}, "ch": {"Cl": ["−", 12.1, 12.1], "Na": ["+", -16.5, 4.4]}, "lb": [[110, 168, "phenyl benzoate (an ester)", "g"], [218, 208, "NaCl", "s"]], "eq": "C<sub>6</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + C<sub>6</sub>H<sub>5</sub>COCl → C<sub>6</sub>H<sub>5</sub>COOC<sub>6</sub>H<sub>5</sub> + NaCl", "cap": "<b>Phenyl benzoate</b>, an ester. Phenol reacts poorly with carboxylic acids, so this two-step route (NaOH, then an acyl chloride) is used instead."}]},
+"ester":{"title": "Making an ester (simplified)", "aria": "Simplified animation: the O of ethanol bonds to the carbonyl carbon of ethanoic acid, the OH leaves and takes the H of the alcohol as water", "atoms": {"Et": "Et", "O3": "O", "H3": "H", "C": "C", "O1": "O", "Me": "Me", "O2": "O", "H2": "H"}, "dots": ["l1", "l2", "c1", "c2", "q1", "q2"], "steps": [{"at": {"Et": [56, 120], "O3": [96, 120], "H3": [108, 146], "C": [156, 120], "O1": [156, 84], "Me": [156, 158], "O2": [194, 120], "H2": [214, 104]}, "b": [["Et", "O3"], ["O3", "H3"], ["C", "O1", 2], ["C", "Me"], ["C", "O2"], ["O2", "H2"]], "d": {"l1": ["O3", 12, -7], "l2": ["O3", 14, 0], "c1": ["C", "O2", -4, 9], "c2": ["C", "O2", 4, 9]}, "ar": [[["O3", 15, -5], ["C", -12.6, -6.4], -22, ["l1", "l2"]], [["C", "O2", 0, 12], ["O2", 0.0, 14.1], 22, ["c1", "c2"]]], "lb": [[176, 58, "ethanoic acid", "s"], [70, 92, "ethanol", "s"]], "eq": "CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ ?", "cap": "<b>SIMPLIFIED VIEW</b> (the real mechanism has six steps and needs H⁺ as a catalyst). The O of ethanol bonds to the C=O carbon of the acid, and the C–OH bond of the acid breaks."}, {"at": {"Et": [56, 120], "O3": [96, 120], "H3": [108, 146], "C": [132, 120], "O1": [132, 84], "Me": [166, 136], "O2": [146, 180], "H2": [168, 190]}, "b": [["Et", "O3"], ["O3", "H3"], ["O3", "C"], ["C", "O1", 2], ["C", "Me"], ["O2", "H2"]], "d": {"l1": ["O3", "C", -4, -9], "l2": ["O3", "C", 4, -9], "c1": ["O2", -13, -6], "c2": ["O2", -8, -12], "q1": ["O3", "H3", 8, 1], "q2": ["O3", "H3", 5, -6]}, "ar": [[["O2", -14, -10], ["H3", 4.6, 10.1], -22, ["c1", "c2"]], [["O3", "H3", 11, 2], ["O3", 14.0, -2.0], 4, ["q1", "q2"]]], "ch": {"O3": ["+", -8.1, -13.9], "O2": ["−", -4.2, 15.6]}, "eq": "intermediate (simplified)", "cap": "The OH that left takes the H from the alcohol’s O. The O–H pair stays on that O."}, {"at": {"Et": [56, 120], "O3": [96, 120], "C": [132, 120], "O1": [132, 84], "Me": [166, 136], "O2": [146, 180], "H3": [124, 190], "H2": [168, 190]}, "b": [["Et", "O3"], ["O3", "C"], ["C", "O1", 2], ["C", "Me"], ["O2", "H3"], ["O2", "H2"]], "d": {"l1": ["O3", "C", -4, -9], "l2": ["O3", "C", 4, -9], "q1": ["O3", -4, 14], "q2": ["O3", 4, 14], "c1": ["@", "O2", "H3", 0.5620704416451776, -7.5, 3.8], "c2": ["@", "O2", "H3", 0.5620704416451776, -7.5, -3.8]}, "lb": [[64, 152, "ethyl ethanoate", "g"], [146, 214, "H₂O", "s"]], "eq": "CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O", "cap": "<b>Ethyl ethanoate</b> and water. The OH came from the acid and the H from the alcohol: a <b>condensation</b> reaction. It is reversible, so it is warmed with concentrated H₂SO₄ as a catalyst."}]}
 };
 
 /* ================= ARROW-PUSHING PLAYER (toon style of the titration lab) =================
@@ -890,6 +556,9 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
     let i=0, raf=0, tr=null, arT=1, playing=false, holdT=0, first=true;
     function P(s,T){
       if(typeof s[0]==='number') return {x:s[0],y:s[1]};
+      if(s[0]==='@'){ /* ['@',a,b,f,perp,along]: f of the way from a to b, then perp to the left of a→b and along it */
+        const a=T[s[1]], b=T[s[2]], dx=b.x-a.x, dy=b.y-a.y, Ln=Math.hypot(dx,dy)||1, ux=dx/Ln, uy=dy/Ln;
+        return {x:a.x+dx*s[3]+uy*(s[4]||0)+ux*(s[5]||0), y:a.y+dy*s[3]-ux*(s[4]||0)+uy*(s[5]||0)}; }
       if(typeof s[1]==='string'){ const a=T[s[0]], b=T[s[1]]; return {x:(a.x+b.x)/2+(s[2]||0), y:(a.y+b.y)/2+(s[3]||0)}; }
       const a=T[s[0]]; return {x:a.x+(s[1]||0), y:a.y+(s[2]||0)};
     }
@@ -906,7 +575,8 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
       return {p:p,q:q,c:{x:(p.x+q.x)/2-dy/Ln*bend, y:(p.y+q.y)/2+dx/Ln*bend}, bend:bend, len:Ln, fh:a[4]==='fh'}; }
     const qb=(g,t)=>({x:(1-t)*(1-t)*g.p.x+2*(1-t)*t*g.c.x+t*t*g.q.x, y:(1-t)*(1-t)*g.p.y+2*(1-t)*t*g.c.y+t*t*g.q.y});
     function drawArrow(c,g,f,al){ if(f<=0||al<=.01) return; c.save(); c.globalAlpha*=al; c.strokeStyle=ARROW; c.fillStyle=ARROW; c.lineWidth=2.5; c.lineCap='round';
-      const n=24, m=Math.max(1,Math.round(n*f)); c.beginPath(); for(let j=0;j<=m;j++){ const pt=qb(g,j/n*1); j?c.lineTo(pt.x,pt.y):c.moveTo(pt.x,pt.y); } c.stroke();
+      const n=24, m=Math.max(1,Math.round(n*f)); c.beginPath(); for(let j=0;j<=m;j++){ const pt=qb(g,j/n*1); j?c.lineTo(pt.x,pt.y):c.moveTo(pt.x,pt.y); }
+      c.save(); c.strokeStyle='rgba(248,246,238,.9)'; c.lineWidth=5.5; c.stroke(); c.restore(); c.stroke();
       if(f>=.98){ const e=qb(g,1), b=qb(g,.88), ang=Math.atan2(e.y-b.y,e.x-b.x), h=8;
         c.beginPath(); c.moveTo(e.x,e.y); c.lineTo(e.x-Math.cos(ang-.42)*h,e.y-Math.sin(ang-.42)*h);
         if(!g.fh){ c.lineTo(e.x-Math.cos(ang+.42)*h,e.y-Math.sin(ang+.42)*h); c.closePath(); c.fill(); } else { c.lineWidth=2.2; c.stroke(); } }
@@ -942,9 +612,9 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
         else if(sty==='s') txt(c,l[2],l[0],l[1],{s:8.5,w:500,f:MONO,c:'#5c665f',al:al});
         else txt(c,l[2],l[0],l[1],{s:10,w:700,c:sty==='g'?'#2d6a4f':OUT,al:al}); });
       /* arrows: those of the step we are leaving fade while their electrons travel; the new ones draw in */
-      if(tr) tr.arrows.forEach(g=>drawArrow(c,g,1,1-seg(tr.t,.55,.85)));
+      if(tr) tr.arrows.forEach(g=>drawArrow(c,g,1,tr.t<.15?L(1,.3,seg(tr.t,0,.15)):.3*(1-seg(tr.t,.45,.6))));
       else { const T=cur(); (st.ar||[]).forEach((a,j)=>drawArrow(c,arrowGeom(a,T),cl(arT*1.4-j*.35),1)); }
-      dots.forEach(d=>drawDot(c,S[d],tr&&tr.move[d]?Math.sin(Math.PI*cl(tr.t)):0));
+      dots.forEach(d=>drawDot(c,S[d],tr&&tr.move[d]?Math.sin(Math.PI*seg(tr.t,.15,.6)):0));
     }
     function cur(){ const T={}; for(const a in S) T[a]={x:S[a].x,y:S[a].y}; return T; }
     function resize(){ const r=cv.getBoundingClientRect(); if(!r.width) return; const dpr=Math.min(2,window.devicePixelRatio||1);
@@ -962,16 +632,23 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
       else if(arT<1){ arT=Math.min(1,arT+(now-(loop.last||now))/650); more=true; }
       else if(playing){ holdT+=(now-(loop.last||now)); more=true;
         if(holdT>2600){ holdT=0; if(i<N-1) go(i+1); else { playing=false; ui(); } } }
-      loop.last=now; draw(); if(more) raf=requestAnimationFrame(loop); }
+      loop.last=now; draw(); if(more && !raf) raf=requestAnimationFrame(loop); }
     function kick(){ if(!raf){ loop.last=performance.now(); raf=requestAnimationFrame(loop); } }
-    function step(t){ const e=t.t;
-      for(const a in t.T){ const s=S[a], f=t.F[a], g=t.T[a];
-        if(t.move[a]){ /* travel along a curve shaped like its arrow */
-          const m=t.move[a], u=seg(e,.12,.82), pt={x:(1-u)*(1-u)*f.x+2*(1-u)*u*m.cx+u*u*g.x, y:(1-u)*(1-u)*f.y+2*(1-u)*u*m.cy+u*u*g.y};
-          s.x=pt.x; s.y=pt.y; s.o=1; }
-        else { const u=s.dot?seg(e,.2,.85):seg(e,.25,.9); s.x=L(f.x,g.x,u); s.y=L(f.y,g.y,u); s.o=L(f.o,g.o,s.dot?seg(e,.0,.35):u); } }
-      for(const key in t.bonds){ const bd=t.bonds[key]; bd.o=bd.from===1&&bd.to===0?1-seg(e,.15,.5):bd.from===0&&bd.to===1?seg(e,.6,.92):bd.to; }
-      for(const a in t.chg){ const q=t.chg[a]; q.o=q.from===1&&q.to===0?1-seg(e,.1,.4):q.from===0&&q.to===1?seg(e,.7,1):q.to; }
+    /* one step, in three phases so nothing crosses:
+       A (0–.18)  the arrow dims to a faint guide;
+       B (.15–.6) the electrons travel along the arrow's path while every atom stays still;
+       C (.6–1)   the bond left behind has gone, the new bond draws in, and the atoms move to their new places. */
+    function step(t){ const e=t.t, uB=seg(e,.15,.6), uC=seg(e,.6,.97);
+      for(const a in t.T){ const s=S[a], f=t.F[a], g=t.T[a], m=t.M[a];
+        if(s.dot){
+          if(f.o<.02 && g.o<.02){ s.o=0; continue; }
+          if(g.o<.02){ s.x=f.x; s.y=f.y; s.o=1-seg(e,.08,.3); continue; }
+          if(f.o<.02){ s.x=L(m.x,g.x,uC); s.y=L(m.y,g.y,uC); s.o=seg(e,.42,.6); continue; }
+          if(t.move[a]){ const c=t.move[a], u=uB; s.x=e<.6?(1-u)*(1-u)*f.x+2*(1-u)*u*c.cx+u*u*m.x:L(m.x,g.x,uC); s.y=e<.6?(1-u)*(1-u)*f.y+2*(1-u)*u*c.cy+u*u*m.y:L(m.y,g.y,uC); s.o=1; }
+          else { s.x=e<.6?L(f.x,m.x,uB):L(m.x,g.x,uC); s.y=e<.6?L(f.y,m.y,uB):L(m.y,g.y,uC); s.o=1; }
+        } else { s.x=L(f.x,g.x,uC); s.y=L(f.y,g.y,uC); s.o=f.o<.02?seg(e,.62,.92):g.o<.02?1-seg(e,.5,.8):L(f.o,g.o,uC); } }
+      for(const key in t.bonds){ const bd=t.bonds[key]; bd.o=bd.from===1&&bd.to===0?1-seg(e,.22,.52):bd.from===0&&bd.to===1?seg(e,.6,.85):bd.to; }
+      for(const a in t.chg){ const q=t.chg[a]; q.o=q.from===1&&q.to===0?1-seg(e,.1,.35):q.from===0&&q.to===1?seg(e,.82,1):q.to; }
     }
     function go(n){
       if(n===i && !first) return; cancelAnimationFrame(raf); raf=0;
@@ -979,7 +656,10 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
       if(jump){ i=n; snap(n); tr=null; arT=(RM||back)?1:0; first=false; ui(); done(); draw(); kick(); if(opts.onFit) opts.onFit(); return; }
       const from=def.steps[i], g=target(n), F={}; for(const a in S){ const hid=S[a].o<.02; F[a]={x:hid?g.T[a].x:S[a].x, y:hid?g.T[a].y:S[a].y, o:S[a].o}; }
       const Tn=cur(), arrows=(from.ar||[]).map(a=>arrowGeom(a,Tn)), move={};
-      (from.ar||[]).forEach((a,j)=>{ (a[3]||[]).forEach(d=>{ const f=F[d], tg=g.T[d]; if(!f||!tg) return; const ag=arrows[j];
+      /* M: where each electron sits in the new step, measured on the atoms as they are now (atoms move only in phase C) */
+      const FA={}; for(const a in atoms) FA[a]={x:F[a].x,y:F[a].y};
+      const M={}, st2=def.steps[n]; for(const a in S){ const sp=S[a].dot&&st2.d&&st2.d[a]; M[a]=sp?P(sp,FA):{x:g.T[a].x,y:g.T[a].y}; }
+      (from.ar||[]).forEach((a,j)=>{ (a[3]||[]).forEach(d=>{ const f=F[d], tg=M[d]; if(!f||!tg||!(g.T[d].o>0)) return; const ag=arrows[j];
         const dx=tg.x-f.x, dy=tg.y-f.y, Ln=Math.hypot(dx,dy)||1, b=ag.bend*Math.min(1.6,Ln/(ag.len||1)+.25);
         move[d]={cx:(f.x+tg.x)/2-dy/Ln*b, cy:(f.y+tg.y)/2+dx/Ln*b}; }); });
       /* bonds present before and/or after */
@@ -988,7 +668,7 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
       for(const key in bonds){ bonds[key].from=B[key].o>.5?1:0; bonds[key].to=g.bt[key]?1:0; }
       const chg={}; for(const a in CH) chg[a]=CH[a]; for(const a in g.ch){ if(!CH[a]||CH[a].s!==cs(g.ch[a])){ CH[a]={s:cs(g.ch[a]),off:co(g.ch[a]),o:0}; } else CH[a].off=co(g.ch[a]); chg[a]=CH[a]; }
       for(const a in chg){ chg[a].from=chg[a].o>.5?1:0; chg[a].to=cs(g.ch[a])===chg[a].s?1:0; }
-      i=n; tr={t:0,t0:performance.now(),dur:RM?1:1900,T:g.T,F:F,move:move,arrows:arrows,bonds:bonds,chg:chg,g:g};
+      i=n; tr={t:0,t0:performance.now(),dur:RM?1:2600,T:g.T,F:F,M:M,move:move,arrows:arrows,bonds:bonds,chg:chg,g:g};
       ui(); kick();
     }
     bPrev.addEventListener('click',()=>{ playing=false; if(i>0) go(i-1); if(opts.track) opts.track('mech-back',{mech:id}); });
@@ -1212,8 +892,8 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
     const col=k>=1?c1:c0; const f0=k>=2?c1:c0; let s='<rect width="360" height="160" rx="10" fill="'+CREAM+'"/><rect x="0" y="142" width="360" height="18" fill="'+BENCH+'"/><rect x="0" y="142" width="360" height="3" fill="'+BENCHD+'"/>';
     s+='<rect x="66" y="126" width="84" height="14" rx="4" fill="'+(heat?'#e2574c':'#8d9590')+'" stroke="'+INK+'" stroke-width="1.6"/>';
     s+='<circle cx="108" cy="100" r="26" fill="#eaf4f3" stroke="'+INK+'" stroke-width="2"/><path class="tb-liq" data-to="'+c1+'" d="M84 106 A26 26 0 0 0 132 106 Z" fill="'+f0+'"/><rect x="102" y="56" width="12" height="20" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>';
-    if(m==='dis'){ s+='<g transform="rotate(16 114 58)"><rect x="118" y="50" width="150" height="16" rx="6" fill="#d6ecf7" stroke="'+INK+'" stroke-width="1.8"/><line x1="114" y1="58" x2="272" y2="58" stroke="'+INK+'" stroke-width="1.4"/></g>';
-      s+='<path d="M274 96 V132 a10 10 0 0 0 20 0 V96" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+(k>=1?'<path d="M276 118 V132 a8 8 0 0 0 16 0 V118 Z" fill="#f3efdf"/>':'')+TX(284,88,'receiver',{s:8.5,w:600,f:1}); }
+    if(m==='dis'){ s+='<g transform="rotate(18 114 58)"><rect x="122" y="50" width="118" height="16" rx="6" fill="#d6ecf7" stroke="'+INK+'" stroke-width="1.8"/><line x1="114" y1="58" x2="244" y2="58" stroke="'+INK+'" stroke-width="1.4"/></g>';
+      s+='<path d="M237 98 L262 110" stroke="'+INK+'" stroke-width="1.8"/><path d="M258 106 V132 a10 10 0 0 0 20 0 V106" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+(k>=1?'<path d="M260 120 V132 a8 8 0 0 0 16 0 V120 Z" fill="#f3efdf"/>':'')+TX(286,126,'receiver',{s:8.5,w:600,a:'start',f:1}); }
     if(m==='ref'){ s+='<rect x="100" y="8" width="16" height="50" rx="5" fill="#d6ecf7" stroke="'+INK+'" stroke-width="1.8"/><line x1="108" y1="6" x2="108" y2="58" stroke="'+INK+'" stroke-width="1.4"/>'+TX(150,30,'condenser up: vapour drips back',{s:8.5,w:600,a:'start',f:1}); }
     if(m==='pcc'||m==='nab') s+=TX(176,70,m==='pcc'?'stirred at room temperature':'stirred, then dilute acid',{s:8.5,w:600,a:'start',f:1});
     const AA=OXA.find(a=>a.n===R.pub.st[1].A.n), res=out==='none'?'no oxidation: nothing new forms':'collected: '+AA[out];
@@ -1224,11 +904,11 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
     let s='<rect width="360" height="160" rx="10" fill="'+CREAM+'"/><rect x="0" y="142" width="360" height="18" fill="'+BENCH+'"/><rect x="0" y="142" width="360" height="3" fill="'+BENCHD+'"/>';
     s+='<rect x="40" y="126" width="84" height="14" rx="4" fill="'+(hot?'#e2574c':'#8d9590')+'" stroke="'+INK+'" stroke-width="1.6"/>';
     s+='<circle cx="82" cy="100" r="26" fill="#eaf4f3" stroke="'+INK+'" stroke-width="2"/><path d="M58 106 A26 26 0 0 0 106 106 Z" fill="'+(m==='ox'?'#e2852b':'#f3efdf')+'"/><rect x="76" y="56" width="12" height="20" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>';
-    s+=TX(82,48,!m?esc(D.n):hot?(m==='c170'?'about 170 °C':'about 140 °C'):(m==='dil'?'room temperature':'warm'),{s:9,w:700,f:1});
+    s+=TX(82,26,!m?esc(D.n):hot?(m==='c170'?'about 170 °C':'about 140 °C'):(m==='dil'?'room temperature':'warm'),{s:9,w:700,f:1});
     s+='<path d="M88 64 Q150 40 196 70" fill="none" stroke="'+INK+'" stroke-width="2"/>';
-    s+='<path d="M196 70 V132 a10 10 0 0 0 20 0 V70" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+TX(206,62,'product',{s:8.5,w:600,f:1});
+    s+='<path d="M196 70 V132 a10 10 0 0 0 20 0 V70" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/>'+TX(210,44,'product',{s:8.5,w:600,f:1});
     const tested=k>=1&&!!m, gone=out==='ene';
-    s+='<path d="M278 70 V132 a10 10 0 0 0 20 0 V70" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/><path class="tb-liq" data-to="'+(gone?CLEAR:ORANGE)+'" d="M280 100 V132 a8 8 0 0 0 16 0 V100 Z" fill="'+(k>=2&&gone?CLEAR:ORANGE)+'"/>'+TX(288,62,'+ bromine water',{s:8.5,w:600,f:1});
+    s+='<path d="M278 70 V132 a10 10 0 0 0 20 0 V70" fill="#eaf4f3" stroke="'+INK+'" stroke-width="1.8"/><path class="tb-liq" data-to="'+(gone?CLEAR:ORANGE)+'" d="M280 100 V132 a8 8 0 0 0 16 0 V100 Z" fill="'+(k>=2&&gone?CLEAR:ORANGE)+'"/>'+TX(292,44,'+ bromine water',{s:8.5,w:600,f:1});
     if(tested) s+=TX(180,156,gone?'bromine water: orange disappears':'bromine water: stays orange',{s:9.5,w:800,c:'#fff',f:1});
     return '<svg class="draw" viewBox="0 0 360 160" role="img" aria-label="Dehydration flask, the product, and a bromine water test on it">'+s+'</svg>'; }
   function animateTubes(box){ if(!box) return; setTimeout(()=>{ box.querySelectorAll('.tb-liq[data-to]').forEach(p=>p.setAttribute('fill',p.dataset.to)); },RMO?0:60); }
@@ -1605,7 +1285,7 @@ ester:{title:'Making an ester (simplified)', aria:'Simplified animation: the O o
   $('#brief-stp').addEventListener('click',()=>{ closeBrief(); openSTP(''); });
 
   /* test hook: lets the automated checks read the round (no effect for students) */
-  window.__lab={get R(){ return R; }, makeRound:makeRound, checkPart:checkPart, get solved(){ return solved; }};
+  window.__lab={get R(){ return R; }, makeRound:makeRound, checkPart:checkPart, get solved(){ return solved; }, draw:{ox:oxSVG,dh:dhSVG}};
 
   setAppH(); buildPages(); newRound(); goPage(0);
 })();
