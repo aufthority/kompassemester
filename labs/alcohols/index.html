@@ -438,6 +438,8 @@ svg.mol.sm{max-height:calc(var(--k) * 5.2em)}
 @media (min-width:760px) and (orientation:landscape){.si.has-ill .ill .mech canvas{max-width:calc(var(--k,1) * var(--app-h,100vh) * .47 * var(--mar,1.8))}}
 @media (max-height:700px){.mech canvas{max-width:calc(var(--k,1) * var(--app-h,100vh) * .28 * var(--mar,1.8))}.mech .mech-key{display:none}}
 
+/* educators can step through checks and the quiz without answering */
+.edu .choice-set .next-q{display:inline-block}
 </style>
 </head>
 <body>
@@ -2284,7 +2286,7 @@ function lens(c,ox,oy,open,micro,o={}){if(open<=.01)return;const e=ez(cl(open)),
       if(!data){ renderCertBox(); return; }
       signedIn=true; profileName=(data.full_name||'').trim();
       try{ previewOn=data.role==='educator' && !!sessionStorage.getItem('kompas.previewCourse'); }catch(_){ previewOn=false; }
-      isEducator=data.role==='educator' && !previewOn;
+      isEducator=data.role==='educator' && !previewOn; document.documentElement.classList.toggle('edu',isEducator);
       if(data.role==='educator'){ saveOn=false; if(previewOn){ maxReached=1; current=1; } }
       else { PKEY='kompas.alcohols.progress.u.'+session.user.id; loadProgress(); }
       show(current); buildToc(); renderCertBox(); updateGate(false);

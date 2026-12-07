@@ -2263,6 +2263,8 @@ async function logEngagementEvent(eventType, { topicId = null, metadata = {} } =
   document.getElementById('lab-' + lab + '-link').addEventListener('click', async e => {
     e.preventDefault();
     const href = e.currentTarget.getAttribute('href');
+    /* opened outside "View as student": drop any preview flag left in this tab, so the lab does not lock as if previewing */
+    if (!previewMode) { try { sessionStorage.removeItem('kompas.previewCourse'); } catch (_) {} }
     history.replaceState(null, '', '#labs');
     await Promise.race([
       logEngagementEvent('lab_open', { metadata: { lab } }),
