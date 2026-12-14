@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -37,13 +37,17 @@
   --radius-lg: 22px;
   --radius-md: 14px;
   --radius-sm: 9px;
-  --font-display: 'Fraunces', ui-serif, serif;
-  --font-body: 'IBM Plex Sans', ui-sans-serif, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Unbounded', ui-sans-serif, sans-serif;
+  --font-body: 'Hanken Grotesk', ui-sans-serif, sans-serif;
+  /* Numbers use the body font with tabular figures (set on body), not a
+     monospace face. --font-code is for the few boxes where people type
+     or read raw formats. */
+  --font-mono: 'Hanken Grotesk', ui-sans-serif, sans-serif;
+  --font-code: ui-monospace, Menlo, Consolas, monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{font-family:var(--font-body);color:var(--ink);min-height:100vh;background:var(--ivory);position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--font-body);font-variant-numeric:tabular-nums;color:var(--ink);min-height:100vh;background:var(--ivory);position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 body::before, body::after{content:'';position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;}
 body::before{width:520px;height:520px;background:radial-gradient(circle, rgba(201,162,39,0.35), transparent 70%);top:-160px; right:-140px;}
 body::after{width:600px;height:600px;background:radial-gradient(circle, rgba(45,106,79,0.28), transparent 70%);bottom:-200px; left:-180px;}
@@ -60,7 +64,7 @@ button{cursor:pointer;}
 .auth-card{width:100%;max-width:380px;padding:36px 32px;text-align:center;}
 .auth-mark{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--glass-bg-strong);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(45,106,79,0.18);overflow:hidden;}
 .auth-mark img{width:78%;height:78%;object-fit:contain;}
-.auth-card h1{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--forest-900);margin-bottom:6px;}
+.auth-card h1{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--forest-900);margin-bottom:6px;}
 .auth-card p.sub{font-size:13px;color:var(--ink-soft);margin-bottom:26px;}
 .field{text-align:left;margin-bottom:14px;}
 .field label{display:block;font-size:12px;font-weight:600;color:var(--forest-700);margin-bottom:5px;}
@@ -79,9 +83,8 @@ button{cursor:pointer;}
 .auth-tour{margin-top:22px;padding-top:18px;border-top:1px solid rgba(27,67,50,0.12);}
 .btn-tour{width:100%;padding:11px;background:rgba(27,67,50,0.06);color:var(--forest-700);border:1px solid rgba(27,67,50,0.2);border-radius:var(--radius-sm);font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s;}
 .btn-tour:hover{background:rgba(27,67,50,0.11);}
-.tour-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
-.tour-list .lab-card{padding:14px 16px;text-align:left;}
-.tour-list .lab-card h3{font-size:15px;}
+.tour-list{margin-top:14px;}
+.tour-list .lab-chips{margin:0 -22px;padding:0 22px 2px;}
 .pdpa-notice{text-align:left;background:rgba(255,255,255,0.55);border:1px solid rgba(27,67,50,0.14);border-radius:var(--radius-sm);padding:14px 15px;margin:16px 0 14px;font-size:11.5px;line-height:1.55;color:var(--ink-soft);max-height:180px;overflow-y:auto;}
 .pdpa-notice h4{font-size:12px;color:var(--forest-900);margin-bottom:6px;}
 .pdpa-notice p{margin-bottom:8px;}
@@ -108,7 +111,8 @@ button{cursor:pointer;}
 .topbar-brand{display:flex;align-items:center;gap:10px;}
 .topbar-mark{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
 .topbar-mark img{width:100%;height:100%;object-fit:contain;}
-.topbar-name{font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--forest-900);}
+.topbar-name{font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--forest-900);white-space:nowrap;}
+@media(max-width:420px){.topbar-name{font-size:14px;}}
 .topbar-right{display:flex;align-items:center;gap:12px;}
 .topbar-user{font-size:12.5px;color:var(--ink-soft);}
 .btn-signout{font-size:12px;font-weight:600;color:var(--forest-700);background:rgba(255,255,255,0.5);border:1px solid var(--glass-border);padding:6px 12px;border-radius:99px;}
@@ -180,7 +184,10 @@ button:hover .icon-flask-conical,button:focus-visible .icon-flask-conical{transf
 .view{display:none;}
 .view.active{display:block;}
 .section-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-600);margin-bottom:8px;}
-.greeting{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--forest-900);margin-bottom:20px;}
+.greeting{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--forest-900);margin-bottom:20px;overflow-wrap:anywhere;}
+
+/* Unbounded runs wide: pull its tracking in a little everywhere it is used. */
+.auth-card h1,.topbar-name,.greeting,.badge-name,.badge-info-tier-name,.health-head h2,.stat-card .big,.stat-value,.caller-name,.ins-panel h3,.grp-name,.vt-title,.modal-title,#install-banner .ib-title,.wp-title{letter-spacing:-0.015em;}
 
 /* ACADEMIC HEALTH HERO */
 .badge-card{padding:18px 20px;margin-bottom:16px;}
@@ -240,6 +247,55 @@ button:hover .icon-flask-conical,button:focus-visible .icon-flask-conical{transf
 .habit-dots .dot.filled{background:linear-gradient(135deg,var(--forest-500),var(--gold-500));}
 .habit-dots .dot.today{box-shadow:0 0 0 2px rgba(201,162,39,0.5);}
 
+/* WAYPOINT HOME: this week's task first, then route, badge, stats, rhythm */
+.home-eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7a5610;margin-bottom:4px;}
+.home-eyebrow:empty{display:none;}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px;}
+.home-side>*:last-child{margin-bottom:0;}
+@media(min-width:1000px){.home-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;}}
+.waypoint-card{background:linear-gradient(160deg,var(--forest-700),var(--forest-900));border-radius:var(--radius-lg);padding:22px 20px 20px;color:var(--ivory);box-shadow:0 14px 30px rgba(16,36,28,0.22);}
+.wp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.wp-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300);}
+.wp-due{font-size:12px;color:#c9d8cf;white-space:nowrap;}
+.wp-title{font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.25;margin-top:10px;overflow-wrap:anywhere;}
+.wp-sub{font-size:13.5px;color:#c9d8cf;margin-top:4px;line-height:1.4;}
+.wp-progress{display:flex;align-items:center;gap:10px;margin-top:16px;}
+.wp-track{flex:1;height:6px;border-radius:99px;background:rgba(248,246,239,0.15);overflow:hidden;}
+.wp-fill{height:100%;border-radius:99px;background:var(--gold-300);transition:width .5s ease;}
+.wp-count{font-size:12px;font-weight:600;color:var(--gold-300);white-space:nowrap;}
+.wp-steps{margin-top:8px;}
+.wp-step{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:4px 0;background:none;border:none;border-bottom:1px solid rgba(248,246,239,0.08);color:var(--ivory);text-align:left;font-size:14.5px;}
+.wp-step:last-child{border-bottom:none;}
+.wp-check{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid rgba(248,246,239,0.45);transition:background .2s ease,border-color .2s ease;}
+.wp-step.done .wp-check{background:var(--gold-300);border-color:var(--gold-300);}
+.wp-check svg{width:14px;height:14px;}
+.wp-label{flex:1;}
+.wp-step.done .wp-label{color:#9fb8aa;text-decoration:line-through;}
+.wp-pts{font-size:11.5px;color:#9fb8aa;white-space:nowrap;}
+.wp-go{margin-top:16px;width:100%;min-height:48px;border:none;border-radius:14px;background:var(--gold-300);color:var(--forest-900);font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;}
+.wp-go[disabled]{opacity:.85;cursor:default;}
+@media(min-width:1000px){.wp-title{font-size:24px;}}
+.route-strip{margin:6px 0 18px;}
+.route-strip:empty{display:none;}
+.route-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink-soft);}
+.route-head b{font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.route-line{position:relative;display:flex;justify-content:space-between;align-items:center;height:22px;margin-top:10px;}
+.route-line::before{content:'';position:absolute;left:5px;right:5px;top:10px;height:2px;background:rgba(27,67,50,0.15);}
+.route-done{position:absolute;left:5px;top:10px;height:2px;background:var(--forest-500);}
+.route-dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--ivory);border:2px solid rgba(27,67,50,0.22);box-sizing:border-box;}
+.route-dot.past{background:var(--forest-500);border-color:var(--forest-500);}
+.route-dot.now{width:20px;height:20px;background:var(--gold-300);border:4px solid var(--forest-700);}
+.health-hint{font-size:11.5px;color:var(--ink-soft);}
+.habit-row{width:100%;background:none;border-left:none;border-right:none;border-top:none;text-align:left;font:inherit;color:inherit;min-height:48px;}
+.habit-dots .dot.today:not(.filled){background:transparent;box-shadow:none;border:2px dashed var(--gold-600);box-sizing:border-box;}
+.habit-days{display:flex;gap:5px;margin-left:126px;margin-top:4px;}
+.habit-days span{flex:1;max-width:16px;text-align:center;font-size:9.5px;color:var(--ink-soft);}
+.guide-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:13px 2px;font-size:13px;font-weight:600;color:var(--forest-700);border-top:1px solid rgba(27,67,50,0.08);}
+.guide-more summary::-webkit-details-marker{display:none;}
+.guide-more summary::after{content:'';width:8px;height:8px;border-right:1.6px solid var(--ink-soft);border-bottom:1.6px solid var(--ink-soft);transform:rotate(45deg);transition:transform .18s ease;}
+.guide-more[open] summary::after{transform:rotate(-135deg);}
+@media (prefers-reduced-motion: reduce){.wp-fill,.wp-check,.badge-fill{transition:none;}}
+
 .quick-actions{display:flex;gap:10px;margin-bottom:18px;}
 .quick-action-btn{flex:1;padding:12px 10px;border-radius:14px;border:1px solid rgba(27,67,50,0.15);background:rgba(255,255,255,0.55);font-size:12.5px;font-weight:600;color:var(--forest-900);display:flex;align-items:center;justify-content:center;gap:7px;transition:border-color .12s, background .12s;}
 .quick-action-btn:hover{border-color:var(--forest-500);background:rgba(255,255,255,0.8);}
@@ -248,10 +304,9 @@ button:hover .icon-flask-conical,button:focus-visible .icon-flask-conical{transf
 .quick-action-btn .qa-icon .icon{width:16px;height:16px;}
 
 .card-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
-@media(max-width:480px){.card-row{grid-template-columns:1fr;}}
 .stat-card{padding:18px;}
 .stat-card .label{font-size:11.5px;color:var(--ink-soft);margin-bottom:4px;}
-.stat-card .big{font-family:var(--font-mono);font-size:24px;font-weight:600;color:var(--forest-900);}
+.stat-card .big{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--forest-900);line-height:1.25;}
 .stat-card .cap{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
 
 .card{padding:18px 20px;margin-bottom:12px;}
@@ -263,6 +318,37 @@ button:hover .icon-flask-conical,button:focus-visible .icon-flask-conical{transf
 .lab-card:hover{box-shadow:0 12px 30px rgba(16,36,28,0.16);}
 .lab-card:active{transform:scale(0.99);}
 .lab-card .meta{margin-top:2px;line-height:1.5;}
+/* LAB SHELF: course chips, then each course's labs by unit as two-column tiles */
+.lab-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -20px 0;padding:0 20px 2px;}
+.lab-chips::-webkit-scrollbar{display:none;}
+.lab-chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(27,67,50,0.15);background:rgba(255,255,255,0.7);font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;}
+.lab-chip span{font-size:12px;color:var(--ink-soft);}
+.lab-chip.active{background:var(--forest-700);border-color:var(--forest-700);color:var(--ivory);}
+.lab-chip.active span{color:var(--gold-300);}
+.lab-shelf-sum{font-size:12.5px;color:var(--ink-soft);margin:10px 2px 0;}
+.lab-course{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:-0.015em;color:var(--forest-900);margin:24px 2px 0;}
+.lab-unit{display:flex;align-items:baseline;gap:8px;margin:18px 2px 8px;}
+.lab-unit-tag{font-size:11.5px;font-weight:700;color:#7a5610;white-space:nowrap;}
+.lab-unit-name{font-size:14px;font-weight:600;color:var(--forest-900);}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media(min-width:700px){.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(min-width:1000px){.lab-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.lab-tile{display:flex;flex-direction:column;min-height:150px;padding:10px;border-radius:18px;background:rgba(255,255,255,0.85);border:1px solid rgba(27,67,50,0.1);text-align:left;color:var(--ink);text-decoration:none;transition:box-shadow .15s, transform .1s;}
+.lab-tile-text{display:flex;flex-direction:column;flex:1;min-width:0;}
+@media(max-width:699px){.lab-grid.single .lab-tile{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0;}.lab-grid.single .lab-art{width:88px;flex-shrink:0;}.lab-grid.single .lab-tile-name{margin-top:0;}}
+.lab-tile:hover{box-shadow:0 10px 24px rgba(16,36,28,0.12);}
+.lab-tile:active{transform:scale(0.98);}
+.lab-art{height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--forest-700);background:#e7efe9;}
+.lab-art.gold{background:#f6ecd0;}
+.lab-tile-name{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:-0.015em;line-height:1.25;color:var(--forest-900);margin-top:10px;overflow-wrap:anywhere;}
+.lab-tile-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
+.lab-tile-type{font-size:12px;color:var(--ink-soft);}
+.lab-badge{font-size:11px;font-weight:700;color:#7a5610;background:#f6ecd0;border-radius:99px;padding:3px 8px;}
+.lab-sheet-unit{font-size:12px;font-weight:700;color:#7a5610;margin-bottom:4px;}
+.lab-sheet-desc{font-size:14.5px;line-height:1.55;color:var(--ink);}
+.lab-sheet-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.lab-sheet-chips span{font-size:12px;font-weight:600;color:var(--forest-700);background:#e7efe9;border-radius:99px;padding:6px 11px;}
+.lab-sheet-open{margin-top:18px;min-height:50px;border-radius:14px;background:var(--forest-700);color:var(--ivory);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;}
 .lab-card-go{flex-shrink:0;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(135deg, var(--forest-700), var(--forest-500));padding:7px 14px;border-radius:99px;white-space:nowrap;}
 
 .assess-row{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(27,67,50,0.08);gap:10px;}
@@ -324,7 +410,7 @@ button.stat-card{cursor:pointer;transition:border-color .15s, box-shadow .15s;}
 button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 .stat-card.active{border:2px solid var(--forest-700);padding:13px 15px;}
 .stat-label{font-size:11.5px;color:var(--ink-soft);margin-bottom:4px;}
-.stat-value{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--forest-900);line-height:1.2;}
+.stat-value{font-family:var(--font-display);font-size:21px;font-weight:600;color:var(--forest-900);line-height:1.2;}
 .stat-value small{font-family:var(--font-body, inherit);font-size:12px;font-weight:400;color:var(--ink-soft);}
 .stat-sub{font-size:10.5px;color:var(--ink-soft);margin-top:4px;}
 .tier-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 2px;background:rgba(27,67,50,0.08);}
@@ -336,7 +422,7 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 .caller-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 .caller-head h3{font-size:14px;font-weight:600;color:var(--forest-900);}
 .caller-meta{font-size:11.5px;color:var(--ink-soft);}
-.caller-name{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--forest-900);line-height:1.25;margin:12px 0 4px;min-height:33px;overflow-wrap:anywhere;}
+.caller-name{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--forest-900);line-height:1.25;margin:12px 0 4px;min-height:33px;overflow-wrap:anywhere;}
 .caller-name.spinning{color:var(--ink-soft);}
 .caller-name.empty{font-family:var(--font-body);font-size:13px;font-weight:400;color:var(--ink-soft);min-height:0;}
 .caller-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
@@ -443,7 +529,7 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 .manage-result.err{color:#a9491f;}
 .manage-confirm-box{margin-top:10px;padding:12px;border:1px solid rgba(169,73,31,0.3);border-radius:var(--radius-sm);background:rgba(169,73,31,0.05);}
 .manage-confirm-box p{font-size:11.5px;color:#8a3517;margin-bottom:8px;}
-.manage-confirm-box input{width:100%;padding:9px 12px;border:1px solid rgba(169,73,31,0.3);border-radius:var(--radius-sm);font-size:13px;font-family:var(--font-mono);margin-bottom:10px;}
+.manage-confirm-box input{width:100%;padding:9px 12px;border:1px solid rgba(169,73,31,0.3);border-radius:var(--radius-sm);font-size:13px;font-family:var(--font-code);margin-bottom:10px;}
 /* uploads */
 .upload-card{padding:20px;margin-bottom:16px;}
 .upload-card h3{font-size:15px;font-weight:600;color:var(--forest-900);margin-bottom:2px;}
@@ -556,9 +642,9 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 .bank-opt.correct::before{content:'✓';position:absolute;left:0;color:var(--forest-500);}
 .bank-q-actions{margin-top:6px;}
 .bank-del-btn{font-size:11px;font-weight:600;color:#a9491f;background:rgba(169,73,31,0.08);border:1px solid rgba(169,73,31,0.2);border-radius:99px;padding:4px 12px;}
-.bulk-textarea{width:100%;min-height:180px;padding:12px 14px;border:1px solid rgba(27,67,50,0.18);border-radius:var(--radius-sm);background:rgba(255,255,255,0.7);font-family:var(--font-mono);font-size:12.5px;line-height:1.6;color:var(--ink);resize:vertical;}
+.bulk-textarea{width:100%;min-height:180px;padding:12px 14px;border:1px solid rgba(27,67,50,0.18);border-radius:var(--radius-sm);background:rgba(255,255,255,0.7);font-family:var(--font-code);font-size:12.5px;line-height:1.6;color:var(--ink);resize:vertical;}
 .bulk-format-hint{font-size:11px;color:var(--ink-soft);line-height:1.6;margin:8px 0 12px;padding:10px 12px;background:rgba(255,255,255,0.4);border-radius:var(--radius-sm);border:1px solid rgba(27,67,50,0.1);}
-.bulk-format-hint code{font-family:var(--font-mono);background:rgba(27,67,50,0.06);padding:1px 4px;border-radius:3px;}
+.bulk-format-hint code{font-family:var(--font-code);background:rgba(27,67,50,0.06);padding:1px 4px;border-radius:3px;}
 .parse-error{font-size:11.5px;color:#a9491f;padding:2px 0;}
 .notes-editor-textarea{width:100%;min-height:160px;padding:12px 14px;border:1px solid rgba(27,67,50,0.18);border-radius:var(--radius-sm);background:rgba(255,255,255,0.7);font-family:var(--font-body);font-size:13.5px;line-height:1.6;color:var(--ink);resize:vertical;}
 .content-save-result{margin-top:10px;font-size:12px;color:var(--forest-700);display:none;}
@@ -721,86 +807,103 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
         <button class="modal-close" id="tour-close" type="button" aria-label="Close"><svg class="icon icon-x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
       </div>
       <div class="meta">Try the labs and explainers Kompas Semester students use. No account needed.</div>
-      <div class="tour-list">
-        <a class="card glass lab-card" href="labs/orbitals.html" data-tour="orbitals">
-          <div><h3>Atomic Orbital Lab</h3><div class="meta">See s, p and d orbitals in 3D, from hydrogen to krypton.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/atomic-structure.html" data-tour="atomic-structure">
-          <div><h3>Atomic Structure Explorer</h3><div class="meta">Build an atom and see how its electrons are arranged.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/trends.html" data-tour="trends">
-          <div><h3>Periodic Trends Lab</h3><div class="meta">Atomic size, ionisation energy and electronegativity across the table.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/periodic-trends/index.html" data-tour="periodic-trends">
-          <div><h3>Periodic Trends Explainer</h3><div class="meta">The same trends page by page, with quick checks.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/chemical-bonding/index.html" data-tour="chemical-bonding">
-          <div><h3>Chemical Bonding Explainer</h3><div class="meta">Lewis structures, VSEPR shapes, polarity and bond type.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/stoichiometry/index.html" data-tour="stoichiometry">
-          <div><h3>Mole and Stoichiometry Explainer</h3><div class="meta">The mole, balancing equations, limiting reagent and yield.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/gases/index.html" data-tour="gases">
-          <div><h3>Gases Explainer</h3><div class="meta">The gas laws, PV = nRT, kinetic theory and real gases, with the Gas Bench lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/solids-liquids/index.html" data-tour="solids-liquids">
-          <div><h3>Solids and Liquids Explainer</h3><div class="meta">Crystal types, liquid properties, heating curves and phase diagrams, with the Phase Bench lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/solutions/index.html" data-tour="solutions">
-          <div><h3>Solutions Explainer</h3><div class="meta">Types of solution, concentration, dilution and colligative properties, with the Compounding Bench lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/acidbase.html" data-tour="acidbase">
-          <div><h3>Acid–Base Lab</h3><div class="meta">Strong and weak acids, pH and titration curves.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/titration.html" data-tour="titration">
-          <div><h3>Titration &amp; Gravimetry Lab</h3><div class="meta">Acid–base, precipitation, redox and EDTA titrations, plus gravimetry.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/osd/index.html" data-tour="osd">
-          <div><h3>Oral Solid Doses Lab</h3><div class="meta">How tablets and capsules are designed and made.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/hydrocarbons/index.html" data-tour="hydrocarbons">
-          <div><h3>Hydrocarbons Lab</h3><div class="meta">Name and draw alkanes and alkenes; see combustion and cracking.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/arenes/index.html" data-tour="arenes">
-          <div><h3>Arenes Explainer</h3><div class="meta">Name benzene compounds, test aromaticity and predict benzene’s reactions, with the Ring Bench lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/haloalkanes/index.html" data-tour="haloalkanes">
-          <div><h3>Haloalkanes Explainer</h3><div class="meta">Name haloalkanes, predict their reactions and rank their reactivity, with the Halo Bench lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/alcohols/index.html" data-tour="alcohols">
-          <div><h3>Alcohols and Phenols Explainer</h3><div class="meta">Name, make and react alcohols and phenols, with curly-arrow animations and the Alcohol Bench lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/chromatography/index.html" data-tour="chromatography">
-          <div><h3>Chromatography Explainer</h3><div class="meta">Extraction, TLC, HPLC and GC, with animations of why compounds separate.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/spectroscopy/index.html" data-tour="spectroscopy">
-          <div><h3>Spectroscopy Explainer</h3><div class="meta">UV/visible and IR spectroscopy, with UV and IR lab benches.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass lab-card" href="labs/qc-practice/index.html" data-tour="qc-practice">
-          <div><h3>Reference Standards and GLP Explainer</h3><div class="meta">Reference standards, good laboratory practice, lab safety and technique, with the QC Lab Day lab.</div></div>
-          <span class="lab-card-go">Open</span>
-        </a>
+      <div class="tour-list" id="tour-list"></div>
       </div>
     </div>
   </div>
+  <script>
+/* ---------- INTERACTIVE LABS: the one list ----------
+   Every place that shows labs (sign-in tour, student Learning, educator
+   Labs tab) reads this list. To add a lab, or move one between courses,
+   edit it here only. "courses" maps each course code to the unit label shown
+   on the shelf ("Unit 8 · Acids and bases"); a lab may list several courses. */
+const KOMPAS_LABS = [
+  {"id": "atomic-structure", "href": "labs/atomic-structure.html", "title": "Atomic Structure Explorer", "short": "Atomic structure", "type": "Lab", "art": "atom", "courses": {"PHCH 4112": "Unit 2 · Atomic structure"}, "blurb": "Build an atom and see how its electrons are arranged.", "desc": "Fly into hydrogen, neon and sodium in 3D: orbital clouds, electron configuration, then the nucleus. Build any atom from 1 to 11 electrons."},
+  {"id": "orbitals", "href": "labs/orbitals.html", "title": "Atomic Orbital Lab", "short": "Orbitals in 3D", "type": "Lab", "art": "atom", "courses": {"PHCH 4112": "Unit 2 · Atomic structure"}, "blurb": "See s, p and d orbitals in 3D, from hydrogen to krypton.", "desc": "See s, p and d orbitals in 3D, from hydrogen to krypton, with a guided lesson on energy levels and orbital shapes."},
+  {"id": "trends", "href": "labs/trends.html", "title": "Periodic Trends Lab", "short": "Periodic trends", "type": "Lab", "art": "grid", "courses": {"PHCH 4112": "Unit 2 · Atomic structure"}, "blurb": "Atomic size, ionisation energy and electronegativity across the table.", "desc": "One tug-of-war behind every trend: effective nuclear charge, atomic and ionic size, ionisation energy, electron affinity and electronegativity, then bonds and molecular polarity."},
+  {"id": "periodic-trends", "href": "labs/periodic-trends/index.html", "title": "Periodic Trends Explainer", "short": "Trends explained", "type": "Explainer", "art": "grid", "courses": {"PHCH 4112": "Unit 2 · Atomic structure"}, "blurb": "The same trends page by page, with quick checks.", "desc": "The same trends, page by page: Zeff, size, ionisation energy, electron affinity and electronegativity, with quick checks, a bond-type calculator and a pharmacy link to solubility."},
+  {"id": "stoichiometry", "href": "labs/stoichiometry/index.html", "title": "Mole and Stoichiometry Explainer", "short": "Mole and stoichiometry", "type": "Explainer + bench", "art": "flask", "courses": {"PHCH 4112": "Unit 3 · Stoichiometry"}, "blurb": "The mole, balancing equations, limiting reagent and yield.", "desc": "The mole, types of reaction and balancing equations, then limiting reagent and percentage yield, with the Reaction Bench hospital pharmacy lab and a periodic table to calculate with."},
+  {"id": "chemical-bonding", "href": "labs/chemical-bonding/index.html", "title": "Chemical Bonding Explainer", "short": "Chemical bonding", "type": "Explainer + bench", "art": "molecule", "courses": {"PHCH 4112": "Unit 4 · Chemical bonding"}, "blurb": "Lewis structures, VSEPR shapes, polarity and bond type.", "desc": "Why atoms bond, Lewis structures, hybridisation and VSEPR shapes, electronegativity and bond type, polarity and intermolecular forces, with the Molecule Bench 3D practice lab."},
+  {"id": "gases", "href": "labs/gases/index.html", "title": "Gases Explainer", "short": "Gases", "type": "Explainer + bench", "art": "particles", "courses": {"PHCH 4112": "Unit 5 · Gases"}, "blurb": "The gas laws, PV = nRT, kinetic theory and real gases, with the Gas Bench lab.", "desc": "Pressure, the gas laws, the ideal gas equation, gas mixtures, kinetic molecular theory and real gases (van der Waals), with the five-station Gas Bench lab, and a certificate when you finish."},
+  {"id": "solids-liquids", "href": "labs/solids-liquids/index.html", "title": "Solids and Liquids Explainer", "short": "Solids and liquids", "type": "Explainer + bench", "art": "lattice", "courses": {"PHCH 4112": "Unit 6 · Liquids and solids"}, "blurb": "Crystal types, liquid properties, heating curves and phase diagrams, with the Phase Bench lab.", "desc": "Crystal types and unit cells, surface tension, viscosity and vapour pressure, heating curves and phase diagrams, with the three-station Phase Bench lab, and a certificate when you finish."},
+  {"id": "solutions", "href": "labs/solutions/index.html", "title": "Solutions Explainer", "short": "Solutions", "type": "Explainer + bench", "art": "flask", "courses": {"PHCH 4112": "Unit 7 · Solutions"}, "blurb": "Types of solution, concentration, dilution and colligative properties, with the Compounding Bench lab.", "desc": "Types of solution, saturation, Henry’s law, ideal and real solutions, concentration units, dilution and colligative properties, with the three-station Compounding Bench lab, and a certificate when you finish."},
+  {"id": "acidbase", "href": "labs/acidbase.html", "title": "Acid–Base Lab", "short": "Acid–base", "type": "Lab", "art": "flask", "courses": {"PHCH 4112": "Unit 8 · Acids and bases", "PHIA 4312": "Acids and bases"}, "blurb": "Strong and weak acids, pH and titration curves.", "desc": "Watch acids and bases react molecule by molecule: strong vs weak, dynamic equilibrium, titration curves, and equivalence vs end point."},
+  {"id": "titration", "href": "labs/titration.html", "title": "Titration & Gravimetry Lab", "short": "Titration and gravimetry", "type": "Lab", "art": "flask", "courses": {"PHCH 4112": "Unit 8 · Acids and bases", "PHIA 4312": "Acids and bases"}, "blurb": "Acid–base, precipitation, redox and EDTA titrations, plus gravimetry.", "desc": "Acid–base, precipitation, redox and EDTA titrations, plus gravimetric analysis: zoom from the flask to the particles and add drops yourself."},
+  {"id": "hydrocarbons", "href": "labs/hydrocarbons/index.html", "title": "Hydrocarbons Lab", "short": "Hydrocarbons", "type": "Lab", "art": "molecule", "courses": {"PHCH 4123": "Hydrocarbons"}, "blurb": "Name and draw alkanes and alkenes; see combustion and cracking.", "desc": "Alkanes, cycloalkanes, alkenes and cycloalkenes: name and draw structures by the IUPAC rules, follow combustion and free-radical halogenation, and see fractional distillation and cracking at work, with the Bromine Water Bench lab."},
+  {"id": "arenes", "href": "labs/arenes/index.html", "title": "Arenes Explainer", "short": "Arenes", "type": "Explainer + bench", "art": "ring", "courses": {"PHCH 4123": "Unit 5 · Arenes"}, "blurb": "Name benzene compounds, test aromaticity and predict benzene’s reactions, with the Ring Bench lab.", "desc": "Benzene and its compounds: naming, aromaticity and stability, and the five substitution reactions of benzene, with the Ring Bench lab (includes the PHCH 4123 assessed round)."},
+  {"id": "haloalkanes", "href": "labs/haloalkanes/index.html", "title": "Haloalkanes Explainer", "short": "Haloalkanes", "type": "Explainer + bench", "art": "molecule", "courses": {"PHCH 4123": "Unit 6 · Haloalkanes"}, "blurb": "Name haloalkanes, predict their reactions and rank their reactivity, with the Halo Bench lab.", "desc": "Haloalkanes: naming and 1°, 2° and 3°, substitution, elimination and the Wurtz reaction, and reactivity trends, with the Halo Bench lab and a certificate when you finish."},
+  {"id": "alcohols", "href": "labs/alcohols/index.html", "title": "Alcohols and Phenols Explainer", "short": "Alcohols and phenols", "type": "Explainer + bench", "art": "ring", "courses": {"PHCH 4123": "Unit 7 · Alcohols and phenols"}, "blurb": "Name, make and react alcohols and phenols, with curly-arrow animations and the Alcohol Bench lab.", "desc": "Alcohols and phenols: naming and 1°, 2° and 3°, properties and acidity, making alcohols, and their reactions, with curly-arrow animations of the electrons, the Alcohol Bench lab and a certificate when you finish."},
+  {"id": "chromatography", "href": "labs/chromatography/index.html", "title": "Chromatography Explainer", "short": "Chromatography", "type": "Explainer + benches", "art": "peaks", "courses": {"PHIA 4312": "Separation"}, "blurb": "Extraction, TLC, HPLC and GC, with animations of why compounds separate.", "desc": "Extraction, TLC, HPLC and GC, with animations of why compounds separate, the TLC Bench and HPLC Bench labs, and a certificate when you finish."},
+  {"id": "spectroscopy", "href": "labs/spectroscopy/index.html", "title": "Spectroscopy Explainer", "short": "Spectroscopy", "type": "Explainer + benches", "art": "peaks", "courses": {"PHIA 4312": "Spectroscopy"}, "blurb": "UV/visible and IR spectroscopy, with UV and IR lab benches.", "desc": "UV/visible and IR/FTIR: Beer–Lambert law, the instruments, sample preparation and IR fingerprints, with the UV Bench and IR Bench labs, and a certificate when you finish."},
+  {"id": "qc-practice", "href": "labs/qc-practice/index.html", "title": "Reference Standards and GLP Explainer", "short": "Standards and GLP", "type": "Explainer + lab", "art": "flask", "courses": {"PHIA 4312": "Quality control"}, "blurb": "Reference standards, good laboratory practice, lab safety and technique, with the QC Lab Day lab.", "desc": "Reference standards, good laboratory practice, documentation (ALCOA+), lab safety and weighing technique, with the QC Lab Day lab, and a certificate when you finish."},
+  {"id": "osd", "href": "labs/osd/index.html", "title": "Oral Solid Doses Lab", "short": "Oral solid doses", "type": "Lab", "art": "lattice", "courses": {"PHIA 4312": "Dosage forms"}, "blurb": "How tablets and capsules are designed and made.", "desc": "How tablets, hard capsules and softgels are made and tested: granulation, the tablet press, and every key QC test, from uniformity of mass to dissolution, with a pharmacopoeia explainer."}
+];
+const LAB_COURSE_ORDER = ['PHCH 4112', 'PHCH 4123', 'PHIA 4312'];
+const LAB_ART = {
+  atom: '<ellipse cx="20" cy="20" rx="16" ry="6"/><ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/>',
+  grid: '<rect x="4" y="8" width="7" height="7"/><rect x="29" y="8" width="7" height="7"/><rect x="4" y="16" width="7" height="7"/><rect x="12" y="16" width="7" height="7"/><rect x="21" y="16" width="7" height="7"/><rect x="29" y="16" width="7" height="7"/><rect x="4" y="24" width="7" height="7"/><rect x="12" y="24" width="7" height="7"/><rect x="21" y="24" width="7" height="7" fill="currentColor"/><rect x="29" y="24" width="7" height="7"/>',
+  molecule: '<circle cx="20" cy="20" r="5"/><circle cx="8" cy="10" r="3.5"/><circle cx="33" cy="12" r="3.5"/><circle cx="12" cy="33" r="3.5"/><circle cx="31" cy="31" r="3.5"/><path d="M16 17l-5-5M24 18l6-4M17 24l-3 6M24 23l5 5"/>',
+  flask: '<path d="M15 5h10M16 5v11L7 31a3 3 0 0 0 2.6 4.5h20.8A3 3 0 0 0 33 31l-9-15V5" stroke-linejoin="round"/><path d="M11 25h18"/><circle cx="17" cy="30" r="1.5" fill="currentColor"/><circle cx="23" cy="28" r="1" fill="currentColor"/>',
+  particles: '<rect x="5" y="5" width="30" height="30" rx="3"/><circle cx="13" cy="14" r="2.2" fill="currentColor"/><circle cx="26" cy="11" r="2.2" fill="currentColor"/><circle cx="20" cy="22" r="2.2" fill="currentColor"/><circle cx="11" cy="28" r="2.2" fill="currentColor"/><circle cx="28" cy="27" r="2.2" fill="currentColor"/><path d="M15 15l3 4M24 13l-2 6"/>',
+  lattice: '<path d="M8 14l12-7 12 7v14l-12 7-12-7z"/><path d="M8 14l12 7 12-7M20 21v14"/><circle cx="20" cy="7" r="2" fill="currentColor"/><circle cx="8" cy="14" r="2" fill="currentColor"/><circle cx="32" cy="14" r="2" fill="currentColor"/><circle cx="20" cy="21" r="2" fill="currentColor"/>',
+  ring: '<path d="M20 6l12 7v14l-12 7-12-7V13z" stroke-linejoin="round"/><circle cx="20" cy="20" r="6"/>',
+  peaks: '<path d="M4 34h32"/><path d="M5 33c3 0 4-1 6-1s3-16 5-16 3 16 5 16 2-9 4-9 3 9 5 9 2-1 5-1" stroke-linejoin="round"/>',
+};
+function labArtSvg(art) { return `<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${LAB_ART[art] || ''}</svg>`; }
+function labCourses(lab) { return Object.keys(lab.courses); }
+function labEsc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+/* Shelf markup, shared by the sign-in tour and the in-app shelf.
+   sel: a course code or 'All'. opts.certs: Set of lab ids with a certificate;
+   opts.myCode + opts.mine: label that chip "My course"; opts.links: tiles are
+   plain links (tour) instead of buttons that open the detail sheet. */
+function labShelfHtml(sel, opts = {}) {
+  const certs = opts.certs || new Set();
+  const chips = ['All'].concat(LAB_COURSE_ORDER).map(c => {
+    const n = c === 'All' ? KOMPAS_LABS.length : KOMPAS_LABS.filter(l => labCourses(l).includes(c)).length;
+    const label = opts.mine && c === opts.myCode ? 'My course' : c;
+    return `<button type="button" class="lab-chip${c === sel ? ' active' : ''}" data-course="${c}" aria-pressed="${c === sel}">${label} <span>${n}</span></button>`;
+  }).join('');
+  const courses = sel === 'All' ? LAB_COURSE_ORDER : [sel];
+  let tiles = 0;
+  const groups = courses.map(c => {
+    // Under "All" a shared lab shows once, in its first course.
+    const labs = KOMPAS_LABS.filter(l => labCourses(l).includes(c) && (sel !== 'All' || labCourses(l)[0] === c));
+    if (!labs.length) return '';
+    const units = [];
+    labs.forEach(l => {
+      const label = l.courses[c];
+      let u = units.find(x => x.label === label);
+      if (!u) { u = { label, labs: [] }; units.push(u); }
+      u.labs.push(l);
+    });
+    tiles += labs.length;
+    return (sel === 'All' ? `<div class="lab-course">${c}</div>` : '') + units.map(u => {
+      const [tag, name] = u.label.includes(' · ') ? u.label.split(' · ') : ['', u.label];
+      return `<div class="lab-unit">${tag ? `<span class="lab-unit-tag">${tag}</span>` : ''}<span class="lab-unit-name">${labEsc(name)}</span></div>
+        <div class="lab-grid${u.labs.length === 1 ? ' single' : ''}">${u.labs.map(l => {
+          const inner = `<span class="lab-art${['grid', 'flask', 'lattice', 'ring'].includes(l.art) ? ' gold' : ''}">${labArtSvg(l.art)}</span>
+            <span class="lab-tile-text"><span class="lab-tile-name">${labEsc(l.short)}</span>
+            <span class="lab-tile-foot"><span class="lab-tile-type">${l.type}</span>${certs.has(l.id) ? '<span class="lab-badge">Certificate</span>' : ''}</span></span>`;
+          return opts.links
+            ? `<a class="lab-tile" href="${l.href}" data-tour="${l.id}">${inner}</a>`
+            : `<button type="button" class="lab-tile" data-lab="${l.id}" data-course="${c}">${inner}</button>`;
+        }).join('')}</div>`;
+    }).join('');
+  }).join('');
+  const certCount = KOMPAS_LABS.filter(l => certs.has(l.id) && (sel === 'All' || labCourses(l).includes(sel))).length;
+  return `<div class="lab-chips" role="group" aria-label="Show labs for">${chips}</div>
+    <div class="lab-shelf-sum">${tiles} lab${tiles === 1 ? '' : 's'}${sel === 'All' ? ' across all courses' : ' for ' + sel}${certCount ? ' · ' + certCount + ' certificate' + (certCount === 1 ? '' : 's') + ' earned' : ''}</div>
+    ${groups}`;
+}
+/* Sign-in tour: the same shelf, every course, tiles link straight to the lab. */
+(() => {
+  const host = document.getElementById('tour-list');
+  let sel = 'All';
+  const draw = () => { host.innerHTML = labShelfHtml(sel, { links: true }); };
+  host.addEventListener('click', e => { const chip = e.target.closest('.lab-chip'); if (chip) { sel = chip.dataset.course; draw(); } });
+  draw();
+})();
+  </script>
   <script>
 /* ---------- LAB TOUR (sign-in screen) ---------- */
 (() => {
@@ -885,27 +988,36 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 
       <!-- STUDENT: HOME (Academic Health hero) -->
       <section class="view" id="view-home">
+        <div class="home-eyebrow" id="home-eyebrow"></div>
         <div class="greeting" id="home-greeting">Hi there</div>
 
-        <div class="badge-card glass fade-up" id="badge-card"></div>
+        <div class="route-strip" id="route-strip"></div>
 
-        <div class="health-card glass fade-up">
-          <div class="health-head"><h2>Your academic health this week</h2></div>
-          <div class="health-summary" id="health-summary">Loading…</div>
-          <div class="quick-actions" id="quick-actions"></div>
-          <div id="habit-rows"></div>
-        </div>
+        <div class="home-grid">
+          <div class="waypoint-card fade-up" id="waypoint-card" style="display:none"></div>
 
-        <div class="card-row">
-          <div class="stat-card glass fade-up" id="countdown-card">
-            <div class="label" id="countdown-label">Loading…</div>
-            <div class="big" id="countdown-days">—</div>
-            <div class="cap" id="countdown-sub"></div>
-          </div>
-          <div class="stat-card glass fade-up">
-            <div class="label">Study streak</div>
-            <div class="big" id="streak-days">—</div>
-            <div class="cap">consecutive days</div>
+          <div class="home-side">
+            <div class="badge-card glass fade-up" id="badge-card"></div>
+
+            <div class="card-row">
+              <div class="stat-card glass fade-up">
+                <div class="label">Study streak</div>
+                <div class="big" id="streak-days">—</div>
+                <div class="cap" id="streak-cap">consecutive days</div>
+              </div>
+              <div class="stat-card glass fade-up" id="countdown-card">
+                <div class="label" id="countdown-label">Loading…</div>
+                <div class="big" id="countdown-days">—</div>
+                <div class="cap" id="countdown-sub"></div>
+              </div>
+            </div>
+
+            <div class="health-card glass fade-up">
+              <div class="health-head"><h2>Today's rhythm</h2><span class="health-hint">Tap to log</span></div>
+              <div class="health-summary" id="health-summary">Loading…</div>
+              <div id="habit-rows"></div>
+              <div class="habit-days" id="habit-days" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
 
@@ -937,151 +1049,17 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 
       <!-- STUDENT: LEARNING -->
       <section class="view" id="view-learning">
-        <div class="section-label">Consistency</div>
+        <div class="section-label" id="interactive-labs">Interactive labs</div>
+        <!-- One shelf, shared with the educator Labs view: showView() moves it there and back. -->
+        <div id="labs-list"></div>
+
+        <div class="section-label" style="margin-top:26px">Consistency</div>
         <div class="greeting" style="font-size:20px;margin-bottom:16px">Your learning history</div>
         <div class="card glass fade-up">
           <h3 id="learning-streak-title">—</h3>
           <div class="meta" id="learning-streak-sub">Keep showing up — consistency compounds.</div>
         </div>
         <div id="learning-detail"></div>
-
-        <div class="section-label" style="margin-top:22px" id="interactive-labs">Interactive labs</div>
-        <!-- One list, shared with the educator Labs view: showView() moves it there and back. -->
-        <div id="labs-list">
-        <a class="card glass fade-up lab-card" id="lab-orbitals-link" href="labs/orbitals.html">
-          <div>
-            <h3>Atomic Orbital Lab</h3>
-            <div class="meta">See s, p and d orbitals in 3D, from hydrogen to krypton, with a guided lesson on energy levels and orbital shapes.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-atomic-structure-link" href="labs/atomic-structure.html">
-          <div>
-            <h3>Atomic Structure Explorer</h3>
-            <div class="meta">Fly into hydrogen, neon and sodium in 3D: orbital clouds, electron configuration, then the nucleus. Build any atom from 1 to 11 electrons.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-trends-link" href="labs/trends.html">
-          <div>
-            <h3>Periodic Trends Lab</h3>
-            <div class="meta">One tug-of-war behind every trend: effective nuclear charge, atomic and ionic size, ionisation energy, electron affinity and electronegativity, then bonds and molecular polarity.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-periodic-trends-link" href="labs/periodic-trends/index.html">
-          <div>
-            <h3>Periodic Trends Explainer</h3>
-            <div class="meta">The same trends, page by page: Zeff, size, ionisation energy, electron affinity and electronegativity, with quick checks, a bond-type calculator and a pharmacy link to solubility.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-chemical-bonding-link" href="labs/chemical-bonding/index.html">
-          <div>
-            <h3>Chemical Bonding Explainer</h3>
-            <div class="meta">Why atoms bond, Lewis structures, hybridisation and VSEPR shapes, electronegativity and bond type, polarity and intermolecular forces, with the Molecule Bench 3D practice lab.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-stoichiometry-link" href="labs/stoichiometry/index.html">
-          <div>
-            <h3>Mole and Stoichiometry Explainer</h3>
-            <div class="meta">The mole, types of reaction and balancing equations, then limiting reagent and percentage yield, with the Reaction Bench hospital pharmacy lab and a periodic table to calculate with.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-gases-link" href="labs/gases/index.html">
-          <div>
-            <h3>Gases Explainer</h3>
-            <div class="meta">Pressure, the gas laws, the ideal gas equation, gas mixtures, kinetic molecular theory and real gases (van der Waals), with the five-station Gas Bench lab, and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-solids-liquids-link" href="labs/solids-liquids/index.html">
-          <div>
-            <h3>Solids and Liquids Explainer</h3>
-            <div class="meta">Crystal types and unit cells, surface tension, viscosity and vapour pressure, heating curves and phase diagrams, with the three-station Phase Bench lab, and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-solutions-link" href="labs/solutions/index.html">
-          <div>
-            <h3>Solutions Explainer</h3>
-            <div class="meta">Types of solution, saturation, Henry’s law, ideal and real solutions, concentration units, dilution and colligative properties, with the three-station Compounding Bench lab, and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-acidbase-link" href="labs/acidbase.html">
-          <div>
-            <h3>Acid–Base Lab</h3>
-            <div class="meta">Watch acids and bases react molecule by molecule: strong vs weak, dynamic equilibrium, titration curves, and equivalence vs end point.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-titration-link" href="labs/titration.html">
-          <div>
-            <h3>Titration &amp; Gravimetry Lab</h3>
-            <div class="meta">Acid–base, precipitation, redox and EDTA titrations, plus gravimetric analysis: zoom from the flask to the particles and add drops yourself.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-osd-link" href="labs/osd/index.html">
-          <div>
-            <h3>Oral Solid Doses Lab</h3>
-            <div class="meta">How tablets, hard capsules and softgels are made and tested: granulation, the tablet press, and every key QC test, from uniformity of mass to dissolution, with a pharmacopoeia explainer.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-hydrocarbons-link" href="labs/hydrocarbons/index.html">
-          <div>
-            <h3>Hydrocarbons Lab</h3>
-            <div class="meta">Alkanes, cycloalkanes, alkenes and cycloalkenes: name and draw structures by the IUPAC rules, follow combustion and free-radical halogenation, and see fractional distillation and cracking at work, with the Bromine Water Bench lab.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-arenes-link" href="labs/arenes/index.html">
-          <div>
-            <h3>Arenes Explainer</h3>
-            <div class="meta">Benzene and its compounds: naming, aromaticity and stability, and the five substitution reactions of benzene, with the Ring Bench lab (includes the PHCH 4123 assessed round).</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-haloalkanes-link" href="labs/haloalkanes/index.html">
-          <div>
-            <h3>Haloalkanes Explainer</h3>
-            <div class="meta">Haloalkanes: naming and 1°, 2° and 3°, substitution, elimination and the Wurtz reaction, and reactivity trends, with the Halo Bench lab and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-alcohols-link" href="labs/alcohols/index.html">
-          <div>
-            <h3>Alcohols and Phenols Explainer</h3>
-            <div class="meta">Alcohols and phenols: naming and 1°, 2° and 3°, properties and acidity, making alcohols, and their reactions, with curly-arrow animations of the electrons, the Alcohol Bench lab and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-chromatography-link" href="labs/chromatography/index.html">
-          <div>
-            <h3>Chromatography Explainer</h3>
-            <div class="meta">Extraction, TLC, HPLC and GC, with animations of why compounds separate, the TLC Bench and HPLC Bench labs, and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-spectroscopy-link" href="labs/spectroscopy/index.html">
-          <div>
-            <h3>Spectroscopy Explainer</h3>
-            <div class="meta">UV/visible and IR/FTIR: Beer–Lambert law, the instruments, sample preparation and IR fingerprints, with the UV Bench and IR Bench labs, and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        <a class="card glass fade-up lab-card" id="lab-qc-practice-link" href="labs/qc-practice/index.html">
-          <div>
-            <h3>Reference Standards and GLP Explainer</h3>
-            <div class="meta">Reference standards, good laboratory practice, documentation (ALCOA+), lab safety and weighing technique, with the QC Lab Day lab, and a certificate when you finish.</div>
-          </div>
-          <span class="lab-card-go">Open</span>
-        </a>
-        </div>
 
         <div class="section-label" style="margin-top:22px">Your notes</div>
         <div class="glass" id="notes-history" style="margin-bottom:16px"></div>
@@ -1409,6 +1387,17 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 </div>
 
 <!-- BADGE PROGRESSION INFO MODAL -->
+<div class="modal-overlay" id="lab-sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="lab-sheet-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div><div class="lab-sheet-unit" id="lab-sheet-unit"></div><div class="modal-title" id="lab-sheet-title"></div></div>
+      <button class="modal-close" id="lab-sheet-close" type="button" aria-label="Close"><svg class="icon icon-x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    </div>
+    <div class="lab-sheet-desc" id="lab-sheet-desc"></div>
+    <div class="lab-sheet-chips" id="lab-sheet-chips"></div>
+    <a class="lab-sheet-open" id="lab-sheet-open" href="#">Open</a>
+  </div>
+</div>
 <div class="modal-overlay" id="badge-info-overlay">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -1770,6 +1759,7 @@ function showView(view) {
   // One lab list for both views; moving the node keeps its click handlers.
   if (view === 'content') document.getElementById('labs-home').appendChild(document.getElementById('labs-list'));
   else if (view === 'learning') document.getElementById('interactive-labs').after(document.getElementById('labs-list'));
+  if (view === 'content' || view === 'learning') { labShelfCourse = null; renderLabShelf(); loadLabCertificates(); }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + view).classList.add('active');
   document.querySelectorAll('.sidenav button, .bottomnav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
@@ -2030,6 +2020,8 @@ async function loadStudentData() {
   renderCountdown();
   renderStreakStat();
   renderBadgeCard();
+  renderRouteAndEyebrow();
+  renderWaypoint();
   renderAssessments();
   renderCoverage(myTopics);
   renderLearningGuide(myTopics);
@@ -2048,6 +2040,7 @@ async function refreshAfterActivityLog() {
   renderHealthHero();
   renderStreakStat();
   renderBadgeCard();
+  renderWaypoint();
   renderLearningDetail();
   renderNotesHistory();
   renderQuizHistory();
@@ -2256,22 +2249,80 @@ async function logEngagementEvent(eventType, { topicId = null, metadata = {} } =
   }
 }
 
-/* Interactive labs: log the open, then go. Waits at most 700 ms for the
-   insert so leaving the page doesn't cancel it; a slow or failed log never
-   blocks the student. */
-['orbitals', 'atomic-structure', 'trends', 'periodic-trends', 'acidbase', 'titration', 'osd', 'hydrocarbons', 'arenes', 'haloalkanes', 'alcohols', 'chemical-bonding', 'stoichiometry', 'gases', 'solids-liquids', 'solutions', 'chromatography', 'spectroscopy', 'qc-practice'].forEach(lab => {
-  document.getElementById('lab-' + lab + '-link').addEventListener('click', async e => {
-    e.preventDefault();
-    const href = e.currentTarget.getAttribute('href');
-    /* opened outside "View as student": drop any preview flag left in this tab, so the lab does not lock as if previewing */
-    if (!previewMode) { try { sessionStorage.removeItem('kompas.previewCourse'); } catch (_) {} }
-    history.replaceState(null, '', '#labs');
-    await Promise.race([
-      logEngagementEvent('lab_open', { metadata: { lab } }),
-      new Promise(r => setTimeout(r, 700))
-    ]);
-    window.location.href = href;
+/* ---------- LAB SHELF (student Learning view + educator Labs tab) ----------
+   Built from KOMPAS_LABS. Students land on their own course's labs, grouped
+   by unit in syllabus order (no dates, so postponed classes never put it out
+   of step); chips switch to another course or All. Tapping a tile opens a
+   sheet with the full description; Open logs lab_open, then goes. */
+let labShelfCourse = null;     // chosen chip; null = pick a default
+let labCertificates = new Set(); // explainer ids this student holds a certificate for
+let labCertsLoadedFor = null;
+
+function labShelfDefault() {
+  const isStudentView = myProfile && (myProfile.role === 'student' || previewMode);
+  const code = currentCourse && currentCourse.code;
+  return isStudentView && code && KOMPAS_LABS.some(l => labCourses(l).includes(code)) ? code : 'All';
+}
+
+async function loadLabCertificates() {
+  if (!myProfile || myProfile.role !== 'student' || labCertsLoadedFor === myProfile.id) return;
+  labCertsLoadedFor = myProfile.id;
+  const { data } = await sb.from('certificates').select('explainer').eq('student_id', myProfile.id);
+  labCertificates = new Set((data || []).map(r => r.explainer));
+  renderLabShelf();
+}
+
+function renderLabShelf() {
+  const host = document.getElementById('labs-list');
+  if (!host) return;
+  if (!labShelfCourse) labShelfCourse = labShelfDefault();
+  host.innerHTML = labShelfHtml(labShelfCourse, {
+    certs: labCertificates,
+    myCode: currentCourse && currentCourse.code,
+    mine: !!(myProfile && myProfile.role === 'student'),
   });
+}
+
+function openLabSheet(id, course) {
+  const l = KOMPAS_LABS.find(x => x.id === id);
+  if (!l) return;
+  const cs = labCourses(l);
+  document.getElementById('lab-sheet-unit').textContent = (cs.length > 1 ? cs.join(' + ') : course) + ' · ' + (l.courses[course] || '');
+  document.getElementById('lab-sheet-title').textContent = l.title;
+  document.getElementById('lab-sheet-desc').textContent = l.desc;
+  const chips = [l.type].concat(labCertificates.has(l.id) ? ['Certificate earned'] : [], cs.length > 1 ? ['Shared by ' + cs.length + ' courses'] : []);
+  document.getElementById('lab-sheet-chips').innerHTML = chips.map(c => `<span>${c}</span>`).join('');
+  const open = document.getElementById('lab-sheet-open');
+  open.href = l.href; open.dataset.lab = l.id;
+  open.textContent = labCertificates.has(l.id) ? 'Open again' : 'Open';
+  document.getElementById('lab-sheet-overlay').classList.add('open');
+  document.getElementById('lab-sheet-close').focus();
+}
+function closeLabSheet() { document.getElementById('lab-sheet-overlay').classList.remove('open'); }
+
+document.getElementById('labs-list').addEventListener('click', e => {
+  const chip = e.target.closest('.lab-chip');
+  if (chip) { labShelfCourse = chip.dataset.course; renderLabShelf(); return; }
+  const tile = e.target.closest('.lab-tile');
+  if (tile) openLabSheet(tile.dataset.lab, tile.dataset.course);
+});
+document.getElementById('lab-sheet-close').addEventListener('click', closeLabSheet);
+document.getElementById('lab-sheet-overlay').addEventListener('click', e => { if (e.target.id === 'lab-sheet-overlay') closeLabSheet(); });
+
+/* Open: log the open, then go. Waits at most 700 ms for the insert so
+   leaving the page doesn't cancel it; a slow or failed log never blocks. */
+document.getElementById('lab-sheet-open').addEventListener('click', async e => {
+  e.preventDefault();
+  const lab = e.currentTarget.dataset.lab;
+  const href = e.currentTarget.getAttribute('href');
+  /* opened outside "View as student": drop any preview flag left in this tab, so the lab does not lock as if previewing */
+  if (!previewMode) { try { sessionStorage.removeItem('kompas.previewCourse'); } catch (_) {} }
+  history.replaceState(null, '', '#labs');
+  await Promise.race([
+    logEngagementEvent('lab_open', { metadata: { lab } }),
+    new Promise(r => setTimeout(r, 700))
+  ]);
+  window.location.href = href;
 });
 
 // Thresholds are a share of each course's maximum possible points (see the
@@ -2288,19 +2339,93 @@ async function loadBadgeTiers(courseId = currentCourse && currentCourse.id) {
   return badgeTiersByCourse[courseId];
 }
 
-// One line under the badge: what full points this week takes, with progress.
-function weeklyGoalHtml() {
+// WAYPOINT: this week's topic as a checklist of the four point-earning steps.
+// It only reports what the student has done; points themselves stay in the
+// database views (see "Scoring lives in the database" in the README).
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+let waypointRenderSeq = 0;
+async function renderWaypoint() {
+  const card = document.getElementById('waypoint-card');
+  if (!card || !myProfile || !currentCourse) return;
   const t = findThisWeekTopic(myTopics);
-  if (!t || !t.week_start_date) return '';
-  const due = new Date(t.week_start_date + 'T00:00:00');
-  due.setDate(due.getDate() + 6);
-  const dueStr = due.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  if (!t) { card.style.display = 'none'; return; }
+  const seq = ++waypointRenderSeq;
+  const [evR, qR] = await Promise.all([
+    sb.from('engagement_events').select('event_type').eq('student_id', myProfile.id).eq('topic_id', t.id).in('event_type', ['notebook_open', 'notebook_copy']),
+    sb.from('topic_quiz_questions').select('id', { count: 'exact', head: true }).eq('topic_id', t.id),
+  ]);
+  if (seq !== waypointRenderSeq) return; // a newer render started meanwhile
+  const events = evR.data || [];
+  const hasNotebook = !!currentCourse.notebook_url;
+  const hasQuiz = (qR.count || 0) > 0;
   const quizDone = myQuizAttempts.some(a => a.topic_id === t.id);
   const words = Math.max(0, ...myNotes.filter(n => n.topic_id === t.id).map(n => (n.content || '').trim().split(/\s+/).filter(Boolean).length));
-  const tick = '<span class="badge-goal-done">✓</span>';
-  const quiz = quizDone ? `quiz ${tick}` : 'take the quiz';
-  const note = words >= 150 ? `150-word note ${tick}` : words > 0 ? `note ${words}/150 words` : 'write a 150-word note';
-  return `<div class="badge-goal"><strong>Full points this week:</strong> open the guide, copy a prompt, ${quiz}, ${note} — by ${dueStr}.</div>`;
+
+  const steps = [];
+  if (hasNotebook) {
+    steps.push({ key: 'open', label: 'Open the course notebook', pts: '+7', done: events.some(e => e.event_type === 'notebook_open') });
+    steps.push({ key: 'copy', label: 'Copy a study prompt', pts: '+8', done: events.some(e => e.event_type === 'notebook_copy') });
+  }
+  if (hasQuiz) steps.push({ key: 'quiz', label: 'Take the practice quiz', pts: 'up to 25', done: quizDone });
+  steps.push({ key: 'note', label: words > 0 && words < 150 ? `Finish your note (${words}/150 words)` : 'Write a 150-word note', pts: 'up to 25', done: words >= 150 });
+
+  const doneCount = steps.filter(x => x.done).length;
+  const next = steps.find(x => !x.done);
+  const due = t.week_start_date ? new Date(t.week_start_date + 'T00:00:00') : null;
+  if (due) due.setDate(due.getDate() + 6);
+  const dueStr = due ? due.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+  const [mainTitle, subTitle] = String(t.title || '').split(/\s+[—–]\s+/, 2);
+
+  card.innerHTML = `
+    <div class="wp-top"><span class="wp-eyebrow">This week's waypoint${t.week_number ? ' · Wk ' + t.week_number : ''}</span>${dueStr ? `<span class="wp-due">Due ${dueStr}</span>` : ''}</div>
+    <div class="wp-title">${escapeHtml(mainTitle)}</div>
+    ${subTitle ? `<div class="wp-sub">${escapeHtml(subTitle)}</div>` : ''}
+    <div class="wp-progress">
+      <div class="wp-track"><div class="wp-fill" style="width:${Math.round(doneCount / steps.length * 100)}%"></div></div>
+      <span class="wp-count">${doneCount} of ${steps.length} done</span>
+    </div>
+    <div class="wp-steps">${steps.map(x => `
+      <button type="button" class="wp-step${x.done ? ' done' : ''}" data-step="${x.key}">
+        <span class="wp-check">${x.done ? ICON_CHECK : ''}</span>
+        <span class="wp-label">${x.label}</span>
+        <span class="wp-pts">${x.pts}</span>
+      </button>`).join('')}
+    </div>
+    <button type="button" class="wp-go" id="wp-go"${next ? '' : ' disabled'}>${next ? 'Continue: ' + next.label.charAt(0).toLowerCase() + next.label.slice(1) : 'Full points this week ' + ICON_CHECK.replace('<svg ', '<svg width="16" height="16" ')}</button>`;
+  card.style.display = '';
+  card.querySelectorAll('.wp-step').forEach(b => b.addEventListener('click', () => runWaypointStep(b.dataset.step, t)));
+  const go = document.getElementById('wp-go');
+  if (next) go.addEventListener('click', () => runWaypointStep(next.key, t));
+}
+
+function runWaypointStep(key, topic) {
+  if (key === 'open') {
+    window.open(currentCourse.notebook_url, '_blank', 'noopener');
+    logEngagementEvent('notebook_open', { topicId: topic.id }).then(renderWaypoint);
+  } else if (key === 'copy') {
+    // The prompts live in this week's row of the weekly guide, pre-opened.
+    const row = document.querySelector('#guide-list .guide-row.open') || document.getElementById('guide-card');
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (key === 'quiz') {
+    openActivityModal('practice');
+  } else if (key === 'note') {
+    openActivityModal('notes');
+  }
+}
+
+// Eyebrow ("PHCH 4112 · Week 12 of 14") and the 14-stop route line.
+function renderRouteAndEyebrow() {
+  const strip = document.getElementById('route-strip');
+  const t = findThisWeekTopic(myTopics);
+  const now = t && t.week_number ? Number(t.week_number) : null;
+  document.getElementById('home-eyebrow').textContent = [currentCourse.code, now ? `Week ${now} of ${GUIDE_WEEK_COUNT}` : null].filter(Boolean).join(' · ');
+  if (!now) { strip.innerHTML = ''; return; }
+  const dots = Array.from({ length: GUIDE_WEEK_COUNT }, (_, i) => i + 1)
+    .map(n => `<span class="route-dot${n < now ? ' past' : n === now ? ' now' : ''}"></span>`).join('');
+  const pct = Math.max(0, Math.min(100, (now - 1) / (GUIDE_WEEK_COUNT - 1) * 100));
+  strip.innerHTML = `
+    <div class="route-head"><b>Your route</b><span>${now - 1} of ${GUIDE_WEEK_COUNT} weeks behind you</span></div>
+    <div class="route-line" role="img" aria-label="Week ${now} of ${GUIDE_WEEK_COUNT}"><span class="route-done" style="width:calc(${pct}% - 10px)"></span>${dots}</div>`;
 }
 
 // Ghoster -> Pathfinder -> Wayfinder -> Navigator -> Voyager. The four earned
@@ -2354,7 +2479,6 @@ async function renderBadgeCard() {
       </div>
     </div>
     <div class="badge-track"><div class="badge-fill" style="width:${isGhosting ? 0 : pct}%"></div></div>
-    ${weeklyGoalHtml()}
   `;
   const infoBtn = document.getElementById('badge-info-btn');
   if (infoBtn) infoBtn.addEventListener('click', () => openBadgeInfoModal(allTiers, current));
@@ -2743,7 +2867,7 @@ function renderLearningGuide(topics) {
   const thisWeekTopic = findThisWeekTopic(topics);
   const thisWeekNum = thisWeekTopic ? thisWeekTopic.week_number : null;
 
-  const rowsHtml = Array.from({ length: GUIDE_WEEK_COUNT }, (_, i) => i + 1).flatMap(n => (byWeek[n] || [null]).map(t => {
+  const weekRows = Array.from({ length: GUIDE_WEEK_COUNT }, (_, i) => i + 1).flatMap(n => (byWeek[n] || [null]).map(t => {
     const title = t ? t.title : null;
     const tlo = t ? t.tlo : null;
     const isThisWeek = n === thisWeekNum;
@@ -2788,7 +2912,16 @@ function renderLearningGuide(topics) {
           </div>
         </div>
       </div>`;
-  })).join('');
+  }).map(html => ({ n, html })));
+
+  // This week's row(s) stay on show; every other week folds into one row,
+  // so the current topic isn't buried under the whole semester.
+  const nowRows = weekRows.filter(r => r.n === thisWeekNum).map(r => r.html).join('');
+  const otherRows = weekRows.filter(r => r.n !== thisWeekNum).map(r => r.html).join('');
+  const otherCount = new Set(weekRows.filter(r => r.n !== thisWeekNum).map(r => r.n)).size;
+  const rowsHtml = nowRows + (otherRows
+    ? `<details class="guide-more"${nowRows ? '' : ' open'}><summary>${nowRows ? `Other weeks (${otherCount})` : `All weeks (${otherCount})`}</summary>${otherRows}</details>`
+    : '');
 
   document.getElementById('guide-list').innerHTML = rowsHtml;
 
@@ -2807,8 +2940,10 @@ function renderLearningGuide(topics) {
     row.classList.add('open');
     row.querySelector('.guide-head').setAttribute('aria-expanded', 'true');
     // Use the row's actual content height instead of a fixed guess,
-    // so longer TLOs / prompt sets never get clipped.
-    body.style.maxHeight = body.scrollHeight + 'px';
+    // so longer TLOs / prompt sets never get clipped. While Home is still
+    // hidden (first load) scrollHeight reads 0, which left this week's row
+    // looking open but empty: fall back to no limit.
+    body.style.maxHeight = body.scrollHeight ? body.scrollHeight + 'px' : 'none';
   }
 
   document.querySelectorAll('#guide-list .guide-head').forEach(btn => {
@@ -2835,14 +2970,14 @@ function renderLearningGuide(topics) {
       } catch (err) {
         btn.textContent = 'Copy failed';
       }
-      logEngagementEvent('notebook_copy', { topicId: btn.dataset.topicId || null, metadata: { prompt } });
+      logEngagementEvent('notebook_copy', { topicId: btn.dataset.topicId || null, metadata: { prompt } }).then(renderWaypoint);
       setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1400);
     });
   });
 
   document.querySelectorAll('#guide-list .guide-open-link').forEach(link => {
     link.addEventListener('click', () => {
-      logEngagementEvent('notebook_open', { topicId: link.dataset.topicId || null });
+      logEngagementEvent('notebook_open', { topicId: link.dataset.topicId || null }).then(renderWaypoint);
     });
   });
 }
@@ -2860,15 +2995,9 @@ function renderHealthHero() {
 
   let touchedToday = 0;
   ACTIVITY_TYPES.forEach(t => { if (byType[t.key].has(todayStr)) touchedToday++; });
-  document.getElementById('health-summary').textContent = touchedToday + ' of ' + ACTIVITY_TYPES.length + ' habits touched today';
-
-  document.getElementById('quick-actions').innerHTML = ACTIVITY_TYPES.map(t => {
-    const doneToday = byType[t.key].has(todayStr);
-    return `<button type="button" class="quick-action-btn${doneToday ? ' done' : ''}" data-type="${t.key}"><span class="qa-icon">${t.icon}</span>${doneToday ? 'Done — do another' : t.label}</button>`;
-  }).join('');
-  document.querySelectorAll('#quick-actions .quick-action-btn').forEach(btn => {
-    btn.addEventListener('click', () => openActivityModal(btn.dataset.type));
-  });
+  document.getElementById('health-summary').textContent = touchedToday === ACTIVITY_TYPES.length
+    ? 'Both habits done today. Nicely kept.'
+    : touchedToday + ' of ' + ACTIVITY_TYPES.length + ' habits done today';
 
   const rowsHtml = ACTIVITY_TYPES.map(t => {
     const dots = week.map(d => {
@@ -2877,9 +3006,13 @@ function renderHealthHero() {
       const cls = 'dot' + (filled ? ' filled' : '') + (isToday ? ' today' : '');
       return `<div class="${cls}"></div>`;
     }).join('');
-    return `<div class="habit-row"><div class="habit-icon">${t.icon}</div><div class="habit-label">${t.label}</div><div class="habit-dots">${dots}</div></div>`;
+    return `<button type="button" class="habit-row" data-type="${t.key}" aria-label="Log ${t.label.toLowerCase()}"><div class="habit-icon">${t.icon}</div><div class="habit-label">${t.label}</div><div class="habit-dots">${dots}</div></button>`;
   }).join('');
   document.getElementById('habit-rows').innerHTML = rowsHtml;
+  document.querySelectorAll('#habit-rows .habit-row').forEach(btn => {
+    btn.addEventListener('click', () => openActivityModal(btn.dataset.type));
+  });
+  document.getElementById('habit-days').innerHTML = week.map(d => `<span>${'SMTWTFS'[new Date(d + 'T00:00:00').getDay()]}</span>`).join('');
 }
 
 function computeStreak(dateStrings) {
@@ -2893,7 +3026,9 @@ function computeStreak(dateStrings) {
 
 function renderStreakStat() {
   const anyDayActive = [...new Set(myActivities.map(a => a.activity_date))];
-  document.getElementById('streak-days').textContent = computeStreak(anyDayActive);
+  const streak = computeStreak(anyDayActive);
+  document.getElementById('streak-days').textContent = streak ? streak + (streak === 1 ? ' day' : ' days') : 'Start today';
+  document.getElementById('streak-cap').textContent = streak ? 'in a row' : 'Log a habit to begin';
 }
 
 function renderCountdown() {
