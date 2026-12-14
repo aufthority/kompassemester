@@ -344,6 +344,13 @@ button:hover .icon-flask-conical,button:focus-visible .icon-flask-conical{transf
 .lab-tile-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
 .lab-tile-type{font-size:12px;color:var(--ink-soft);}
 .lab-badge{font-size:11px;font-weight:700;color:#7a5610;background:#f6ecd0;border-radius:99px;padding:3px 8px;}
+.whatsnew-list{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-direction:column;gap:12px;}
+.whatsnew-list li{font-size:14.5px;line-height:1.5;color:var(--ink);padding-left:16px;position:relative;}
+.whatsnew-list li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--gold-500);}
+.whatsnew-list strong{color:var(--forest-900);font-weight:700;}
+button.has-new{position:relative;}
+button.has-new::after{content:'';position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--gold-500);box-shadow:0 0 0 2px #fff;}
+.sidenav button.has-new::after{top:50%;right:12px;margin-top:-4px;}
 .lab-sheet-unit{font-size:12px;font-weight:700;color:#7a5610;margin-bottom:4px;}
 .lab-sheet-desc{font-size:14.5px;line-height:1.55;color:var(--ink);}
 .lab-sheet-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
@@ -1387,6 +1394,21 @@ function labShelfHtml(sel, opts = {}) {
 </div>
 
 <!-- BADGE PROGRESSION INFO MODAL -->
+<div class="modal-overlay" id="whatsnew-overlay" role="dialog" aria-modal="true" aria-labelledby="whatsnew-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="whatsnew-title">What's new in Kompas</div>
+      <button class="modal-close" id="whatsnew-close" type="button" aria-label="Close"><svg class="icon icon-x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    </div>
+    <ul class="whatsnew-list">
+      <li><strong>This week, at a glance.</strong> Home now shows this week's topic as a checklist: notebook, prompt, quiz and note. Tick them off for full points.</li>
+      <li><strong>Labs, sorted.</strong> Your course's labs are now in the Learn tab, grouped by unit. Tap a lab for details.</li>
+      <li><strong>A fresh look.</strong> New fonts and a cleaner layout.</li>
+    </ul>
+    <button type="button" class="btn-primary" id="whatsnew-labs">Show me the labs</button>
+    <button type="button" class="btn-tour" id="whatsnew-ok" style="margin-top:8px">Got it</button>
+  </div>
+</div>
 <div class="modal-overlay" id="lab-sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="lab-sheet-title">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -1743,7 +1765,9 @@ async function boot(opts = {}) {
     document.getElementById('enroll-more-row').style.display = '';
     await loadStudentCourses();
     if (location.hash === '#labs') showLabs(); else showView('courses');
-    maybeShowDailyUpdate();
+    markLearnTabNew();
+    // One pop-up per open: on the day "What's new" shows, the daily update waits.
+    if (!maybeShowWhatsNew()) maybeShowDailyUpdate();
   }
 }
 
@@ -1760,6 +1784,7 @@ function showView(view) {
   if (view === 'content') document.getElementById('labs-home').appendChild(document.getElementById('labs-list'));
   else if (view === 'learning') document.getElementById('interactive-labs').after(document.getElementById('labs-list'));
   if (view === 'content' || view === 'learning') { labShelfCourse = null; renderLabShelf(); loadLabCertificates(); }
+  if (view === 'learning') clearLearnTabNew();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + view).classList.add('active');
   document.querySelectorAll('.sidenav button, .bottomnav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
@@ -2511,6 +2536,43 @@ function closeBadgeInfoModal() {
 }
 document.getElementById('badge-info-close').addEventListener('click', closeBadgeInfoModal);
 document.getElementById('badge-info-overlay').addEventListener('click', (e) => { if (e.target.id === 'badge-info-overlay') closeBadgeInfoModal(); });
+
+/* ---------- WHAT'S NEW (students, once per device per release) ----------
+   Bump WHATS_NEW_VERSION and edit the sheet's text for the next release. */
+const WHATS_NEW_VERSION = '2026-12-14';
+function maybeShowWhatsNew() {
+  if (!myProfile || myProfile.role !== 'student' || previewMode) return false;
+  const key = 'kompas_whatsnew_' + myProfile.id;
+  try {
+    if (localStorage.getItem(key) === WHATS_NEW_VERSION) return false;
+    localStorage.setItem(key, WHATS_NEW_VERSION);
+  } catch (_) { return false; }
+  document.getElementById('whatsnew-overlay').classList.add('open');
+  document.getElementById('whatsnew-ok').focus();
+  return true;
+}
+function closeWhatsNew() { document.getElementById('whatsnew-overlay').classList.remove('open'); }
+document.getElementById('whatsnew-close').addEventListener('click', closeWhatsNew);
+document.getElementById('whatsnew-ok').addEventListener('click', closeWhatsNew);
+document.getElementById('whatsnew-overlay').addEventListener('click', e => { if (e.target.id === 'whatsnew-overlay') closeWhatsNew(); });
+document.getElementById('whatsnew-labs').addEventListener('click', async () => {
+  closeWhatsNew();
+  // The Learn tab needs a course open; use the first one (they can switch).
+  if (!currentCourse && myCourses.length) await openStudentCourse(myCourses[0].id);
+  showLabs();
+});
+
+// A gold dot on the Learn tab until the student first opens it after this release.
+function markLearnTabNew() {
+  if (!myProfile || myProfile.role !== 'student') return;
+  try { if (localStorage.getItem('kompas_learn_seen_' + myProfile.id) === WHATS_NEW_VERSION) return; } catch (_) { return; }
+  document.querySelectorAll('#student-sidenav button[data-view="learning"], #student-bottomnav button[data-view="learning"]').forEach(b => b.classList.add('has-new'));
+}
+function clearLearnTabNew() {
+  document.querySelectorAll('button.has-new[data-view="learning"]').forEach(b => b.classList.remove('has-new'));
+  if (!myProfile || myProfile.role !== 'student' || previewMode) return;
+  try { localStorage.setItem('kompas_learn_seen_' + myProfile.id, WHATS_NEW_VERSION); } catch (_) {}
+}
 
 /* ---------- DAILY PROGRESS UPDATE (student) ----------
    Shown on the first app open each day, one section per enrolled course.
