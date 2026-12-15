@@ -482,6 +482,11 @@ button.stat-card:hover{border-color:rgba(45,106,79,0.35);}
 .ins-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .ins-refresh{font-size:12px;font-weight:600;color:var(--forest-700);background:var(--glass-bg-strong);border:1px solid var(--glass-border);padding:6px 14px;border-radius:99px;}
 .ins-meta{font-size:11.5px;color:var(--ink-soft);margin:4px 0 18px;}
+.ins-report{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.62);border:1px solid rgba(27,67,50,0.1);text-decoration:none;}
+.ins-report+.ins-report{margin-top:8px;}
+.ins-report:hover,.ins-report:focus-visible{border-color:var(--forest-500);}
+.ins-report-title{font-size:14px;font-weight:600;color:var(--forest-900);}
+.ins-report-sub{font-size:11.5px;color:var(--ink-soft);}
 .ins-panel{padding:20px;margin-bottom:16px;}
 .ins-panel h3{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--forest-900);}
 .ins-q{font-size:12px;color:var(--ink-soft);margin:2px 0 14px;}
@@ -2716,6 +2721,31 @@ const INS_W_BINS = [
   { label: '0.55–0.85', sub: 'Navigator', test: w => w >= 0.55 && w < 0.85 },
   { label: '0.85+', sub: 'Voyager', test: w => w >= 0.85 },
 ];
+/* Semester reports shown at the top of a course's Insights page, one card per
+   deck. Keyed by course id. The deck itself stays a private Claude artifact:
+   only its owner (signed in to claude.ai) can open it, so no student data
+   lives in this public repo. */
+const KOMPAS_REPORTS = {
+  '5ec34518-54f5-49d3-9a7c-ea5a453b9dad': [ // PHIA 4312 · KPJIC DPH 21 (Penang)
+    { title: 'Effort and results: your semester on Kompas',
+      sub: 'Final class, 16 Dec 2026 · 11 slides · Kompas points against CA marks',
+      href: 'https://claude.ai/artifact/7LdnZfwopb6pjkamyZ8SxL' },
+  ],
+};
+function insReportsPanel(courseId) {
+  const reps = KOMPAS_REPORTS[courseId] || [];
+  if (!reps.length) return '';
+  return `
+    <div class="ins-panel glass">
+      <h3>Semester report</h3>
+      <div class="ins-q">Slides to present in class. Opens in Claude; use Present for full screen.</div>
+      ${reps.map(r => `
+        <a class="ins-report" href="${escapeHtml(r.href)}" target="_blank" rel="noopener">
+          <span class="ins-report-title">${escapeHtml(r.title)}</span>
+          <span class="ins-report-sub">${escapeHtml(r.sub)}</span>
+        </a>`).join('')}
+    </div>`;
+}
 let insightsLoadToken = 0;
 
 const insMonday = d => { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dateStr(x); };
@@ -2833,7 +2863,7 @@ async function loadInsightsView() {
     (testR.count ? ` · ${testR.count} test account${testR.count === 1 ? '' : 's'} excluded` : '') +
     (maxScore ? ` · weightage = points ÷ ${maxScore}` : '');
 
-  body.innerHTML = `
+  body.innerHTML = `${insReportsPanel(course.id)}
     <div class="ins-panel glass">
       <h3>Cohort health</h3>
       <div class="ins-q">Is the app being used, and is use holding up week to week?</div>
