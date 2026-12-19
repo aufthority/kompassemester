@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Acids and Bases, Explained — Aufthority</title>
+<script defer src="https://cloud.umami.is/script.js"
+  data-website-id="f79c60f1-f9e7-4170-a979-f357ba756a18"></script>
+<meta name="description" content="Acids and bases for pharmacy students: Arrhenius, Brønsted–Lowry and Lewis theories, pH and pOH, Ka and Kb, buffers, titration curves and indicators, with a four-station virtual lab.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type"         content="article">
+<meta property="og:site_name"    content="Aufthority">
+<meta property="og:title"        content="Acids and Bases, Explained">
+<meta property="og:description"  content="Same concentration, different pH. Theories, pH, buffers and titration curves for pharmacy students.">
+<meta property="og:url"          content="https://kompassemester.aufthority.com/labs/acids-bases/">
+<meta property="og:image"        content="https://www.aufthority.com/preview_v2.png">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale"       content="en_MY">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:site"        content="@theaufthority">
+<meta name="twitter:title"       content="Acids and Bases, Explained">
+<meta name="twitter:description" content="Acid–base theories, pH and pOH, buffers, titration curves and indicators for pharmacy students.">
+<meta name="twitter:image"       content="https://www.aufthority.com/preview_v2.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="../shared/periodic-table.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<style>
+:root{
+  --ink:#1c2620;--body:#3f4742;--muted:#6f7771;--accent:#2d6a4f;--accent-dark:#1f4d39;
+  --eyebrow:#9a6a1c;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;
+  --red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--o-bg:#fdf3e6;--blue:#3a6bd1;--b-bg:#e8effc;
+  --radius:10px;--k:1;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff}
+body{color:var(--body);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;overflow:hidden;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+b,strong{color:var(--ink);font-weight:700}
+
+#shell{height:100vh;height:var(--app-h,100dvh);max-width:1120px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.back-kompas{text-decoration:none;color:var(--accent-dark);border-color:var(--g-line);background:var(--g-bg)}
+@media (max-width:420px){.bk-long{display:none}.logo span{display:none}}
+.icon-btn{background:#fff;border:1px solid var(--rule);color:var(--body);font:600 .78rem 'DM Sans',sans-serif;padding:5px 10px;border-radius:100px;cursor:pointer}
+#progress-label{font-size:.78rem;color:var(--muted);min-width:44px;text-align:right}
+#progress-track{flex:0 0 3px;background:var(--rule);border-radius:3px}
+#progress-fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+
+#stage{flex:1 1 auto;min-height:0;position:relative}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;font-size:calc(var(--k) * 16px)}
+.slide.active{display:block}
+.si{height:100%;display:flex;flex-direction:column;justify-content:center;gap:.7em;padding:.8em 0 .4em;max-width:720px;margin:0 auto}
+.si.has-ill{max-width:none}
+.ill{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0}
+.ill svg{width:100%;height:calc(var(--k) * 29vh);height:calc(var(--k) * 29dvh);display:block}
+.ill figcaption{font-size:.72em;color:var(--muted);text-align:center;margin-top:.25em}
+.txt{flex:0 0 auto;min-width:0}
+@media (min-width:760px) and (orientation:landscape){
+  .slide{font-size:calc(var(--k) * 17px)}
+  .si.has-ill{flex-direction:row;align-items:center;gap:2.4em;padding:1em 0}
+  .si.has-ill .ill{flex:0 0 46%}
+  .si.has-ill .ill svg{height:auto;max-height:calc(var(--k) * 64vh);max-height:calc(var(--k) * 64dvh)}
+  .si.has-ill .txt{flex:1 1 auto}
+}
+
+.eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin-bottom:.45em}
+h1,h2{color:var(--ink);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:.45em}
+h1{font-size:2.05em}
+h2{font-size:1.65em}
+@media (min-width:760px){h1{font-size:2.4em}h2{font-size:1.9em}}
+h1 .ac,h2 .ac{color:var(--accent)}
+p{margin-bottom:.6em;font-size:.97em}
+.small{font-size:.82em;color:var(--muted)}
+.cite{font-size:.78em;color:var(--muted);white-space:nowrap}
+.cite a{color:var(--muted)}
+.callout{border-left:3px solid var(--accent);background:var(--g-bg);padding:.5em .85em;margin:.55em 0;font-size:.92em;border-radius:0 8px 8px 0}
+.callout.warn{border-color:var(--red);background:var(--r-bg)}
+.callout.note{border-color:var(--orange);background:var(--o-bg)}
+.pill-list{display:flex;flex-wrap:wrap;gap:.4em;margin:.55em 0}
+.pill{background:var(--g-bg);color:var(--accent-dark);padding:.3em .8em;font-size:.82em;font-weight:500;border-radius:100px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.55em 0}
+.tile{border:1px solid var(--rule);border-radius:var(--radius);padding:.55em .75em}
+.tile .n{font-size:1.3em;font-weight:800;color:var(--accent);line-height:1.15;letter-spacing:-.02em;margin-bottom:.15em}
+.tile .l{font-size:.84em;color:var(--body)}
+.steps{list-style:none;margin:.55em 0;display:flex;flex-direction:column;gap:.45em}
+.steps li{display:flex;gap:.65em;align-items:flex-start;font-size:.92em}
+.steps .n{flex:0 0 1.65em;height:1.65em;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82em;margin-top:.05em}
+.data-table{width:100%;border-collapse:collapse;font-size:.84em;margin:.45em 0}
+.data-table th,.data-table td{border-bottom:1px solid var(--rule);padding:.4em .55em;text-align:left;vertical-align:top}
+.data-table th{font-weight:700;color:var(--muted);font-size:.8em;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--rule)}
+.data-table td:first-child{color:var(--ink);font-weight:500}
+.data-table tr.hl td{background:var(--g-bg)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.55em 0}
+.box{border:1px solid var(--rule);border-radius:var(--radius);padding:.6em .75em;font-size:.86em}
+.box h3{font-size:1.1em;font-weight:800;color:var(--accent);margin-bottom:.15em}
+.box .q{font-size:.9em;color:var(--muted);margin-bottom:.3em}
+.box ul{padding-left:1.1em}
+
+/* HTML diagrams */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.6em 0}
+.node{border:1.5px solid var(--ink);border-radius:8px;padding:.35em .65em;font-size:.84em;font-weight:500;color:var(--ink);background:#fff;text-align:center}
+.node small{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+.node.g{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.node.o{border-color:var(--orange);background:var(--o-bg)}
+.node.r{border-color:var(--red);background:var(--r-bg)}
+.node.ghost{border-style:dashed;color:var(--muted)}
+.arr{color:var(--orange);font-weight:800;font-size:1em}
+.node-group{display:flex;align-items:center;gap:.35em}
+.node-group .or{color:var(--muted);font-size:.84em}
+/* flows: one straight row when it fits, otherwise a snake (→ row, turn down, ← row, turn down …) */
+.flow.row{flex-wrap:nowrap}
+.flow.row > *{flex:0 0 auto}
+.flow.snake{display:grid;align-items:stretch;gap:0}
+.flow.snake .cell{display:flex;min-width:0}
+.flow.snake .cell > .node{flex:1;display:flex;flex-direction:column;justify-content:center}
+.flow.snake .cell > .node-group{flex:1}
+.flow.snake .cell > .node-group > .node{flex:1}
+.flow.snake .arr{align-self:center;text-align:center;line-height:1}
+.flow.snake .arr.down{padding:.2em 0}
+.lane{display:grid;grid-template-columns:8.5em 1fr;gap:.6em;align-items:center;padding:.45em 0;border-bottom:1px solid var(--rule)}
+.lane:last-of-type{border-bottom:none}
+.lane .lname{font-weight:800;color:var(--ink);font-size:.9em;line-height:1.2}
+.lane .lname small{display:block;font-weight:500;color:var(--muted);font-size:.8em}
+.lane .flow{margin:0}
+.stack{display:flex;flex-direction:column;gap:.4em;margin:.6em 0}
+.layer{display:grid;grid-template-columns:2.2em 1fr;gap:.6em;align-items:center;border:1px solid var(--g-line);background:var(--g-bg);border-radius:var(--radius);padding:.5em .7em;font-size:.88em}
+.layer .ln{width:2.2em;height:2.2em;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.layer > div > b:first-child{display:block;margin-bottom:.1em}
+.htl{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;margin:.6em 0}
+.htl .ev{border-top:3px solid var(--accent);padding-top:.4em;font-size:.86em}
+.htl .yr{font-weight:800;color:var(--accent);font-size:1.25em;letter-spacing:-.02em;display:block}
+@media (max-width:520px){.htl{grid-template-columns:1fr 1fr}.map3{grid-template-columns:1fr}.lane{grid-template-columns:1fr;gap:.25em}}
+.eq{display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;margin:.6em 0}
+.eq .term{text-align:center;font-size:.82em;color:var(--ink);font-weight:500}
+.eq .term svg{width:5.2em;height:auto;display:block;margin:0 auto .25em}
+.eq .op{font-size:1.6em;font-weight:800;color:var(--orange)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.6em 0}
+.form{border:1px solid var(--rule);border-radius:var(--radius);padding:.6em .7em;font-size:.86em}
+.form svg{width:100%;height:3.4em;display:block;margin-bottom:.3em}
+.form h3{font-size:1.05em;font-weight:800;color:var(--ink);margin-bottom:.1em}
+@media (max-width:520px){.forms{grid-template-columns:1fr}.form{display:grid;grid-template-columns:4.5em 1fr;gap:.6em;align-items:center}.form svg{height:2.6em;margin:0}}
+
+/* interactions */
+.toggle-wrap{border:1px solid var(--rule);border-radius:var(--radius);margin:.45em 0;overflow:hidden}
+.toggle-btn{width:100%;background:#fff;border:none;color:var(--ink);font:600 .92em 'DM Sans',sans-serif;text-align:left;padding:.6em .85em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.6em}
+.toggle-btn .hint{font-weight:600;color:var(--accent);font-size:.8em;white-space:nowrap}
+.toggle-btn .hint::after{content:" +"}
+.toggle-wrap.open .toggle-btn .hint::after{content:" −"}
+.toggle-wrap.seen{border-color:var(--g-line)}
+.toggle-body{display:none;padding:0 .85em .7em;font-size:.9em}
+.toggle-wrap.open .toggle-body{display:block}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.45em;margin:.55em 0}
+.rcard{border:1px solid var(--rule);border-radius:var(--radius);background:#fff;text-align:left;padding:.55em .7em;cursor:pointer;font:400 .84em 'DM Sans',sans-serif;color:var(--body);display:block}
+.rcard .rt{font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:.4em}
+.rcard .rt::after{content:"Tap";font-weight:600;font-size:.8em;color:var(--accent)}
+.rcard .rb{display:none;margin-top:.3em}
+.rcard.seen{border-color:var(--accent);background:var(--g-bg)}
+.rcard.seen .rt::after{content:""}
+.rcard.seen .rb{display:block}
+.rcard svg{width:100%;height:3.2em;display:block;margin:.2em 0}
+.choice-q{font-weight:700;color:var(--ink);font-size:.95em;margin-bottom:.45em}
+.choices{display:flex;flex-wrap:wrap;gap:.4em}
+.choice{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:500 .88em 'DM Sans',sans-serif;padding:.45em .85em;border-radius:100px;cursor:pointer}
+.choice:hover{border-color:var(--ink)}
+.choice.right{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.choice.wrong{border-color:var(--red);background:var(--r-bg);color:var(--red);text-decoration:line-through}
+.feedback{display:none;font-size:.88em;margin-top:.5em;padding:.45em .75em;border-left:3px solid var(--accent);background:var(--g-bg);border-radius:0 8px 8px 0}
+.feedback.show{display:block}
+.stepper .choice-set{display:none}
+.stepper .choice-set.cur{display:block}
+.step-count{font-size:.75em;font-weight:700;color:var(--eyebrow);letter-spacing:.08em;margin-bottom:.3em}
+.next-q{margin-top:.55em;background:#fff;border:1.5px solid var(--ink);border-radius:100px;font:600 .84em 'DM Sans',sans-serif;padding:.38em .9em;cursor:pointer;display:none}
+.choice-set.done .next-q{display:inline-block}
+.calc{border:1px solid var(--rule);border-radius:var(--radius);padding:.65em .75em;margin:.55em 0}
+.calc-row{display:flex;gap:.6em;margin-bottom:.5em;flex-wrap:wrap}
+.calc label{font-size:.76em;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:.2em;flex:1;min-width:8em}
+.calc input,.calc select{font:500 1.05em 'DM Sans',sans-serif;padding:.32em .45em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.calc-out{font-size:.9em;padding:.45em .75em;border-left:3px solid var(--accent);background:var(--g-bg);border-radius:0 8px 8px 0}
+.calc-out.fail{border-color:var(--red);background:var(--r-bg)}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:600 .84em 'DM Sans',sans-serif;padding:.4em .95em;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.range{width:100%;accent-color:var(--accent);margin:.4em 0}
+.scale-lbl{display:flex;justify-content:space-between;font-size:.74em;color:var(--muted);font-weight:600}
+.coa{display:flex;flex-direction:column;gap:.3em;margin:.45em 0}
+.coa-row{display:grid;grid-template-columns:1fr 1.3fr 4.8em;gap:.5em;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:8px;color:var(--ink);font:400 .82em 'DM Sans',sans-serif;text-align:left;padding:.42em .65em;cursor:pointer}
+.coa-row b{font-weight:700}
+.coa-row .v{text-align:right;font-weight:700;color:var(--muted)}
+.coa-row.pass{border-color:var(--accent)}.coa-row.pass .v{color:var(--accent)}
+.coa-row.fail{border-color:var(--red);background:var(--r-bg)}.coa-row.fail .v{color:var(--red)}
+.coa-row.next{border-color:var(--orange);background:var(--o-bg)}.coa-row.next .v{color:var(--orange)}
+#coa-exp{min-height:2.7em;font-size:.86em;border-left:3px solid var(--rule);padding:.35em .65em}
+.coa-decision{display:none;margin-top:.5em}
+.coa-decision.show{display:block}
+.cards{display:flex;flex-direction:column;gap:.4em;margin:.55em 0}
+.card{display:flex;gap:.75em;border:1px solid var(--rule);border-radius:var(--radius);padding:.5em .75em;font-size:.88em}
+.card .cn{font-size:1.35em;font-weight:800;color:var(--accent);line-height:1}
+.madeby{border-top:1px solid var(--rule);padding-top:.6em;margin-top:.3em}
+.madeby p{font-size:.82em;color:var(--muted);margin-bottom:.45em}
+.madeby p b,.madeby p b a{color:var(--ink)}
+.socials{display:flex;flex-wrap:wrap;gap:.35em}
+.socials a{font-size:.8em;font-weight:600;color:var(--accent-dark);background:var(--g-bg);padding:.28em .75em;border-radius:100px;text-decoration:none}
+.socials a:hover{background:var(--g-line)}
+.score{font-size:1.25em;font-weight:800;color:var(--accent);margin-top:.5em}
+.pulse{animation:pulse 1s ease 2}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,31,0)}50%{box-shadow:0 0 0 4px rgba(217,130,31,.45)}}
+
+#bottom{flex:0 0 auto;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#gate-hint{font-size:.78rem;color:var(--muted);text-align:center;min-height:1.2em;margin-bottom:5px}
+#gate-hint.alert{color:var(--orange);font-weight:600}
+#gate-hint button{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;padding:0}
+#nav-wrap{display:flex;justify-content:space-between;gap:10px}
+.nav-btn{flex:1;max-width:200px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);font:700 .92rem 'DM Sans',sans-serif;padding:10px 14px;border-radius:100px;cursor:pointer}
+#btn-next{background:var(--ink);color:#fff;margin-left:auto}
+#btn-next.locked{background:#fff;color:var(--muted);border-color:var(--rule)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+footer{text-align:center;font-size:.7rem;color:var(--muted);padding-top:4px}
+
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.35);padding:16px;overflow-y:auto}
+.overlay.open{display:block}
+.panel{max-width:620px;margin:16px auto;background:#fff;border-radius:14px;padding:18px 20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.vid-row{margin:.55em 0 .2em}
+.vid-btn{display:inline-flex;align-items:center;gap:.45em}
+.vid-btn span{font-size:.8em}
+#video-overlay .panel{max-width:880px}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-note{margin:.6em 0 0;font-size:.85em;color:var(--muted,#5b6660)}
+.panel-head h3{font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.02em}
+.toc-note{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.toc{list-style:none}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc button{background:none;border:none;color:var(--ink);font:400 .9rem 'DM Sans',sans-serif;padding:7px 0;width:100%;text-align:left;cursor:pointer;display:flex;gap:10px}
+.toc button span{color:var(--muted);min-width:22px}
+.toc button.cur{color:var(--accent);font-weight:700}
+.toc .sec{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;padding:12px 0 3px;border:none}
+.refs{padding-left:20px;font-size:.82rem;color:var(--body)}
+.refs li{margin-bottom:7px;word-break:break-word}
+
+/* ---------- SVG diagram + chart styling ---------- */
+.ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ln.thin{stroke-width:1.2}
+.ln.g{stroke:var(--accent)}.ln.r{stroke:var(--red)}.ln.o{stroke:var(--orange)}.ln.b{stroke:var(--blue)}.ln.m{stroke:#a3aaa5}
+.dash{stroke-dasharray:4 4}
+.fg{fill:var(--g-bg)}.fgs{fill:var(--accent)}.fb{fill:var(--b-bg)}.fr{fill:var(--r-bg)}.frs{fill:var(--red)}.fo{fill:var(--o-bg)}.fos{fill:var(--orange)}.fw{fill:#fff}.fk{fill:var(--ink)}.fgr{fill:#eef0ee}.fpow{fill:#d9d4c7}
+.tx{font-family:'DM Sans',sans-serif;font-size:12px;fill:var(--body)}
+.tx.s{font-size:10.5px;fill:var(--muted)}
+.tx.b{font-weight:700;fill:var(--ink)}
+.tx.g{fill:var(--accent-dark);font-weight:700}.tx.r{fill:var(--red);font-weight:700}.tx.o{fill:#a85f10;font-weight:700}.tx.bl{fill:var(--blue);font-weight:700}
+.tx.mid{text-anchor:middle}.tx.end{text-anchor:end}
+.bar{fill:var(--accent)}.bar.hl{fill:var(--red)}
+.axis{stroke:#c9cdca;stroke-width:1;fill:none}
+.grid{stroke:#eceeec;stroke-width:1}
+
+/* animations run only on the active slide, restart on every visit */
+.slide.active .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards;animation-delay:var(--d,0s)}
+.slide.active .fade{opacity:0;animation:fadeup .5s ease-out forwards;animation-delay:var(--d,.3s)}
+.slide.active .stagger > *{opacity:0;animation:fadeup .45s ease-out forwards;animation-delay:var(--d,0s)}
+.slide.active .grow-x{transform-box:fill-box;transform-origin:left center;animation:growx .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.1s)}
+.slide.active .grow-y{transform-box:fill-box;transform-origin:center bottom;animation:growy .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.1s)}
+.slide.active .updown{animation:updown 2s ease-in-out infinite}
+.slide.active .spin{transform-box:view-box;animation:spin 6s linear infinite}
+.slide.active .spin-r{transform-box:view-box;animation:spin 6s linear infinite reverse}
+.slide.active .drop{animation:drop 2.4s ease-in infinite}
+.slide.active .bounce{animation:bounce 1.2s ease-in-out infinite}
+.slide.active .cyc{animation:cyc 6s infinite;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes updown{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cyc{0%,22%{opacity:1}26%,100%{opacity:.28}}
+
+/* last resort when a page cannot fit at a readable size: the page body scrolls,
+   the Back/Next bar stays pinned, and a fade hints at more below */
+.slide.scrolly{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.slide.scrolly .si{height:auto;min-height:100%;justify-content:flex-start}
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff);opacity:0;transition:opacity .2s}
+#stage.more::after{opacity:1}
+.ph-step.scrolly{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ph-step.scrolly .ph-in{height:auto;min-height:100%;justify-content:flex-start}
+@media (max-height:700px){footer{display:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.active *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}
+}
+
+
+/* ---------- additions for this explainer ---------- */
+.pt-open{display:inline-flex;align-items:center;gap:.45em;background:#fff;border:1.5px solid var(--accent);color:var(--accent-dark);font:700 .84rem 'DM Sans',sans-serif;padding:.42em .95em;border-radius:100px;cursor:pointer;margin:.1em 0 .5em}
+.pt-open svg{width:1.05em;height:1.05em}
+.toggle-wrap.opt .toggle-btn .tag{font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow);margin-right:.5em}
+.toggle-wrap.opt{border-style:dashed}
+.clo{display:inline-block;font-size:.72em;font-weight:700;color:var(--accent-dark);background:var(--g-bg);border-radius:100px;padding:.1em .55em;margin-left:.3em;vertical-align:.1em}
+.sim{border:1px solid var(--rule);border-radius:var(--radius);padding:.55em .75em;margin:.5em 0}
+.sim .range{margin:.2em 0}
+.sim-out{font-size:.88em;margin-top:.3em}
+.sim svg{width:100%;height:auto;display:block}
+.chips2{display:flex;flex-wrap:wrap;gap:.3em;margin:.3em 0}
+.chip2{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .8em 'DM Sans',sans-serif;padding:.3em .7em;border-radius:100px;cursor:pointer}
+.chip2.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.plates{display:flex;gap:.6em;justify-content:center;margin:.3em 0}
+.plates svg{width:7.5em;height:auto}
+.cmp td:first-child{white-space:nowrap}
+/* locked contents rows and certificate */
+.toc button.lockd{color:var(--muted);opacity:.45;cursor:default}
+.cert-img{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--rule);border-radius:8px;margin:.5em 0}
+.cert-dl{display:inline-block;text-decoration:none}
+/* animations */
+.anim{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.a-tabs{display:flex;flex-wrap:wrap;gap:.3em;justify-content:center}
+.a-ui{display:flex;align-items:center;gap:.4em}
+.a-ui button{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:700 .78em 'DM Sans',sans-serif;padding:.32em .85em;cursor:pointer;white-space:nowrap}
+.a-ui .a-play{background:var(--ink);color:#fff;min-width:7.2em}
+.a-bar{flex:1;height:4px;background:var(--rule);border-radius:4px;overflow:hidden}
+.a-fill{height:100%;width:0;background:var(--accent)}
+.anim-cap{font-size:.82em;min-height:4.1em;margin:0;line-height:1.4;color:var(--ink)}
+.ill .anim-svg{background:#fbfcfb;border-radius:12px}
+@media (max-height:700px){.anim-cap{min-height:3em}}
+/* embedded lab */
+.si.lab-si{justify-content:flex-start;gap:.35em;max-width:860px}
+.lab-head{flex:0 0 auto}
+.lab-head h2{margin-bottom:.15em}
+.lab-head p{margin-bottom:.2em}
+.lab-frame{flex:1 1 auto;min-height:300px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.lab-frame iframe{width:100%;height:100%;border:0;display:block}
+.lab-launch{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:.6em;padding:1em;text-align:center;font-size:.92em}
+.lab-frame.launch iframe{display:none}
+.lab-frame.launch .lab-launch{display:flex}
+.lab-launch a{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.6em 1.3em;border-radius:100px}
+
+/* ---------- additions for the QC practice explainer ---------- */
+.feedback.miss{border-color:var(--orange);background:var(--o-bg)}
+.choice.wrong{cursor:default}
+.given-box{background:#f6f7f5;border-radius:8px;padding:.4em .7em;margin:.2em 0 .5em;line-height:1.55}
+.given-box b{white-space:nowrap}
+.forms2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:520px){.forms2{grid-template-columns:1fr}.forms2 .form{display:block}}
+.sim .chips2{justify-content:center}
+.choice-set + .choice-set{margin-top:0}
+.lab-status{font-size:.82em;font-weight:700;color:#a85f10;margin:.15em 0 0}
+.lab-status.ok{color:var(--accent-dark)}
+.rgrid.ghs{grid-template-columns:repeat(auto-fit,minmax(8em,1fr))}
+.rgrid.ghs .rcard svg{height:3.4em}
+.layer .clo{margin-left:.2em}
+
+/* ---- shared additions (from the Arenes explainer) ---- */
+.eq-box{text-align:center;font-weight:800;color:var(--ink);font-size:1.12em;background:#f6f7f5;border-radius:8px;padding:.35em .6em;margin:.45em 0}
+.eq-box.big{font-size:1.9em;color:var(--accent);letter-spacing:.02em}
+.eq-box .small{font-weight:400;font-size:.7em}
+.ticks{list-style:none;margin:.45em 0;display:flex;flex-direction:column;gap:.35em}
+.ticks li{position:relative;padding-left:1.15em;font-size:.92em}
+.ticks li::before{content:"";position:absolute;left:.15em;top:.52em;width:.45em;height:.45em;border-radius:50%;background:var(--accent)}
+.poll{border:1px dashed var(--g-line);background:#fbfdfc;border-radius:var(--radius);padding:.5em .7em;margin:.5em 0}
+.poll .calc-out{margin-top:.35em}
+.ill .chips2{justify-content:center}
+.rcard .mini{display:block;width:100%;height:auto;max-height:calc(var(--k) * 4.6em);margin:0 0 .4em;pointer-events:none}
+.rgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:420px){.rgrid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.task.ok{color:var(--accent-dark,#1f5139);font-weight:700}
+.chip2:disabled{opacity:.45;cursor:default}
+.steps-ol{margin:.35em 0 .35em 1.25em;padding:0;font-size:.92em}.steps-ol li{margin:.2em 0}
+/* ---- haloalkanes additions ---- */
+.condpic{display:inline-block;vertical-align:middle}
+.condpic svg.condimg{display:block;height:auto;width:auto;max-width:100%;max-height:calc(var(--k) * 4.2em)}
+.choice-q .condpic.inl{display:block;margin:.3em 0 .1em}
+.choice-q .condpic.inl svg.condimg{max-height:calc(var(--k) * 4.6em)}
+.choice .condpic svg.condimg{width:calc(var(--vw) * var(--k) * 1px);height:auto;max-width:100%;max-height:none}
+.sort{margin:.35em 0 .5em}
+.sort-q{font-size:.9em;margin-bottom:.2em}
+.cmp th{text-align:left;padding-right:.6em}
+#bp-svg{max-height:calc(var(--k) * 15em)}
+/* ---- canvas animations (toon style of the titration lab) ---- */
+.canim{display:flex;flex-direction:column;align-items:center;gap:.15em;min-width:0;width:100%}
+.canim .anim-name{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.68em;color:var(--muted);text-align:center}
+.canim canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;max-width:calc(var(--k) * var(--app-h,100vh) * .30 * 1.6);border-radius:10px;box-shadow:0 0 0 2px #1f2422,3px 3px 0 2px #1f2422;touch-action:manipulation;margin:2px auto 5px}
+@media (min-width:760px) and (orientation:landscape){.canim canvas{max-width:calc(var(--k) * var(--app-h,100vh) * .5 * 1.6)}}
+.canim .cap{font-size:.8em;line-height:1.38;text-align:center;min-height:4.1em;margin:.05em auto 0;max-width:50ch;color:var(--ink)}
+.canim .cap .small{font-size:.9em}
+.anim-ctrl{display:flex;gap:.45em;justify-content:center;flex-wrap:wrap}
+.anim-ctrl button{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.74em;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:.25em .9em;color:var(--body);cursor:pointer}
+.anim-ctrl button.add,.anim-ctrl button.pp{background:#2f5d46;border-color:#2f5d46;color:#f6f2e6}
+.anim-ctrl button:disabled{opacity:.45;cursor:default}
+.canim.task.ok .anim-name::after{content:" ✓ done";color:var(--accent);font-weight:700}
+@media (max-height:700px){.canim .cap{min-height:3.2em}}
+/* sorters */
+.sorter{margin:.4em 0}
+.sorter .srow{display:grid;grid-template-columns:11em 1fr;gap:.15em .6em;align-items:center;border-bottom:1px solid var(--rule);padding:.25em 0}
+.sorter .srow .chips2{margin:0}
+.sorter .sname{font-weight:700;color:var(--ink);font-size:.86em}
+.sorter .srow.ok .sname::after{content:" ✓";color:var(--accent)}
+.chip2.nope{border-color:var(--red);background:var(--r-bg);color:var(--red);text-decoration:line-through}
+@media (max-width:560px){.sorter .srow{grid-template-columns:1fr}}
+.sorter .sorter-out{margin-top:.45em}
+#vp-svg{max-height:calc(var(--k) * 16em)}
+/* ---- acids and bases ---- */
+.nfe{display:inline-block;font-size:.72em;font-weight:700;letter-spacing:.02em;text-transform:none;color:#8a5d14;background:#fbf1dc;border:1px solid #ecd6a8;border-radius:100px;padding:.08em .6em;margin-left:.35em;vertical-align:.1em}
+.eyebrow .nfe{font-size:.86em}
+.steps-list{margin:.2em 0 .1em;padding-left:1.3em}
+.steps-list li{margin:.15em 0}
+.eq-box.conj .ca{color:#c0392b}
+.eq-box.conj .cb{color:#3a6bd1}
+.ind-table .sw{display:inline-block;width:1.9em;height:.8em;border-radius:3px;border:1px solid #1f2422;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);margin-right:.4em;vertical-align:-.05em}
+#phs-svg{max-height:calc(var(--k) * 13em)}
+#tc-svg,#ind-svg{max-height:calc(var(--k) * 14.5em)}
+.calc .unit{font-size:.85em;color:var(--muted)}
+#phc .calc-row input{width:6.5em}
+.sorter[data-sorter="conj"] .srow{grid-template-columns:12em 1fr}
+@media (max-width:560px){.sorter[data-sorter="conj"] .srow{grid-template-columns:1fr}}
+.calc-row[hidden]{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#c0392b"/></marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#3a6bd1"/></marker>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L8 5 L1 9 Z" fill="#d9821f"/></marker>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5a2a08" stroke-width="1.6" stroke-opacity=".6"/></pattern>
+  </defs>
+</svg>
+<script>
+/* Size the page to the visible screen. 100vh/100dvh are unreliable on many
+   Android and in-app browsers (they include the area behind the toolbar). */
+(function(){
+  function setH(){ document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH);
+  window.addEventListener('orientationchange', function(){ setTimeout(setH, 250); });
+  window.addEventListener('pageshow', setH);
+})();
+</script>
+<div id="shell">
+  <nav>
+    <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+    <div class="nav-right">
+      <a class="icon-btn back-kompas" id="btn-kompas" href="../../index.html#labs" data-umami-event="back-to-kompas">← <span class="bk-long">Back to </span>Kompas</a>
+      <button class="icon-btn" id="btn-toc" data-umami-event="open-contents">Contents</button>
+      <span id="progress-label">1 / 33</span>
+    </div>
+  </nav>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <div id="stage">
+<!-- ================= INTRODUCTION ================= -->
+
+<section class="slide active" data-sec="intro" data-title="Start here">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg viewBox="0 0 400 230" role="img" aria-label="Two beakers of acid at the same concentration, 0.010 mol/L: hydrochloric acid reads pH 2.00, ethanoic acid reads pH 3.4">
+    <rect x="0" y="0" width="400" height="230" rx="12" fill="#f4f7f5"/>
+    <g class="fade" style="--d:.2s">
+     <path d="M58 70 V176 Q58 190 72 190 H148 Q162 190 162 176 V70" fill="#eaf4f3" stroke="#1f2422" stroke-width="2.2"/>
+     <path d="M60 112 H160 V176 Q160 188 148 188 H72 Q60 188 60 176 Z" fill="#f3b7a6"/>
+     <rect x="70" y="22" width="80" height="34" rx="6" fill="#1b1f1c" stroke="#1f2422" stroke-width="1.6"/><text x="110" y="45" text-anchor="middle" font-size="17" font-weight="700" fill="#e8c468">2.00</text>
+     <path d="M110 56 V128" stroke="#5f6662" stroke-width="4"/>
+     <text class="tx b mid" x="110" y="208">0.010 mol/L HCl</text><text class="tx s mid" x="110" y="223">hydrochloric acid</text>
+    </g>
+    <g class="fade" style="--d:.7s">
+     <path d="M238 70 V176 Q238 190 252 190 H328 Q342 190 342 176 V70" fill="#eaf4f3" stroke="#1f2422" stroke-width="2.2"/>
+     <path d="M240 112 H340 V176 Q340 188 328 188 H252 Q240 188 240 176 Z" fill="#f6d9a8"/>
+     <rect x="250" y="22" width="80" height="34" rx="6" fill="#1b1f1c" stroke="#1f2422" stroke-width="1.6"/><text x="290" y="45" text-anchor="middle" font-size="17" font-weight="700" fill="#e8c468">3.4</text>
+     <path d="M290 56 V128" stroke="#5f6662" stroke-width="4"/>
+     <text class="tx b mid" x="290" y="208">0.010 mol/L CH₃COOH</text><text class="tx s mid" x="290" y="223">ethanoic acid (in vinegar)</text>
+    </g>
+   </svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Start here</div>
+   <h1>Same concentration, <span class="ac">different pH.</span></h1>
+   <p>Two acids, both at 0.010 mol/L. A pH meter reads <b>2.00</b> for hydrochloric acid but <b>3.4</b> for ethanoic acid. That gap of 1.4 pH units means about <b>25 times</b> fewer H⁺ ions in the ethanoic acid.</p>
+   <div class="poll" id="poll-hook">
+    <p class="small" style="margin:0 0 .25em"><b>Your guess:</b> why?</p>
+    <div class="chips2"><button type="button" class="chip2" data-v="a">Ethanoic acid releases only some of its H⁺</button><button type="button" class="chip2" data-v="b">Ethanoic acid is more dilute</button><button type="button" class="chip2" data-v="c">The meter is wrong</button></div>
+    <p class="calc-out" id="poll-out" hidden></p>
+   </div>
+   <p class="small">Use Next to move through the pages. A periodic table is in Contents.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="intro" data-title="What you will learn">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Map of this chapter</div>
+   <h2>Give a proton, measure it, <span class="ac">hold it steady.</span></h2>
+   <div class="stack stagger">
+    <div class="layer"><div class="ln">1</div><div><b>Three theories <span class="clo">C1</span></b>State the Arrhenius, Brønsted–Lowry and Lewis theories of acids and bases.</div></div>
+    <div class="layer"><div class="ln">2</div><div><b>pH, pOH, K<sub>a</sub> and K<sub>b</sub> <span class="clo">C2</span></b>Apply pH, pOH, K<sub>a</sub> and K<sub>b</sub> relationships to calculate the acidity of solutions.</div></div>
+    <div class="layer"><div class="ln">3</div><div><b>Buffers <span class="clo">C2</span></b>Calculate the pH of buffer solutions.</div></div>
+    <div class="layer"><div class="ln">4</div><div><b>Titration curves <span class="clo">C3</span></b>Analyse titration curves and select suitable acid–base indicators.</div></div>
+   </div>
+   <p class="small">Pages marked <span class="nfe">Not in the final exam</span> are in your learning outcomes but not tested in the C52 final exam. One virtual lab, <b>pH Bench</b>, puts it all together. Main references: your Unit 8 notes; Silberberg, <i>Principles of General Chemistry</i> (3rd ed., Ch. 18–19); Chang, <i>Chemistry</i> (10th ed., Ch. 15–16).</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 1 · THEORIES ================= -->
+
+<section class="slide" data-sec="theory" data-title="Arrhenius: H⁺ and OH⁻ in water">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="arrh"><div class="anim-name">Dissolve it</div><canvas role="img" aria-label="Animation: hydrochloric acid separates into H+ and Cl- ions in water; sodium hydroxide separates into Na+ and OH- ions"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Theories · Arrhenius</div>
+   <h2>Acids make H⁺, <span class="ac">bases make OH⁻.</span></h2>
+   <p>An <b>Arrhenius acid</b> has H in its formula and dissociates in water to give <b>H⁺</b> (or H₃O⁺). An <b>Arrhenius base</b> has OH in its formula and dissociates in water to give <b>OH⁻</b>.</p>
+   <table class="data-table"><tr><th>Acids</th><th>Bases</th></tr><tr><td>HCl → H⁺ + Cl⁻</td><td>NaOH → Na⁺ + OH⁻</td></tr><tr><td>HNO₃ → H⁺ + NO₃⁻</td><td>KOH → K⁺ + OH⁻</td></tr><tr><td>HCN ⇌ H⁺ + CN⁻</td><td>Ba(OH)₂ → Ba²⁺ + 2OH⁻</td></tr></table>
+   <p class="small">The limit: ammonia (NH₃) is a base, but it has no OH in its formula. Arrhenius cannot explain it. <span class="cite">(Unit 8 notes; Silberberg, 18.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="theory" data-title="Brønsted–Lowry: pass the proton">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="bl"><div class="anim-name">Pass the proton</div><canvas role="img" aria-label="Animation: HCl gives a proton to water to make H3O+ and Cl-; then water gives a proton to ammonia to make NH4+ and OH-"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">HCl meets water</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Theories · Brønsted–Lowry</div>
+   <h2>Acids give, <span class="ac">bases take.</span></h2>
+   <p>A <b>Brønsted–Lowry acid</b> is a <b>proton donor</b>: it gives away H⁺. A <b>Brønsted–Lowry base</b> is a <b>proton acceptor</b>: it takes H⁺. (H⁺ is just a proton: a hydrogen atom that has lost its electron.)</p>
+   <p>So an acid–base reaction is a <b>proton transfer</b>. The acid must contain H. The base must have a <b>lone pair</b> of electrons to hold the H⁺.</p>
+   <p class="small">Run both reactions to continue. Watch water: it is the base in the first and the acid in the second. <span class="cite">(Unit 8 notes; Silberberg, 18.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="theory" data-title="Water: acid and base">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="water"><div class="anim-name">Particle view</div><canvas role="img" aria-label="Animation: one water molecule passes a proton to another, making H3O+ and OH-"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Theories · water</div>
+   <h2>Water talks <span class="ac">to itself.</span></h2>
+   <p>Even pure water contains a few ions. One water molecule gives a proton to another:</p>
+   <div class="eq-box">H₂O + H₂O ⇌ H₃O⁺ + OH⁻</div>
+   <p>This is the <b>autoionisation of water</b>. It happens to only about 1 in every 550 million molecules, so pure water at 25 °C has [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol/L.</p>
+   <p class="small">H⁺ and H₃O⁺ mean the same thing in these calculations: [H⁺] = [H₃O⁺]. <span class="cite">(Unit 8 notes; Silberberg, 18.2; Chang, 15.2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="theory" data-title="Conjugate acid–base pairs">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Theories · conjugate pairs</div>
+   <h2>Lose an H⁺, <span class="ac">gain a partner.</span></h2>
+   <div class="eq-box conj">H₂S + NH₃ ⇌ HS⁻ + NH₄⁺<br><span class="small"><b class="ca">acid</b> · <b class="cb">base</b> · <b class="cb">base</b> · <b class="ca">acid</b></span></div>
+   <p class="small">Forward: H₂S gives H⁺ to NH₃. Reverse: NH₄⁺ gives H⁺ back to HS⁻. <b>H₂S / HS⁻</b> and <b>NH₄⁺ / NH₃</b> are conjugate pairs: they differ by one H⁺. The conjugate base has <b>one H fewer and one more minus charge</b>; the conjugate acid has one H more and one fewer minus charge.</p>
+   <div class="sorter task" data-sorter="conj">
+    <div class="srow" data-ans="b" data-why="HNO₃ loses H⁺: NO₃⁻." data-fb="The conjugate base has one H fewer and one more minus charge than the acid."><span class="sname">Conjugate base of HNO₃</span><span class="chips2"><button type="button" class="chip2" data-v="a">H₂NO₃⁺</button><button type="button" class="chip2" data-v="b">NO₃⁻</button><button type="button" class="chip2" data-v="c">OH⁻</button></span></div>
+    <div class="srow" data-ans="a" data-why="NH₃ gains H⁺: NH₄⁺." data-fb="The conjugate acid has one H more and one fewer minus charge (one more plus) than the base."><span class="sname">Conjugate acid of NH₃</span><span class="chips2"><button type="button" class="chip2" data-v="a">NH₄⁺</button><button type="button" class="chip2" data-v="b">NH₂⁻</button><button type="button" class="chip2" data-v="c">H₃O⁺</button></span></div>
+    <div class="srow" data-ans="c" data-why="H₂O loses H⁺: OH⁻." data-fb="Take one H⁺ away from H₂O. What is left?"><span class="sname">Conjugate base of H₂O</span><span class="chips2"><button type="button" class="chip2" data-v="a">H₃O⁺</button><button type="button" class="chip2" data-v="b">O²⁻</button><button type="button" class="chip2" data-v="c">OH⁻</button></span></div>
+    <div class="srow" data-ans="b" data-why="HCO₃⁻ gains H⁺: H₂CO₃." data-fb="Add one H⁺ to HCO₃⁻: one more H, and the minus charge cancels."><span class="sname">Conjugate acid of HCO₃⁻</span><span class="chips2"><button type="button" class="chip2" data-v="a">CO₃²⁻</button><button type="button" class="chip2" data-v="b">H₂CO₃</button><button type="button" class="chip2" data-v="c">OH⁻</button></span></div>
+    <div class="srow" data-ans="a" data-why="H₃O⁺ and OH⁻ differ by two H⁺, so they are not a pair. H₂O / OH⁻ differ by one." data-fb="A conjugate pair differs by exactly one H⁺. Count the H atoms and the charges."><span class="sname">Which is a conjugate pair?</span><span class="chips2"><button type="button" class="chip2" data-v="a">H₂O / OH⁻</button><button type="button" class="chip2" data-v="b">H₃O⁺ / OH⁻</button><button type="button" class="chip2" data-v="c">NaOH / NaCl</button></span></div>
+    <p class="calc-out sorter-out" aria-live="polite" hidden></p>
+   </div>
+   <p class="small"><span class="cite">(Unit 8 notes; Silberberg, 18.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="theory" data-title="Lewis: share an electron pair">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="lewis"><div class="anim-name">Electron-pair view</div><canvas role="img" aria-label="Animation: the lone pair on the nitrogen of ammonia bonds to a hydrogen ion, forming the ammonium ion"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Theories · Lewis</div>
+   <h2>Follow the <span class="ac">electron pair.</span></h2>
+   <p>A <b>Lewis base</b> donates an <b>electron pair</b> to form a bond. A <b>Lewis acid</b> accepts an electron pair to form a bond.</p>
+   <div class="eq-box">H⁺ + :NH₃ → NH₄⁺</div>
+   <p>Ammonia’s nitrogen has a <b>lone pair</b>, so NH₃ is the Lewis base. H⁺ has an empty orbital and accepts the pair, so H⁺ is the Lewis acid. The new N–H bond is made from both of ammonia’s electrons.</p>
+   <p class="small">Same reaction, three views: Arrhenius cannot explain NH₃ at all; Brønsted–Lowry sees a proton accepted; Lewis sees an electron pair donated. <span class="cite">(Unit 8 notes; Silberberg, 18.8)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="theory" data-title="Three theories side by side">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Theories · compare</div>
+   <h2>Each theory is <span class="ac">wider than the last.</span></h2>
+   <table class="data-table"><tr><th>Theory</th><th>Acid</th><th>Base</th></tr>
+    <tr><td>Arrhenius</td><td>Gives H⁺ in water</td><td>Gives OH⁻ in water</td></tr>
+    <tr><td>Brønsted–Lowry</td><td>Proton (H⁺) donor</td><td>Proton (H⁺) acceptor</td></tr>
+    <tr><td>Lewis</td><td>Electron-pair acceptor</td><td>Electron-pair donor</td></tr></table>
+   <p class="small">Tap each card.</p>
+   <div class="rgrid">
+    <button type="button" class="rcard"><span class="rt">NaOH</span><span class="rb">A base in <b>all three</b>: it gives OH⁻ (Arrhenius), and that OH⁻ accepts a proton (Brønsted–Lowry) by donating an electron pair (Lewis).</span></button>
+    <button type="button" class="rcard"><span class="rt">NH₃</span><span class="rb">Not an Arrhenius base (no OH). It is a <b>Brønsted–Lowry</b> base (takes H⁺) and a <b>Lewis</b> base (donates its lone pair).</span></button>
+    <button type="button" class="rcard"><span class="rt">H₂O</span><span class="rb">Can be an <b>acid or a base</b> in Brønsted–Lowry terms, depending on what it reacts with: base with HCl, acid with NH₃.</span></button>
+   </div>
+   <p class="small"><span class="cite">(Unit 8 notes; Silberberg, 18.1, 18.3 and 18.8)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="theory" data-title="Check: theories">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue. A wrong choice tells you what to think about.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="c">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">According to the Brønsted–Lowry theory, a base is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That is the Arrhenius definition, which works only in water.">a substance that gives OH⁻ in water</button><button class="choice" data-v="b" data-fb="That is the Lewis definition.">an electron-pair donor</button><button class="choice" data-v="c">a proton (H⁺) acceptor</button></div>
+      <div class="feedback">Brønsted–Lowry is about protons: acids donate H⁺, bases accept H⁺.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">In CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺, the conjugate acid of H₂O is</div>
+      <div class="choices"><button class="choice" data-v="a">H₃O⁺</button><button class="choice" data-v="b" data-fb="CH₃COO⁻ is the conjugate base of CH₃COOH. Which species is H₂O plus one H⁺?">CH₃COO⁻</button><button class="choice" data-v="c" data-fb="OH⁻ is the conjugate base of water (one H fewer). Its conjugate acid has one H more.">OH⁻</button></div>
+      <div class="feedback">H₂O accepts H⁺ and becomes H₃O⁺: one H more, one more plus charge.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="b">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">In H⁺ + NH₃ → NH₄⁺, which statement fits the Lewis theory?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="H⁺ has no electrons to give. Which species has a lone pair?">H⁺ donates an electron pair, so it is the Lewis base</button><button class="choice" data-v="b">NH₃ donates its lone pair, so it is the Lewis base</button><button class="choice" data-v="c" data-fb="Lewis acids accept electron pairs; H⁺ is accepting one here.">There is no Lewis acid in this reaction</button></div>
+      <div class="feedback">The lone pair on nitrogen forms the new N–H bond. NH₃ is the Lewis base; H⁺ is the Lewis acid.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 2 · pH, pOH, Ka, Kb ================= -->
+
+<section class="slide" data-sec="ph" data-title="Kw: the water seesaw">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg viewBox="0 0 400 230" role="img" aria-label="A seesaw: when H+ goes up, OH- goes down, and their product stays 1.0 × 10^-14">
+    <rect x="0" y="0" width="400" height="230" rx="12" fill="#f4f7f5"/>
+    <g class="fade" style="--d:.2s">
+     <path d="M200 176 L184 204 H216 Z" fill="#c9cfcb" stroke="#1f2422" stroke-width="2"/>
+     <g transform="rotate(-12 200 172)"><rect x="60" y="166" width="280" height="12" rx="6" fill="#e8c468" stroke="#1f2422" stroke-width="2"/>
+      <circle cx="96" cy="136" r="26" fill="#ee8a45" stroke="#1f2422" stroke-width="2"/><text x="96" y="141" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">H⁺</text>
+      <circle cx="304" cy="148" r="14" fill="#5b8fe0" stroke="#1f2422" stroke-width="2"/><text x="304" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">OH⁻</text></g>
+     <text class="tx b mid" x="200" y="34">[H⁺] × [OH⁻] = 1.0 × 10⁻¹⁴</text>
+     <text class="tx s mid" x="200" y="52">at 25 °C, in every water solution</text>
+     <text class="tx s" x="40" y="222">more H⁺ → acidic</text><text class="tx s" x="250" y="222">… so less OH⁻</text>
+    </g>
+   </svg>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">pH · the water constant</div>
+   <h2>One goes up, <span class="ac">the other goes down.</span></h2>
+   <p>In any water solution at 25 °C, the two concentrations are tied together:</p>
+   <div class="eq-box">K<sub>w</sub> = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴</div>
+   <table class="data-table"><tr><th>Solution</th><th>[H⁺] (mol/L)</th></tr><tr><td>Acidic</td><td>&gt; 1.0 × 10⁻⁷</td></tr><tr><td>Neutral</td><td>= 1.0 × 10⁻⁷</td></tr><tr><td>Basic</td><td>&lt; 1.0 × 10⁻⁷</td></tr></table>
+   <p class="small">Add acid and [H⁺] rises, so [OH⁻] must fall. A basic solution still contains a little H⁺. <span class="cite">(Unit 8 notes; Chang, 15.2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="The pH scale">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="phs-svg" viewBox="0 0 380 200" role="img" aria-label="Interactive pH scale from 0 to 14 with a pointer and the hydrogen ion concentration at that pH"></svg>
+   <div class="sim"><label class="small" style="display:block;text-align:center">Drag to change the pH<input id="phs-r" class="range" type="range" min="0" max="14" step="0.1" value="7"></label></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">pH · the scale</div>
+   <h2>pH counts <span class="ac">the zeros.</span></h2>
+   <p>Concentrations like 0.0000001 mol/L are awkward, so Sørensen used a log scale:</p>
+   <div class="eq-box">pH = −log[H⁺] &nbsp;&nbsp; [H⁺] = 10<sup>−pH</sup></div>
+   <p>Each step of <b>1 pH unit</b> is a <b>10-fold</b> change in [H⁺]. Lower pH, more acidic. Neutral is pH 7.00 at 25 °C.</p>
+   <p id="phs-out" class="calc-out"></p>
+   <p class="lab-status task" id="phs-task">Visit a strong acid (pH below 3) and a strong base (pH above 11).</p>
+   <p class="small"><span class="cite">(Unit 8 notes; Chang, 15.3, Table 15.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="pH and [H⁺], both ways">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">pH · calculate</div>
+   <h2>Log one way, <span class="ac">antilog back.</span></h2>
+   <table class="data-table"><tr><th>Given</th><th>Do this</th><th>Example</th></tr>
+    <tr><td>[H⁺]</td><td>pH = −log[H⁺]</td><td>[H⁺] = 5.0 × 10⁻⁴ → pH = 3.30</td></tr>
+    <tr><td>pH</td><td>[H⁺] = 10<sup>−pH</sup></td><td>pH = 3.40 → [H⁺] = 4.0 × 10⁻⁴ mol/L</td></tr></table>
+   <div class="calc" id="phc">
+    <div class="chips2" id="phc-mode"><button type="button" class="chip2 on" data-m="h">[H⁺] → pH</button><button type="button" class="chip2" data-m="p">pH → [H⁺]</button></div>
+    <div class="calc-row" id="phc-h"><label>[H⁺]<input id="phc-m" type="text" inputmode="decimal" value="5.0"></label><label>× 10^<input id="phc-e" type="text" inputmode="numeric" value="-4"></label><span class="unit" style="align-self:end;padding-bottom:.5em">mol/L</span></div>
+    <div class="calc-row" id="phc-p" hidden><label>pH<input id="phc-v" type="text" inputmode="decimal" value="3.40"></label></div>
+    <p class="calc-out" id="phc-out"></p>
+   </div>
+   <p class="small">On a calculator: <b>(−) log</b> 5 <b>×10ˣ</b> (−) 4 gives 3.30. For the antilog, use <b>10ˣ</b> (often SHIFT + log). Give pH to two decimal places. <span class="cite">(Unit 8 notes)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="pOH: starting from OH⁻">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">pH · pOH</div>
+   <h2>Given OH⁻? <span class="ac">Go through pOH.</span></h2>
+   <div class="eq-box">pOH = −log[OH⁻] &nbsp;&nbsp; pH + pOH = 14.00 <span class="small">(at 25 °C)</span></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>Worked example: [OH⁻] = 2.0 × 10⁻⁵ mol/L</span><span class="hint">Open</span></button><div class="toggle-body">
+    <ol class="steps-list"><li><b>pOH</b> = −log(2.0 × 10⁻⁵) = <b>4.70</b></li><li><b>pH</b> = 14.00 − 4.70 = <b>9.30</b></li><li>pH &gt; 7, so the solution is <b>basic</b>.</li></ol>
+    <p class="small" style="margin:.3em 0 0">Common slip: stopping at 4.70. That is the pOH, not the pH.</p></div></div>
+   <div class="toggle-wrap"><button class="toggle-btn"><span>Worked example: 0.0050 mol/L NaOH</span><span class="hint">Open</span></button><div class="toggle-body">
+    <ol class="steps-list"><li>NaOH is a strong base, so [OH⁻] = <b>0.0050 mol/L</b> (5.0 × 10⁻³).</li><li><b>pOH</b> = −log(0.0050) = <b>2.30</b></li><li><b>pH</b> = 14.00 − 2.30 = <b>11.70</b></li></ol>
+    <p class="small" style="margin:.3em 0 0">For Ba(OH)₂, [OH⁻] is twice the concentration: each unit gives 2 OH⁻.</p></div></div>
+   <p class="small">Open both examples to continue. <span class="cite">(Unit 8 notes; Chang, 15.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="Practice: pH and pOH">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Practice</div>
+   <h2>Three <span class="ac">calculations.</span></h2>
+   <p class="small">Use a calculator. Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">A solution has [H⁺] = 2.5 × 10⁻³ mol/L. Its pH is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="pH is −log[H⁺]. You left out the minus sign.">−2.60</button><button class="choice" data-v="b">2.60</button><button class="choice" data-v="c" data-fb="That is 14 − 2.60, the pOH. The question asks for pH.">11.40</button></div>
+      <div class="feedback">pH = −log(2.5 × 10⁻³) = 2.60. Acidic, as expected.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">At 25 °C, a solution has [OH⁻] = 1.0 × 10⁻³ mol/L. Its pH is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="−log[OH⁻] gives the pOH. Now subtract it from 14.00.">3.00</button><button class="choice" data-v="b" data-fb="pH + pOH = 14.00, so pH = 14.00 − pOH, not 14.00 + pOH.">17.00</button><button class="choice" data-v="c">11.00</button></div>
+      <div class="feedback">pOH = 3.00, so pH = 14.00 − 3.00 = 11.00. Basic.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">A sample of gastric juice has pH 1.70. Its [H⁺] is</div>
+      <div class="choices"><button class="choice" data-v="a">2.0 × 10⁻² mol/L</button><button class="choice" data-v="b" data-fb="[H⁺] = 10^(−pH). You used +1.70 instead of −1.70.">50 mol/L</button><button class="choice" data-v="c" data-fb="That is log(1.70). Use the antilog: [H⁺] = 10^(−pH).">0.23 mol/L</button></div>
+      <div class="feedback">[H⁺] = 10⁻¹·⁷⁰ = 0.020 mol/L, that is 2.0 × 10⁻² mol/L.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="Strong and weak acids">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="sw"><div class="anim-name">Zoom in</div><canvas role="img" aria-label="Animation: every hydrochloric acid molecule ionises in water; only a few ethanoic acid molecules do"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Zoom into HCl</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">pH · strong vs weak</div>
+   <h2>All of them, or <span class="ac">just a few.</span></h2>
+   <p>A <b>strong acid</b> ionises completely, so [H⁺] = its concentration. A <b>weak acid</b> ionises only partly, in an equilibrium:</p>
+   <div class="eq-box">CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺</div>
+   <table class="data-table"><tr><th>Strong</th><th>Weak</th></tr><tr><td>HCl, HBr, HI, HNO₃, H₂SO₄; NaOH, KOH, Ba(OH)₂</td><td>CH₃COOH, HF, HCN; NH₃</td></tr></table>
+   <p class="small">Run both zooms to continue. Watch it molecule by molecule in the <a href="../acidbase.html" target="_blank" rel="noopener" data-umami-event="go-acidbase-lab">Acid–Base Lab ↗</a>. <span class="cite">(Silberberg, 18.1; Chang, 15.4)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="Ka: how much a weak acid lets go">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">pH · K<sub>a</sub> <span class="nfe">Not in the final exam</span></div>
+   <h2>A number for <span class="ac">“how weak”.</span></h2>
+   <p>For a weak acid HA ⇌ H⁺ + A⁻, the equilibrium constant is the <b>acid ionisation constant</b>:</p>
+   <div class="eq-box">K<sub>a</sub> = [H⁺][A⁻] ÷ [HA] &nbsp;&nbsp; pK<sub>a</sub> = −log K<sub>a</sub></div>
+   <p><b>Bigger K<sub>a</sub></b> (smaller pK<sub>a</sub>) means more ionisation: a <b>stronger</b> weak acid.</p>
+   <table class="data-table"><tr><th>Acid (25 °C)</th><th>K<sub>a</sub></th><th>pK<sub>a</sub></th></tr>
+    <tr><td>Acetylsalicylic acid (aspirin)</td><td>3.0 × 10⁻⁴</td><td>3.52</td></tr>
+    <tr><td>Ascorbic acid (vitamin C)</td><td>8.0 × 10⁻⁵</td><td>4.10</td></tr>
+    <tr><td>Benzoic acid (a preservative)</td><td>6.5 × 10⁻⁵</td><td>4.19</td></tr>
+    <tr><td>Ethanoic acid</td><td>1.8 × 10⁻⁵</td><td>4.74</td></tr>
+    <tr><td>Hydrocyanic acid, HCN</td><td>4.9 × 10⁻¹⁰</td><td>9.31</td></tr></table>
+   <p class="small">Of these, aspirin is the strongest acid and HCN the weakest. <span class="cite">(Chang, 15.5, Table 15.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="pH of a weak acid or base">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">pH · K<sub>a</sub> and K<sub>b</sub> <span class="nfe">Not in the final exam</span></div>
+   <h2>Square root, <span class="ac">then log.</span></h2>
+   <p>For a weak acid at concentration C, only a little ionises, so:</p>
+   <div class="eq-box">[H⁺] ≈ √(K<sub>a</sub> × C) &nbsp;&nbsp; weak base: [OH⁻] ≈ √(K<sub>b</sub> × C)</div>
+   <div class="calc" id="wk">
+    <div class="chips2" id="wk-chips"><button type="button" class="chip2 on" data-k="eth">Ethanoic acid</button><button type="button" class="chip2" data-k="ben">Benzoic acid</button><button type="button" class="chip2" data-k="asc">Ascorbic acid</button><button type="button" class="chip2" data-k="nh3">Ammonia (base)</button></div>
+    <label class="small" style="display:block">Concentration: <b id="wk-cv">0.010</b> mol/L<input id="wk-c" class="range" type="range" min="0" max="5" step="1" value="0"></label>
+    <p class="calc-out" id="wk-out"></p>
+   </div>
+   <p class="lab-status task" id="wk-task">Try an acid and ammonia.</p>
+   <p class="small">The shortcut works when less than 5% ionises, true for all of these. For a conjugate pair, K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>. <span class="cite">(Chang, 15.5–15.7)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="ph" data-title="Check: pH, Ka and Kb">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="c">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">Which 0.050 mol/L solution has the <b>highest</b> pH?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="HNO₃ is a strong acid: very low pH.">HNO₃</button><button class="choice" data-v="b" data-fb="Ammonia is a weak base: it makes only a little OH⁻. A strong base makes more.">NH₃</button><button class="choice" data-v="c">KOH</button><button class="choice" data-v="d" data-fb="Ethanoic acid is a weak acid, but still an acid: pH below 7.">CH₃COOH</button></div>
+      <div class="feedback">KOH is a strong base: all of it gives OH⁻, so it has the most OH⁻ and the highest pH.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">The pH of 0.0010 mol/L HCl is</div>
+      <div class="choices"><button class="choice" data-v="a">3.00</button><button class="choice" data-v="b" data-fb="0.0010 = 1.0 × 10⁻³. Count again: −log(10⁻³) = 3.">2.00</button><button class="choice" data-v="c" data-fb="HCl is a strong acid: it ionises completely, so you need no K_a.">it cannot be found without K<sub>a</sub></button></div>
+      <div class="feedback">Strong acid: [H⁺] = 1.0 × 10⁻³ mol/L, pH = 3.00.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="b">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">Benzoic acid (K<sub>a</sub> 6.5 × 10⁻⁵) and ethanoic acid (K<sub>a</sub> 1.8 × 10⁻⁵) are both 0.10 mol/L. Which has the lower pH?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Smaller K_a means less ionisation and fewer H⁺ ions.">ethanoic acid</button><button class="choice" data-v="b">benzoic acid</button><button class="choice" data-v="c" data-fb="Same concentration, but they ionise to different extents.">they have the same pH</button></div>
+      <div class="feedback">Larger K<sub>a</sub>, more ionisation, more H⁺: benzoic acid has the lower pH (2.59 against 2.87).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 3 · BUFFERS ================= -->
+
+<section class="slide" data-sec="buffer" data-title="What a buffer does">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="bufmeter"><div class="anim-name">Two pH meters</div><canvas role="img" aria-label="Animation: adding strong acid or base to plain water changes its pH by 3 units; the same amount added to a buffer barely changes it"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Add 1 mL strong acid</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Buffers · the idea</div>
+   <h2>A solution that <span class="ac">resists change.</span></h2>
+   <p>A <b>buffer</b> is a solution that resists a change in pH when a small amount of acid or base is added.</p>
+   <p>It is a <b>weak acid with its conjugate base</b> (CH₃COOH with CH₃COONa) or a <b>weak base with its conjugate acid</b> (NH₃ with NH₄Cl).</p>
+   <p class="small">Examples: blood stays at pH 7.35–7.45; seawater; lakes on limestone. In pharmacy, eye drops and injections are buffered near body pH. Run both additions to continue. <span class="cite">(Unit 8 notes; Silberberg, 19.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="buffer" data-title="The common-ion effect">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="common"><div class="anim-name">Particle view</div><canvas role="img" aria-label="Animation: adding sodium ethanoate to ethanoic acid adds ethanoate ions, which push the equilibrium back and lower the H+ concentration"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Buffers · common-ion effect</div>
+   <h2>Add the same ion, <span class="ac">push it back.</span></h2>
+   <div class="eq-box">CH₃COOH ⇌ H⁺ + CH₃COO⁻<br><span class="small">add CH₃COONa → more CH₃COO⁻</span></div>
+   <p><b>Le Châtelier’s principle:</b> when a system at equilibrium is disturbed, it shifts to reduce the disturbance. Extra CH₃COO⁻ pushes the equilibrium to the <b>left</b>. Some H⁺ is used up, so the pH <b>rises</b>.</p>
+   <p>This shift, caused by adding an ion already in the equilibrium, is the <b>common-ion effect</b>. The mixture now holds plenty of both CH₃COOH and CH₃COO⁻: a buffer.</p>
+   <p class="small"><span class="cite">(Unit 8 notes; Silberberg, 19.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="buffer" data-title="How a buffer works">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim task" data-anim="bufwork"><div class="anim-name">Inside the buffer</div><canvas role="img" aria-label="Animation: in an ethanoate buffer, added H+ is caught by ethanoate ions and added OH- is neutralised by ethanoic acid"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="add">Add H⁺</button><button type="button" class="auto">Auto</button><button type="button" class="rp">Reset</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Buffers · how it works</div>
+   <h2>One partner for acid, <span class="ac">one for base.</span></h2>
+   <table class="data-table"><tr><th>You add</th><th>Who mops it up</th></tr>
+    <tr><td>H⁺ (acid)</td><td>CH₃COO⁻ + H⁺ → CH₃COOH</td></tr>
+    <tr><td>OH⁻ (base)</td><td>CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</td></tr></table>
+   <p>The added ion is swapped for a weak acid or a weak base, so [H⁺] hardly changes. A buffer works best when it has similar amounts of the acid and its conjugate base.</p>
+   <p class="small">Run both additions to continue. Too much acid or base uses up a partner, and then the pH changes quickly. <span class="cite">(Silberberg, 19.1; Chang, 16.3)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="buffer" data-title="pH of a buffer">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Buffers · calculate <span class="nfe">Not in the final exam</span></div>
+   <h2>pK<sub>a</sub>, plus <span class="ac">a ratio.</span></h2>
+   <div class="eq-box">pH = pK<sub>a</sub> + log ( [A⁻] ÷ [HA] )<br><span class="small">Henderson–Hasselbalch: A⁻ is the conjugate base, HA the weak acid</span></div>
+   <div class="calc" id="hh">
+    <div class="chips2" id="hh-chips"><button type="button" class="chip2 on" data-k="ac">Ethanoate (pK<sub>a</sub> 4.74)</button><button type="button" class="chip2" data-k="am">Ammonium (pK<sub>a</sub> 9.25)</button><button type="button" class="chip2" data-k="bl">Blood (pK<sub>a</sub> 6.1, 37 °C)</button></div>
+    <label class="small" style="display:block">[A⁻] : [HA] = <b id="hh-rv">1 : 1</b><input id="hh-r" class="range" type="range" min="0" max="10" step="1" value="5"></label>
+    <p class="calc-out" id="hh-out"></p>
+   </div>
+   <p class="small">Equal amounts of acid and conjugate base give pH = pK<sub>a</sub>. Blood keeps HCO₃⁻ : H₂CO₃ near 20 : 1, which gives 6.1 + log 20 = 7.4. <span class="cite">(Chang, 16.2–16.3; Silberberg, 19.1)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="buffer" data-title="Check: buffers">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">Which pair makes a buffer?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="HCl is a strong acid. Cl⁻ is too weak a base to mop up added H⁺.">HCl and NaCl</button><button class="choice" data-v="b">CH₃COOH and CH₃COONa</button><button class="choice" data-v="c" data-fb="Both are strong; they just neutralise each other.">HCl and NaOH</button></div>
+      <div class="feedback">A weak acid and its conjugate base (the ethanoate ion from the salt).</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">A little HCl is added to an ethanoate buffer. What happens to the added H⁺?</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="Then the pH would fall a lot, as in plain water. Which buffer partner is a base?">It stays as free H⁺</button><button class="choice" data-v="b" data-fb="CH₃COOH is an acid: it reacts with added OH⁻, not H⁺.">It reacts with CH₃COOH</button><button class="choice" data-v="c">It reacts with CH₃COO⁻ to form CH₃COOH</button></div>
+      <div class="feedback">The conjugate base catches the H⁺, so the pH hardly changes.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">Adding sodium ethanoate to a solution of ethanoic acid makes the pH</div>
+      <div class="choices"><button class="choice" data-v="a">rise, because the equilibrium shifts left and [H⁺] falls</button><button class="choice" data-v="b" data-fb="Extra CH₃COO⁻ pushes CH₃COOH ⇌ H⁺ + CH₃COO⁻ to the left. Is H⁺ used up or made?">fall, because more ions are present</button><button class="choice" data-v="c" data-fb="The common-ion effect does change [H⁺].">stay exactly the same</button></div>
+      <div class="feedback">The common-ion effect: fewer H⁺ ions, higher pH.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 4 · TITRATION CURVES AND INDICATORS ================= -->
+
+<section class="slide" data-sec="titr" data-title="Reading a titration curve">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="tc-svg" viewBox="0 0 380 220" role="img" aria-label="Interactive titration curve: pH against volume of base added"></svg>
+   <div class="chips2" id="tc-chips"><button type="button" class="chip2 on" data-k="sasb">HCl + NaOH</button><button type="button" class="chip2" data-k="wasb">CH₃COOH + NaOH</button><button type="button" class="chip2" data-k="wbsa">NH₃ + HCl</button></div>
+   <div class="sim"><label class="small" style="display:block;text-align:center">Volume added: <b id="tc-vv">0.0</b> mL<input id="tc-v" class="range" type="range" min="0" max="200" step="1" value="0"></label></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Titration curves · the shape</div>
+   <h2>Flat, flat, <span class="ac">then a cliff.</span></h2>
+   <p>A titration curve plots pH against the volume of titrant added. At the <b>equivalence point</b>, the moles of acid and base are exactly equal. The pH jumps steeply around it.</p>
+   <p id="tc-out" class="calc-out"></p>
+   <p class="lab-status task" id="tc-task">Drag through the equivalence point on all three curves.</p>
+   <p class="small">Your notes’ example: 40.00 mL of 0.1000 mol/L HCl titrated with 0.1000 mol/L NaOH. The others use 25.0 mL of 0.10 mol/L. <span class="cite">(Unit 8 notes; Silberberg, 19.2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="titr" data-title="Why the equivalence pH moves">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Titration curves · equivalence pH</div>
+   <h2>The salt <span class="ac">decides.</span></h2>
+   <p>At the equivalence point only the salt and water are left. What the salt’s ions do with water sets the pH. Tap each card.</p>
+   <div class="rgrid">
+    <button type="button" class="rcard"><span class="rt">Strong acid + strong base · pH 7</span><span class="rb">HCl + NaOH → NaCl + H₂O. Na⁺ and Cl⁻ do not react with water, so the solution is <b>neutral</b>.</span></button>
+    <button type="button" class="rcard"><span class="rt">Weak acid + strong base · above 7</span><span class="rb">CH₃COOH + NaOH → CH₃COONa + H₂O. The ethanoate ion is a base: CH₃COO⁻ + H₂O ⇌ CH₃COOH + <b>OH⁻</b>. Equivalence pH about <b>8.7</b>.</span></button>
+    <button type="button" class="rcard"><span class="rt">Weak base + strong acid · below 7</span><span class="rb">NH₃ + HCl → NH₄Cl. The ammonium ion is an acid: NH₄⁺ + H₂O ⇌ NH₃ + <b>H₃O⁺</b>. Equivalence pH about <b>5.3</b>.</span></button>
+   </div>
+   <p class="small">The volume at equivalence depends only on moles: 25.0 mL of 0.10 mol/L acid needs 25.0 mL of 0.10 mol/L base, strong or weak. <span class="cite">(Silberberg, 19.2; Chang, 16.4)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="titr" data-title="Indicators">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Titration curves · indicators</div>
+   <h2>A weak acid that <span class="ac">changes colour.</span></h2>
+   <div class="eq-box">HIn ⇌ H⁺ + In⁻<br><span class="small">HIn and In⁻ have different colours</span></div>
+   <p>An <b>acid–base indicator</b> is itself a weak acid. In acid it is mostly HIn; in base mostly In⁻. It changes colour over a <b>range of about 2 pH units</b>.</p>
+   <table class="data-table ind-table"><tr><th>Indicator</th><th>pH range</th><th>Colour change</th></tr>
+    <tr><td>Thymol blue</td><td>1.2–2.8</td><td><i class="sw" style="--a:#e2574c;--b:#f4c552"></i>red → yellow</td></tr>
+    <tr><td>Methyl orange</td><td>3.1–4.4</td><td><i class="sw" style="--a:#e2574c;--b:#f4c552"></i>red → yellow</td></tr>
+    <tr><td>Methyl red</td><td>4.4–6.2</td><td><i class="sw" style="--a:#e2574c;--b:#f4c552"></i>red → yellow</td></tr>
+    <tr><td>Bromothymol blue</td><td>6.0–7.6</td><td><i class="sw" style="--a:#f4c552;--b:#4d7cea"></i>yellow → blue</td></tr>
+    <tr><td>Phenolphthalein</td><td>8.2–10.0</td><td><i class="sw" style="--a:#fbfaf5;--b:#f06aa9"></i>colourless → pink</td></tr>
+    <tr><td>Alizarin yellow R</td><td>10.1–12.0</td><td><i class="sw" style="--a:#f4c552;--b:#e2574c"></i>yellow → red</td></tr></table>
+   <p class="small"><span class="cite">(Unit 8 notes; Silberberg, 19.2; Chang, 16.5)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="titr" data-title="Choose the indicator">
+ <div class="si has-ill">
+  <figure class="ill">
+   <svg id="ind-svg" viewBox="0 0 380 220" role="img" aria-label="Titration curve with the colour-change range of the chosen indicator drawn as a band"></svg>
+   <div class="chips2" id="ind-cases"><button type="button" class="chip2 on" data-k="wasb">CH₃COOH + NaOH</button><button type="button" class="chip2" data-k="wbsa">NH₃ + HCl</button></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Titration curves · choose</div>
+   <h2>The band must sit <span class="ac">on the cliff.</span></h2>
+   <p>Choose an indicator whose colour-change range lies <b>inside the steep part</b> of the curve, around the equivalence point.</p>
+   <div class="chips2" id="ind-chips"><button type="button" class="chip2" data-i="mo">Methyl orange 3.1–4.4</button><button type="button" class="chip2" data-i="mr">Methyl red 4.4–6.2</button><button type="button" class="chip2" data-i="bb">Bromothymol blue 6.0–7.6</button><button type="button" class="chip2" data-i="pp">Phenolphthalein 8.2–10.0</button></div>
+   <p id="ind-out" class="calc-out">Pick an indicator for this titration.</p>
+   <p class="lab-status task" id="ind-task">Find the right indicator for both titrations.</p>
+   <p class="small"><span class="cite">(Silberberg, 19.2; Chang, 16.5)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="titr" data-title="Equivalence point vs end point">
+ <div class="si has-ill">
+  <figure class="ill">
+   <div class="canim" data-anim="endpt"><div class="anim-name">Burette view</div><canvas role="img" aria-label="Animation: sodium hydroxide is added to hydrochloric acid with phenolphthalein; the solution turns pink one drop after the equivalence point"></canvas><p class="cap" aria-live="polite"></p><div class="anim-ctrl"><button type="button" class="pp">Play</button><button type="button" class="rp">Replay</button></div></div>
+  </figure>
+  <div class="txt">
+   <div class="eyebrow">Titration curves · two points</div>
+   <h2>Invisible point, <span class="ac">visible signal.</span></h2>
+   <p>The <b>equivalence point</b> is when the moles of OH⁻ added equal the moles of H⁺ that were present. You cannot see it.</p>
+   <p>The <b>end point</b> is when the indicator changes colour. Choose the indicator so that the end point comes within a drop or two of the equivalence point.</p>
+   <p class="small">For a strong acid with a strong base, the steep part runs from about pH 4 to 10, so methyl red and phenolphthalein both work. <span class="cite">(Unit 8 notes; Silberberg, 19.2)</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="titr" data-title="Check: titration curves">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check</div>
+   <h2>Three quick <span class="ac">questions.</span></h2>
+   <p class="small">Choose the right answer to continue.</p>
+   <div class="stepper">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 3</div>
+      <div class="choice-q">HNO₃ is titrated with KOH. The pH at the equivalence point is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="K⁺ and NO₃⁻ do not react with water. Which salt ions make OH⁻ or H₃O⁺?">above 7, because the salt makes OH⁻</button><button class="choice" data-v="b">7, because K⁺ and NO₃⁻ do not react with water</button><button class="choice" data-v="c" data-fb="The indicator does not set the pH; it only shows it.">7, because the indicator changes colour at pH 7</button></div>
+      <div class="feedback">Strong acid + strong base: a neutral salt, pH 7.00 at 25 °C.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 2 OF 3</div>
+      <div class="choice-q">Aqueous ammonia is titrated with hydrochloric acid. The most suitable indicator is</div>
+      <div class="choices"><button class="choice" data-v="a">methyl red (4.4–6.2)</button><button class="choice" data-v="b" data-fb="8.2–10.0 is above the steep part of this curve, so it would change colour too early, before equivalence.">phenolphthalein (8.2–10.0)</button><button class="choice" data-v="c" data-fb="10.1–12.0 is in the flat part at the start, where the ammonia is still in excess.">alizarin yellow R (10.1–12.0)</button></div>
+      <div class="feedback">Equivalence pH is about 5.3, inside methyl red’s range.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 3 OF 3</div>
+      <div class="choice-q">The end point of a titration is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That is the equivalence point, which you cannot see.">when the moles of acid and base are exactly equal</button><button class="choice" data-v="b" data-fb="pH 7 is the equivalence point only for strong acid + strong base.">always at pH 7</button><button class="choice" data-v="c">when the indicator changes colour</button></div>
+      <div class="feedback">The visible end point signals the invisible equivalence point.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= LAB ================= -->
+
+<section class="slide" data-sec="phlab" data-title="pH Bench (lab)">
+ <div class="si lab-si">
+  <div class="lab-head">
+   <div class="eyebrow">Interactive lab · all topics</div>
+   <h2>pH Bench: <span class="ac">four stations.</span></h2>
+   <p class="small">Name the acid and base, measure pH, work with weak acids and buffers, then run a titration and choose an indicator. About 30 minutes, practice only. <a href="lab.html" target="_blank" rel="noopener" data-umami-event="lab-open-full">Open full screen ↗</a></p>
+   <p class="lab-status task" data-lab="ph-lab" aria-live="polite">Finish one round of pH Bench (all 4 stations) to unlock Next.</p>
+  </div>
+  <div class="lab-frame"><iframe data-src="lab.html?embed=1" title="pH Bench interactive lab" loading="lazy"></iframe><div class="lab-launch"><span>Your screen is too short to use the lab here.</span><a href="lab.html" target="_blank" rel="noopener" data-umami-event="lab-launch-small">Open the lab ↗</a></div></div>
+ </div>
+</section>
+
+<!-- ================= WRAP-UP ================= -->
+
+<section class="slide" data-sec="end" data-title="Quick quiz">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Check your understanding</div>
+   <h2>Five questions, <span class="ac">no marks recorded.</span></h2>
+   <div class="stepper quiz">
+    <div class="choice-set cur" data-answer="b">
+      <div class="step-count">QUESTION 1 OF 5</div>
+      <div class="choice-q">In HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺, the conjugate base of HCO₃⁻ is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="H₃O⁺ is the conjugate acid of water.">H₃O⁺</button><button class="choice" data-v="b">CO₃²⁻</button><button class="choice" data-v="c" data-fb="H₂CO₃ has one H more: that is the conjugate acid of HCO₃⁻.">H₂CO₃</button></div>
+      <div class="feedback">HCO₃⁻ gives away H⁺: one H fewer, one more minus charge, CO₃²⁻.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 2 OF 5</div>
+      <div class="choice-q">According to the Lewis theory, an acid is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="That is the Brønsted–Lowry definition.">a proton donor</button><button class="choice" data-v="b" data-fb="Donating an electron pair makes a Lewis base.">an electron-pair donor</button><button class="choice" data-v="c">an electron-pair acceptor</button></div>
+      <div class="feedback">Lewis acids accept an electron pair, like H⁺ accepting ammonia’s lone pair.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="a">
+      <div class="step-count">QUESTION 3 OF 5</div>
+      <div class="choice-q">At 25 °C, a solution has [OH⁻] = 4.0 × 10⁻⁴ mol/L. Its pH is</div>
+      <div class="choices"><button class="choice" data-v="a">10.60</button><button class="choice" data-v="b" data-fb="−log(4.0 × 10⁻⁴) = 3.40 is the pOH. Subtract it from 14.00.">3.40</button><button class="choice" data-v="c" data-fb="Find the pOH with −log[OH⁻] first, then pH = 14.00 − pOH.">4.00</button></div>
+      <div class="feedback">pOH = 3.40, pH = 14.00 − 3.40 = 10.60.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="b">
+      <div class="step-count">QUESTION 4 OF 5</div>
+      <div class="choice-q">0.010 mol/L HCl has pH 2.00, but 0.010 mol/L ethanoic acid has pH 3.4 because ethanoic acid</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="They are at the same concentration. The difference is how much ionises.">is more dilute</button><button class="choice" data-v="b">ionises only partly, so its [H⁺] is much less than 0.010 mol/L</button><button class="choice" data-v="c" data-fb="Ethanoic acid gives H⁺, not OH⁻.">releases OH⁻ ions</button></div>
+      <div class="feedback">A weak acid: [H⁺] = 10⁻³·⁴ ≈ 4 × 10⁻⁴ mol/L, far below 0.010.</div>
+      <button class="next-q">Next question →</button>
+    </div>
+    <div class="choice-set" data-answer="c">
+      <div class="step-count">QUESTION 5 OF 5</div>
+      <div class="choice-q">Ethanoic acid is titrated with sodium hydroxide. The most suitable indicator is</div>
+      <div class="choices"><button class="choice" data-v="a" data-fb="3.1–4.4 is well below the equivalence pH (about 8.7): it would change far too early.">methyl orange (3.1–4.4)</button><button class="choice" data-v="b" data-fb="4.4–6.2 is still in the buffer region, before the steep part.">methyl red (4.4–6.2)</button><button class="choice" data-v="c">phenolphthalein (8.2–10.0)</button></div>
+      <div class="feedback">Weak acid + strong base: equivalence pH about 8.7, inside phenolphthalein’s range.</div>
+      <p class="score" id="quiz-score"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-sec="end" data-title="Summary">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Take home</div>
+   <h2>Give a proton, measure it, <span class="ac">hold it steady.</span></h2>
+   <div class="cards stagger">
+     <div class="card"><div class="cn">1</div><div>Arrhenius: H⁺ / OH⁻ in water. Brønsted–Lowry: proton donor / acceptor; conjugate pairs differ by one H⁺. Lewis: electron-pair acceptor / donor (H⁺ + :NH₃).</div></div>
+     <div class="card"><div class="cn">2</div><div>pH = −log[H⁺]; [H⁺] = 10<sup>−pH</sup>; pOH = −log[OH⁻]; pH + pOH = 14.00. Strong: [H⁺] = C. Weak: [H⁺] ≈ √(K<sub>a</sub> × C).</div></div>
+     <div class="card"><div class="cn">3</div><div>Buffer: weak acid + conjugate base. It mops up added H⁺ and OH⁻ (common-ion effect, Le Châtelier). pH = pK<sub>a</sub> + log([A⁻]/[HA]).</div></div>
+     <div class="card"><div class="cn">4</div><div>Equivalence pH: 7 (strong–strong), above 7 (weak acid), below 7 (weak base). The indicator’s range must lie in the steep part of the curve.</div></div>
+   </div>
+   <div style="margin:.6em 0"><button class="btn solid" id="btn-refs" data-umami-event="open-sources">Sources and further reading (4) →</button></div>
+   <div class="madeby">
+     <p><b>Made by <a href="https://www.aufthority.com/" target="_blank" rel="noopener" data-umami-event="link-website">Aufthority</a>.</b> Learning material for Diploma in Pharmacy students. Lab scenarios are simulated. Always follow your lab’s safety rules: wear eye protection, and add acid to water, never water to acid.</p>
+     <div class="socials">
+       <a href="https://www.aufthority.com/" target="_blank" rel="noopener" data-umami-event="link-website">Website</a>
+       <a href="https://www.linkedin.com/in/aufbinali/" target="_blank" rel="noopener" data-umami-event="link-linkedin">LinkedIn</a>
+       <a href="https://aufthority.substack.com/" target="_blank" rel="noopener" data-umami-event="link-substack">Substack</a>
+       <a href="https://www.instagram.com/aufthority/" target="_blank" rel="noopener" data-umami-event="link-instagram">Instagram</a>
+       <a href="https://www.tiktok.com/@aufthority" target="_blank" rel="noopener" data-umami-event="link-tiktok">TikTok</a>
+       <a href="https://www.threads.com/@aufthority" target="_blank" rel="noopener" data-umami-event="link-threads">Threads</a>
+       <a href="mailto:the.aufthority@gmail.com" data-umami-event="link-email">the.aufthority@gmail.com</a>
+     </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="slide" data-sec="end" data-title="Your certificate">
+ <div class="si">
+  <div class="txt">
+   <div class="eyebrow">Well done</div>
+   <h2>You finished. <span class="ac">Take your certificate.</span></h2>
+   <p>You worked through every page of <b>Acids and Bases, Explained</b>.</p>
+   <div class="calc" id="cert-box"><p class="small" style="margin:0">Checking your Kompas Semester sign-in…</p></div>
+   <div id="cert-out"></div>
+   <div class="calc" id="cert-check" hidden>
+    <div class="calc-row"><label>Educators: check a certificate serial<input id="cert-serial" type="text" maxlength="20" autocomplete="off" placeholder="KS-ACB-26-XXXXXX"></label></div>
+    <button class="btn" id="cert-lookup" type="button">Check serial</button>
+    <div id="cert-check-out"></div>
+   </div>
+   <p class="small">Each certificate has a serial number recorded by Kompas Semester. It is a record of completion, not an official KPJ Healthcare University award.</p>
+  </div>
+ </div>
+</section>
+
+  </div><!-- /stage -->
+
+  <div id="bottom">
+    <div id="gate-hint"></div>
+    <div id="nav-wrap">
+      <button id="btn-back" class="nav-btn" disabled data-umami-event="nav-back">← Back</button>
+      <button id="btn-next" class="nav-btn" data-umami-event="nav-next">Next →</button>
+    </div>
+    <footer>Informed decisions, better health.</footer>
+  </div>
+</div>
+
+<div class="overlay" id="toc-overlay" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="panel-head"><h3>Contents</h3><button class="icon-btn close-ov">Close</button></div>
+    <button type="button" class="pt-open" id="btn-pt" data-umami-event="open-periodic-table"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h4v4H2zM14 3h4v4h-4zM2 8h4v4H2zM7 8h3v4H7zM11 8h3v4h-3zM14 8h4v4h-4zM2 13h4v4H2zM7 13h3v4H7zM11 13h3v4h-3zM14 13h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Periodic table</button>
+    <ul class="toc" id="toc-list"></ul>
+  </div>
+</div>
+
+<div class="overlay" id="refs-overlay" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="panel-head"><h3>Sources and further reading</h3><button class="icon-btn close-ov">Close</button></div>
+    <ol class="refs">
+      <li>Aufthority. (2026). <i>Acid–base lab</i> [Interactive lab]. Kompas Semester. <a href="../acidbase.html" target="_blank" rel="noopener">Open the Acid–Base Lab</a></li>
+      <li>Chang, R. (2010). <i>Chemistry</i> (10th ed.; Chapter 15: Acids and bases; Chapter 16: Acid-base equilibria and solubility equilibria). McGraw-Hill.</li>
+      <li>KPJ Healthcare University School of Pharmacy. (n.d.). <i>PHCH 4112 Pharmaceutical Chemistry I, Unit 8: Acid and base</i> [Lecture slides].</li>
+      <li>Silberberg, M. S. (2013). <i>Principles of general chemistry</i> (3rd ed.; Chapter 18: Acid-base equilibria; Chapter 19: Ionic equilibria in aqueous systems). McGraw-Hill.</li>
+    </ol>
+  </div>
+</div>
+<div class="overlay" id="video-overlay" role="dialog" aria-modal="true" aria-labelledby="video-title">
+  <div class="panel">
+    <div class="panel-head"><h3 id="video-title">Video</h3><button class="icon-btn close-ov">Close</button></div>
+    <div class="vid-frame" id="video-frame"></div>
+    <p class="vid-note">A demonstration from YouTube. <a id="video-link" href="#" target="_blank" rel="noopener">Open it on YouTube</a> if it does not play here.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const slides   = document.querySelectorAll('.slide');
+  const TOTAL    = slides.length;
+  /* progress is remembered on this device; a returning student resumes where they left off */
+  /* progress is kept per person: signed-in students under their own id, visitors under a device key.
+     Educators: nothing saved. In Kompas student preview the gates are on and nothing is saved. */
+  let PKEY='kompas.acids-bases.progress.v1', saveOn=true, previewOn=false;
+  let maxReached=1, isEducator=false, profileName='', signedIn=false, authSb=null;
+  try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.max>=1) maxReached=Math.min(sv.max, document.querySelectorAll('.slide').length); }catch(_){}
+  let current = 1;
+  try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  const btnBack  = document.getElementById('btn-back');
+  const btnNext  = document.getElementById('btn-next');
+  const progFill = document.getElementById('progress-fill');
+  const progLbl  = document.getElementById('progress-label');
+  const hint     = document.getElementById('gate-hint');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll('.stagger').forEach(c=>{
+    [...c.children].forEach((e,i)=>e.style.setProperty('--d',(0.1 + i*0.11).toFixed(2)+'s'));
+  });
+
+  /* =====================================================================
+     ACIDS AND BASES: page-specific drawings, calculators, animations and simulations
+     Units follow Chang: atm, L, mol, K; R = 0.0821 L·atm/(K·mol)
+     ===================================================================== */
+  function el(tag, attrs, text){
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  const RMO = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const ANIM={};
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const ease=x=>{ x=clamp(x,0,1); return x*x*(3-2*x); };
+  const fx=n=>n.toFixed(1);
+  function E(tag,attrs,parent,text){ const e=el(tag,attrs,text); parent.appendChild(e); return e; }
+  const FONT='DM Sans,system-ui,sans-serif';
+  const COL={g:'#2d6a4f', r:'#c0392b', o:'#d9821f', b:'#3a6bd1', ink:'#1c2620', muted:'#6f7771', rule:'#e4e6e3'};
+  function txt(parent,x,y,s,extra){ return E('text',Object.assign({x:x,y:y,'font-family':FONT,'font-size':11,fill:COL.muted},extra||{}),parent,s); }
+  const num=v=>parseFloat(String(v||'').replace(',','.'));
+  const RG=0.0821;
+  const sig=(x,d)=>(+x.toPrecision(d||3)).toString();
+  const trk=(e,d)=>{ try{ if(window.umami) umami.track(e,d); }catch(_){} };
+
+  /* ================= CANVAS ANIMATIONS (toon style of the titration lab) =================
+     Each .canim holds a 400 × 250 canvas, a caption and its controls.
+     mode auto: Play/Replay · mode tap: one step per tap (Add/Auto/Reset) · mode free: tap the picture.
+     A .canim with class "task" locks Next until it is finished. */
+  const CPL=[];
+  (function(){
+  const RATE = 1/1.35;
+  const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const FONT = "'DM Sans', system-ui, sans-serif";
+  const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+  const OUT = '#1f2422';
+  const TP = { wall:'#dde8e3', wallLine:'#cbd9d2', benchTop:'#4fa59c', benchFace:'#2f7f78', cream:'#f6f2e6',
+    lensBg:'#f8f6ee', glass:'#eaf4f3', forest:'#2f5d46', display:'#1b1f1c', gold:'#e8c468' };
+  const SP = { blue:'#5b8fe0', orange:'#ee8a45', green:'#45b277', violet:'#8b7ae6', yellow:'#f4c552', lilac:'#c9c9f5',
+    pink:'#f06aa9', redbrown:'#b9563c', wine:'#a8385f', ebtBlue:'#4d7cea', white:'#fbfaf5', grey:'#b9bdb7', water:'#7fb3e8',
+    red:'#e2574c', ice:'#d6ecf7', steam:'#e9eef0', amber:'#e9b44c', co2:'#8f9a94' };
+  const ON = { bg:TP.forest, fg:TP.cream };
+/* ── MATH HELPERS ──────────────────────────────────────── */
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez = x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const P  = (t,a,b)=>ez(cl((t-a)/(b-a)));
+const lin= (t,a,b)=>cl((t-a)/(b-a));
+const L  = (a,b,p)=>a+(b-a)*p;
+const rnd= i=>{const s=Math.sin(i*12.9898+78.233)*43758.5453;return s-Math.floor(s);};
+function hexRGB(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mixHex(a,b,p){const x=hexRGB(a),y=hexRGB(b);return '#'+x.map((v,i)=>Math.round(L(v,y[i],cl(p))).toString(16).padStart(2,'0')).join('');}
+function rgba(h,a){const x=hexRGB(h);return `rgba(${x[0]},${x[1]},${x[2]},${a})`;}
+const lumi=h=>{const [r,g,b]=hexRGB(h);return (0.299*r+0.587*g+0.114*b)/255;};
+const dark=(h,k=.24)=>mixHex(h,OUT,k);
+const jig=(i,amb,a=2.4)=>[Math.sin(amb*1.9+i*2.13)*a,Math.cos(amb*1.47+i*1.31)*a];
+/* deterministic, evenly spread points inside a circle (lens coordinates) */
+function scatter(n,seed,rad,minD){const out=[];let k=0;while(out.length<n&&k<5000){const a=rnd(seed+k*2)*Math.PI*2,rr=Math.sqrt(rnd(seed+k*2+1))*rad;const p=[Math.cos(a)*rr,Math.sin(a)*rr];
+  if(out.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>=minD))out.push(p);k++;}return out.length<n?scatter(n,seed+1,rad,minD*.92):out;}
+
+/* points inside the lens that sit farthest from existing particles (for late arrivals) */
+function gaps(pts,n,rad=66){const out=[];for(let k=0;k<n;k++){let best=null,bd=-1;
+  for(let x=-rad;x<=rad;x+=6)for(let y=-rad;y<=rad;y+=6){if(Math.hypot(x,y)>rad)continue;const d=Math.min(...pts.concat(out).map(q=>Math.hypot(q[0]-x,q[1]-y)));if(d>bd){bd=d;best=[x,y];}}
+  out.push(best);}return out;}
+
+/* ── TOON DRAW HELPERS ─────────────────────────────────── */
+let BOIL=0;                               /* hand-drawn "boiling" outline seed, ~7 per second */
+function jit(i,amp){return reduced?0:(rnd(BOIL*131.7+i*7.3)-.5)*1.2*amp;}
+function jPath(c,pts,closed=true,amp=1){c.beginPath();pts.forEach((p,i)=>{const x=p[0]+jit(i*2,amp),y=p[1]+jit(i*2+1,amp);i?c.lineTo(x,y):c.moveTo(x,y);});if(closed)c.closePath();}
+function plainPath(c,pts,closed=true){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(closed)c.closePath();}
+function circPts(x,y,r){const n=Math.max(10,Math.min(32,Math.round(r*1.3)));const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([x+Math.cos(t)*r,y+Math.sin(t)*r]);}return a;}
+function inkStroke(c,lw=2){c.lineWidth=lw;c.strokeStyle=OUT;c.lineJoin='round';c.lineCap='round';c.stroke();}
+function circ(c,x,y,r,fill,stroke,lw){c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1.5;c.stroke();}}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||600} ${o.s||11}px ${o.f||FONT}`;c.fillStyle=o.c||OUT;c.textAlign=o.a||'center';c.textBaseline=o.b||'middle';if(o.al!=null)c.globalAlpha*=o.al;c.fillText(s,x,y);c.restore();}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* cel-shaded particle: flat fill, one shadow band, one highlight, ink outline */
+function ball(c,x,y,r,fill,lab,o={}){const al=o.al??1;if(al<=.01||r<=.3)return;c.save();c.globalAlpha*=al;
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=dark(fill);c.fill();
+  c.save();c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.clip();c.beginPath();c.arc(x-r*.16,y-r*.2,r*.94,0,Math.PI*2);c.fillStyle=fill;c.fill();c.restore();
+  if(r>5){c.beginPath();c.ellipse(x-r*.38,y-r*.44,r*.26,r*.14,-.6,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.75)';c.fill();}
+  jPath(c,circPts(x,y,r),true,Math.min(1,r/14));inkStroke(c,r<8?1.4:2);
+  if(lab)txt(c,lab,x,y+.5,{s:o.fs||Math.max(7.5,r*.72),w:700,c:o.lc||(lumi(fill)>.62?OUT:'#ffffff')});
+  c.restore();}
+/* boxed sign, like the ward signage: mono text, ink outline, hard offset shadow */
+function sign(c,s,x,y,o={}){const fs=o.fs||9,al=o.al??1;if(al<=.01)return 0;c.save();c.globalAlpha*=al;c.font=`500 ${fs}px ${MONO}`;
+  const w=c.measureText(s).width+12,h=fs+8,x0=o.a==='left'?x:(o.a==='right'?x-w:x-w/2),y0=y-h/2;
+  rrect(c,x0+2.5,y0+2.5,w,h,4);c.fillStyle=OUT;c.fill();
+  rrect(c,x0,y0,w,h,4);c.fillStyle=o.bg||TP.cream;c.fill();c.lineWidth=1.6;c.strokeStyle=OUT;c.stroke();
+  c.fillStyle=o.fg||OUT;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x0+w/2,y0+h/2+.5);c.restore();return w;}
+/* HUD card, like the game's clock card */
+function hudCard(c,x,y,rows,w=88){const h=8+rows.length*27;rrect(c,x+3,y+3,w,h,7);c.fillStyle=OUT;c.fill();rrect(c,x,y,w,h,7);c.fillStyle=TP.cream;c.fill();c.lineWidth=1.8;c.strokeStyle=OUT;c.stroke();
+  rows.forEach(([lab,val,hot],i)=>{const yy=y+6+i*27;c.textAlign='left';c.textBaseline='top';c.font=`500 8px ${MONO}`;c.fillStyle='rgba(31,36,34,.72)';c.fillText(lab,x+8,yy+2);
+    c.font=`700 14px ${FONT}`;c.fillStyle=hot?TP.forest:OUT;c.fillText(String(val),x+8,yy+11);});}
+function legend(c,items,x=12,y=88){items.forEach(([col,lab],i)=>{ball(c,x,y+i*15,5,col,'');txt(c,lab,x+10,y+i*15,{s:8,w:500,f:MONO,a:'left'});});}
+function display(c,x,y,w,h,s,fg){rrect(c,x,y,w,h,5);c.fillStyle=TP.display;c.fill();c.lineWidth=1.6;c.strokeStyle=OUT;c.stroke();txt(c,s,x+w/2,y+h/2+.5,{s:Math.min(15,h*.55),w:700,c:fg||TP.gold});}
+function card(c,x,y,w,h,fill=TP.cream){rrect(c,x+3,y+3,w,h,8);c.fillStyle=OUT;c.fill();rrect(c,x,y,w,h,8);c.fillStyle=fill;c.fill();c.lineWidth=1.8;c.strokeStyle=OUT;c.stroke();}
+
+/* the lab bench diorama: tiled wall + teal bench */
+function bench(c){c.fillStyle=TP.wall;c.fillRect(0,0,400,250);c.strokeStyle=TP.wallLine;c.lineWidth=1;
+  for(let y=44;y<204;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(400,y);c.stroke();}
+  for(let row=0;row<5;row++)for(let x=(row%2)*40;x<400;x+=80){c.beginPath();c.moveTo(x,4+row*40);c.lineTo(x,Math.min(204,44+row*40));c.stroke();}
+  c.fillStyle=TP.benchFace;c.fillRect(0,212,400,38);c.fillStyle=TP.benchTop;c.fillRect(0,204,400,9);
+  c.beginPath();c.moveTo(0,204);c.lineTo(400,204);c.moveTo(0,213);c.lineTo(400,213);inkStroke(c,2);}
+
+function flaskPts(cx,by,bw,h){const nw=bw*.28,ny=by-h*.62,r=8;return [[cx-nw/2,by-h],[cx-nw/2,ny],[cx-bw/2,by-r],[cx-bw/2+2.5,by-2.5],[cx-bw/2+r,by],[cx+bw/2-r,by],[cx+bw/2-2.5,by-2.5],[cx+bw/2,by-r],[cx+nw/2,ny],[cx+nw/2,by-h]];}
+function wave(c,x0,x1,sy,amb){c.beginPath();for(let x=x0;x<=x1+.1;x+=5){const y=sy+Math.sin(x*.11+amb*2.2)*1.3;x===x0?c.moveTo(x,y):c.lineTo(x,y);}}
+function flaskT(c,cx,by,bw,h,liq,amb,o={}){const pts=flaskPts(cx,by,bw,h),nw=bw*.28,ny=by-h*.62,sy=by-h*(o.lvl||.52);
+  c.save();plainPath(c,pts);c.fillStyle=TP.glass;c.fill();c.clip();
+  wave(c,cx-bw/2-2,cx+bw/2+2,sy,amb);c.lineTo(cx+bw/2+2,by+2);c.lineTo(cx-bw/2-2,by+2);c.closePath();c.fillStyle=liq;c.fill();
+  if(o.inner)o.inner(c,sy);
+  wave(c,cx-bw/2-2,cx+bw/2+2,sy,amb);c.strokeStyle=mixHex(liq,'#ffffff',.45);c.lineWidth=2.5;c.stroke();
+  c.restore();
+  c.beginPath();c.moveTo(cx-nw/2+4,by-h+8);c.lineTo(cx-nw/2+4,ny+2);c.lineTo(cx-bw/2+13,by-16);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.6;c.stroke();
+  jPath(c,pts,false,1);inkStroke(c,2.2);
+  rrect(c,cx-nw/2-4,by-h-4,nw+8,6,2);c.fillStyle=TP.glass;c.fill();c.lineWidth=1.8;c.strokeStyle=OUT;c.stroke();}
+function beakerT(c,cx,by,w,h,liq,amb,lvl=.6,inner){const x0=cx-w/2,x1=cx+w/2,top=by-h,sy=by-h*lvl;
+  c.save();c.fillStyle=TP.glass;c.fillRect(x0,top,w,h);c.beginPath();c.rect(x0,top,w,h);c.clip();
+  wave(c,x0,x1,sy,amb);c.lineTo(x1,by);c.lineTo(x0,by);c.closePath();c.fillStyle=liq;c.fill();if(inner)inner(c,sy);
+  wave(c,x0,x1,sy,amb);c.strokeStyle=mixHex(liq,'#ffffff',.45);c.lineWidth=2.5;c.stroke();c.restore();
+  c.beginPath();c.moveTo(x0+6,top+8);c.lineTo(x0+6,by-8);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.6;c.stroke();
+  jPath(c,[[x0-4,top],[x0,top+3],[x0,by],[x1,by],[x1,top+3],[x1+3,top]],false,1);inkStroke(c,2.2);}
+function buretteT(c,x,y0,y1,frac,col){const w=12,tb=y1-14;
+  c.beginPath();c.moveTo(x-30,y0+16);c.lineTo(x-6,y0+16);inkStroke(c,3);
+  c.fillStyle=TP.glass;c.fillRect(x-w/2,y0,w,tb-y0);const fh=(tb-y0-3)*cl(frac);c.fillStyle=col;c.fillRect(x-w/2,tb-fh,w,fh);
+  c.beginPath();c.moveTo(x-2.5,y0+4);c.lineTo(x-2.5,tb-4);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.stroke();
+  jPath(c,[[x-w/2,y0],[x-w/2,tb],[x+w/2,tb],[x+w/2,y0]],false,.8);inkStroke(c,2);
+  for(let i=1;i<6;i++){const yy=y0+(tb-y0)*i/6;c.beginPath();c.moveTo(x-w/2,yy);c.lineTo(x-w/2+4,yy);inkStroke(c,1);}
+  rrect(c,x-9,tb,18,6,2);c.fillStyle=OUT;c.fill();rrect(c,x+9,tb-1,7,8,2);c.fillStyle=SP.orange;c.fill();c.lineWidth=1.4;c.strokeStyle=OUT;c.stroke();
+  jPath(c,[[x-3,tb+6],[x-1.2,y1],[x+1.2,y1],[x+3,tb+6]],true,.5);c.fillStyle=TP.glass;c.fill();inkStroke(c,1.6);}
+function dropT(c,x,y,col,al=1){if(al<=.01)return;c.save();c.globalAlpha*=al;c.beginPath();c.moveTo(x,y-7);c.quadraticCurveTo(x+5.5,y,x,y+5);c.quadraticCurveTo(x-5.5,y,x,y-7);c.fillStyle=col;c.fill();inkStroke(c,1.4);c.restore();}
+function splash(c,x,y,p){if(p<=0||p>=1)return;c.save();c.globalAlpha=1-p;c.beginPath();c.ellipse(x,y,L(3,16,p),L(1,4,p),0,0,Math.PI*2);c.strokeStyle=OUT;c.lineWidth=1.4;c.stroke();c.restore();}
+/* drops falling from a burette tip into a liquid surface */
+function macroDrops(c,D,t,x,tip,surf,col){D.forEach(r=>{if(t>=r&&t<r+.45){const p=lin(t,r,r+.45);dropT(c,x,L(tip+4,surf-4,p*p),col);}splash(c,x,surf,lin(t,r+.45,r+.85));});}
+
+/* ── THE ZOOM: a lens grows out of the flask into a particle view ── */
+const LC=[286,114],LR=98;
+function lens(c,ox,oy,open,micro,o={}){if(open<=.01)return;const e=ez(cl(open)),tx=o.cx??LC[0],ty=o.cy??LC[1],R=o.R??LR;
+  const cx=L(ox,tx,e),cy=L(oy,ty,e),r=L(6,R,e);
+  circ(c,ox,oy,9,'rgba(255,255,255,.45)',OUT,1.8);
+  const dx=cx-ox,dy=cy-oy,d=Math.hypot(dx,dy);
+  if(d>r+12){const nx=-dy/d,ny=dx/d;c.save();c.globalAlpha=.6;c.beginPath();c.moveTo(ox+nx*9,oy+ny*9);c.lineTo(cx+nx*r,cy+ny*r);c.moveTo(ox-nx*9,oy-ny*9);c.lineTo(cx-nx*r,cy-ny*r);c.lineWidth=1.4;c.strokeStyle=OUT;c.stroke();c.restore();}
+  circ(c,cx+4,cy+4,r,OUT);circ(c,cx,cy,r,TP.lensBg);
+  c.save();c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.clip();
+  c.fillStyle='rgba(31,36,34,.09)';for(let gx=cx-r;gx<cx+r;gx+=14)for(let gy=cy-r;gy<cy+r;gy+=14)c.fillRect(gx,gy,1.4,1.4);
+  c.translate(cx,cy);c.scale(r/100,r/100);micro(c);c.restore();
+  jPath(c,circPts(cx,cy,r),true,.7);inkStroke(c,3);
+  c.beginPath();c.arc(cx,cy,r-3.5,Math.PI*1.05,Math.PI*1.55);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.4;c.stroke();
+  if(o.label!==false&&e>.6)sign(c,o.label||'particle view',cx,cy-r,{fs:8,al:(e-.6)/.4});}
+
+  /* ── extra helpers for these chapters ── */
+  const tri=u=>{ const v=((u%2)+2)%2; return v<1?v:2-v; };
+  function arrow(c,x1,y1,x2,y2,col,lw){ lw=lw||2; const a=Math.atan2(y2-y1,x2-x1), h=4+lw*1.6;
+    c.save(); c.strokeStyle=col||OUT; c.fillStyle=col||OUT; c.lineWidth=lw; c.lineCap='round';
+    c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6); c.stroke();
+    c.beginPath(); c.moveTo(x2,y2); c.lineTo(x2-Math.cos(a-.45)*h,y2-Math.sin(a-.45)*h); c.lineTo(x2-Math.cos(a+.45)*h,y2-Math.sin(a+.45)*h); c.closePath(); c.fill(); c.restore(); }
+  function boxT(c,x,y,w,h,fill){ rrect(c,x,y,w,h,9); c.fillStyle=fill||TP.glass; c.fill(); }
+  function boxEdge(c,x,y,w,h){ jPath(c,[[x+6,y],[x+w-6,y],[x+w,y+6],[x+w,y+h-6],[x+w-6,y+h],[x+6,y+h],[x,y+h-6],[x,y+6]],true,.8); inkStroke(c,2.2);
+    c.beginPath(); c.moveTo(x+7,y+10); c.lineTo(x+7,y+h-10); c.strokeStyle='rgba(255,255,255,.85)'; c.lineWidth=2.4; c.stroke(); }
+  function plate(c,cx,w,hot){ rrect(c,cx-w/2,196,w,12,4); c.fillStyle=hot>0?mixHex('#8d9590','#e2574c',cl(hot)):'#8d9590'; c.fill(); c.lineWidth=1.8; c.strokeStyle=OUT; c.stroke();
+    rrect(c,cx-w/2+6,206,w-12,22,4); c.fillStyle='#c9cfcb'; c.fill(); c.stroke(); circ(c,cx+w/2-16,217,4,hot>0?'#e2574c':'#6f7771',OUT,1.4); }
+  function gauge(c,x,y,r,f,lab){ circ(c,x+2,y+2,r,OUT); circ(c,x,y,r,TP.cream,OUT,1.8);
+    for(let i=0;i<=8;i++){ const a=Math.PI*(1.1+i*.1); c.beginPath(); c.moveTo(x+Math.cos(a)*(r-2),y+Math.sin(a)*(r-2)); c.lineTo(x+Math.cos(a)*(r-6),y+Math.sin(a)*(r-6)); c.strokeStyle=OUT; c.lineWidth=1; c.stroke(); }
+    const a=Math.PI*(1.1+.8*cl(f)); c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5)); c.strokeStyle='#c0392b'; c.lineWidth=2; c.stroke(); circ(c,x,y,2.2,OUT);
+    if(lab) txt(c,lab,x,y+r*.45,{s:7,w:600,f:MONO}); }
+  function bulb(c,x,y,on){ if(on>0){ c.save(); c.globalAlpha=.5*on; circ(c,x,y,24,'#fff3b0'); c.restore(); }
+    circ(c,x+2,y+2,12,OUT); circ(c,x,y,12,on>0?mixHex('#f3f1e6','#ffd54a',on):'#f3f1e6',OUT,1.8);
+    rrect(c,x-6,y+10,12,9,2); c.fillStyle='#9aa19c'; c.fill(); c.lineWidth=1.6; c.strokeStyle=OUT; c.stroke();
+    c.beginPath(); c.moveTo(x-4,y+4); c.lineTo(x-2,y-3); c.lineTo(x,y+2); c.lineTo(x+2,y-3); c.lineTo(x+4,y+4); c.strokeStyle=on>.5?'#b25f0c':'#6f7771'; c.lineWidth=1.2; c.stroke(); }
+  function wire(c,pts){ c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.strokeStyle=OUT; c.lineWidth=2; c.stroke(); }
+  function card2(c,x,y,w,h,fill){ card(c,x,y,w,h,fill||TP.cream); }
+  /* a closed chamber of "gas" particles bouncing inside a box (box coords) */
+  function bouncers(c,n,x,y,w,h,amb,col,r,seed,lab,o){ o=o||{}; for(let i=0;i<n;i++){ const k=seed*31+i*17, vx=.3+rnd(k+1)*.8, vy=.25+rnd(k+2)*.7;
+      const px=x+r+tri(amb*vx*(o.sp||1)+rnd(k+3)*2)*(w-2*r), py=y+r+tri(amb*vy*(o.sp||1)+rnd(k+4)*2)*(h-2*r);
+      ball(c,px,py,r,col,lab||'',{fs:o.fs||8,al:o.al}); } }
+
+  /* ── player ── */
+  function capAt(caps,t){ let s=''; for(const [ts,str] of caps){ if(t>=ts-1e-6) s=str; } return s; }
+  class CPlayer{
+    constructor(host,def){
+      this.host=host; this.def=def; this.mode=def.mode||'auto';
+      this.cv=host.querySelector('canvas'); this.capEl=host.querySelector('.cap'); this.ctx=this.cv.getContext('2d');
+      this.amb=0; this.drops=[]; this.active=false; this.looping=false; this.playing=false; this.played=false; this.lastCap=null; this.k=1; this.st={};
+      this.t=this.mode==='tap'?def.introEnd:(this.mode==='free'?0:def.dur);
+      const q=s=>host.querySelector(s); this.rp=q('.rp');
+      if(this.mode==='tap'){ this.addB=q('.add'); this.autoB=q('.auto');
+        this.addB.addEventListener('click',()=>{ this.addDrop(); trk('anim-step',{anim:host.dataset.anim, step:this.drops.length}); });
+        if(this.autoB) this.autoB.addEventListener('click',()=>{ this.autoRun(); trk('anim-auto',{anim:host.dataset.anim}); });
+        this.rp.addEventListener('click',()=>this.reset());
+        this.cv.addEventListener('click',()=>this.addDrop()); this.cv.style.cursor='pointer'; }
+      else if(this.mode==='auto'){ this.pp=q('.pp'); this.pp.addEventListener('click',()=>this.toggle()); this.rp.addEventListener('click',()=>{ this.play(); trk('anim-replay',{anim:host.dataset.anim}); }); }
+      else { this.cv.addEventListener('pointerdown',e=>{ const r=this.cv.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*250;
+          def.tap(this,x,y); this.draw(); this.checkDone(); this.loop(); });
+        this.cv.style.cursor='crosshair'; if(this.rp) this.rp.addEventListener('click',()=>{ if(def.reset) def.reset(this); this.draw(); });
+        if(def.init) def.init(this); }
+      this.tick=this.tick.bind(this);
+      if(window.ResizeObserver) new ResizeObserver(()=>this.resize()).observe(this.cv);
+      this.syncBtn();
+    }
+    resize(){ const r=this.cv.getBoundingClientRect(); if(!r.width) return; const dpr=Math.min(2,window.devicePixelRatio||1);
+      const w=Math.round(r.width*dpr), h=Math.round(r.width*250/400*dpr); if(this.cv.width!==w||this.cv.height!==h){ this.cv.width=w; this.cv.height=h; } this.k=w/400; this.draw(); }
+    draw(){ const c=this.ctx; if(!this.cv.width) return; c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,this.cv.width,this.cv.height); c.setTransform(this.k,0,0,this.k,0,0);
+      c.lineCap='round'; c.lineJoin='round'; BOIL=reduced?0:Math.floor(this.amb*7);
+      this.def.draw(c,this.t,this.amb,this);
+      const s=this.mode==='auto'?capAt(this.def.caps,this.t):this.def.caption(this);
+      if(s!==this.lastCap){ this.capEl.innerHTML=s; this.lastCap=s; } }
+    loop(){ if(this.looping) return; this.looping=true; this.last=performance.now(); requestAnimationFrame(this.tick); }
+    tick(now){ const dt=Math.min(.1,(now-this.last)/1000); this.last=now;
+      if(!reduced) this.amb+=dt;
+      if(this.mode==='tap') this.t+=dt*RATE;
+      else if(this.mode==='auto' && this.playing){ this.t=Math.min(this.def.dur,this.t+dt*RATE); if(this.t>=this.def.dur){ this.playing=false; this.syncBtn(); trk('anim-complete',{anim:this.host.dataset.anim}); } }
+      this.draw(); this.checkDone();
+      if(this.active||this.playing) requestAnimationFrame(this.tick); else this.looping=false; }
+    checkDone(){ if(!this.host.classList.contains('task')||this.host.dataset.done) return;
+      let ok=false;
+      if(this.mode==='tap') ok=this.drops.length>=this.def.maxDrops && this.t>this.drops[this.drops.length-1]+(this.def.settle||this.def.gap);
+      else if(this.mode==='free') ok=!!(this.def.done && this.def.done(this));
+      else ok=this.t>=this.def.dur;
+      if(ok){ this.host.dataset.done='1'; this.host.classList.add('ok'); trk('anim-task-done',{anim:this.host.dataset.anim}); updateGate(false); } }
+    play(){ this.t=0; this.playing=true; this.played=true; this.syncBtn(); this.loop(); }
+    toggle(){ if(this.playing) this.playing=false; else if(this.t<this.def.dur){ this.playing=true; this.loop(); } else { this.play(); return; } this.syncBtn(); }
+    nextAt(){ const last=this.drops.length?this.drops[this.drops.length-1]:-1e9; return Math.max(this.t,this.def.introEnd,last+this.def.gap); }
+    addDrop(){ if(this.drops.length>=this.def.maxDrops) return; this.drops.push(reduced?this.t-60:this.nextAt()); this.syncBtn(); this.loop(); }
+    autoRun(){ while(this.drops.length<this.def.maxDrops) this.drops.push(reduced?this.t-60:this.nextAt()); this.syncBtn(); this.loop(); }
+    reset(){ this.drops=[]; this.t=reduced?this.def.introEnd:0; this.syncBtn(); this.loop(); }
+    syncBtn(){
+      if(this.mode==='tap'){ const full=this.drops.length>=this.def.maxDrops; this.addB.disabled=full; if(this.autoB) this.autoB.disabled=full;
+        const L=this.def.labels; this.addB.textContent=full?(this.def.doneLabel||'All steps done'):(L?L[Math.min(this.drops.length,L.length-1)]:'Next step'); }
+      else if(this.mode==='auto') this.pp.textContent=this.playing?'Pause':(this.t<this.def.dur&&this.played?'Resume':'Play'); }
+    enter(){ this.active=true; this.resize();
+      if(this.mode==='auto'){ if(reduced){ this.t=this.def.dur; this.syncBtn(); this.draw(); } else this.play(); }
+      else if(this.mode==='tap'){ if(!this.played){ this.played=true; this.t=reduced?this.def.introEnd:0; } }
+      this.loop(); }
+    leave(){ this.active=false; this.playing=false; if(this.mode==='auto') this.syncBtn(); }
+  }
+  /* step state for tap animations: how far the i-th tap has run (0..1) */
+  const stepP=(Pl,i,dur)=>{ const r=Pl.drops[i]; return r==null?0:cl((Pl.t-r)/(dur||1)); };
+  const stepsDone=(Pl,dur)=>Pl.drops.filter(r=>Pl.t>=r+(dur||1)).length;
+  /* ===================== ACIDS AND BASES: animations ===================== */
+  const DEFS={};
+  const CO={H:SP.white, O:'#e2574c', N:SP.blue, Cl:SP.green, Na:SP.violet, A:'#8d7a63', Hp:SP.orange, OH:'#4d7cea', H3O:'#f06aa9', NH4:'#3f6fc4'};
+  /* small molecule helpers (box coords or lens coords) */
+  function h2o(c,x,y,r,o){ o=o||{}; const a=o.rot||0, hr=r*.58, d=r*1.02;
+    [-.95,.95].forEach((s,i)=>{ if(o.skip===i) return; const an=Math.PI/2+a+s; ball(c,x+Math.cos(an)*d,y+Math.sin(an)*d,hr,CO.H,'',{al:o.al}); });
+    ball(c,x,y,r,CO.O,o.lab||'',{fs:o.fs,al:o.al}); }
+  function nh3(c,x,y,r,o){ o=o||{}; const hr=r*.56, d=r*1.05;
+    [Math.PI*.5,Math.PI*1.17,Math.PI*1.83].forEach((an,i)=>{ if(o.skip===i) return; ball(c,x+Math.cos(an)*d,y+Math.sin(an)*d,hr,CO.H,'',{al:o.al}); });
+    ball(c,x,y,r,CO.N,o.lab||'N',{fs:o.fs,al:o.al}); }
+  function proton(c,x,y,r,glow){ if(glow){ c.save(); c.globalAlpha=.35; circ(c,x,y,r*1.9,'#fde2c8'); c.restore(); } ball(c,x,y,r,CO.Hp,'H⁺',{fs:Math.max(7,r*.9)}); }
+  /* universal-indicator colour for a pH value */
+  const UI=[[0,'#d9363e'],[3,'#ee8a45'],[5,'#f4c552'],[7,'#6cc070'],[9,'#3aa6a0'],[11,'#4d7cea'],[14,'#7a4fc9']];
+  function uiCol(pH){ for(let i=1;i<UI.length;i++){ if(pH<=UI[i][0]){ const a=UI[i-1], b=UI[i]; return mixHex(a[1],b[1],(pH-a[0])/(b[0]-a[0])); } } return UI[UI.length-1][1]; }
+  const tint=(col,k)=>mixHex(TP.glass,col,k==null?.55:k);
+
+  /* 1 · Arrhenius: HCl and NaOH dissolve into ions */
+  const ARP=[[-30,-46],[34,-22],[-36,26],[30,54]], ARW=[[-70,-6],[70,-58],[64,20],[-8,-80],[-62,64]];
+  DEFS.arrh={dur:11.5, caps:[[0,'A flask of hydrochloric acid, HCl. Zoom in.'],[1.6,'In water, each HCl molecule splits apart…'],[3.5,'…into <b>H⁺</b> and <b>Cl⁻</b> ions. H⁺ in water: HCl is an Arrhenius <b>acid</b>.'],[5.8,'Now sodium hydroxide, NaOH, in water.'],[7.3,'It splits into <b>Na⁺</b> and <b>OH⁻</b> ions.'],[9.2,'OH⁻ in water: NaOH is an Arrhenius <b>base</b>.']],
+    draw(c,t,amb){ bench(c); const ph2=t>=5.6, liq=ph2?tint('#4d7cea',.35):tint('#ee8a45',.35);
+      flaskT(c,88,204,96,122,liq,amb,{lvl:.5});
+      sign(c,ph2?'NaOH(aq)':'HCl(aq)',88,226,{fs:9});
+      const op=ph2?P(t,5.6,6.6):P(t,.3,1.4)*(1-P(t,5,5.6));
+      lens(c,88,170,op,m=>{
+        ARW.forEach((p,i)=>{ const j=jig(i+40,amb,3); h2o(m,p[0]+j[0],p[1]+j[1],7,{rot:i,al:.4}); });
+        const k=ph2?P(t,6.8,8.6):P(t,1.6,3.8);
+        ARP.forEach((p,i)=>{ const j=jig(i,amb,2.5), dx=L(15,32,k), dy=L(0,-6,k)*(i%2?1:-1);
+          if(!ph2){ ball(m,p[0]+j[0]+8,p[1]+j[1],13,CO.Cl,k>.5?'Cl⁻':'Cl',{fs:9}); if(k>.5) proton(m,p[0]+j[0]-dx+8,p[1]+j[1]+dy,8,false); else ball(m,p[0]+j[0]-dx+8,p[1]+j[1]+dy,8,CO.H,'H',{fs:7}); }
+          else { ball(m,p[0]+j[0]+10,p[1]+j[1],12,CO.Na,k>.5?'Na⁺':'Na',{fs:9}); ball(m,p[0]+j[0]-dx+4,p[1]+j[1]+dy,11,CO.OH,k>.5?'OH⁻':'OH',{fs:8}); }
+        });
+      },{label:ph2?'NaOH in water':'HCl in water'});
+      if(t>3.5 && !ph2) sign(c,'acid → H⁺',286,232,{...ON,fs:9,al:P(t,3.5,4)});
+      if(t>9.2) sign(c,'base → OH⁻',286,232,{...ON,fs:9,al:P(t,9.2,9.7)});
+    }};
+
+  /* 2 · Brønsted–Lowry: pass the proton (two reactions) */
+  DEFS.bl={mode:'tap', introEnd:.5, gap:3.4, settle:2.8, maxDrops:2, labels:['HCl meets water','Water meets NH₃'], doneLabel:'Both done',
+    caption(Pl){ const n=Pl.drops.length, p=n?stepP(Pl,n-1,2.6):0;
+      if(!n) return 'Two reactions, one idea. Tap <b>HCl meets water</b>.';
+      if(n===1) return p<1?'HCl hands a proton (H⁺) to water…':'<b>HCl is the acid</b> (proton donor). <b>Water is the base</b> (proton acceptor). Products: Cl⁻ and H₃O⁺.';
+      return p<1?'Now water meets ammonia…':'This time <b>water is the acid</b> and <b>NH₃ is the base</b>. Products: OH⁻ and NH₄⁺.'; },
+    draw(c,t,amb,Pl){ bench(c); const n=Pl.drops.length, two=n>=2, p=n?ez(stepP(Pl,n-1,2.6)):0;
+      card2(c,30,30,340,150);
+      const xL=120, xR=270, y=108;
+      const hx=two?L(xL-2,xR-30,p):L(xL-30,xR-30,p), hy=two?L(y+22,y-4,p)-Math.sin(p*Math.PI)*36:y-Math.sin(p*Math.PI)*36+L(0,-4,p);
+      if(!two){ ball(c,xL,y,20,CO.Cl,p>.95?'Cl⁻':'Cl',{fs:11}); h2o(c,xR,y,18,{lab:p>.95?'H₃O⁺':'O',fs:p>.95?9:10}); }
+      else { h2o(c,xL,y,18,{skip:0,lab:p>.95?'OH⁻':'O',fs:p>.95?9:10}); nh3(c,xR,y,18,{lab:p>.95?'NH₄⁺':'N',fs:p>.95?9:10}); }
+      if(n && p>=.97) ball(c,hx,hy,10,CO.H,'',{}); else if(p>0 || n) proton(c,hx,hy,10,p>0&&p<1); else ball(c,xL-30,y,10,CO.H,'H',{fs:8});
+      if(n && p<1 && p>0) arrow(c,two?xL+18:xL-12,y-40,xR-30,y-34,'#b25f0c',2);
+      const al=n?1:.9;
+      sign(c,two?(p>.95?'acid gave H⁺':'acid'):(p>.95?'acid gave H⁺':'acid'),xL,160,{fs:9,al:al,...(n?ON:{})});
+      sign(c,p>.95?'base took H⁺':'base',xR,160,{fs:9,al:al});
+      txt(c,two?'H₂O + NH₃ ⇌ OH⁻ + NH₄⁺':'HCl + H₂O → Cl⁻ + H₃O⁺',200,48,{s:12,w:700});
+    }};
+
+  /* 3 · water: autoionisation */
+  DEFS.water={dur:10, caps:[[0,'Two water molecules bump into each other.'],[1.5,'One gives a proton to the other…'],[3.7,'…making <b>OH⁻</b> and <b>H₃O⁺</b>. One water acted as an acid, the other as a base.'],[6,'The ions soon meet and turn back into water. Only about 1 molecule in 550 million is ionised at any moment.'],[8.4,'Pure water at 25 °C: [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol/L.']],
+    draw(c,t,amb){ bench(c); card2(c,40,28,320,156);
+      const go=P(t,1.5,3.6), back=P(t,6,7.8), p=go*(1-back);
+      const xL=140, xR=262, y=112;
+      h2o(c,xL+L(0,-10,p),y,24,{skip:p>.05?1:-1,lab:p>.9?'OH⁻':'',fs:10,rot:.3});
+      h2o(c,xR+L(0,10,p),y,24,{lab:p>.9?'H₃O⁺':'',fs:10,rot:-.3});
+      if(p>.05 && p<.95 || (p>=.95)){ const hx=L(xL+20,xR-28,p), hy=L(y+20,y+24,p)-Math.sin(p*Math.PI)*34; if(p>=.95) ball(c,hx,hy,13,CO.H,'',{}); else proton(c,hx,hy,11,true); }
+      txt(c,'H₂O + H₂O ⇌ H₃O⁺ + OH⁻',200,50,{s:13,w:700});
+      if(t>8.4){ display(c,150,160,100,20,'1.0 × 10⁻⁷ M'); }
+    }};
+
+  /* 4 · Lewis: NH3 lone pair + H+ */
+  DEFS.lewis={dur:9.5, caps:[[0,'Ammonia, NH₃, has a <b>lone pair</b> of electrons on nitrogen.'],[2,'H⁺ is a bare proton with an <b>empty orbital</b>.'],[3.4,'The lone pair is shared with H⁺: a new N–H bond forms…'],[6,'<b>NH₃ donated the electron pair: Lewis base.</b> <b>H⁺ accepted it: Lewis acid.</b> Product: NH₄⁺.']],
+    draw(c,t,amb){ bench(c); card2(c,34,26,332,160);
+      const p=P(t,3.4,5.6), nx=132, ny=120, hx0=292, hy0=78, hx=L(hx0,nx+19,p), hy=L(hy0,ny-19,p);
+      nh3(c,nx,ny,24,{lab:'N',fs:12});
+      const lpx=nx+16, lpy=ny-20, bx=L(lpx,(nx+hx)/2,p), by=L(lpy,(ny+hy)/2-2,p);
+      const hl=P(t,.6,1.2)*(1-P(t,5.6,6));
+      if(hl>0){ c.save(); c.globalAlpha=.35*hl; circ(c,lpx,lpy,15,'#fde2c8'); c.restore(); }
+      if(p<.95){ circ(c,bx-4,by,3.2,OUT); circ(c,bx+4,by,3.2,OUT); }
+      if(p<1){ c.save(); c.setLineDash([3,3]); circ(c,hx,hy,18,null,'#b25f0c',1.4); c.restore(); }
+      ball(c,hx,hy,11,p>.97?CO.H:CO.Hp,p>.97?'':'H⁺',{fs:9});
+      if(t>2 && t<5.6) sign(c,'empty orbital',hx0,hy0-34,{fs:8,al:P(t,2,2.4)*(1-P(t,4.6,5.2))});
+      if(t>.6 && t<5.6) sign(c,'lone pair',nx-56,ny-44,{fs:8,al:P(t,.6,1)*(1-P(t,4.6,5.2))});
+      if(p>0 && p<1) arrow(c,lpx+6,lpy-6,hx-10,hy+4,'#b25f0c',2);
+      if(t>6){ const a=P(t,6,6.6); c.save(); c.globalAlpha=a; c.strokeStyle=OUT; c.lineWidth=2; c.beginPath(); c.moveTo(nx-44,ny-46); c.lineTo(nx-52,ny-46); c.lineTo(nx-52,ny+46); c.lineTo(nx-44,ny+46); c.moveTo(nx+46,ny-46); c.lineTo(nx+54,ny-46); c.lineTo(nx+54,ny+46); c.lineTo(nx+46,ny+46); c.stroke(); c.restore();
+        txt(c,'+',nx+64,ny-44,{s:16,w:800,al:a}); sign(c,'NH₃: base, gave the pair',282,112,{...ON,fs:8,al:a}); sign(c,'H⁺: acid, took the pair',282,138,{fs:8,al:a}); }
+      txt(c,'H⁺ + :NH₃ → NH₄⁺',200,44,{s:13,w:700});
+    }};
+
+  /* 5 · strong vs weak acid */
+  const SWH=scatter(12,7,74,36), SWA=scatter(18,19,78,31);
+  DEFS.sw={mode:'tap', introEnd:.4, gap:3.6, settle:3, maxDrops:2, labels:['Zoom into HCl','Zoom into CH₃COOH'], doneLabel:'Both seen',
+    caption(Pl){ const n=Pl.drops.length, p=n?stepP(Pl,n-1,2.8):0;
+      if(!n) return 'Two flasks, both 0.010 mol/L. Tap <b>Zoom into HCl</b>.';
+      if(n===1) return p<1?'Zooming into hydrochloric acid…':'<b>Strong acid:</b> every HCl molecule has ionised. [H⁺] = 0.010 mol/L, pH 2.00.';
+      return p<1?'Now ethanoic acid…':'<b>Weak acid:</b> only about 1 molecule in 25 has ionised (1 of 18 here). Far fewer H⁺ ions: pH 3.4.'; },
+    draw(c,t,amb,Pl){ bench(c); const n=Pl.drops.length, p=n?stepP(Pl,n-1,2.8):0, k=P(p,.35,.85);
+      flaskT(c,58,204,72,100,tint('#ee8a45',.45),amb,{lvl:.5}); flaskT(c,140,204,72,100,tint('#f4c552',.45),amb,{lvl:.5});
+      display(c,30,84,56,20,'pH 2.00'); display(c,112,84,56,20,'pH 3.4');
+      sign(c,'HCl',58,226,{fs:9,...(n===1?ON:{})}); sign(c,'CH₃COOH',140,226,{fs:9,...(n===2?ON:{})});
+      if(!n) return;
+      const ox=n===1?58:140, op=P(p,0,.3);
+      lens(c,ox,170,op,m=>{
+        if(n===1) SWH.forEach((q,i)=>{ const j=jig(i,amb,2.4), dx=L(0,13,k); ball(m,q[0]+j[0]+5,q[1]+j[1],10,CO.Cl,k>.5?'Cl⁻':'Cl',{fs:7.5}); if(k>.5) proton(m,q[0]+j[0]-dx-5,q[1]+j[1]-dx*.4,6.5,false); else ball(m,q[0]+j[0]-11,q[1]+j[1],6.5,CO.H,'',{}); });
+        else SWA.forEach((q,i)=>{ const j=jig(i,amb,2.2), split=i===5, dx=split?L(0,10,k):0; if(split&&k>.5){ m.save(); m.globalAlpha=.3; circ(m,q[0]+j[0],q[1]+j[1],22,'#fde2c8'); m.restore(); } ball(m,q[0]+j[0]+3,q[1]+j[1],10,CO.A,split&&k>.5?'A⁻':'HA',{fs:7.5}); if(split&&k>.5) proton(m,q[0]+j[0]-dx-6,q[1]+j[1]-dx*.5,6.5,true); else ball(m,q[0]+j[0]-10,q[1]+j[1],6,CO.H,'',{}); });
+      },{label:n===1?'all ionised':'mostly whole'});
+      if(n===2 && p>=1) legend(c,[[CO.A,'HA = CH₃COOH'],[CO.Hp,'H⁺ let go']],14,20);
+    }};
+
+  /* 6 · buffered vs unbuffered: two pH meters */
+  const BUF=Pl=>{ const n=Pl.drops.length, p=n?stepP(Pl,n-1,2.4):0, k=P(p,.35,.75);
+    if(!n) return {a:5,b:5,n:0,p:0}; if(n===1) return {a:L(5,2,k),b:L(5,4.99,k),n:1,p:p}; return {a:L(5,12,k),b:L(5,5.01,k),n:2,p:p}; };
+  DEFS.bufmeter={mode:'tap', introEnd:.3, gap:3, settle:2.6, maxDrops:2, labels:['Add 1 mL strong acid','Try 1 mL strong base'], doneLabel:'Both tried',
+    caption(Pl){ const s=BUF(Pl);
+      if(!s.n) return 'Two solutions at pH 5.00: plain water with a trace of acid (left) and a buffer (right). Tap to add 1 mL of 1 mol/L HCl to each.';
+      if(s.p<1) return 'Adding the same drop to both…';
+      if(s.n===1) return 'Left: pH falls from 5.00 to <b>2.00</b>, a thousand times more H⁺. Right, the buffer: 5.00 to <b>4.99</b>.';
+      return 'Fresh samples, 1 mL of 1 mol/L NaOH this time. Left jumps to <b>12.00</b>. The buffer: <b>5.01</b>.'; },
+    draw(c,t,amb,Pl){ bench(c); const s=BUF(Pl);
+      [[110,s.a,'no buffer'],[290,s.b,'buffer']].forEach(([x,ph,lab],i)=>{
+        beakerT(c,x,204,92,96,tint(uiCol(ph),.7),amb,.62);
+        card(c,x-44,30,88,40); display(c,x-36,37,72,26,'pH '+ph.toFixed(2));
+        c.beginPath(); c.moveTo(x,70); c.lineTo(x,150); c.strokeStyle='#5f6662'; c.lineWidth=4; c.stroke();
+        sign(c,lab,x,226,{fs:9,...(i?ON:{})});
+        if(s.n && s.p<.45){ const q=s.p/.45; dropT(c,x+26,L(80,150,q*q),s.n===1?'#e2574c':'#4d7cea'); }
+        if(s.n) splash(c,x+26,150,P(s.p,.45,.8));
+      });
+      if(s.n && s.p>=1) sign(c,s.n===1?'+ 1 mL HCl':'+ 1 mL NaOH',200,100,{fs:9});
+    }};
+
+  /* 7 · common-ion effect */
+  const CIA=scatter(9,31,70,34), CIB=scatter(9,44,72,30);
+  DEFS.common={dur:11.5, caps:[[0,'0.10 mol/L ethanoic acid: mostly CH₃COOH molecules, a few H⁺ and CH₃COO⁻ ions. pH 2.87.'],[3.6,'Add sodium ethanoate, CH₃COONa. It brings in lots of CH₃COO⁻ (and Na⁺).'],[6,'Extra CH₃COO⁻ pushes the equilibrium to the left: H⁺ ions join it to form CH₃COOH.'],[8.8,'Fewer H⁺ ions, so the pH rises to <b>4.74</b>. Lots of weak acid and conjugate base: a buffer.']],
+    draw(c,t,amb){ bench(c); const add=P(t,3.8,5.2), k=P(t,6.2,8.4), pH=L(2.87,4.74,k);
+      flaskT(c,84,204,96,122,tint(uiCol(pH),.5),amb,{lvl:.5});
+      card(c,40,30,88,40); display(c,48,37,72,26,'pH '+pH.toFixed(2));
+      if(add>0 && add<1){ c.save(); c.globalAlpha=1-P(add,.7,1); rrect(c,108,64+add*30,34,16,4); c.fillStyle='#f6f2e6'; c.fill(); c.lineWidth=1.6; c.strokeStyle=OUT; c.stroke(); c.restore(); }
+      if(t>3.6) sign(c,'+ CH₃COONa',84,226,{...ON,fs:9,al:P(t,3.6,4)}); else sign(c,'CH₃COOH(aq)',84,226,{fs:9});
+      lens(c,84,166,P(t,.2,1.2),m=>{
+        CIA.forEach((q,i)=>{ const j=jig(i,amb,2.4), ion=i<3, joined=ion&&k>(i*.3+.1);
+          if(ion && !joined){ ball(m,q[0]+j[0]+6,q[1]+j[1],10,CO.A,'A⁻',{fs:7.5}); const pp=ez(cl((k-i*.3)/.3)); proton(m,L(q[0]-22,q[0]-8,pp)+j[0],L(q[1]-16,q[1],pp)+j[1],6.5,false); }
+          else { ball(m,q[0]+j[0]+3,q[1]+j[1],10,CO.A,'HA',{fs:7.5}); ball(m,q[0]+j[0]-10,q[1]+j[1],6,CO.H,'',{}); } });
+        if(add>0) CIB.forEach((q,i)=>{ const j=jig(i+20,amb,3), y=L(-120,q[1],ez(cl(add*1.2-i*.02))); ball(m,q[0]+j[0],y+j[1],i%2?9:10,i%2?CO.Na:CO.A,i%2?'Na⁺':'A⁻',{fs:7.5,al:add}); });
+      },{label:'A⁻ = CH₃COO⁻'});
+    }};
+
+  /* 8 · buffer at work */
+  const BWA=scatter(12,5,76,30);
+  const BWP=Pl=>({a:stepP(Pl,0,2.4), b:stepP(Pl,1,2.4)});
+  DEFS.bufwork={mode:'tap', introEnd:.8, gap:3, settle:2.6, maxDrops:2, labels:['Add H⁺','Add OH⁻'], doneLabel:'Both added',
+    caption(Pl){ const s=BWP(Pl);
+      if(Pl.t<.8) return 'Zooming into an ethanoate buffer…';
+      if(!Pl.drops.length) return 'Equal amounts of CH₃COOH (HA) and CH₃COO⁻ (A⁻). pH 4.74. Tap <b>Add H⁺</b>.';
+      if(s.b>=1) return 'Each OH⁻ took H⁺ from an HA and became water. pH 4.71 to <b>4.77</b>: still close. (Each ball stands for many ions.)';
+      if(s.b>0) return 'Adding OH⁻…';
+      if(s.a>=1) return 'Each H⁺ was caught by an A⁻ and became HA. pH 4.74 to only <b>4.71</b>. Now tap <b>Add OH⁻</b>.';
+      return 'Adding H⁺…'; },
+    draw(c,t,amb,Pl){ bench(c); const s=BWP(Pl), ka=P(s.a,.4,.9), kb=P(s.b,.4,.9), pH=L(L(4.74,4.71,ka),4.77,kb);
+      card(c,22,30,92,40); display(c,30,37,76,26,'pH '+pH.toFixed(2));
+      legend(c,[[CO.A,'HA / A⁻'],[CO.Hp,'H⁺ added'],[CO.OH,'OH⁻ added']],28,100);
+      beakerT(c,72,204,80,60,tint('#f4c552',.5),amb,.6);
+      lens(c,72,176,P(Pl.t,0,.8),m=>{
+        BWA.forEach((q,i)=>{ const j=jig(i,amb,2.2); let isA=i%2===0;
+          const hitA=isA&&i<4, hitB=!isA&&i<9&&i>0;
+          let hp=0; if(hitA){ hp=ka; if(hp>.5) isA=false; }
+          let ob=0; if(hitB){ ob=kb; if(ob>.5) isA=true; }
+          ball(m,q[0]+j[0]+3,q[1]+j[1],11,CO.A,isA?'A⁻':'HA',{fs:7.5});
+          if(!isA) ball(m,q[0]+j[0]-11,q[1]+j[1],6.5,CO.H,'',{});
+          if(hitA && s.a>0 && ka<1){ const y=L(-110,q[1]-4,ez(cl(s.a/.6))); proton(m,q[0]-14+j[0],y,6.5,true); }
+          if(hitB && s.b>0){ const y=L(-110,q[1]-18,ez(cl(s.b/.6))); if(ob<.5) ball(m,q[0]-12+j[0],y,8,CO.OH,'OH⁻',{fs:6.5}); else h2o(m,q[0]-26+j[0],q[1]-22+j[1],6,{al:1}); }
+        });
+      },{cx:270,cy:118,R:104,label:'inside the buffer'});
+    }};
+
+  /* 9 · equivalence point vs end point */
+  DEFS.endpt={dur:12, caps:[[0,'40.00 mL of 0.1000 mol/L HCl with phenolphthalein. NaOH runs in from the burette.'],[3,'Near the end, add one drop at a time and swirl.'],[6.2,'<b>40.00 mL: the equivalence point.</b> Moles of OH⁻ = moles of H⁺. Nothing visible happens yet.'],[8.4,'One more drop: the solution turns pink. That colour change is the <b>end point</b>.'],[10.4,'The visible end point lands within a drop of the invisible equivalence point.']],
+    draw(c,t,amb){ bench(c); const V=t<3?L(30,39.9,P(t,0,3)):(t<6.2?L(39.9,40,lin(t,3,6.2)):(t<8.4?40:40.05)), pink=P(t,8.4,9.2);
+      buretteT(c,150,14,130,L(.85,.45,cl((V-30)/10)),tint('#4d7cea',.3));
+      flaskT(c,150,204,100,84,mixHex(TP.glass,SP.pink,pink*.75),amb,{lvl:.45});
+      const drops=[]; for(let k=0;k<6;k++){ const r=3.2+k*.55; if(r<6) drops.push(r); } drops.push(8.4);
+      macroDrops(c,drops.filter(r=>r>3),t,150,130,166,tint('#4d7cea',.5));
+      card(c,240,40,120,44); display(c,248,47,104,30,V.toFixed(2)+' mL');
+      if(t>6.2) sign(c,'equivalence: 40.00 mL',300,110,{fs:8.5,al:P(t,6.2,6.6)});
+      if(t>8.4) sign(c,'end point: pink',300,136,{...ON,fs:8.5,al:P(t,8.4,8.8)});
+    }};
+
+  document.querySelectorAll('.canim').forEach(h=>{ const df=DEFS[h.dataset.anim]; if(df) CPL.push(new CPlayer(h,df)); });
+  })();
+
+  /* ===================== ACIDS AND BASES: page interactives ===================== */
+  let pageReady=false; setTimeout(()=>{ pageReady=true; },0);
+  const refit=()=>{ if(pageReady) fit(slides[current-1]); };
+  const sci=(x,d)=>{ if(x===0) return '0'; const e=Math.floor(Math.log10(Math.abs(x))+1e-9), m=x/Math.pow(10,e); let ms=m.toFixed(d==null?1:d); if(+ms>=10){ ms=(m/10).toFixed(d==null?1:d); return ms+' × 10<sup>'+(e+1)+'</sup>'; } return ms+' × 10<sup>'+e+'</sup>'; };
+  const KW=1e-14;
+  const UIC=[[0,'#d9363e'],[3,'#ee8a45'],[5,'#f4c552'],[7,'#6cc070'],[9,'#3aa6a0'],[11,'#4d7cea'],[14,'#7a4fc9']];
+  const hx2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  function uiCol(p){ for(let i=1;i<UIC.length;i++){ if(p<=UIC[i][0]){ const a=hx2(UIC[i-1][1]), b=hx2(UIC[i][1]), f=(p-UIC[i-1][0])/(UIC[i][0]-UIC[i-1][0]); return '#'+a.map((v,j)=>Math.round(v+(b[j]-v)*f).toString(16).padStart(2,'0')).join(''); } } return UIC[UIC.length-1][1]; }
+  /* exact pH during a titration, from the charge balance (bisection on log[H+]) */
+  function titrPH(T,vb){
+    const Vt=(T.va+vb)/1000;
+    const f=lh=>{ const h=Math.pow(10,lh), oh=KW/h;
+      if(T.kind==='sasb'){ const A=T.ca*T.va/1000/Vt, Nb=T.cb*vb/1000/Vt; return h+Nb-oh-A; }
+      if(T.kind==='wasb'){ const A=T.ca*T.va/1000/Vt, Nb=T.cb*vb/1000/Vt; return h+Nb-oh-A*T.K/(T.K+h); }
+      const B=T.ca*T.va/1000/Vt, Cl=T.cb*vb/1000/Vt; return h+B*h/(h+T.K)-oh-Cl; };
+    let lo=-14.5, hi=0.5; for(let i=0;i<60;i++){ const m=(lo+hi)/2; if(f(m)>0) hi=m; else lo=m; } return -(lo+hi)/2; }
+  const TITR={
+    sasb:{kind:'sasb', va:40, ca:.1, cb:.1, veq:40, titrant:'NaOH', name:'40.00 mL of 0.1000 mol/L HCl with 0.1000 mol/L NaOH', short:'HCl + NaOH'},
+    wasb:{kind:'wasb', va:25, ca:.1, cb:.1, veq:25, K:1.8e-5, titrant:'NaOH', name:'25.0 mL of 0.10 mol/L CH₃COOH with 0.10 mol/L NaOH', short:'CH₃COOH + NaOH'},
+    wbsa:{kind:'wbsa', va:25, ca:.1, cb:.1, veq:25, K:KW/1.8e-5, titrant:'HCl', name:'25.0 mL of 0.10 mol/L NH₃ with 0.10 mol/L HCl', short:'NH₃ + HCl'}
+  };
+  function curvePts(T){ const pts=[]; const vmax=2*T.veq;
+    for(let i=0;i<=240;i++){ const v=vmax*i/240; pts.push([v,titrPH(T,v)]); }
+    for(let d=-1;d<=1.0001;d+=0.02){ const v=T.veq+d*0.6; pts.push([v,titrPH(T,v)]); }
+    return pts.sort((a,b)=>a[0]-b[0]); }
+  const CP={}; Object.keys(TITR).forEach(k=>{ CP[k]=null; });
+  const getCurve=k=>CP[k]||(CP[k]=curvePts(TITR[k]));
+  function chartFrame(svg,T){
+    const X=v=>44+v/(2*T.veq)*318, Y=p=>196-p/14*180;
+    E('rect',{width:380,height:220,rx:10,fill:'#f4f7f5'},svg);
+    [0,2,4,6,8,10,12,14].forEach(p=>{ E('line',{x1:44,y1:Y(p),x2:362,y2:Y(p),class:'grid'},svg); txt(svg,38,Y(p)+3.5,String(p),{'text-anchor':'end','font-size':9.5}); });
+    E('line',{x1:44,y1:196,x2:362,y2:196,class:'axis'},svg); E('line',{x1:44,y1:16,x2:44,y2:196,class:'axis'},svg);
+    [0,.5,1,1.5,2].forEach(f=>txt(svg,X(f*T.veq),209,String(+(f*T.veq).toFixed(1)),{'text-anchor':'middle','font-size':9.5}));
+    txt(svg,362,12,'mL of '+T.titrant+' added →',{'text-anchor':'end','font-size':9.5}); txt(svg,48,12,'pH',{'font-size':9.5,'font-weight':700});
+    return {X:X,Y:Y}; }
+  function curvePath(svg,k,F,w){ const d=getCurve(k).map((p,i)=>(i?'L':'M')+F.X(p[0]).toFixed(1)+' '+F.Y(p[1]).toFixed(1)).join(''); E('path',{d:d,fill:'none',stroke:COL.g,'stroke-width':w||2.8,'stroke-linejoin':'round'},svg); }
+
+  /* hook poll (page 1): any answer is fine; it does not gate */
+  (function(){
+    const box=document.getElementById('poll-hook'); if(!box) return;
+    const out=document.getElementById('poll-out');
+    const say={a:'Yes. HCl ionises completely, but only a few ethanoic acid molecules let go of their H⁺. That is the difference between a strong and a weak acid.',b:'Both are 0.010 mol/L, so neither is more dilute. The difference is how many molecules release H⁺.',c:'The meter is right. The difference is in the acids themselves: how many molecules release H⁺.'};
+    box.querySelectorAll('.chip2').forEach(b=>b.addEventListener('click',()=>{
+      box.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));
+      out.hidden=false; out.innerHTML=say[b.dataset.v]+' This chapter explains why, and how to calculate it.'; refit(); trk('poll',{q:'hook',v:b.dataset.v});
+    }));
+  })();
+
+  /* sorters: every row must be answered right; a wrong pick is crossed out and explained */
+  document.querySelectorAll('.sorter').forEach(box=>{
+    const out=box.querySelector('.sorter-out');
+    box.querySelectorAll('.srow').forEach(row=>{
+      row.querySelectorAll('.chip2').forEach(b=>b.addEventListener('click',()=>{
+        if(row.dataset.ok || b.disabled) return;
+        if(b.dataset.v===row.dataset.ans){ row.dataset.ok='1'; row.classList.add('ok'); b.classList.add('on'); row.querySelectorAll('.chip2').forEach(x=>{ if(x!==b) x.disabled=true; });
+          out.hidden=false; out.className='calc-out sorter-out'; out.innerHTML='<b>'+row.querySelector('.sname').textContent+':</b> '+row.dataset.why; }
+        else { b.disabled=true; b.classList.add('nope'); out.hidden=false; out.className='calc-out sorter-out fail'; out.innerHTML='<b>Not quite.</b> '+row.dataset.fb; }
+        const all=[...box.querySelectorAll('.srow')], ok=all.filter(r=>r.dataset.ok).length;
+        if(ok===all.length && !box.dataset.done){ box.dataset.done='1'; box.classList.add('done'); out.innerHTML+='<br><b>All done.</b> Press Next.'; }
+        trk('sorter',{id:box.dataset.sorter, right:b.dataset.v===row.dataset.ans}); refit(); updateGate(false);
+      }));
+    });
+  });
+
+  /* the pH scale: drag the pointer; values from Chang Table 15.1 */
+  (function(){
+    const svg=document.getElementById('phs-svg'), r=document.getElementById('phs-r'), out=document.getElementById('phs-out'), task=document.getElementById('phs-task'); if(!svg) return;
+    const FL=[[1.5,'gastric juice (1.0–2.0)'],[2.4,'lemon juice'],[3.0,'vinegar'],[3.5,'orange juice'],[6.0,'urine (4.8–7.5)'],[6.65,'saliva (6.4–6.9)'],[7.0,'pure water'],[7.4,'blood (7.35–7.45) and tears'],[10.6,'milk of magnesia'],[11.5,'household ammonia']];
+    let lo=false, hi=false;
+    const X=p=>22+p/14*336;
+    function draw(){ const p=+r.value; while(svg.firstChild) svg.removeChild(svg.firstChild);
+      E('rect',{width:380,height:200,rx:10,fill:'#f4f7f5'},svg);
+      for(let i=0;i<140;i++){ const a=i/10; E('rect',{x:X(a),y:70,width:336/140+.6,height:28,fill:uiCol(a)},svg); }
+      E('rect',{x:22,y:70,width:336,height:28,rx:3,fill:'none',stroke:'#1f2422','stroke-width':1.8},svg);
+      for(let i=0;i<=14;i++){ E('line',{x1:X(i),y1:98,x2:X(i),y2:104,stroke:'#1f2422','stroke-width':1.2},svg); txt(svg,X(i),116,String(i),{'text-anchor':'middle','font-size':10,'font-weight':i===7?800:500}); }
+      txt(svg,22,132,'more acidic',{'font-size':9.5,fill:'#c0392b','font-weight':700}); txt(svg,358,132,'more basic',{'text-anchor':'end','font-size':9.5,fill:'#3a6bd1','font-weight':700});
+      const x=X(p); E('path',{d:'M'+x+' 66 l-7 -11 h14 z',fill:'#1f2422'},svg);
+      txt(svg,x,46,'pH '+p.toFixed(1),{'text-anchor':'middle','font-size':13,'font-weight':800,fill:COL.ink});
+      const near=FL.filter(f=>Math.abs(f[0]-p)<=.35).map(f=>f[1]);
+      txt(svg,190,160,near.length?near.join(', '):' ',{'text-anchor':'middle','font-size':10.5,'font-weight':600,fill:COL.g});
+      const h=Math.pow(10,-p), oh=KW/h, kind=p<7-1e-9?'acidic':(p>7+1e-9?'basic':'neutral');
+      out.innerHTML='[H⁺] = '+sci(h)+' mol/L · [OH⁻] = '+sci(oh)+' mol/L · <b>'+kind+'</b>';
+      if(p<3) lo=true; if(p>11) hi=true;
+      if(lo&&hi&&!task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='Both seen. Each pH unit is a ten-fold change in [H⁺].'; updateGate(false); }
+      refit(); }
+    r.addEventListener('input',()=>{ draw(); });
+    r.addEventListener('change',()=>trk('ph-scale',{ph:r.value}));
+    setTimeout(draw,0);
+  })();
+
+  /* pH ↔ [H+] calculator */
+  (function(){
+    const box=document.getElementById('phc'); if(!box) return;
+    const m=document.getElementById('phc-m'), e=document.getElementById('phc-e'), v=document.getElementById('phc-v'), out=document.getElementById('phc-out');
+    let mode='h';
+    const num=s=>{ const x=parseFloat(String(s).replace(',','.').replace('−','-')); return isFinite(x)?x:null; };
+    function calc(){
+      if(mode==='h'){ const a=num(m.value), b=num(e.value);
+        if(a==null||b==null||a<=0||Math.round(b)!==b){ out.className='calc-out fail'; out.innerHTML='Type a number and a whole-number power, for example 5.0 and −4.'; refit(); return; }
+        const h=a*Math.pow(10,b), p=-Math.log10(h);
+        out.className='calc-out'; out.innerHTML='pH = −log('+a+' × 10<sup>'+b+'</sup>) = <b>'+p.toFixed(2)+'</b> · '+(p<7?'acidic':p>7?'basic':'neutral')+(h>1?'<br><span class="small">Above 1 mol/L the pH is below 0: possible, but rare.</span>':''); }
+      else { const p=num(v.value);
+        if(p==null){ out.className='calc-out fail'; out.innerHTML='Type a pH, for example 3.40.'; refit(); return; }
+        const h=Math.pow(10,-p);
+        out.className='calc-out'; out.innerHTML='[H⁺] = 10<sup>−'+p+'</sup> = <b>'+sci(h)+' mol/L</b> · pOH = '+(14-p).toFixed(2); }
+      refit(); }
+    [m,e,v].forEach(i=>i.addEventListener('input',calc));
+    [m,e,v].forEach(i=>i.addEventListener('change',()=>trk('ph-calc',{mode:mode})));
+    box.querySelectorAll('#phc-mode .chip2').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.m;
+      box.querySelectorAll('#phc-mode .chip2').forEach(x=>x.classList.toggle('on',x===b));
+      document.getElementById('phc-h').hidden=mode!=='h'; document.getElementById('phc-p').hidden=mode!=='p'; calc(); }));
+    setTimeout(calc,0);
+  })();
+
+  /* weak acid / weak base pH: [H+] ≈ √(Ka·C); Chang Table 15.3 and 15.4 */
+  (function(){
+    const box=document.getElementById('wk'); if(!box) return;
+    const r=document.getElementById('wk-c'), cv=document.getElementById('wk-cv'), out=document.getElementById('wk-out'), task=document.getElementById('wk-task');
+    const CS=[0.010,0.020,0.050,0.10,0.20,0.50];
+    const SP2={eth:{n:'Ethanoic acid',K:1.8e-5,b:false},ben:{n:'Benzoic acid',K:6.5e-5,b:false},asc:{n:'Ascorbic acid',K:8.0e-5,b:false},nh3:{n:'Ammonia',K:1.8e-5,b:true}};
+    let k='eth'; const seen={a:false,b:false};
+    function calc(){ const S=SP2[k], C=CS[+r.value]; cv.textContent=C.toFixed(C<0.1?3:2);
+      const x=Math.sqrt(S.K*C), pct=x/C*100;
+      if(!S.b){ const p=-Math.log10(x); out.innerHTML='K<sub>a</sub> = '+sci(S.K)+' · [H⁺] = √('+sci(S.K)+' × '+C+') = <b>'+sci(x,2)+' mol/L</b><br>pH = <b>'+p.toFixed(2)+'</b> · ionised: '+pct.toFixed(1)+'% <span class="small">(a strong acid at '+C+' mol/L: pH '+(-Math.log10(C)).toFixed(2)+')</span>'; seen.a=true; }
+      else { const pOH=-Math.log10(x); out.innerHTML='K<sub>b</sub> = '+sci(S.K)+' · [OH⁻] = √('+sci(S.K)+' × '+C+') = <b>'+sci(x,2)+' mol/L</b><br>pOH = '+pOH.toFixed(2)+' · pH = 14.00 − '+pOH.toFixed(2)+' = <b>'+(14-pOH).toFixed(2)+'</b> · ionised: '+pct.toFixed(1)+'%'; seen.b=true; }
+      if(seen.a&&seen.b&&!task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='Both tried. Weak base: find [OH⁻], then pOH, then pH.'; updateGate(false); }
+      refit(); }
+    r.addEventListener('input',calc); r.addEventListener('change',()=>trk('weak-calc',{k:k,c:CS[+r.value]}));
+    box.querySelectorAll('#wk-chips .chip2').forEach(b=>b.addEventListener('click',()=>{ k=b.dataset.k; box.querySelectorAll('#wk-chips .chip2').forEach(x=>x.classList.toggle('on',x===b)); calc(); trk('weak-calc',{k:k}); }));
+    setTimeout(calc,0);
+  })();
+
+  /* buffer pH: Henderson–Hasselbalch */
+  (function(){
+    const box=document.getElementById('hh'); if(!box) return;
+    const r=document.getElementById('hh-r'), rv=document.getElementById('hh-rv'), out=document.getElementById('hh-out');
+    const R=[[1,10],[1,5],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,1],[5,1],[10,1]];
+    const B={ac:{pk:4.74,a:'CH₃COO⁻',ha:'CH₃COOH'},am:{pk:9.25,a:'NH₃',ha:'NH₄⁺'},bl:{pk:6.1,a:'HCO₃⁻',ha:'H₂CO₃'}};
+    let k='ac';
+    function calc(){ const b=B[k]; let q=R[+r.value]; if(k==='bl' && +r.value===10) q=[20,1];
+      rv.textContent=q[0]+' : '+q[1]; const ratio=q[0]/q[1], p=b.pk+Math.log10(ratio);
+      out.innerHTML='pH = '+b.pk+' + log('+q[0]+' ÷ '+q[1]+') = '+b.pk+' '+(ratio>=1?'+ ':'− ')+Math.abs(Math.log10(ratio)).toFixed(2)+' = <b>'+p.toFixed(2)+'</b><br><span class="small">[A⁻] = ['+b.a+'], [HA] = ['+b.ha+']'+(k==='bl'&&+r.value===10?'. 20 : 1 is the ratio in healthy blood.':'')+'</span>';
+      refit(); }
+    r.addEventListener('input',calc); r.addEventListener('change',()=>trk('buffer-calc',{k:k,i:r.value}));
+    box.querySelectorAll('#hh-chips .chip2').forEach(b=>b.addEventListener('click',()=>{ k=b.dataset.k; box.querySelectorAll('#hh-chips .chip2').forEach(x=>x.classList.toggle('on',x===b)); calc(); trk('buffer-calc',{k:k}); }));
+    setTimeout(calc,0);
+  })();
+
+  /* titration curves: drag the volume along three curves */
+  (function(){
+    const svg=document.getElementById('tc-svg'), r=document.getElementById('tc-v'), vv=document.getElementById('tc-vv'), out=document.getElementById('tc-out'), task=document.getElementById('tc-task'); if(!svg) return;
+    let k='sasb'; const passed=new Set();
+    function draw(){ const T=TITR[k], v=+r.value/200*2*T.veq, pH=titrPH(T,v);
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      const F=chartFrame(svg,T);
+      const eqp=titrPH(T,T.veq);
+      E('line',{x1:F.X(T.veq),y1:16,x2:F.X(T.veq),y2:196,stroke:COL.r,'stroke-width':1.4,'stroke-dasharray':'4 4'},svg);
+      curvePath(svg,k,F);
+      E('circle',{cx:F.X(T.veq),cy:F.Y(eqp),r:4,fill:'#fff',stroke:COL.r,'stroke-width':2},svg);
+      txt(svg,F.X(T.veq)+6,F.Y(eqp)+(k==='wbsa'?14:-6),'equivalence, pH '+eqp.toFixed(2),{'font-size':9.5,'font-weight':700,fill:COL.r});
+      E('circle',{cx:F.X(v),cy:F.Y(pH),r:6,fill:'#ee8a45',stroke:'#1f2422','stroke-width':1.6},svg);
+      vv.textContent=v.toFixed(k==='sasb'?2:1);
+      let where;
+      if(Math.abs(v-T.veq)<1e-6) where='<b>Equivalence point.</b> '+(k==='sasb'?'Only NaCl and water: pH 7.00.':k==='wasb'?'Only CH₃COONa and water: the ethanoate ion makes the solution basic.':'Only NH₄Cl and water: the ammonium ion makes the solution acidic.');
+      else if(v<T.veq){ if(k!=='sasb' && Math.abs(v-T.veq/2)<T.veq*0.03) where='<b>Half-way to equivalence:</b> equal amounts of weak '+(k==='wasb'?'acid and its conjugate base':'base and its conjugate acid')+', so pH = pK<sub>a</sub> = '+pH.toFixed(2)+'. A buffer region: the curve is flat here.'; else where=(k==='wbsa'?'Ammonia is still in excess.':'The acid is still in excess.')+(k!=='sasb'&&v>1?' The mixture is acting as a buffer, so the pH changes slowly.':''); }
+      else where=T.titrant+' is now in excess.';
+      out.innerHTML=T.short+': <b>'+v.toFixed(k==='sasb'?2:1)+' mL</b>, pH <b>'+pH.toFixed(2)+'</b>. '+where;
+      if(v>=T.veq) passed.add(k);
+      document.querySelectorAll('#tc-chips .chip2').forEach(b=>{ b.classList.toggle('on',b.dataset.k===k); b.classList.toggle('seen',passed.has(b.dataset.k)); });
+      if(passed.size===3 && !task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='All three done. Same volume at equivalence, different pH.'; updateGate(false); }
+      refit(); }
+    r.addEventListener('input',draw); r.addEventListener('change',()=>trk('titr-curve',{k:k,v:r.value}));
+    document.querySelectorAll('#tc-chips .chip2').forEach(b=>b.addEventListener('click',()=>{ k=b.dataset.k; r.value=0; draw(); trk('titr-curve-pick',{k:k}); }));
+    setTimeout(draw,0);
+  })();
+
+  /* choose the indicator: the band must be crossed within a drop or two of equivalence */
+  (function(){
+    const svg=document.getElementById('ind-svg'), out=document.getElementById('ind-out'), task=document.getElementById('ind-task'); if(!svg) return;
+    const IND={mo:{n:'Methyl orange',lo:3.1,hi:4.4,a:'#e2574c',b:'#f4c552'},mr:{n:'Methyl red',lo:4.4,hi:6.2,a:'#e2574c',b:'#f4c552'},bb:{n:'Bromothymol blue',lo:6.0,hi:7.6,a:'#f4c552',b:'#4d7cea'},pp:{n:'Phenolphthalein',lo:8.2,hi:10.0,a:'#e9e6dc',b:'#f06aa9'}};
+    let k='wasb', pick=null; const right=new Set();
+    function vAt(T,p){ const inc=T.kind!=='wbsa'; let lo=0, hi=2*T.veq; for(let i=0;i<60;i++){ const m=(lo+hi)/2; if((titrPH(T,m)<p)===inc) lo=m; else hi=m; } return (lo+hi)/2; }
+    function draw(){ const T=TITR[k]; while(svg.firstChild) svg.removeChild(svg.firstChild);
+      const F=chartFrame(svg,T);
+      if(pick){ const I=IND[pick]; E('rect',{x:44,y:F.Y(I.hi),width:318,height:F.Y(I.lo)-F.Y(I.hi),fill:I.b,opacity:.28},svg); E('rect',{x:44,y:F.Y(I.hi),width:6,height:F.Y(I.lo)-F.Y(I.hi),fill:I.b},svg);
+        txt(svg,358,F.Y(I.hi)-4,I.n+' '+I.lo+'–'+I.hi,{'text-anchor':'end','font-size':9.5,'font-weight':700,fill:COL.ink}); }
+      E('line',{x1:F.X(T.veq),y1:16,x2:F.X(T.veq),y2:196,stroke:COL.r,'stroke-width':1.4,'stroke-dasharray':'4 4'},svg);
+      curvePath(svg,k,F);
+      txt(svg,F.X(T.veq)+5,30,'equivalence '+T.veq.toFixed(1)+' mL',{'font-size':9.5,'font-weight':700,fill:COL.r});
+      if(!pick){ out.className='calc-out'; out.innerHTML=T.name+'. Pick an indicator.'; }
+      else { const I=IND[pick], v1=vAt(T,I.lo), v2=vAt(T,I.hi), a=Math.min(v1,v2), b=Math.max(v1,v2), err=Math.max(Math.abs(a-T.veq),Math.abs(b-T.veq)), ok=err<=0.1;
+        const eqp=titrPH(T,T.veq).toFixed(1);
+        if(ok){ out.className='calc-out'; out.innerHTML='<b>'+I.n+' works.</b> It changes colour between '+a.toFixed(2)+' and '+b.toFixed(2)+' mL: right at the equivalence point ('+T.veq.toFixed(1)+' mL, pH '+eqp+'), on the steep part of the curve.'; right.add(k); }
+        else { out.className='calc-out fail';
+          const early=(T.kind==='wbsa')?(I.lo>titrPH(T,T.veq)):(I.hi<titrPH(T,T.veq));
+          out.innerHTML='<b>Not '+I.n.toLowerCase()+'.</b> Its colour changes '+(a<T.veq-0.1&&b>T.veq+0.1?'over a wide range':'')+' between '+a.toFixed(1)+' and '+b.toFixed(1)+' mL. '+(early?'That is too early, before':'That is too late, after')+' the equivalence point at '+T.veq.toFixed(1)+' mL (pH '+eqp+'). Look for a range around pH '+eqp+'.'; } }
+      document.querySelectorAll('#ind-cases .chip2').forEach(b=>{ b.classList.toggle('on',b.dataset.k===k); });
+      document.querySelectorAll('#ind-chips .chip2').forEach(b=>b.classList.toggle('on',b.dataset.i===pick));
+      if(right.size===2 && !task.dataset.done){ task.dataset.done='1'; task.classList.add('ok'); task.textContent='Both found: phenolphthalein for a weak acid, methyl red for a weak base.'; updateGate(false); }
+      refit(); }
+    document.querySelectorAll('#ind-cases .chip2').forEach(b=>b.addEventListener('click',()=>{ k=b.dataset.k; pick=null; draw(); trk('ind-case',{k:k}); }));
+    document.querySelectorAll('#ind-chips .chip2').forEach(b=>b.addEventListener('click',()=>{ pick=b.dataset.i; draw(); trk('ind-pick',{k:k,i:pick}); }));
+    setTimeout(draw,0);
+  })();
+  function buildCharts(){}
+
+  /* ---------- player ---------- */
+  const players=[];
+  document.querySelectorAll('.anim').forEach(host=>{
+    const svg=host.querySelector('.anim-svg'), cap=host.querySelector('.anim-cap'), bP=host.querySelector('.a-play'), bR=host.querySelector('.a-replay'), fill=host.querySelector('.a-fill');
+    let A=null, t=0, playing=false, last=0, raf=0, opts={};
+    host.querySelectorAll('.a-tab').forEach(tb=>{ if(tb.classList.contains('on')) Object.assign(opts,JSON.parse(tb.dataset.o)); });
+    if(host.dataset.o) Object.assign(opts,JSON.parse(host.dataset.o));
+    function build(){ while(svg.firstChild) svg.removeChild(svg.firstChild); A=ANIM[host.dataset.anim](svg,opts); t=0; draw(); }
+    function draw(){ A.draw(t); fill.style.width=(t/A.dur*100).toFixed(1)+'%'; if(cap){ let c=A.caps[0][1]; A.caps.forEach(x=>{ if(t>=x[0]) c=x[1]; }); if(cap.innerHTML!==c) cap.innerHTML=c; } }
+    function ui(){ bP.textContent=playing?'❚❚ Pause':(t>=A.dur?'▶ Play again':(t>0?'▶ Resume':'▶ Play')); bP.setAttribute('aria-pressed',playing?'true':'false'); }
+    function frame(now){ if(!playing) return; t=Math.min(A.dur,t+(now-last)/1000); last=now; draw();
+      if(t>=A.dur){ playing=false; ui(); if(window.umami) umami.track('anim-complete',{anim:host.dataset.anim}); return; } raf=requestAnimationFrame(frame); }
+    function play(){ if(!A) build(); if(t>=A.dur) t=0; playing=true; last=performance.now(); ui(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+    function pause(){ playing=false; cancelAnimationFrame(raf); if(A) ui(); }
+    bP.addEventListener('click',()=>{ if(playing) pause(); else { play(); if(window.umami) umami.track('anim-play',{anim:host.dataset.anim}); } });
+    bR.addEventListener('click',()=>{ pause(); t=0; play(); if(window.umami) umami.track('anim-replay',{anim:host.dataset.anim}); });
+    host.querySelectorAll('.a-tab').forEach(tb=>tb.addEventListener('click',()=>{
+      host.querySelectorAll('.a-tab').forEach(x=>{ x.classList.toggle('on',x===tb); x.setAttribute('aria-pressed',x===tb?'true':'false'); });
+      opts=Object.assign({},JSON.parse(tb.dataset.o)); pause(); build(); play(); if(window.umami) umami.track('anim-tab',{anim:host.dataset.anim, tab:tb.textContent});
+    }));
+    players.push({host:host,
+      enter(){ build(); if(RMO){ t=A.dur; draw(); ui(); } else play(); },
+      leave(){ pause(); }});
+  });
+  CPL.forEach(p=>players.push(p));
+  function animsFor(n){ const s=slides[n-1]; players.forEach(p=>{ if(s.contains(p.host)) p.enter(); else p.leave(); }); }
+
+  /* ---------- AUTO-FIT: shrink a page until it fits without scrolling ---------- */
+  const MIN_K = 0.8;   /* never shrink text below 80% of normal */
+  const stageEl = document.getElementById('stage');
+  function updateMore(){
+    const s = slides[current-1];
+    const more = s && s.classList.contains('scrolly') && (s.scrollTop + s.clientHeight < s.scrollHeight - 4);
+    stageEl.classList.toggle('more', !!more);
+  }
+  /* ---------- FLOW CHARTS: straight row if it fits, otherwise snake ---------- */
+  document.querySelectorAll('.flow').forEach(f=>{
+    f._items=[...f.children].filter(c=>!c.classList.contains('arr')).map(c=>c.outerHTML);
+    f._sig=''; f._nat=0;
+  });
+  function flowDelays(f){ [...f.children].forEach((e,i)=>e.style.setProperty('--d',(0.1+i*0.08).toFixed(2)+'s')); }
+  function renderRow(f){
+    f.classList.remove('snake'); f.classList.add('row'); f.style.gridTemplateColumns='';
+    f.innerHTML=f._items.join('<span class="arr" aria-hidden="true">→</span>'); flowDelays(f);
+  }
+  function renderSnake(f,cols){
+    const it=f._items, n=it.length; let h='';
+    f.classList.remove('row'); f.classList.add('snake');
+    f.style.gridTemplateColumns=Array(cols).fill('minmax(0,1fr)').join(' 1.5em ');
+    for(let i=0;i<n;i++){
+      const r=Math.floor(i/cols), p=i%cols, rev=r%2===1;
+      const c=rev?cols-1-p:p, gr=2*r+1, gc=2*c+1;
+      h+='<div class="cell" style="grid-row:'+gr+';grid-column:'+gc+'">'+it[i]+'</div>';
+      if(i<n-1){
+        if(p<cols-1) h+='<span class="arr" aria-hidden="true" style="grid-row:'+gr+';grid-column:'+(rev?gc-1:gc+1)+'">'+(rev?'←':'→')+'</span>';
+        else h+='<span class="arr down" aria-hidden="true" style="grid-row:'+(gr+1)+';grid-column:'+gc+'">↓</span>';
+      }
+    }
+    f.innerHTML=h; flowDelays(f);
+  }
+  function layoutFlow(f,k){
+    const w=f.clientWidth; if(!w) return;
+    if(!f._nat){ renderRow(f); f._sig='row'; f._nat=f.scrollWidth/k; }
+    const fs=parseFloat(getComputedStyle(f).fontSize)||16;
+    const fitsRow=f._nat*k<=w+1;
+    const cols=Math.min(f._items.length,Math.max(2,Math.min(3,Math.floor(w/(9*fs)))));
+    const sig=fitsRow?'row':'s'+cols;
+    if(sig===f._sig) return;      /* unchanged: don't rebuild (avoids replaying animations) */
+    f._sig=sig; fitsRow?renderRow(f):renderSnake(f,cols);
+  }
+
+  function fit(slide){
+    if(!slide) return;
+    const si=slide.querySelector('.si');
+    const flows=[...slide.querySelectorAll('.flow')];
+    slide.classList.remove('scrolly'); slide.scrollTop = 0;
+    let k=1; slide.style.setProperty('--k',k); flows.forEach(f=>layoutFlow(f,k));
+    let g=0;
+    const over = () => si.scrollHeight>slide.clientHeight+1 || si.scrollWidth>slide.clientWidth+1;
+    while(g++<16 && over() && k>MIN_K){
+      k=+(k-0.03).toFixed(2); slide.style.setProperty('--k',k); flows.forEach(f=>layoutFlow(f,k));
+    }
+    if (over()) slide.classList.add('scrolly');
+    updateMore();
+  }
+  slides.forEach(s=>s.addEventListener('scroll', updateMore, {passive:true}));
+  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>fit(slides[current-1]),120); });
+
+  /* ---------- GATING ---------- */
+  function pending(slide){
+    let n=0;
+    slide.querySelectorAll('.toggle-wrap:not(.opt)').forEach(t=>{ if(!t.classList.contains('seen')) n++; });
+    slide.querySelectorAll('.rcard').forEach(t=>{ if(!t.classList.contains('seen')) n++; });
+    slide.querySelectorAll('.choice-set').forEach(s=>{ if(!s.dataset.done) n++; });
+    slide.querySelectorAll('.task').forEach(t=>{ if(!t.dataset.done) n++; });
+    return n;
+  }
+  function updateGate(alert){
+    const s=slides[current-1], n=(isEducator||current<maxReached)?0:pending(s);
+    btnNext.classList.toggle('locked', n>0);
+    if(n===0){ hint.className=''; hint.textContent=isEducator?'Educator view: nothing is locked. To test the locks, use “View as student” in Kompas.':(previewOn?'Student preview: questions lock Next, and nothing is saved.':''); return; }
+    hint.className=alert?'alert':'';
+    const what=n===1?'1 item':n+' items';
+    hint.textContent=alert
+      ? 'Please finish the questions or open the sections on this page first ('+what+' left).'
+      : 'Finish '+what+' on this page to continue.';
+  }
+  function flagPending(slide){
+    [...slide.querySelectorAll('.toggle-wrap:not(.seen):not(.opt), .rcard:not(.seen), .choice-set:not([data-done]), .task:not([data-done])')]
+      .filter(e=>e.offsetParent!==null)
+      .forEach(e=>{ e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); });
+  }
+
+  function show(n){
+    slides.forEach((s,i)=>s.classList.toggle('active',i+1===n));
+    progFill.style.width=((n/TOTAL)*100)+'%';
+    progLbl.textContent=n+' / '+TOTAL;
+    btnBack.disabled=n===1;
+    btnNext.textContent=n===TOTAL?'Done':'Next →';
+    btnNext.setAttribute('data-umami-event',n===TOTAL?'carousel-selesai':'nav-next');
+    buildCharts(n);
+    fit(slides[n-1]);
+    requestAnimationFrame(()=>fit(slides[n-1]));
+    labFrame(slides[n-1]);
+    animsFor(n);
+    updateGate(false);
+    saveProgress();
+    if(window.umami) umami.track('slide-view',{slide:n});
+  }
+
+  /* NAV BUTTONS ONLY — no swipe, no keyboard */
+  btnNext.addEventListener('click',()=>{
+    const s=slides[current-1];
+    if(!isEducator && current>=maxReached && pending(s)>0){ updateGate(true); flagPending(s); if(window.umami) umami.track('gate-blocked',{slide:current}); return; }
+    if(current<TOTAL){ current++; reach(current); show(current); } else openOv('refs-overlay');
+  });
+  btnBack.addEventListener('click',()=>{ if(current>1){ current--; show(current); } });
+
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',()=>{
+    const w=b.parentElement; w.classList.toggle('open'); w.classList.add('seen'); fit(slides[current-1]); updateGate(false);
+    if(window.umami) umami.track('toggle',{label:b.textContent.trim().slice(0,40)});
+  }));
+  document.querySelectorAll('.rcard').forEach(c=>c.addEventListener('click',()=>{ c.classList.add('seen'); fit(slides[current-1]); updateGate(false); }));
+
+  /* questions: a wrong choice is marked and explained; the student keeps going until right.
+     The right answer is never shown before it is chosen. First-try results feed the quiz score. */
+  document.querySelectorAll('.choice-set').forEach(set=>{
+    const ans=set.dataset.answer, fb=set.querySelector('.feedback');
+    const miss=document.createElement('div'); miss.className='feedback miss'; miss.setAttribute('aria-live','polite'); fb.parentNode.insertBefore(miss,fb);
+    set.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{
+      if(set.dataset.done || c.classList.contains('wrong')) return;
+      const ok=c.dataset.v===ans;
+      if(set.dataset.first===undefined) set.dataset.first=ok?'1':'0';
+      if(ok){
+        set.dataset.done='1'; set.classList.add('done'); c.classList.add('right');
+        miss.classList.remove('show'); fb.classList.add('show');
+      } else {
+        c.classList.add('wrong'); c.setAttribute('aria-disabled','true');
+        miss.innerHTML='<b>Not quite.</b> '+(c.dataset.fb||'Think again, then choose another answer.'); miss.classList.add('show');
+      }
+      if(window.umami) umami.track('choice',{correct:ok, first:set.dataset.first==='1'});
+      updateScore(); fit(slides[current-1]); updateGate(false);
+    }));
+    const nx=set.querySelector('.next-q');
+    if(nx) nx.addEventListener('click',()=>{
+      const nxt=set.nextElementSibling;
+      if(nxt&&nxt.classList.contains('choice-set')){ set.classList.remove('cur'); nxt.classList.add('cur'); fit(slides[current-1]); }
+    });
+  });
+  function updateScore(){
+    const q=document.querySelectorAll('.quiz .choice-set'), done=[...q].filter(s=>s.dataset.done);
+    if(done.length<q.length) return;
+    document.getElementById('quiz-score').textContent='Right first time: '+done.filter(s=>s.dataset.first==='1').length+' / '+q.length;
+  }
+  function openOv(id){ if(id==='toc-overlay') buildToc(); document.getElementById(id).classList.add('open'); }
+  document.querySelectorAll('.overlay').forEach(o=>{
+    o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+    o.querySelector('.close-ov').addEventListener('click',()=>o.classList.remove('open'));
+  });
+  /* demonstration videos: load the player only when opened, unload on close so it stops */
+  const vOv=document.getElementById('video-overlay'), vFrame=document.getElementById('video-frame');
+  function closeVid(){ vOv.classList.remove('open'); vFrame.innerHTML=''; }
+  document.querySelectorAll('.vid-btn').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.yt;
+    document.getElementById('video-title').textContent=b.dataset.ytitle;
+    document.getElementById('video-link').href='https://www.youtube.com/watch?v='+id;
+    vFrame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="'+b.dataset.ytitle.replace(/"/g,'&quot;')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    vOv.classList.add('open');
+  }));
+  vOv.addEventListener('click',e=>{ if(e.target===vOv) closeVid(); });
+  vOv.querySelector('.close-ov').addEventListener('click',closeVid);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && vOv.classList.contains('open')) closeVid(); });
+  document.getElementById('btn-toc').addEventListener('click',()=>openOv('toc-overlay'));
+  document.getElementById('btn-refs').addEventListener('click',()=>openOv('refs-overlay'));
+  document.getElementById('btn-pt').addEventListener('click',()=>{
+    document.getElementById('toc-overlay').classList.remove('open');
+    if(window.KompasPT) KompasPT.open();
+  });
+
+  /* contents: students can revisit any page they have already reached;
+     a signed-in Kompas educator can open every page */
+  const secNames={intro:'Introduction',theory:'1 · Theories',ph:'2 · pH, pOH, Ka and Kb',buffer:'3 · Buffers',titr:'4 · Titration curves',phlab:'Lab · pH Bench',end:'Wrap-up'};
+  function buildToc(){
+    const ul=document.getElementById('toc-list'); ul.innerHTML=''; let last='';
+    slides.forEach((s,i)=>{
+      if(s.dataset.sec!==last){ const h=document.createElement('li'); h.className='sec'; h.textContent=secNames[s.dataset.sec]; ul.appendChild(h); last=s.dataset.sec; }
+      const li=document.createElement('li'), b=document.createElement('button');
+      b.innerHTML='<span>'+(i+1)+'</span>'+s.dataset.title;
+      if(i+1===current) b.className='cur';
+      const open=isEducator || i+1<=maxReached;
+      if(!open){ b.classList.add('lockd'); b.disabled=true; b.setAttribute('aria-disabled','true'); }
+      b.addEventListener('click',()=>{ if(!(isEducator || i+1<=maxReached)) return; current=i+1; show(current); document.getElementById('toc-overlay').classList.remove('open'); if(window.umami) umami.track('toc-jump',{slide:current}); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  /* the labs need about 480 px of height to show each step without scrolling;
+     on shorter screens offer a full-screen link instead of a cramped frame */
+  function labFrame(slide){
+    const fr=slide && slide.querySelector('iframe[data-src]'); if(!fr) return;
+    const box=fr.parentElement, small=box.clientHeight<480;
+    box.classList.toggle('launch',small);
+    if(!small && !fr.src){ fr.src=fr.dataset.src; if(window.umami) umami.track('lab-embed-open',{lab:fr.dataset.src.split('.')[0]}); }
+  }
+  window.addEventListener('resize',()=>setTimeout(()=>labFrame(slides[current-1]),200));
+
+  /* the embedded labs report finished rounds */
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin && location.origin!=='null') return;
+    const d=e.data||{};
+    if(d.type==='ph-lab' && window.umami) umami.track(d.type+'-'+d.event,{scenario:d.reaction||''});
+    if(d.type==='ph-lab' && d.event==='round-complete') markLab(d.type);
+  });
+  /* a lab page stays locked until that bench has one completed round. The bench also records
+     the round on this device, so a round finished full screen (another tab) unlocks it too. */
+  const LABKEY=l=>'kompas.acids-bases.'+l+'.done';
+  function markLab(l){
+    document.querySelectorAll('.lab-status[data-lab="'+l+'"]').forEach(t=>{ if(t.dataset.done) return; t.dataset.done='1'; t.classList.add('ok'); t.innerHTML='Lab round complete. Press Next to continue.'; });
+    updateGate(false);
+  }
+  ['ph-lab'].forEach(l=>{ try{ if(localStorage.getItem(LABKEY(l))) markLab(l); }catch(_){} });
+  window.addEventListener('storage',e=>{ const m=/^kompas\.acids\-bases\.(ph-lab)\.done$/.exec(e.key||''); if(m && e.newValue) markLab(m[1]); });
+
+  /* Back to Kompas: return to the exact course view the student came from
+     (it always opens Kompas at the Interactive labs list). */
+  document.getElementById('btn-kompas').addEventListener('click',e=>{
+    try{
+      if (document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+        e.preventDefault(); location.assign(e.currentTarget.href);
+      }
+    }catch(_){}
+  });
+
+  /* ---------- progress: furthest page reached, remembered on this device ---------- */
+  function reach(n){ if(n>maxReached){ maxReached=n; } }
+  function saveProgress(){ if(!saveOn) return; try{ localStorage.setItem(PKEY, JSON.stringify({max:maxReached, last:current})); }catch(_){} }
+  function loadProgress(){
+    maxReached=1; current=1;
+    try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null');
+      if(sv && sv.max>=1) maxReached=Math.min(sv.max, TOTAL);
+      if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  }
+
+  /* ---------- Kompas sign-in: read the user's own role (RLS allows only their own row) ---------- */
+  window.addEventListener('DOMContentLoaded',async()=>{
+    try{
+      if(!window.supabase){ renderCertBox(); return; }
+      const sb=window.supabase.createClient('https://jtkskwopnprgmxlhppro.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0a3Nrd29wbnByZ214bGhwcHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NDU0NDQsImV4cCI6MjEwMjUyMTQ0NH0.MVvaIH6fPhzC0aRk8XIZMU1OrAZYNbsT9V1diP8fuGw',{auth:{detectSessionInUrl:false}});
+      authSb=sb;
+      const {data:{session}}=await sb.auth.getSession(); if(!session){ renderCertBox(); return; }
+      const {data}=await sb.from('profiles').select('role, full_name').eq('id',session.user.id).single();
+      if(!data){ renderCertBox(); return; }
+      signedIn=true; profileName=(data.full_name||'').trim();
+      try{ previewOn=data.role==='educator' && !!sessionStorage.getItem('kompas.previewCourse'); }catch(_){ previewOn=false; }
+      isEducator=data.role==='educator' && !previewOn;
+      if(data.role==='educator'){ saveOn=false; if(previewOn){ maxReached=1; current=1; } }
+      else { PKEY='kompas.acids-bases.progress.u.'+session.user.id; loadProgress(); }
+      show(current); buildToc(); renderCertBox(); updateGate(false);
+    }catch(_){ renderCertBox(); }
+  });
+
+  /* ---------- certificate of completion ---------- */
+  const certBox=document.getElementById('cert-box'), certOut=document.getElementById('cert-out');
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function renderCertBox(){
+    if(!certBox) return;
+    if(!signedIn){
+      certBox.innerHTML='<p style="margin:0 0 .4em">Sign in to <b>Kompas Semester</b> to get your certificate. It is issued in your registered name with a serial number.</p><a class="btn solid cert-dl" href="../../index.html" data-umami-event="certificate-signin">Open Kompas Semester</a><p class="small" style="margin:.4em 0 0">Then come back to this page.</p>';
+    } else if(!profileName){
+      certBox.innerHTML='<p style="margin:0">Your Kompas Semester profile has no name yet. Add it in your Kompas account, then come back.</p>';
+    } else {
+      certBox.innerHTML='<p style="margin:0 0 .4em">Name on your certificate: <b>'+esc(profileName)+'</b><br><span class="small">From your Kompas Semester account.</span></p><button class="btn solid" id="cert-make" type="button">Create certificate</button>';
+      document.getElementById('cert-make').addEventListener('click',makeCert);
+    }
+    document.getElementById('cert-check').hidden=!isEducator;
+    if(slides[current-1].contains(certBox)) fit(slides[current-1]);
+  }
+  async function makeCert(){
+    const btn=document.getElementById('cert-make'); btn.disabled=true; btn.textContent='Issuing…';
+    try{
+      const {data,error}=await authSb.rpc('issue_certificate',{p_explainer:'acids-bases'});
+      if(error||!data||!data.length) throw error||new Error('No certificate returned');
+      const c=data[0], cv=await drawCert(c.name_on_certificate, c.serial, c.issued_at);
+      /* Blob URL, not a data: URL — browsers block top-level navigation to data: URLs */
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('PNG failed')),'image/png'));
+      if(window._certURL) URL.revokeObjectURL(window._certURL);
+      const url=window._certURL=URL.createObjectURL(blob), fname='acids-bases-certificate-'+c.serial+'.png';
+      certOut.innerHTML='<img class="cert-img" alt="Certificate of completion, serial '+esc(c.serial)+'" src="'+url+'"><p class="small" style="margin:.2em 0">Serial <b>'+esc(c.serial)+'</b></p><button class="btn solid" id="cert-dl" type="button">Download certificate (PNG)</button><p class="small" style="margin:.4em 0 0">On a phone, if nothing downloads, press and hold the certificate image and choose <b>Save image</b>.</p>';
+      /* plain button with no data-umami-event: Umami intercepts tagged links and ignores the download attribute */
+      document.getElementById('cert-dl').addEventListener('click',()=>{
+        const a=document.createElement('a'); a.href=url; a.download=fname; a.style.display='none';
+        document.body.appendChild(a); a.click(); a.remove();
+        if(window.umami) umami.track('certificate-download');
+      });
+      if(window.umami) umami.track('certificate-create');
+    }catch(err){
+      console.warn('Certificate not issued:', err);
+      certOut.innerHTML='<p class="calc-out fail">Could not issue your certificate. Check that you are signed in to Kompas Semester and online, then try again.</p>';
+    }
+    btn.disabled=false; btn.textContent='Create certificate'; fit(slides[current-1]);
+  }
+  const lookBtn=document.getElementById('cert-lookup');
+  if(lookBtn) lookBtn.addEventListener('click',async()=>{
+    const out=document.getElementById('cert-check-out'), sn=(document.getElementById('cert-serial').value||'').trim().toUpperCase();
+    if(!sn){ out.innerHTML='<p class="calc-out fail">Type a serial first.</p>'; fit(slides[current-1]); return; }
+    out.innerHTML='<p class="small">Checking…</p>';
+    try{
+      const {data,error}=await authSb.from('certificates').select('serial, explainer, name_on_certificate, issued_at').eq('serial',sn).maybeSingle();
+      if(error) throw error;
+      out.innerHTML=data
+        ? '<p class="calc-out"><b>Genuine.</b> '+esc(data.name_on_certificate)+' · '+esc(data.explainer)+' · issued '+new Date(data.issued_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'})+'</p>'
+        : '<p class="calc-out fail"><b>No certificate has this serial.</b> Treat the certificate as not genuine.</p>';
+      if(window.umami) umami.track('certificate-check');
+    }catch(_){ out.innerHTML='<p class="calc-out fail">Could not check right now. Try again.</p>'; }
+    fit(slides[current-1]);
+  });
+  function wrapLines(ctx,text,maxW){ const words=text.split(' '), lines=[]; let line=''; words.forEach(w=>{ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; }); if(line) lines.push(line); return lines; }
+  async function drawCert(name, serial, issuedAt){
+    try{ await Promise.all(['800 60px "DM Sans"','700 30px "DM Sans"','500 30px "DM Sans"'].map(f=>document.fonts.load(f))); }catch(_){}
+    const W=2000, H=1414, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+    const F=(w,sz)=>w+' '+sz+'px "DM Sans", system-ui, sans-serif';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+    x.strokeStyle='#2d6a4f'; x.lineWidth=14; x.strokeRect(50,50,W-100,H-100);
+    x.strokeStyle='#cfe6d9'; x.lineWidth=4; x.strokeRect(84,84,W-168,H-168);
+    /* motif */
+    x.strokeStyle='#cfe6d9'; x.lineWidth=6; x.beginPath();
+    [[1280,1250],[1440,1235],[1560,1210],[1600,1050],[1640,1030],[1860,1008]].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke();
+    x.textAlign='center'; x.fillStyle='#8a5d14'; x.font=F(700,30);
+    x.fillText('KOMPAS SEMESTER  ·  AUFTHORITY EDU',W/2,200);
+    x.fillStyle='#1c2620'; x.font=F(800,92); x.fillText('Certificate of Completion',W/2,320);
+    x.fillStyle='#3f4742'; x.font=F(500,38); x.fillText('This certifies that',W/2,430);
+    let sz=104; x.font=F(800,sz); while(x.measureText(name).width>1500 && sz>56){ sz-=4; x.font=F(800,sz); }
+    x.fillStyle='#2d6a4f'; x.fillText(name,W/2,560);
+    x.strokeStyle='#c9cec9'; x.lineWidth=3; x.beginPath(); x.moveTo(W/2-620,600); x.lineTo(W/2+620,600); x.stroke();
+    x.fillStyle='#3f4742'; x.font=F(500,38); x.fillText('has completed every page of the interactive explainer',W/2,680);
+    x.fillStyle='#1c2620'; x.font=F(800,60); x.fillText('Acids and Bases, Explained',W/2,775);
+    x.fillStyle='#636b65'; x.font=F(500,32); x.fillText('Acid–base theories · pH and pOH · Ka and Kb · Buffers · Titration curves and indicators',W/2,835);
+    x.textAlign='left'; x.font=F(500,30); x.fillStyle='#3f4742';
+    const outcomes=['State the Arrhenius, Brønsted–Lowry and Lewis theories of acids and bases.', 'Apply pH, pOH, Ka and Kb relationships to calculate the acidity of solutions.', 'Calculate the pH of buffer solutions.', 'Analyse titration curves and select suitable acid–base indicators.'];
+    let y=930; outcomes.forEach(o=>{ x.fillStyle='#2d6a4f'; x.beginPath(); x.arc(300,y-10,9,0,Math.PI*2); x.fill(); x.fillStyle='#3f4742'; wrapLines(x,o,1300).forEach(l=>{ x.fillText(l,330,y); y+=44; }); y+=6; });
+    const day=new Date(issuedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
+    x.font=F(700,32); x.fillStyle='#1c2620'; x.fillText('Issued: '+day,260,1180);
+    x.fillText('Serial: '+serial,260,1232);
+    x.font=F(500,24); x.fillStyle='#636b65'; x.textAlign='center';
+    x.fillText('Recorded by Kompas Semester; educators can check this serial. A record of completion, not an official KPJ Healthcare University award.',W/2,1316);
+    return c;
+  }
+
+
+  buildToc();
+  show(current);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>fit(slides[current-1]));
+})();
+</script>
+</body>
+</html>
