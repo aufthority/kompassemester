@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>pH Bench — Aufthority</title>
+<meta name="description" content="pH Bench: name acids and bases, calculate pH, test a buffer and run a titration in a simulated pharmacy QC lab.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type"         content="website">
+<meta property="og:site_name"    content="Aufthority">
+<meta property="og:title"        content="pH Bench — Aufthority">
+<meta property="og:description"  content="Name it, measure it, buffer it, titrate it. A four-station acid–base lab for pharmacy students.">
+<meta property="og:image"        content="https://www.aufthority.com/preview_v2.png">
+<meta property="og:locale"       content="en_MY">
+<script src="../shared/periodic-table.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script>
+/* Embedded inside the explainer? Then hide the page chrome and skip analytics
+   (the explainer already tracks the visit). */
+(function(){
+  var emb = /[?&]embed=1/.test(location.search) || window.self !== window.top;
+  document.documentElement.classList.toggle('embedded', emb);
+  if(!emb){
+    var s=document.createElement('script'); s.defer=true; s.src='https://cloud.umami.is/script.js';
+    s.setAttribute('data-website-id','f79c60f1-f9e7-4170-a979-f357ba756a18'); document.head.appendChild(s);
+  }
+})();
+</script>
+
+<style>
+:root{
+  --ink:#1c2620;--body:#3f4742;--muted:#636b65;--accent:#2d6a4f;--accent-dark:#1f4d39;
+  --eyebrow:#8a5d14;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;
+  --red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--arrow:#b25f0c;--o-bg:#fdf3e6;--blue:#3a6bd1;--b-bg:#e8effc;
+  --radius:10px;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#fff}
+body{color:var(--body);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%;font-size:16px;overflow:hidden}
+@media (min-width:900px) and (min-height:700px){.scr{font-size:calc(var(--k,1)*18px)}}
+b,strong{color:var(--ink);font-weight:700}
+a{color:var(--accent)}
+
+/* one screen, no page scroll: top bar, stage, footer */
+#app{height:100vh;height:var(--app-h,100dvh);max-width:1040px;margin:0 auto;padding:0 14px;display:flex;flex-direction:column}
+.embedded #app{padding:0 10px}
+
+nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 6px;border-bottom:1px solid var(--rule)}
+.embedded nav{display:none}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;gap:8px}
+.pillbtn{cursor:pointer;text-decoration:none;color:var(--accent-dark);border:1px solid var(--g-line);background:var(--g-bg);font:600 .78rem 'DM Sans',sans-serif;padding:5px 10px;border-radius:100px;white-space:nowrap}
+@media (max-width:420px){.bk-long{display:none}.logo span{display:none}}
+.pts{display:none}
+@media (max-width:340px){.logo{font-size:.92rem}.nav-right{gap:4px}.pillbtn{padding:4px 7px!important;font-size:.74rem}}
+@media (max-width:400px){.ptl{display:none}.pts{display:inline}.nav-right{gap:6px}.pillbtn{padding:5px 9px}}
+
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 0 5px}
+#bar-lbl{flex:1;min-width:0;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar-lbl span{color:var(--eyebrow);letter-spacing:.06em;text-transform:uppercase;font-size:.9em;margin-right:.35em}
+#hints-btn{flex:0 0 auto}
+#track{flex:0 0 3px;background:var(--rule);border-radius:3px;margin-bottom:6px}
+#fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+
+#stage{flex:1 1 auto;min-height:0;position:relative}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;gap:.35em;font-size:calc(var(--k,1)*16px);overflow:hidden;padding:2px 1px 4px}
+.scr.on{display:flex}
+.scr.scrolly{overflow-y:auto}
+.scr.half-l{right:calc(50% + 8px)}
+.scr.half-r{left:calc(50% + 8px)}
+/* wider screens: every pane is a card; two panes share the width equally, a single pane is one centred card */
+#stage.roomy .scr.on{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:#fff}
+#stage.roomy .scr.single{left:max(0px,calc(50% - 340px));right:max(0px,calc(50% - 340px));top:50%;bottom:auto;transform:translateY(-50%);max-height:100%}
+#stage.roomy .scr.single .madeby{margin-top:.8em}
+@media (max-height:600px){#stage.roomy .scr.on{padding:8px 12px}}
+.grow{flex:1 1 auto;min-height:0}
+
+#foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 0 10px;border-top:1px solid var(--rule)}
+#gate{flex:1;text-align:center;font-size:.74rem;color:var(--muted);line-height:1.25}
+#foot .btn{min-width:6.2em}
+#next.ready{animation:nudge 1.6s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(3px)}}
+
+.eyebrow{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);font-weight:700;margin-bottom:.15em}
+h1{color:var(--ink);font-weight:800;line-height:1.1;letter-spacing:-.025em;font-size:1.6em;margin-bottom:.2em}
+h1 .ac{color:var(--accent)}
+p{margin-bottom:.4em;font-size:.95em}
+.small{font-size:.82em;color:var(--muted)}
+.madeby{margin-top:auto;border-top:1px solid var(--rule);padding-top:.5em;font-size:.78em;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.3em;margin:.15em 0 .35em}
+.chip{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .82em 'DM Sans',sans-serif;padding:.32em .75em;border-radius:100px;cursor:pointer;text-align:left;line-height:1.3}
+.chip:hover{border-color:var(--ink)}
+.chip.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.chip .tick{margin-left:.3em;color:var(--accent)}
+.chips.col{flex-direction:column;align-items:stretch}
+.chips.col .chip{border-radius:8px}
+.ctx{font-size:.9em;color:var(--body);margin:0}
+
+.msg{font-size:.84em;padding:.35em .65em;border-left:3px solid var(--rule);border-radius:0 8px 8px 0}
+.msg.good{border-color:var(--accent);background:var(--g-bg)}
+.msg.near{border-color:var(--orange);background:var(--o-bg)}
+.msg.bad{border-color:var(--red);background:var(--r-bg)}
+.msg p{margin:0;font-size:1em}.msg p+p{margin-top:.25em}
+.q{font-weight:700;color:var(--ink);font-size:.92em;margin:.3em 0 .2em}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font:700 .86em 'DM Sans',sans-serif;padding:.42em 1em;cursor:pointer}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{border-color:var(--rule);color:var(--body);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.2em}
+.work{display:none}
+.work.show{display:block}
+table.w{width:100%;border-collapse:collapse;font-size:.8em}
+table.w th,table.w td{border-bottom:1px solid var(--rule);padding:.25em .4em;text-align:left;vertical-align:top}
+table.w th{font-size:.82em;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* story */
+#story{display:flex;flex-direction:column;gap:.3em;min-height:0}
+.story-head{display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}.dots i.on{background:var(--accent)}
+.scene{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:10px}
+.scene svg{display:block;width:100%;height:auto;max-height:13em}
+.say{font-size:.9em;margin:0;background:var(--g-bg);border-radius:10px;padding:.5em .75em;color:var(--ink);line-height:1.4}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-1.5px)}}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.spin{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sorange{fill:#e2852b}.sorange-h{opacity:1}
+.sclear{fill:#eef3f4}.sclear-h{opacity:0}
+.sclear-anim{fill:#e2852b;animation:toclear 1s 1.6s forwards}.sclear-anim-h{animation:hatchoff 1s 1.6s forwards}
+@keyframes toclear{to{fill:#eef3f4}}@keyframes hatchoff{to{opacity:0}}
+.sdrop{opacity:0;animation:sdrop .7s ease-in .2s 2}
+@keyframes sdrop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(34px)}}
+.slbl{opacity:0;animation:fadein .5s 2.7s forwards}
+@keyframes fadein{to{opacity:1}}
+.ondark path{stroke:#c9d1cb}
+.ondark .tl1,.ondark .tl2{fill:#f2f4f2}.onlight .tl1{fill:#1c2620}.onlight .tl2{fill:#8a4f0c}
+/* hints overlay */
+#hints,#brief,#stp{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#hints.open,#brief.open,#stp.open{display:flex}
+#hints .box,#brief .box,#stp .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:14px 16px;max-height:100%;overflow:auto}
+#hints .top,#brief .top,#stp .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5em}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.idea{font-size:.86em;line-height:1.35;text-align:center}
+.idea svg{display:block;width:100%;height:46px;margin-bottom:.2em}
+.term{background:none;border:none;border-bottom:1.5px dotted var(--accent);color:inherit;font:inherit;padding:0;cursor:help}
+.def{display:block;margin:.2em 0 .3em;padding:.3em .6em;background:var(--g-bg);border-radius:6px;font-size:.92em;color:var(--accent-dark);font-weight:500}
+
+
+/* ---------- shared bench styles (from the TLC bench) ---------- */
+.calc-in{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .6em;margin:.1em 0}
+.num-in{font:600 1em 'DM Sans',sans-serif;width:6.5em;padding:.28em .5em;border:1.5px solid var(--rule);border-radius:8px;color:var(--ink);background:#fff}
+.num-in:focus{outline:none;border-color:var(--accent)}
+.num-in.wrong{border-color:var(--red);background:var(--r-bg);color:var(--red)}
+.num-in.wrong + .unit::after{content:" ✕ check this";color:var(--red);font-weight:700}
+.unit{font-size:.84em;color:var(--muted)}
+.given{background:#f6f7f5;border-radius:8px;padding:.4em .65em;font-size:.86em;margin:.1em 0 .2em}
+.given b{white-space:nowrap}
+.plate-box{flex:1 1 auto;min-height:9em;background:#f4f5f2;border:1px solid var(--rule);border-radius:10px;padding:4px;display:flex;justify-content:center}
+.plate-box svg{height:100%;width:100%;max-width:300px;display:block}
+.runrow{display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
+.runrow .btn{font-size:.78em;padding:.34em .75em}
+.runrow .btn.doneb{border-color:var(--g-line);color:var(--accent-dark);background:var(--g-bg)}
+.pstate{font-size:.8em;color:var(--muted);line-height:1.3}
+.words-box{display:none;font-size:.8em;background:#f6f7f5;border-radius:8px;padding:.35em .6em;color:var(--ink)}
+.words .words-box{display:block}
+.trainee{font-weight:700;color:var(--red)}
+.ptx{font:600 9.5px 'DM Sans',sans-serif;fill:#5c665f}
+.ptx.s{font-size:8.5px;font-weight:500}
+.pen{fill:none;stroke:#7b827d;stroke-width:1;stroke-dasharray:2.5 2}
+.lane-lbl{font:700 10px 'DM Sans',sans-serif;fill:var(--ink);text-anchor:middle}
+.spot-lt{font:700 10px 'DM Sans',sans-serif;fill:var(--accent-dark)}
+.wait-note{font-size:.84em;color:var(--muted);background:#f6f7f5;border-radius:8px;padding:.4em .65em}
+.stuck{font-size:.92em;color:var(--accent-dark)}
+@media (prefers-reduced-motion: reduce){ #plate *{transition:none!important} }
+/* step guide: the footer names the next move; the matching control glows */
+#gate.go{color:#a85f10;font-weight:700}
+.guide{box-shadow:0 0 0 3px rgba(217,130,31,.8);animation:guide 1.4s ease-in-out infinite}
+.chips.guide,.slrow.guide,.btns.guide{border-radius:10px}
+@keyframes guide{0%,100%{box-shadow:0 0 0 2px rgba(217,130,31,.25)}50%{box-shadow:0 0 0 4px rgba(217,130,31,.9)}}
+.sop{padding-left:1.3em;font-size:.9em;margin:.3em 0 .6em}.sop li{margin-bottom:.3em}
+/* STP: the lab's controlled method document */
+#stp .box{max-width:720px;padding-top:0}
+#stp .top{position:sticky;top:0;background:#fff;padding:12px 0 8px;margin-bottom:.2em;z-index:1;border-bottom:1px solid var(--rule)}
+#stp-btn.sec{color:#a85f10;border-color:#efc58f;background:var(--o-bg)}
+.stp-doc{font-size:.86em;color:var(--body)}
+.stp-stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;padding:.15em .5em;border-radius:4px;transform:rotate(-2deg);margin:.5em 0}
+.stp-head{width:100%;border-collapse:collapse;margin-bottom:.6em}
+.stp-head th,.stp-head td{border:1px solid var(--ink);padding:.3em .5em;text-align:left;vertical-align:top}
+.stp-head th{background:var(--ink);color:#fff;letter-spacing:.04em}
+.stp-head td:first-child{width:36%;color:var(--muted);font-weight:600}
+.stp-sec{border-top:1px solid var(--rule);padding:.5em .35em .3em;scroll-margin-top:3.4em;border-radius:6px;transition:background .6s}
+.stp-sec.hit{background:var(--o-bg)}
+.stp-sec h3{font-size:1em;color:var(--ink);margin-bottom:.3em}
+.stp-sec p,.stp-sec li{font-size:1em;margin-bottom:.3em}
+.stp-sec ol,.stp-sec ul{padding-left:1.3em;margin-bottom:.3em}
+.stp-t{width:100%;border-collapse:collapse;margin:.2em 0 .4em}
+.stp-t th,.stp-t td{border:1px solid var(--rule);padding:.25em .45em;text-align:left;vertical-align:top}
+.stp-t th{background:#f6f7f5}
+.stp-f{background:#f6f7f5;border-radius:6px;padding:.4em .6em;font-weight:700;color:var(--ink);margin:.2em 0 .4em;overflow-x:auto}
+.tn{border-left:3px solid var(--accent);background:var(--g-bg);color:var(--accent-dark);border-radius:0 6px 6px 0;padding:.3em .6em;margin:.3em 0}
+.tn b{color:var(--accent-dark)}
+
+
+
+
+/* ---------- additions for Molecule Bench ---------- */
+.stage-wrap{position:relative;width:100%;max-width:520px;margin:.15em auto .1em;flex:0 1 auto}
+canvas.stage{display:block;width:100%;aspect-ratio:400/250;height:auto;max-height:calc(var(--k,1)*21em);touch-action:none;cursor:grab;border-radius:10px;border:1px solid var(--rule)}
+canvas.stage:active{cursor:grabbing}
+.drag-hint{position:absolute;left:8px;top:6px;font:600 .66em 'DM Sans',sans-serif;color:#fff;background:rgba(31,36,34,.55);padding:.12em .5em;border-radius:100px;pointer-events:none}
+.calc-in .num-in{width:5.2em}
+.chips .chip{font-size:.8em}
+@media (max-width:420px){.chips .chip{font-size:.76em;padding:.28em .6em}}
+@media (max-width:640px){canvas.stage{aspect-ratio:400/330}}
+
+/* periodic table (always in the bar, so it works inside the explainer too) */
+#ptov{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:flex-start;justify-content:center;padding:10px;z-index:30;overflow-y:auto}
+#ptov.open{display:flex}
+#ptov .box{background:#fff;border-radius:14px;max-width:1020px;width:100%;padding:0 14px 12px;font-size:16px}
+#ptov .top{position:sticky;top:0;background:#fff;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px}
+#pt-btn{display:inline-flex;align-items:center;gap:.35em}
+#pt-btn svg{width:1.05em;height:1.05em}
+.ptl2{display:inline}.pts2{display:none}
+@media (max-width:440px){.ptl2{display:none}.pts2{display:inline}#bar{gap:6px}#bar .pillbtn{padding:5px 8px}}
+.pt-top{display:flex;align-items:center;gap:.7em;margin-bottom:.2em}
+.nuc{position:relative;display:inline-block;padding-left:1.5em;font-weight:800;color:var(--ink);line-height:1}
+.nuc span{font-size:1.9rem;letter-spacing:-.02em}
+.nuc sup,.nuc sub{position:absolute;left:0;font-size:.72rem;font-weight:800;width:1.35em;text-align:right;color:var(--accent-dark)}
+.nuc sup{top:-.1em}.nuc sub{bottom:-.15em}
+.pt-detail .small{font-size:.86em;color:var(--muted)}
+.pt-detail{position:sticky;top:-2px;z-index:2;background:#fff;border:1px solid var(--g-line);border-radius:10px;padding:.55em .8em;font-size:.86rem;min-height:3.3em;margin-bottom:.5em}
+.pt-detail .big{font-size:1.5rem;font-weight:800;color:var(--ink);margin-right:.35em;letter-spacing:-.02em}
+.pt-detail .nm{font-weight:700;color:var(--ink)}
+.pt-tools{display:flex;align-items:center;gap:.4em;flex-wrap:wrap;margin-bottom:.45em;font-size:.78rem;color:var(--muted);font-weight:600}
+.pt-tools button{background:#fff;border:1.5px solid var(--rule);color:var(--ink);font:600 .78rem 'DM Sans',sans-serif;padding:.28em .75em;border-radius:100px;cursor:pointer}
+.pt-tools button.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.ptg{display:grid;grid-template-columns:repeat(18,minmax(2.55rem,1fr));gap:3px;min-width:47rem}
+.ptc{border:1px solid rgba(0,0,0,.08);border-radius:5px;padding:.14rem .1rem .12rem;text-align:center;cursor:pointer;font:inherit;line-height:1.05;color:var(--ink);min-width:0;background:#fff}
+.ptc i{display:block;font-style:normal;font-size:.56rem;color:var(--muted);text-align:left;padding-left:.12rem}
+.ptc b{display:block;font-size:.92rem;font-weight:800}
+.ptc s{display:block;text-decoration:none;font-size:.5rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+.ptc.sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.ptc.ph{background:repeating-linear-gradient(45deg,#fff 0 3px,#f1f2f0 3px 6px);cursor:default;font-size:.55rem;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.ptc.dim{opacity:.32}
+.ptc.dark,.ptc.dark i,.ptc.dark s,.ptc.dark b{color:#fff}
+.pt-gh{font-size:.58rem;color:var(--muted);text-align:center;font-weight:700;align-self:end}
+.pt-legend{display:flex;flex-wrap:wrap;gap:.3em .8em;font-size:.72rem;color:var(--muted);margin:.5em 0}
+.pt-legend span{display:inline-flex;align-items:center;gap:.3em}
+.pt-legend span::before{content:"";width:.8em;height:.8em;border-radius:3px;background:var(--sw);border:1px solid rgba(0,0,0,.08)}
+.pt-scrollhint{display:none;font-size:.72rem;color:var(--muted);margin-bottom:.3em}
+@media (max-width:820px){.pt-scrollhint{display:block}}
+
+/* ---------- additions for Ring Bench ---------- */
+.calc-in .num-in{width:5.2em}
+.chips .chip{font-size:.8em}
+.chips.col .chip{text-align:left}
+@media (max-width:420px){.chips .chip{font-size:.76em;padding:.28em .6em}}
+.draw{display:block;width:100%;max-width:440px;height:auto;max-height:calc(var(--k,1)*14em);margin:.2em auto .1em}
+.draw.two{max-width:520px}
+.part.okd .chips .chip{pointer-events:none}
+.part.okd .chips .chip:not(.on){opacity:.35}
+.part .q .okm{color:var(--accent-dark);font-weight:800;margin-left:.3em}
+.part .q .bdm{color:#c0392b;font-weight:800;margin-left:.3em}
+.chip.wrongpick{border-color:#c0392b !important;background:#fdecea !important;color:#8e2a1f !important}
+.num-in.okd{border-color:var(--accent);background:var(--g-bg)}
+.aina{border-left:3px solid #b25f0c;background:#fff7ee;padding:.35em .6em;border-radius:6px;font-size:.86em;margin:.35em 0}
+.assess{border:1.5px solid var(--accent);border-radius:12px;padding:.6em .8em;background:var(--g-bg);margin-top:.5em}
+.assess h3{margin:0 0 .25em;font-size:1em}
+.assess ul{margin:.2em 0 .4em 1.1em;padding:0;font-size:.88em}
+.assess .att{font-size:.9em;margin:.3em 0}
+.chip.star{border-color:var(--accent);font-weight:700}
+.chip.lockd{opacity:.5}
+.mark{font-weight:800;color:var(--accent-dark)}
+.tube-btn{display:block;margin:.3em auto}
+@media (prefers-reduced-motion: no-preference){
+  .tb-liq{transition:fill 1.4s ease}
+  .shk{animation:shk .18s 6 alternate ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes shk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+}
+
+/* ---------- additions for Halo Bench ---------- */
+#wex{position:fixed;inset:0;background:rgba(28,38,32,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#wex.open{display:flex}
+#wex .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:14px 16px;max-height:100%;overflow:auto}
+#wex .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5em}
+#wex .draw{max-height:9em}
+.embedded #pt-btn{display:none}
+.bottle{position:relative;margin:.15em 0}
+.bottle .blbl{position:absolute;left:8px;top:6px;font-weight:800;font-size:.8em;color:#2d6a4f;background:#fff;border:1.5px solid #cfe6d9;border-radius:100px;padding:0 .55em}
+.draw.cond{max-width:420px;max-height:calc(var(--k,1)*8.2em)}
+.fml{font-weight:500;color:var(--muted);margin-left:.25em}
+table.w.res{margin:.2em 0 .3em}
+table.w.res td,table.w.res th{padding:.22em .4em}
+.sw{display:inline-block;width:.85em;height:.85em;border-radius:3px;border:1px solid #b9b29c;vertical-align:-.1em;margin-right:.35em}
+.eqn{white-space:nowrap;font-weight:700;color:var(--ink)}
+#run{margin:.35em auto .1em}
+
+/* ---------- additions for pH Bench ---------- */
+.draw{max-height:calc(var(--k,1)*10em)}
+.num-in.okd{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.nfe{display:inline-block;font-size:.78em;font-weight:700;color:#8a5d14;background:#fbf1dc;border:1px solid #ecd6a8;border-radius:100px;padding:.04em .55em;margin-left:.3em}
+#curve{max-height:calc(var(--k,1)*13em)}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav>
+    <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+    <div class="nav-right">
+      <a class="pillbtn" href="index.html" data-umami-event="lab-to-explainer">Explainer</a>
+      <a class="pillbtn" id="btn-kompas" href="../../index.html#labs" data-umami-event="back-to-kompas">← <span class="bk-long">Back to </span>Kompas</a>
+    </div>
+  </nav>
+  <div id="bar"><div id="bar-lbl"></div><button type="button" class="pillbtn" id="pt-btn" data-umami-event="open-periodic-table" title="Periodic table"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="4" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="16" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="15" width="12" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="ptl2">Periodic table</span><span class="pts2">Table</span></button><button type="button" class="pillbtn" id="stp-btn" aria-haspopup="dialog" title="Bench card: the method for each station">Card</button><button type="button" class="pillbtn" id="hints-btn" aria-haspopup="dialog">Hints</button></div>
+  <div id="track"><div id="fill"></div></div>
+
+  <main id="stage">
+    <section class="scr" id="s0" data-step="0" data-title="Start">
+      <div class="eyebrow" style="margin:0">Choose a round <span class="small" style="text-transform:none;letter-spacing:0;font-weight:500">· practice rounds completed: <span id="rounds">0</span></span></div>
+      <div class="chips" id="scen-chips"></div>
+      <div id="story"></div>
+    </section>
+
+    <section class="scr" data-step="1" data-pane="a" data-title="The acid side"><div id="q1a"></div></section>
+    <section class="scr" data-step="1" data-pane="b" data-title="The base side">
+      <div id="q1b"></div>
+      <div class="btns"><button class="btn solid" id="chk1" type="button">Check</button></div>
+      <div class="msg" id="m1">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="2" data-pane="a" data-title="The acid sample"><div id="q2a"></div></section>
+    <section class="scr" data-step="2" data-pane="b" data-title="Base and patient sample">
+      <div id="q2b"></div>
+      <div class="btns"><button class="btn solid" id="chk2" type="button">Check</button></div>
+      <div class="msg" id="m2">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="3" data-pane="a" data-title="The weak acid"><div id="q3a"></div></section>
+    <section class="scr" data-step="3" data-pane="b" data-title="The buffer">
+      <div id="q3b"></div>
+      <div class="btns"><button class="btn solid" id="chk3" type="button">Check</button></div>
+      <div class="msg" id="m3">Answer every part, then check.</div>
+    </section>
+
+    <section class="scr" data-step="4" data-pane="a" data-title="Run the titration"><div id="q4a"></div></section>
+    <section class="scr" data-step="4" data-pane="b" data-title="Read the curve">
+      <div id="q4b"></div>
+      <div class="btns"><button class="btn solid" id="chk4" type="button">Check</button></div>
+      <div class="msg" id="m4">Answer every part, then check.</div>
+      <div class="btns" id="endrow" hidden><button class="btn" id="btn-new" type="button" data-umami-event="lab-new-values">New round</button><button class="btn ghost" id="btn-next" type="button">Next scenario →</button></div>
+    </section>
+  </main>
+
+  <div id="foot">
+    <button class="btn" id="back" type="button">← Back</button>
+    <div id="gate" aria-live="polite"></div>
+    <button class="btn solid" id="next" type="button">Continue →</button>
+  </div>
+</div>
+
+<div id="stp" role="dialog" aria-modal="true" aria-labelledby="stp-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="stp-title">Bench card: the method</div><button type="button" class="btn ghost" id="stp-close">Close</button></div>
+    <div class="stp-doc">
+      <table class="stp-head">
+        <tr><th colspan="2">pH Bench · QC laboratory</th></tr>
+        <tr><td>Based on</td><td>Unit 8 notes; Silberberg, <i>Principles of General Chemistry</i> (3rd ed., Ch. 18–19); Chang, <i>Chemistry</i> (10th ed., Ch. 15–16)</td></tr>
+        <tr><td>Constants</td><td>K<sub>w</sub> = 1.0 × 10⁻¹⁴ at 25 °C · pH + pOH = 14.00 · type powers of ten as 4.0e-12</td></tr>
+      </table>
+      <section class="stp-sec" id="stp-1"><h3>1 · Name them</h3>
+        <ol><li><b>Acid</b> (Brønsted–Lowry): the reactant that gives away H⁺. <b>Base</b>: the reactant that takes H⁺.</li>
+          <li><b>Conjugate base</b> = the acid with one H fewer and one more minus charge. <b>Conjugate acid</b> = the base with one H more.</li>
+          <li><b>Arrhenius</b>: acid gives H⁺, base gives OH⁻ in water. <b>Lewis</b>: base donates an electron pair, acid accepts it (H⁺ + :NH₃ → NH₄⁺).</li></ol></section>
+      <section class="stp-sec" id="stp-2"><h3>2 · Measure pH</h3>
+        <div class="stp-f">pH = −log[H⁺] · [H⁺] = 10<sup>−pH</sup> · pOH = −log[OH⁻] · pH + pOH = 14.00</div>
+        <ol><li>Strong acid: [H⁺] = its concentration. Strong base: [OH⁻] = its concentration (× 2 for Ba(OH)₂).</li>
+          <li>[OH⁻] = K<sub>w</sub> ÷ [H⁺] = 1.0 × 10⁻¹⁴ ÷ [H⁺].</li>
+          <li>Base: find pOH first, then pH = 14.00 − pOH.</li></ol></section>
+      <section class="stp-sec" id="stp-3"><h3>3 · Weak acid, buffer</h3>
+        <div class="stp-f">[H⁺] ≈ √(K<sub>a</sub> × C) · pH = pK<sub>a</sub> + log([A⁻] ÷ [HA])</div>
+        <ol><li>pK<sub>a</sub> = −log K<sub>a</sub>.</li>
+          <li>[A⁻] is the conjugate base (from the sodium salt); [HA] is the weak acid.</li>
+          <li>A buffer’s conjugate base mops up added H⁺; its weak acid mops up added OH⁻.</li></ol></section>
+      <section class="stp-sec" id="stp-4"><h3>4 · Titrate it</h3>
+        <ol><li><b>Equivalence pH:</b> strong acid + strong base 7; weak acid + strong base above 7; weak base + strong acid below 7.</li>
+          <li><b>Volume at equivalence:</b> C(analyte) × V(analyte) = C(titrant) × V(titrant) for 1 : 1 reactions.</li>
+          <li><b>Read the curve:</b> the equivalence point is the middle of the steep jump.</li>
+          <li><b>Indicator:</b> its colour-change range must lie inside the steep part, around the equivalence pH.</li></ol></section>
+      <div class="stp-stamp">Training document</div>
+    </div>
+  </div>
+</div>
+<div id="brief" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="brief-title">Before you start: today’s stations</div></div>
+    <div id="brief-body"></div>
+    <p class="small">The line at the bottom of the screen and the glowing box show your next move. <b>Card</b> holds the method: it opens at the station you are on. <b>Hints</b> explains the ideas. After two wrong checks at a station, a <b>worked example</b> with different numbers appears.</p>
+    <div class="btns"><button type="button" class="btn solid" id="brief-go">Start the lab</button><button type="button" class="btn ghost" id="brief-stp">Read the card</button></div>
+  </div>
+</div>
+<div id="wex" role="dialog" aria-modal="true" aria-labelledby="wex-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="wex-title">Worked example</div><button type="button" class="btn ghost" id="wex-close">Close</button></div>
+    <div id="wex-body"></div>
+    <p class="small" style="margin-top:.5em">A different sample from yours. Use the same steps on your station.</p>
+  </div>
+</div>
+<div id="hints" role="dialog" aria-modal="true" aria-labelledby="hints-title">
+  <div class="box">
+    <div class="top"><div class="eyebrow" id="hints-title">Hints: four ideas</div><button type="button" class="btn ghost" id="hints-close">Close</button></div>
+    <div class="ideas">
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="18" font-size="10" text-anchor="middle" fill="#c0392b" font-weight="800">acid → loses H⁺</text><text x="60" y="36" font-size="10" text-anchor="middle" fill="#3a6bd1" font-weight="800">base → gains H⁺</text></svg>Conjugate pairs differ by <b>one H⁺</b>.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="18" font-size="10" text-anchor="middle" fill="#1c2620" font-weight="800">pH = −log[H⁺]</text><text x="60" y="36" font-size="10" text-anchor="middle" fill="#2d6a4f" font-weight="800">pH + pOH = 14</text></svg>Bases: find <b>pOH first</b>.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><text x="60" y="26" font-size="11" text-anchor="middle" fill="#1c2620" font-weight="800">√(Ka × C)</text></svg>A weak acid only <b>partly</b> ionises.</div>
+      <div class="idea"><svg viewBox="0 0 120 44" aria-hidden="true"><path d="M10 38 C40 36 52 34 58 22 C62 12 80 8 110 6" fill="none" stroke="#2d6a4f" stroke-width="2.4"/><rect x="48" y="14" width="22" height="14" fill="#f06aa9" opacity=".35"/></svg>The indicator band sits <b>on the steep part</b>.</div>
+    </div>
+    <div class="madeby"><b>Made by <a href="https://www.aufthority.com/" target="_blank" rel="noopener">Aufthority</a>.</b> Learning material for Diploma in Pharmacy students. Scenarios are simulated for training. Always follow your lab’s safety rules: wear eye protection, and add acid to water, never water to acid.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = s=>document.querySelector(s);
+  const track=(e,d)=>{ try{ if(window.umami) umami.track(e,d); }catch(_){} };
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const SUBS='₀₁₂₃₄₅₆₇₈₉';
+  const fmc=s=>String(s).replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+d.replace(/\d/g,x=>SUBS[x]));
+  const num=v=>{ const x=parseFloat(String(v==null?'':v).replace(',','.').replace(/\s/g,'')); return isFinite(x)?x:null; };
+
+  /* ===================== data (Silberberg, 3rd ed., Ch. 18–19; Chang, 10th ed., Ch. 15–16; Unit 8 notes) ===================== */
+  const KW=1e-14;
+  const WEAK=[{n:'ethanoic acid',f:'CH₃COOH',a:'CH₃COO⁻',s:'sodium ethanoate',K:1.8e-5},{n:'benzoic acid',f:'C₆H₅COOH',a:'C₆H₅COO⁻',s:'sodium benzoate',K:6.5e-5},{n:'ascorbic acid',f:'C₆H₈O₆',a:'C₆H₇O₆⁻',s:'sodium ascorbate',K:8.0e-5}];
+  const RXN=[
+    {eq:'CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺', sp:['CH₃COOH','H₂O','CH₃COO⁻','H₃O⁺'], acid:0, base:1, cb:2, ca:3},
+    {eq:'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻', sp:['NH₃','H₂O','NH₄⁺','OH⁻'], acid:1, base:0, cb:3, ca:2},
+    {eq:'HCO₃⁻ + H₂O ⇌ H₂CO₃ + OH⁻', sp:['HCO₃⁻','H₂O','H₂CO₃','OH⁻'], acid:1, base:0, cb:3, ca:2},
+    {eq:'H₂S + NH₃ ⇌ HS⁻ + NH₄⁺', sp:['H₂S','NH₃','HS⁻','NH₄⁺'], acid:0, base:1, cb:2, ca:3},
+    {eq:'HNO₃ + H₂O → NO₃⁻ + H₃O⁺', sp:['HNO₃','H₂O','NO₃⁻','H₃O⁺'], acid:0, base:1, cb:2, ca:3},
+    {eq:'HF + H₂O ⇌ F⁻ + H₃O⁺', sp:['HF','H₂O','F⁻','H₃O⁺'], acid:0, base:1, cb:2, ca:3},
+    {eq:'HCl + NH₃ → Cl⁻ + NH₄⁺', sp:['HCl','NH₃','Cl⁻','NH₄⁺'], acid:0, base:1, cb:2, ca:3}];
+  const INDS={tb:{n:'thymol blue',r:'1.2–2.8',lo:1.2,hi:2.8},mo:{n:'methyl orange',r:'3.1–4.4',lo:3.1,hi:4.4},mr:{n:'methyl red',r:'4.4–6.2',lo:4.4,hi:6.2},bb:{n:'bromothymol blue',r:'6.0–7.6',lo:6.0,hi:7.6},pp:{n:'phenolphthalein',r:'8.2–10.0',lo:8.2,hi:10.0},ay:{n:'alizarin yellow R',r:'10.1–12.0',lo:10.1,hi:12.0}};
+  const CASES={
+    sasb:{opts:['bb','tb','ay'], eq:'7'},
+    wasb:{opts:['pp','mo','mr'], eq:'above 7'},
+    wbsa:{opts:['mr','pp','tb'], eq:'below 7'}};
+  const p3=x=>{ const v=+x.toPrecision(3); return Math.abs(v)>=1e5||Math.abs(v)<1e-3?v.toExponential(2):String(v); };
+  const sci=x=>{ const e=Math.floor(Math.log10(x)+1e-9), m=x/Math.pow(10,e); let ms=m.toFixed(1); if(+ms>=10) return '1.0 × 10'+sup(e+1); return ms+' × 10'+sup(e); };
+  const SUPS={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  const sup=e=>String(e).split('').map(c=>SUPS[c]).join('');
+  /* exact pH during a titration, from the charge balance */
+  function titrPH(T,vb){
+    const Vt=(T.va+vb)/1000;
+    const f=lh=>{ const h=Math.pow(10,lh), oh=KW/h;
+      if(T.kind==='sasb'){ const A=T.ca*T.va/1000/Vt, Nb=T.cb*vb/1000/Vt; return h+Nb-oh-A; }
+      if(T.kind==='wasb'){ const A=T.ca*T.va/1000/Vt, Nb=T.cb*vb/1000/Vt; return h+Nb-oh-A*T.K/(T.K+h); }
+      const Bt=T.ca*T.va/1000/Vt, Cl=T.cb*vb/1000/Vt; return h+Bt*h/(h+T.K)-oh-Cl; };
+    let lo=-14.5, hi=0.5; for(let i=0;i<60;i++){ const m=(lo+hi)/2; if(f(m)>0) hi=m; else lo=m; } return -(lo+hi)/2; }
+
+  /* ===================== a round and its answer key ===================== */
+  function rng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const pickR=(r,a)=>a[Math.floor(r()*a.length)];
+  const shuf=(r,a)=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const T={
+    A1:'That species takes the H⁺. The acid is the one that gives H⁺ away: it has one H more than its partner on the other side.',
+    A2:'Look on the left side: the acid is a reactant that gives away H⁺.',
+    B1:'That species gives the H⁺ away. The base is the reactant that takes the H⁺.',
+    B2:'Look on the left side: the base is a reactant that takes H⁺.',
+    C1:'The conjugate base has one H fewer than its acid, and one more minus charge.',
+    C2:'A conjugate partner is on the other side of the equation, differing by one H⁺.',
+    D1:'The conjugate acid has one H more than its base, and one fewer minus charge.',
+    R1:'NH₃ has no OH in its formula, so Arrhenius cannot explain it. It is a Brønsted–Lowry and Lewis base.',
+    R2:'HCl gives H⁺ in water: an Arrhenius acid.',
+    R3:'NH₃ donates its lone pair: that makes it the Lewis base.',
+    R4:'NH₄⁺ is the product. Which reactant accepts the electron pair?',
+    R5:'Having an OH group is the Arrhenius idea. Brønsted–Lowry bases such as NH₃ have none.',
+    R6:'Giving away H⁺ is what an acid does.',
+    P1:'pH = −log[H⁺]. You left out the minus sign.',
+    P2:'That is 14 minus the answer: the pOH. The acid sample needs its pH.',
+    P3:'Use log (base 10), not ln.',
+    P4:'Check the power of ten in [H⁺]: pH = −log[H⁺].',
+    O1:'That is [H⁺]. In water, [OH⁻] = 1.0 × 10⁻¹⁴ ÷ [H⁺].',
+    O2:'Only pure water has [OH⁻] = 1.0 × 10⁻⁷. Use K_w ÷ [H⁺].',
+    O3:'Use [OH⁻] = K_w ÷ [H⁺], with K_w = 1.0 × 10⁻¹⁴.',
+    Q1:'That is the pOH. pH = 14.00 − pOH.',
+    Q2:'Each Ba(OH)₂ gives two OH⁻ ions: [OH⁻] = 2 × the concentration.',
+    Q3:'Find pOH = −log[OH⁻] first, then pH = 14.00 − pOH.',
+    H1:'[H⁺] = 10^(−pH). You used +pH.',
+    H2:'That is [OH⁻]. The question asks for [H⁺] = 10^(−pH).',
+    H3:'Use the antilog: [H⁺] = 10^(−pH).',
+    W1:'That treats it as a strong acid. A weak acid only partly ionises: [H⁺] ≈ √(K_a × C).',
+    W2:'You forgot the square root: [H⁺] ≈ √(K_a × C).',
+    W3:'That is the pK_a. Find [H⁺] ≈ √(K_a × C) first, then the pH.',
+    W4:'Work out [H⁺] ≈ √(K_a × C), then pH = −log[H⁺].',
+    X1:'The ratio is [A⁻] ÷ [HA]: the salt (conjugate base) on top, the acid below.',
+    X2:'pH = pK_a only when the two concentrations are equal. Add log([A⁻] ÷ [HA]).',
+    X3:'Start from pK_a = −log K_a, then add log([A⁻] ÷ [HA]).',
+    K1:'The weak acid reacts with added OH⁻, not with H⁺.',
+    K2:'That is what happens without a buffer. Which buffer partner is a base?',
+    V1:'That is the volume in the flask. Use moles: C(analyte) × V(analyte) = C(titrant) × V(titrant).',
+    V2:'Check which concentration goes with which volume: V(titrant) = C(analyte) × V(analyte) ÷ C(titrant).',
+    V3:'Moles of analyte = C × V; the titrant volume holds the same moles.',
+    E7:'Look at the curve at the equivalence volume: the middle of the steep jump.',
+    EA:'The salt here reacts with water. Read the curve at the middle of the steep jump.',
+    S1:'Strong acid + strong base gives a neutral salt (Na⁺ or K⁺ with Cl⁻ or NO₃⁻): neither ion reacts with water.',
+    S2:'The ethanoate-type ion left at equivalence is a base: it takes H⁺ from water and makes OH⁻.',
+    S3:'The ammonium ion left at equivalence is an acid: it gives H⁺ to water.',
+    I0:'Choose a range that sits inside the steep part, around the equivalence pH.'
+  };
+  function chip(r,right,wrongs){
+    const all=shuf(r,[[right,null]].concat(wrongs.slice(0,3)));
+    const a=all.findIndex(x=>x[1]===null), w={};
+    all.forEach((x,i)=>{ if(x[1]) w[i]=[x[1],T[x[1]]]; });
+    return {pub:all.map(x=>x[0]), key:{t:'c', a:a, w:w}};
+  }
+  /* species chip: same four species every time, in equation order */
+  function spChip(sp,right,codes){ const w={}; sp.forEach((x,i)=>{ if(i!==right) w[i]=[codes[i],T[codes[i]]]; }); return {pub:sp.slice(), key:{t:'c', a:right, w:w}}; }
+  const NK=(a,w,dflt,rel)=>({t:'n',a:a,abs:0,rel:rel||0.021,w:w,dflt:dflt});
+  const PK=(a,w,dflt,abs)=>({t:'n',a:a,abs:abs||0.021,rel:0,w:w,dflt:dflt});
+  const MANT=[1.0,2.0,2.5,4.0,5.0,8.0];
+  function makeRound(seed,scen){
+    const r=rng(seed), st=[], key={}, aina=[];
+    const part=(s,id,q,c,o)=>{ s.parts.push(Object.assign({id:id,t:'c',q:q,o:c.pub},o||{})); key[id]=c.key; };
+    const npart=(s,id,q,unit,k)=>{ s.parts.push({id:id,t:'n',q:q,unit:unit}); key[id]=k; };
+    /* station 1: name the acid, the base and the conjugate pairs */
+    const X=pickR(r,RXN), sp=X.sp;
+    const s1={n:1, eq:X.eq, sp:sp, parts:[]};
+    const codeA=sp.map((_,i)=>i===X.base?'A1':'A2'), codeB=sp.map((_,i)=>i===X.acid?'B1':'B2');
+    const codeCB=sp.map((_,i)=>i===X.ca?'C1':'C2'), codeCA=sp.map((_,i)=>i===X.cb?'D1':'C2');
+    part(s1,'1a','a. The Brønsted–Lowry acid in this reaction',spChip(sp,X.acid,codeA));
+    part(s1,'1b','b. The conjugate base of that acid',spChip(sp,X.cb,codeCB));
+    part(s1,'1c','c. The Brønsted–Lowry base',spChip(sp,X.base,codeB));
+    part(s1,'1d','d. The conjugate acid of that base',spChip(sp,X.ca,codeCA));
+    const cq=Math.floor(r()*3);
+    if(cq===0) part(s1,'1e','e. Which of these is an Arrhenius base?',chip(r,'NaOH',[['NH₃','R1'],['HCl','R2']]));
+    else if(cq===1) part(s1,'1e','e. In H⁺ + :NH₃ → NH₄⁺, the Lewis acid is',chip(r,'H⁺',[['NH₃','R3'],['NH₄⁺','R4']]));
+    else part(s1,'1e','e. To accept a proton, a Brønsted–Lowry base must have',chip(r,'a lone pair of electrons',[['an OH group','R5'],['an H to give away','R6']]));
+    aina.push('The conjugate base of '+sp[X.acid]+' is '+sp[X.ca]);
+    st.push(s1);
+    /* station 2: pH and pOH of strong acids and bases */
+    const acid=pickR(r,['HCl','HNO₃']), ma=pickR(r,MANT), ea=pickR(r,[2,3,4]), Ca=ma*Math.pow(10,-ea);
+    const bOpts=scen==='night'?['Ba(OH)₂','NaOH']:['NaOH','KOH','Ba(OH)₂'], base=pickR(r,bOpts), mb=pickR(r,MANT), eb=pickR(r,[2,3,4]), Cb=mb*Math.pow(10,-eb), nOH=base==='Ba(OH)₂'?2:1, OH=Cb*nOH;
+    const fl=pickR(r,[{n:'gastric fluid',p:pickR(r,[1.40,1.70,2.30])},{n:'urine',p:pickR(r,[5.60,6.20,6.80])},{n:'saliva',p:pickR(r,[6.40,6.70])}]);
+    const pHa=-Math.log10(Ca), pOHb=-Math.log10(OH), pHb=14-pOHb, Hf=Math.pow(10,-fl.p);
+    const s2={n:2, acid:acid, Ca:Ca, base:base, Cb:Cb, fl:fl, parts:[]};
+    npart(s2,'2a','a. pH of the '+acid+' sample (2 decimal places)','',PK(pHa,[[-pHa,'P1'],[14-pHa,'P2'],[-Math.log(Ca),'P3']],'P4'));
+    npart(s2,'2b','b. [OH⁻] in the '+acid+' sample','mol/L',NK(KW/Ca,[[Ca,'O1'],[1e-7,'O2']],'O3'));
+    npart(s2,'2c','c. pH of the '+base+' sample (2 decimal places)','',PK(pHb,[[pOHb,'Q1'],[14+Math.log10(Cb),'Q2'],[-Math.log10(Cb),'Q1'],[-pOHb,'Q3']].filter((w,i)=>nOH===2||i!==1),'Q3'));
+    npart(s2,'2d','d. [H⁺] in the '+fl.n+' sample','mol/L',NK(Hf,[[Math.pow(10,fl.p),'H1'],[Math.pow(10,fl.p-14),'H2'],[Math.log10(fl.p),'H3']],'H3'));
+    aina.push('pH of the '+base+' sample = '+pOHb.toFixed(2));
+    st.push(s2);
+    /* station 3: weak acid and buffer (not in the final exam) */
+    const Wk=pickR(r,WEAK), Cw=pickR(r,[0.050,0.10,0.20,0.50]), pKa=-Math.log10(Wk.K), Hw=Math.sqrt(Wk.K*Cw);
+    let cA=pickR(r,[0.050,0.10,0.20]), cS=pickR(r,[0.050,0.10,0.20,0.30].filter(x=>x!==cA));
+    const pHw=-Math.log10(Hw), pHbuf=pKa+Math.log10(cS/cA);
+    const s3={n:3, W:{n:Wk.n,f:Wk.f,a:Wk.a,s:Wk.s,K:Wk.K}, Cw:Cw, cA:cA, cS:cS, parts:[]};
+    npart(s3,'3a','a. pH of '+p3(Cw)+' mol/L '+Wk.n+' (2 decimal places)','',PK(pHw,[[-Math.log10(Cw),'W1'],[-Math.log10(Wk.K*Cw),'W2'],[pKa,'W3']],'W4'));
+    npart(s3,'3b','b. pH of the buffer (2 decimal places)','',PK(pHbuf,[[pKa+Math.log10(cA/cS),'X1'],[pKa,'X2'],[Math.log10(cS/cA),'X3']],'X3'));
+    part(s3,'3c','c. A few drops of HCl are added to the buffer. The added H⁺ reacts with',chip(r,Wk.a+' (the conjugate base)',[[Wk.f+' (the weak acid)','K1'],['nothing, so the pH falls sharply','K2']]));
+    aina.push('pH = −log('+p3(Cw)+') = '+(-Math.log10(Cw)).toFixed(2));
+    st.push(s3);
+    /* station 4: run a titration, read it, choose the indicator */
+    const kind=pickR(r,['sasb','wasb','wbsa']);
+    let an, ti, K=null;
+    if(kind==='sasb'){ const pr=pickR(r,[['HCl','NaOH'],['HNO₃','KOH']]); an=pr[0]; ti=pr[1]; }
+    else if(kind==='wasb'){ const w=pickR(r,WEAK.slice(0,2)); an=w.f+' ('+w.n+')'; ti='NaOH'; K=w.K; }
+    else { an='NH₃ (aqueous ammonia)'; ti='HCl'; K=KW/1.8e-5; }
+    let va, ca, cb, veq;
+    do { va=pickR(r,[20.0,25.0]); ca=pickR(r,[0.080,0.100,0.120]); cb=pickR(r,[0.100,0.120,0.080]); veq=ca*va/cb; } while(veq<15||veq>32||(scen==='aina'&&Math.abs(veq-va)<0.5));
+    const Tt={kind:kind, va:va, ca:ca, cb:cb, K:K}, vmax=veq>25?60:50, pts=[];
+    for(let i=0;i<=200;i++){ const v=vmax*i/200; pts.push([+v.toFixed(3),+titrPH(Tt,v).toFixed(3)]); }
+    for(let d=-1;d<=1.0001;d+=0.04){ const v=veq+d*0.5; pts.push([+v.toFixed(3),+titrPH(Tt,v).toFixed(3)]); }
+    pts.sort((a,b)=>a[0]-b[0]);
+    const eqpH=titrPH(Tt,veq), C=CASES[kind];
+    const s4={n:4, kind:kind, an:an, ti:ti, va:va, ca:ca, cb:cb, vmax:vmax, pts:pts, parts:[]};
+    const reason={sasb:'S1',wasb:'S2',wbsa:'S3'}[kind];
+    part(s4,'4a','a. Predict: at the equivalence point, the pH will be',chip(r,C.eq,['7','above 7','below 7'].filter(x=>x!==C.eq).map(x=>[x,reason])));
+    npart(s4,'4b','b. Volume of '+ti+' at the equivalence point','mL',NK(veq,[[va,'V1'],[cb*va/ca,'V2']],'V3',0.011));
+    npart(s4,'4c','c. pH at the equivalence point (read the curve, 1 decimal place)','',{t:'n',a:eqpH,abs:0.35,rel:0,w:kind==='sasb'?[]:[[7,'EA']],dflt:kind==='sasb'?'E7':'EA'});
+    const io=C.opts.map(k=>INDS[k]), wr={};
+    const ic=chip(r,io[0].n+' ('+io[0].r+')',io.slice(1).map(I=>[I.n+' ('+I.r+')','I0']));
+    Object.keys(ic.key.w).forEach(i=>{ const I=io.find(x=>ic.pub[i].indexOf(x.n)===0), early=kind==='wbsa'?I.lo>eqpH:I.hi<eqpH;
+      ic.key.w[i]=['I0','Its range, pH '+I.r+', is '+(early?'reached before':'only reached after')+' the equivalence point (pH '+eqpH.toFixed(1)+'), so the colour would change '+(early?'too early':'too late')+'. Choose a range around pH '+eqpH.toFixed(1)+'.']; });
+    part(s4,'4d','d. The most suitable indicator',ic);
+    aina.push('Equivalence volume = '+va+' mL, the volume in the flask');
+    st.push(s4);
+    const pub={v:1, seed:seed, scen:scen, st:st}; if(scen==='aina') pub.aina=aina;
+    return {pub:pub, key:key};
+  }
+  function checkPart(k,a){
+    if(a==null || a==='') return null;
+    if(k.t==='n'){ const x=num(a); if(x==null) return {ok:false, code:'NaN', text:'Type a number, for example 2.60 or 4.0e-12.'};
+      const near=(v)=>Math.abs(x-v)<=Math.max(k.abs||0,Math.abs(v)*(k.rel||0));
+      if(near(k.a)) return {ok:true};
+      const w=(k.w||[]).find(z=>near(z[0])); const code=w?w[1]:(k.dflt||'D0');
+      return {ok:false, code:code, text:T[code]||'Check your working with the Card.'}; }
+    a=+a; if(a===k.a) return {ok:true};
+    const w=k.w[a]||k.w[String(a)]; return {ok:false, code:w?w[0]:'D0', text:w?w[1]:'Check the Card for the method.'};
+  }
+
+  const DONE_KEY='kompas.acids-bases.ph-lab.done';
+  const SCN=[{id:'qc', chip:'1 · QC lab'},{id:'night', chip:'2 · Night shift'},{id:'aina', chip:'3 · Aina’s worksheet'}];
+  const STEPS=4;
+  const STEP_NAMES=['pH Bench','Name them','Measure pH','Weak acid, buffer','Titrate it'];
+  const EXP_PAGE=['','Conjugate acid–base pairs','pH and [H⁺], both ways','pH of a buffer','Choose the indicator'];
+  const PANE_A={1:['1a','1b'],2:['2a','2b'],3:['3a'],4:['4a']};
+  const RUNS={4:'4a'};                   /* station 4: the prediction is marked when the titration starts */
+  const LETTER=id=>id.slice(1);
+  let sc=0, R=null, solved=Array(STEPS).fill(false), rounds=0;
+  const done=new Set();
+  const DEFAULT={}; for(let n=1;n<=STEPS;n++) DEFAULT[n]=$('#m'+n).innerHTML;
+  function freshR(S){ return {S:S, ans:{}, st:{}, beat:0, storyDone:false, ran:{}, tries:[]}; }
+  function newRound(){ const S=SCN[sc], seed=Math.floor(Math.random()*2e9)+1, r=makeRound(seed,S.id);
+    R=freshR(S); R.pub=r.pub; R.key=r.key; solved=Array(STEPS).fill(false); render(); }
+  const partsOf=n=>R.pub.st[n-1].parts;
+  const allParts=()=>R.pub.st.flatMap(s=>s.parts);
+  const stationOk=n=>partsOf(n).every(p=>R.st[p.id] && R.st[p.id].ok);
+
+  /* ===================== drawings ===================== */
+  const INK='#1f2422', CREAM='#f6f2e6';
+  const TX=(x,y,s,o)=>{ o=o||{}; return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||12)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||INK)+'"'+(o.f?' font-family="IBM Plex Mono,monospace"':'')+'>'+s+'</text>'; };
+  function rxnSVG(st){
+    return '<svg class="draw" viewBox="0 0 360 96" role="img" aria-label="Reaction: '+esc(st.eq)+'"><rect width="360" height="96" rx="10" fill="'+CREAM+'"/>'+
+      TX(18,26,'REACTION CARD',{s:10,w:800,a:'start',c:'#8a5d14',f:1})+TX(180,62,esc(st.eq),{s:18,w:800})+TX(342,86,'Brønsted–Lowry',{s:9,w:600,a:'end',c:'#5c665f',f:1})+'</svg>'; }
+  const vial=(x,lab,sub,col)=>'<g transform="translate('+x+' 0)"><rect x="-13" y="20" width="26" height="8" rx="2" fill="#6f7771"/><rect x="-18" y="28" width="36" height="58" rx="7" fill="#eaf4f3" stroke="'+INK+'" stroke-width="2"/><rect x="-16" y="56" width="32" height="28" rx="5" fill="'+col+'"/>'+TX(0,104,lab,{s:10,w:800})+TX(0,117,sub,{s:9,w:600,c:'#2d6a4f'})+'</g>';
+  function sampleSVG(st){
+    return '<svg class="draw" viewBox="0 0 360 126" role="img" aria-label="Three samples: '+esc(st.acid)+', '+esc(st.base)+' and '+esc(st.fl.n)+'"><rect width="360" height="126" rx="10" fill="'+CREAM+'"/>'+
+      vial(70,esc(st.acid),sci(st.Ca)+' M','#f3b7a6')+vial(180,esc(st.base),sci(st.Cb)+' M','#bcd0f2')+vial(290,esc(st.fl.n),'pH '+st.fl.p.toFixed(2),'#f6d9a8')+'</svg>'; }
+  function weakSVG(st){ const W=st.W;
+    return '<svg class="draw" viewBox="0 0 360 120" role="img" aria-label="'+esc(W.n)+' solution and a buffer"><rect width="360" height="120" rx="10" fill="'+CREAM+'"/>'+
+      '<rect x="14" y="14" width="160" height="92" rx="6" fill="#fff" stroke="#b9b29c"/>'+TX(24,34,'SAMPLE 1',{s:10,w:800,a:'start',c:'#8a5d14',f:1})+TX(24,56,p3(st.Cw)+' mol/L',{s:13,w:800,a:'start'})+TX(24,74,esc(W.n),{s:11,w:700,a:'start'})+TX(24,94,'K\u2090 = '+sci(W.K),{s:11,w:700,a:'start',c:'#2d6a4f'})+
+      '<rect x="186" y="14" width="160" height="92" rx="6" fill="#fff" stroke="#b9b29c"/>'+TX(196,34,'SAMPLE 2 · BUFFER',{s:10,w:800,a:'start',c:'#8a5d14',f:1})+TX(196,56,p3(st.cA)+' mol/L '+esc(W.f),{s:11,w:800,a:'start'})+TX(196,74,'+ '+p3(st.cS)+' mol/L',{s:11,w:800,a:'start'})+TX(196,92,esc(W.s),{s:10.5,w:700,a:'start'})+'</svg>'; }
+  function titrSVG(st,frac,ran){
+    const X=v=>40+v/st.vmax*304, Y=p=>150-p/14*136;
+    let s='<rect width="360" height="176" rx="10" fill="'+CREAM+'"/>';
+    for(let p=0;p<=14;p++) s+='<line x1="40" y1="'+Y(p).toFixed(1)+'" x2="344" y2="'+Y(p).toFixed(1)+'" stroke="'+(p%2?'#ebe5d3':'#ddd5bf')+'" stroke-width="1"/>'+(p%2?'':TX(34,Y(p)+3.5,String(p),{s:9,w:600,a:'end'}));
+    for(let v=0;v<=st.vmax;v+=5) s+='<line x1="'+X(v).toFixed(1)+'" y1="14" x2="'+X(v).toFixed(1)+'" y2="150" stroke="'+(v%10?'#ebe5d3':'#ddd5bf')+'" stroke-width="1"/>'+(v%10?'':TX(X(v),163,String(v),{s:9,w:600}));
+    s+='<path d="M40 14 V150 H344" fill="none" stroke="'+INK+'" stroke-width="1.6"/>'+TX(44,11,'pH',{s:9,w:700,a:'start',f:1})+TX(344,174,'mL of '+esc(st.ti)+' added →',{s:9,w:600,a:'end',f:1});
+    if(ran){ const lim=frac*st.vmax; let d='', tip=null;
+      for(const p of st.pts){ if(p[0]>lim) break; d+=(d?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1); tip=p; }
+      if(d) s+='<path d="'+d+'" fill="none" stroke="#2d6a4f" stroke-width="2.6" stroke-linejoin="round"/>';
+      if(tip) s+='<circle cx="'+X(tip[0]).toFixed(1)+'" cy="'+Y(tip[1]).toFixed(1)+'" r="4.5" fill="#ee8a45" stroke="'+INK+'" stroke-width="1.4"/>'; }
+    else s+=TX(192,84,'press Run the titration',{s:11,w:600,c:'#5c665f'});
+    return '<svg class="draw" id="curve" viewBox="0 0 360 176" role="img" aria-label="Titration curve of '+esc(st.an)+' with '+esc(st.ti)+'">'+s+'</svg>'; }
+
+  /* ===================== controls ===================== */
+  function chipGroup(opts,sel,cb,col){
+    const g=document.createElement('div'); g.className='chips'+(col?' col':''); g.setAttribute('role','group');
+    opts.forEach((o,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(sel===i?' on':''); b.innerHTML=o; b.setAttribute('aria-pressed',sel===i?'true':'false');
+      b.addEventListener('click',()=>{ g.querySelectorAll('.chip').forEach(c=>{ c.classList.remove('on','wrongpick'); c.setAttribute('aria-pressed','false'); }); b.classList.add('on'); b.setAttribute('aria-pressed','true'); cb(i); }); g.appendChild(b); });
+    return g;
+  }
+  function msg(n,cls,html){
+    const m=$('#m'+n); m.className='msg '+cls;
+    const tmp=document.createElement('div'); tmp.innerHTML=html; const ps=tmp.querySelectorAll(':scope > p');
+    if(ps.length>2){ for(let i=2;i<ps.length;i++) ps[i].remove(); tmp.insertAdjacentHTML('beforeend','<p>…and '+(ps.length-2)+' more. Fix these first.</p>'); }
+    if(cls==='bad'){ R.tries[n]=(R.tries[n]||0)+1;
+      if(R.tries[n]>=2) tmp.insertAdjacentHTML('beforeend','<p class="stuck"><b>Stuck?</b> See a worked example with different numbers, then try yours again. The <b>Card</b> has the method; the explainer page <b>'+EXP_PAGE[n]+'</b> explains it.</p><div class="btns"><button type="button" class="btn ghost" data-wex="'+n+'">Worked example</button></div>'); }
+    m.innerHTML=tmp.innerHTML;
+    const wb=m.querySelector('[data-wex]'); if(wb) wb.addEventListener('click',()=>openWex(n));
+    track('lab-step'+n+'-'+({good:'right',near:'incomplete',bad:'wrong'})[cls],{scenario:R.S.id}); fitPage();
+  }
+  function clearMsg(n){ const m=$('#m'+n); m.className='msg'; m.innerHTML=DEFAULT[n]; }
+  function partHTML(box,p,first){
+    const s=R.st[p.id]||{}, d=document.createElement('div'); d.className='part'+(s.ok?' okd':''); d.dataset.qk=p.id;
+    const mark=s.ok?'<span class="okm">✓</span>':(s.t?'<span class="bdm">✗</span>':'');
+    d.innerHTML='<div class="q"'+(first?' style="margin-top:0"':'')+'>'+fmc(esc(p.q))+mark+'</div>';
+    if(p.t==='n'){
+      const v=R.ans[p.id]!=null?R.ans[p.id]:(s.ok?s.a:'');
+      const w=document.createElement('div'); w.className='calc-in';
+      w.innerHTML='<input class="num-in'+(s.ok?' okd':(!s.ok&&s.t&&String(v)===String(s.a)?' wrong':''))+'" type="text" inputmode="decimal" autocomplete="off" aria-label="'+esc(p.q)+'" value="'+esc(v)+'"'+(s.ok?' disabled':'')+'><span class="unit">'+esc(p.unit||'')+'</span>';
+      const inp=w.querySelector('input'); inp.addEventListener('input',()=>{ R.ans[p.id]=inp.value.trim()===''?null:inp.value.trim(); inp.classList.remove('wrong'); guide(); });
+      d.appendChild(w); box.appendChild(d); return;
+    }
+    const opts=p.o.map(o=>fmc(esc(o)));
+    const sel=R.ans[p.id]!=null?R.ans[p.id]:(s.ok?+s.a:null);
+    const col=p.o.some(o=>o.length>26);
+    const g=chipGroup(opts,sel,i=>{ R.ans[p.id]=i; if(RUNS[p.id[0]]===p.id) renderRun(+p.id[0]); },col);
+    if(!s.ok && s.t && R.ans[p.id]!=null && String(R.ans[p.id])===String(s.a)) g.children[R.ans[p.id]].classList.add('wrongpick');
+    d.appendChild(g); box.appendChild(d);
+  }
+  const given=(where,html)=>'<div class="eyebrow">'+where+'</div><div class="given">'+html+'</div>';
+  const ainaLine=n=>(R.pub && R.pub.aina)?'<div class="aina"><b>Aina wrote:</b> '+esc(R.pub.aina[n-1])+'. Is she right?</div>':'';
+  function ctxLine(n){
+    const id=R.S.id, st=R.pub.st[n-1];
+    if(n===1) return ({qc:'Before testing, label each species in this reaction.',night:'Night shift: a new reaction card. Label each species.',aina:'Aina labelled this reaction. Do it yourself, then check her note.'})[id];
+    if(n===2) return 'QC has three samples to check at 25 °C. K<sub>w</sub> = 1.0 × 10⁻¹⁴; pH + pOH = 14.00. Type powers of ten as, for example, 4.0e-12.';
+    if(n===3) return 'A formulation sample and a buffer made from the same weak acid. Use [H⁺] ≈ √(K<sub>a</sub> × C) and pH = pK<sub>a</sub> + log([A⁻] ÷ [HA]). <span class="nfe">Not in the final exam</span>';
+    if(n===4) return 'Assay: <b>'+st.va.toFixed(1)+' mL</b> of <b>'+st.ca.toFixed(3)+' mol/L '+esc(st.an)+'</b>, titrated with <b>'+st.cb.toFixed(3)+' mol/L '+esc(st.ti)+'</b>.';
+  }
+  function renderRun(n){
+    const box=$('#runbox'+n); if(!box || !R) return;
+    if(R.ran[n]){ box.innerHTML=''; return; }
+    const ok=R.ans[RUNS[n]]!=null;
+    box.innerHTML='<button type="button" class="btn solid tube-btn" id="run'+n+'"'+(ok?'':' disabled')+'>Run the titration</button>'+(ok?'':'<p class="small" style="text-align:center;margin:.2em 0 0">Make your prediction first.</p>');
+    const b=$('#run'+n); if(b) b.addEventListener('click',()=>runStation(n));
+    guide();
+  }
+  function runStation(n){
+    const id=RUNS[n], a=R.ans[id], r=checkPart(R.key[id],a), t0=(R.st[id]?R.st[id].t:0)+1;
+    R.st[id]={t:t0, ok:r.ok, a:a, p:r.ok?(t0===1?1:t0===2?0.5:0):0, code:r.code, text:r.text};
+    R.ran[n]=true; track('lab-run',{scenario:R.S.id, station:n, predict:r.ok});
+    const st=R.pub.st[n-1], RMO=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderStation(n);
+    const host=$('#anim'+n), start=performance.now(), dur=RMO?0:5200;
+    (function frame(now){ const k=dur?Math.min(1,(now-start)/dur):1;
+      host.innerHTML=titrSVG(st,k,true);
+      if(k<1) requestAnimationFrame(frame); else { $('#res'+n).hidden=false; fitPage();
+        if(!r.ok) msg(n,'bad','<p><b>Part '+LETTER(id)+'.</b> Your prediction was “'+esc(st.parts.find(p=>p.id===id).o[a])+'”. '+esc(r.text)+' Look at the curve and choose again.</p>'); updatePager(); } })(start);
+  }
+  function renderStation(n){
+    const qa=$('#q'+n+'a'), qb=$('#q'+n+'b'); qa.innerHTML=''; qb.innerHTML='';
+    const st=R.pub.st[n-1];
+    let picA='', picB='';
+    if(n===1){ picA=rxnSVG(st); picB='<div class="eyebrow">The base side</div><p class="small" style="margin:0 0 .2em">Conjugate pairs differ by exactly one H⁺.</p>'; }
+    if(n===2){ picA=sampleSVG(st); picB='<div class="eyebrow">The base and the patient sample</div><p class="small" style="margin:0 0 .2em">Base: [OH⁻] → pOH → pH. Patient sample: [H⁺] = 10<sup>−pH</sup>.</p>'; }
+    if(n===3){ picA=weakSVG(st); picB='<div class="eyebrow">The buffer</div><p class="small" style="margin:0 0 .2em">pK<sub>a</sub> = −log K<sub>a</sub> = −log('+sci(st.W.K)+'). [A⁻] = '+p3(st.cS)+' mol/L, [HA] = '+p3(st.cA)+' mol/L.</p>'; }
+    if(n===4){ picA='<div id="anim4">'+titrSVG(st,1,!!R.ran[4])+'</div>'; picB='<div id="res4"'+(R.ran[4]?'':' hidden')+'><div class="eyebrow">Read your curve</div><p class="small" style="margin:0 0 .2em">The equivalence point is the middle of the steep jump. Gridlines every 1 pH and every 5 mL.</p></div>'; }
+    qa.innerHTML=given('Station '+n+' · '+STEP_NAMES[n],ctxLine(n))+ainaLine(n)+picA;
+    qb.innerHTML=picB;
+    const A=PANE_A[n]; let fb=true;
+    st.parts.forEach(p=>{ if(A.includes(p.id)) partHTML(qa,p,false); else { if(RUNS[n] && !R.ran[n]) return; partHTML(qb,p,fb); fb=false; } });
+    if(RUNS[n]){ qa.insertAdjacentHTML('beforeend','<div id="runbox'+n+'"></div>'); renderRun(n);
+      if(!R.ran[n]) qb.insertAdjacentHTML('afterbegin','<p class="wait-note">Run the titration first (previous screen on a phone): the questions appear with the curve.</p>'); }
+    fitPage();
+  }
+  function render(){
+    const sc0=$('#scen-chips'); sc0.innerHTML='';
+    SCN.forEach((s,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'+(i===sc?' on':''); b.innerHTML=s.chip+(done.has(s.id)?'<span class="tick">✓</span>':'');
+      b.addEventListener('click',()=>{ if(i===sc) return; sc=i; track('lab-pick',{scenario:s.id}); newRound(); }); sc0.appendChild(b); });
+    R.beat=0; R.storyDone=false;
+    renderStory();
+    for(let n=1;n<=STEPS;n++){ renderStation(n); clearMsg(n); solved[n-1]=stationOk(n); }
+    $('#endrow').hidden=!solved[STEPS-1]; updatePager();
+  }
+  /* ===================== checking ===================== */
+  function check(n){
+    if(RUNS[n] && !R.ran[n]) return msg(n,'near','Run the titration first.');
+    const ps=partsOf(n), ans={};
+    ps.forEach(p=>{ if(R.st[p.id] && R.st[p.id].ok) return; ans[p.id]=R.ans[p.id]; });
+    const ids=Object.keys(ans);
+    if(ids.some(id=>ans[id]==null)) return msg(n,'near','Answer every part first'+(PANE_A[n].length?' (the first parts are on the '+(innerWidth>=900?'left':'previous screen')+')':'')+'.');
+    const same=ids.filter(id=>R.st[id] && R.st[id].t && String(R.st[id].a)===String(ans[id]));
+    if(same.length) return msg(n,'near','Change the answer'+(same.length>1?'s':'')+' marked ✗ ('+same.map(LETTER).join(', ')+') before checking again.');
+    ids.forEach(id=>{ const r=checkPart(R.key[id],ans[id]); const t=(R.st[id]?R.st[id].t:0)+1; R.st[id]={t:t, ok:r.ok, a:ans[id], p:r.ok?(t===1?1:t===2?0.5:0):0, code:r.code, text:r.text}; });
+    const wrong=ids.filter(id=>!R.st[id].ok);
+    renderStation(n);
+    if(wrong.length) return msg(n,'bad',wrong.map(id=>'<p><b>Part '+LETTER(id)+'.</b> '+esc(R.st[id].text||'')+'</p>').join(''));
+    solve(n);
+  }
+  for(let n=1;n<=STEPS;n++) $('#chk'+n).addEventListener('click',()=>check(n));
+  const firstTry=()=>allParts().filter(p=>R.st[p.id] && R.st[p.id].ok && R.st[p.id].t===1).length;
+  function practiceMark(){ const ps=allParts(); const pts=ps.reduce((s,p)=>s+((R.st[p.id]&&R.st[p.id].p)||0),0); return {pts:pts, max:ps.length}; }
+  const SUMMARY={
+    1:()=>{ const s=R.pub.st[0]; return 'Acid '+s.sp[R.key['1a'].a]+' → conjugate base '+s.sp[R.key['1b'].a]+'; base '+s.sp[R.key['1c'].a]+' → conjugate acid '+s.sp[R.key['1d'].a]+'.'; },
+    2:()=>{ const s=R.pub.st[1]; return s.acid+' pH '+R.key['2a'].a.toFixed(2)+', '+s.base+' pH '+R.key['2c'].a.toFixed(2)+'.'; },
+    3:()=>{ const s=R.pub.st[2]; return 'Weak acid pH '+R.key['3a'].a.toFixed(2)+'; buffer pH '+R.key['3b'].a.toFixed(2)+'. The conjugate base mops up added H⁺.'; }
+  };
+  function solve(k){
+    solved[k-1]=true; track('lab-step'+k+'-solved',{scenario:R.S.id});
+    if(k<STEPS) msg(k,'good','<b>Station done.</b> '+SUMMARY[k]()+' Press <b>Continue</b>.');
+    else { const pm=practiceMark();
+      msg(k,'good','<b>Round complete.</b> Theories, pH, buffers and a titration: every station done. Practice mark: <span class="mark">'+pm.pts+' / '+pm.max+'</span>. Right first time: '+firstTry()+' of '+pm.max+'. Try a new round, or the next scenario.');
+      roundComplete(); $('#endrow').hidden=false; }
+    updatePager(); fitPage();
+  }
+  function roundComplete(){
+    rounds++; $('#rounds').textContent=rounds; done.add(R.S.id);
+    const c=$('#scen-chips').children[sc]; if(c && !c.querySelector('.tick')) c.insertAdjacentHTML('beforeend','<span class="tick">✓</span>');
+    track('lab-round-complete',{scenario:R.S.id});
+    try{ localStorage.setItem(DONE_KEY, String(Date.now())); }catch(_){}
+    try{ if(window.parent!==window){ const o=location.origin; window.parent.postMessage({type:'ph-lab', event:'round-complete', reaction:R.S.id}, (o&&o!=='null')?o:'*'); } }catch(_){}
+  }
+  $('#btn-new').addEventListener('click',()=>{ newRound(); goPage(firstPageOfStep(1)); });
+  $('#btn-next').addEventListener('click',()=>{ sc=(sc+1)%SCN.length; track('lab-pick',{scenario:SCN[sc].id}); newRound(); goPage(0); });
+  $('#btn-kompas').addEventListener('click',e=>{ if(history.length>1 && document.referrer && document.referrer.indexOf(location.host)>-1){ e.preventDefault(); location.assign(e.currentTarget.href); } });
+
+  /* ===================== worked examples: a different sample, the same steps ===================== */
+  function wexHTML(n){
+    const r=rng(Math.floor(Math.random()*1e9)+7);
+    if(n===1){ const X=pickR(r,RXN.filter(x=>x.eq!==R.pub.st[0].eq)), sp=X.sp;
+      return '<p><b>Reaction:</b> '+esc(X.eq)+'</p><ol class="sop">'+
+        '<li><b>Find the H⁺ that moves.</b> Compare each reactant with the products: which one lost an H? That is the <b>acid</b>: '+sp[X.acid]+'.</li>'+
+        '<li>What it became (one H fewer, one more minus charge) is its <b>conjugate base</b>: '+sp[X.cb]+'.</li>'+
+        '<li>The other reactant gained the H⁺: the <b>base</b>, '+sp[X.base]+'.</li><li>What it became is its <b>conjugate acid</b>: '+sp[X.ca]+'.</li></ol>'; }
+    if(n===2){ const C=pickR(r,[2.0e-3,5.0e-4,4.0e-3]), Cb=pickR(r,[1.0e-3,2.5e-3]), ph=pickR(r,[2.10,5.40]);
+      const pa=-Math.log10(C), pob=-Math.log10(Cb);
+      return '<ol class="sop"><li><b>Strong acid</b> '+sci(C)+' M: [H⁺] = '+sci(C)+'; pH = −log('+sci(C)+') = <b>'+pa.toFixed(2)+'</b>.</li>'+
+        '<li>[OH⁻] = 1.0 × 10⁻¹⁴ ÷ '+sci(C)+' = <b>'+sci(KW/C)+' mol/L</b>.</li>'+
+        '<li><b>NaOH</b> '+sci(Cb)+' M: pOH = −log('+sci(Cb)+') = '+pob.toFixed(2)+'; pH = 14.00 − '+pob.toFixed(2)+' = <b>'+(14-pob).toFixed(2)+'</b>. (Ba(OH)₂: double the [OH⁻] first.)</li>'+
+        '<li><b>pH '+ph.toFixed(2)+'</b>: [H⁺] = 10<sup>−'+ph.toFixed(2)+'</sup> = <b>'+sci(Math.pow(10,-ph))+' mol/L</b>.</li></ol>'; }
+    if(n===3){ const W=pickR(r,WEAK.filter(x=>x.n!==R.pub.st[2].W.n)), C=0.10, H=Math.sqrt(W.K*C), pk=-Math.log10(W.K);
+      return '<p><b>Sample:</b> 0.10 mol/L '+esc(W.n)+', K<sub>a</sub> = '+sci(W.K)+'. <b>Buffer:</b> 0.10 mol/L acid + 0.20 mol/L '+esc(W.s)+'.</p><ol class="sop">'+
+        '<li>[H⁺] ≈ √('+sci(W.K)+' × 0.10) = '+sci(H)+'; pH = <b>'+(-Math.log10(H)).toFixed(2)+'</b>.</li>'+
+        '<li>pK<sub>a</sub> = −log('+sci(W.K)+') = '+pk.toFixed(2)+'.</li><li>Buffer pH = '+pk.toFixed(2)+' + log(0.20 ÷ 0.10) = '+pk.toFixed(2)+' + 0.30 = <b>'+(pk+Math.log10(2)).toFixed(2)+'</b>.</li>'+
+        '<li>Added H⁺ is caught by the conjugate base, '+esc(W.a)+'.</li></ol>'; }
+    return '<p><b>Assay:</b> 20.0 mL of 0.150 mol/L ethanoic acid with 0.100 mol/L NaOH.</p><ol class="sop">'+
+      '<li><b>Predict:</b> weak acid + strong base, so the ethanoate left at equivalence makes OH⁻: pH <b>above 7</b>.</li>'+
+      '<li><b>Moles of acid</b> = 0.150 × 0.0200 = 0.00300 mol. <b>Volume of NaOH</b> = 0.00300 ÷ 0.100 = 0.0300 L = <b>30.0 mL</b>.</li>'+
+      '<li><b>Read the curve</b> at 30.0 mL, the middle of the steep jump: pH about 8.7.</li><li><b>Indicator:</b> a range around 8.7, inside the steep part: phenolphthalein (8.2–10.0).</li></ol>';
+  }
+  function openWex(n){ $('#wex-body').innerHTML=wexHTML(n); $('#wex').classList.add('open'); $('#wex-close').focus({preventScroll:true}); track('lab-worked-example',{station:n}); }
+  function closeWex(){ $('#wex').classList.remove('open'); }
+  $('#wex-close').addEventListener('click',closeWex);
+  $('#wex').addEventListener('click',e=>{ if(e.target.id==='wex') closeWex(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#wex').classList.contains('open')) closeWex(); });
+
+  /* ===================== story ===================== */
+  function person(who,x,y,s,mirror){
+    const skin=who==='aina'?'#e3b48c':'#a9714b';
+    let g='<g class="who-'+who+'" transform="translate('+x+' '+y+') scale('+(mirror?-s:s)+' '+s+')"><g class="bob">';
+    g+='<path d="M-22 0 Q-23 -33 0 -35 Q23 -33 22 0 Z" fill="#fff" stroke="#b9c2bc" stroke-width="1.5"/>';
+    g+='<path d="M-8 -34 L0 -21 L8 -34" fill="none" stroke="#2d6a4f" stroke-width="2.4" stroke-linejoin="round"/>';
+    g+='<rect x="7" y="-25" width="8" height="5" rx="1" fill="#2d6a4f"/>';
+    if(who==='aina'){
+      g+='<path d="M-15 -47 Q-16 -68 0 -68 Q16 -68 15 -47 Q15 -33 0 -31 Q-15 -33 -15 -47 Z" fill="#3f7d63"/>';
+      g+='<ellipse cx="0" cy="-49" rx="10" ry="11.5" fill="'+skin+'"/>';
+    } else {
+      g+='<rect x="-4" y="-40" width="8" height="6" fill="'+skin+'"/>';
+      g+='<circle cx="0" cy="-51" r="12.5" fill="'+skin+'"/>';
+      g+='<path d="M-12.5 -54 Q-12 -66 0 -66 Q12 -66 12.5 -54 Q8 -60 0 -60 Q-7 -60 -12.5 -54 Z" fill="#26201c"/>';
+      g+='<g fill="none" stroke="#26201c" stroke-width="1.3"><circle cx="-4.6" cy="-51" r="3.4"/><circle cx="4.6" cy="-51" r="3.4"/><path d="M-1.2 -51 H1.2"/></g>';
+    }
+    g+='<g class="blink"><circle cx="-4.4" cy="-51" r="1.4" fill="#1c2620"/><circle cx="4.4" cy="-51" r="1.4" fill="#1c2620"/></g>';
+    g+='<path d="M-3.5 -45.5 Q0 -42.5 3.5 -45.5" fill="none" stroke="#1c2620" stroke-width="1.3" stroke-linecap="round"/>';
+    return g+'</g></g>';
+  }
+  const jar=(x,y,l)=>'<g transform="translate('+x+' '+y+')"><rect x="-10" y="-60" width="20" height="8" rx="2" fill="#6f7771"/><rect x="-16" y="-52" width="32" height="52" rx="7" fill="#eaf4f3" stroke="#1f2422" stroke-width="1.5"/><rect x="-11" y="-24" width="22" height="18" rx="3" fill="#fff" stroke="#b9b29c"/><text x="0" y="-11" text-anchor="middle" font-size="10" font-weight="800" fill="#1f2422">'+l+'</text></g>';
+  const STORY={
+    qc:{who:'ravi', name:'Ravi', role:'senior pharmacist',
+      problem:'Welcome to the QC lab. Today we check acid and base samples: name what is in them, measure their pH, test a buffer, then assay an acid with a titration. You are on the bench with me.',
+      know:'you can name acids, bases and conjugate pairs, calculate pH, and choose the right indicator for a titration.',
+      scene:()=>jar(200,132,'HA')+jar(248,132,'B')},
+    night:{who:'ravi', name:'Ravi', role:'senior pharmacist',
+      problem:'Night shift in QC. Some of tonight’s bases give two OH⁻ per formula unit, so watch your counting. Same four jobs: name, measure, buffer, titrate.',
+      know:'you keep every step straight: H⁺ or OH⁻, pH or pOH, and which concentration goes with which volume.',
+      scene:()=>'<g transform="translate(236 132)"><path d="M-6 -70 h12 M-4 -70 v22 a26 26 0 1 0 8 0 v-22" fill="#eaf4f3" stroke="#1f2422" stroke-width="1.6"/><path d="M-22 -22 a22 16 0 0 0 44 0 z" fill="#f4c0d1"/></g>'},
+    aina:{who:'aina', name:'Aina', role:'trainee pharmacist',
+      problem:'I worked through the pH Bench this morning. At each station I wrote one answer I am not sure about. Can you check them with me?',
+      know:'you find Aina’s mistakes and explain how to fix them.',
+      scene:()=>'<g transform="translate(230 110)"><rect x="-44" y="-58" width="88" height="66" rx="5" fill="#fffef8" stroke="#b9b29c"/><path d="M-34 -42 h52 M-34 -30 h60 M-34 -18 h40" stroke="#1f3a8a" stroke-width="1.3"/><text x="30" y="-4" font-size="14" font-weight="800" fill="#c0392b">?</text></g>'}
+  };
+  function sceneFor(beat){
+    const st=STORY[R.S.id], who=st.who;
+    let s='<svg viewBox="0 0 320 150" role="img" aria-label="'+(['The problem','The method','Your goal'][beat])+'"><rect width="320" height="150" rx="10" fill="#f4f7f5"/>';
+    if(beat===0) s+=st.scene()+person(who,72,140,1.45);
+    if(beat===1){
+      s+='<g transform="translate(160 18)"><rect width="148" height="114" rx="8" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>';
+      ['acid gives H⁺, base takes it','pH = −log[H⁺]','[H⁺] ≈ √(Ka × C)','pick the steep part'].forEach((t,i)=>{ s+='<text x="74" y="'+(24+i*26)+'" text-anchor="middle" font-size="10" font-weight="'+(i===3?800:700)+'" fill="'+(i===3?'#2d6a4f':'#1c2620')+'">'+t+'</text>'; });
+      s+='</g>'+person(who==='aina'?'ravi':'aina',70,140,1.45);
+    }
+    if(beat===2){
+      s+=person('aina',58,140,1.35)+person('ravi',118,140,1.35,true);
+      s+='<g transform="translate(166 18)"><rect width="148" height="114" rx="8" fill="#fff" stroke="#cfe6d9" stroke-width="2"/>';
+      STEP_NAMES.slice(1).forEach((t,i)=>{ s+='<circle cx="18" cy="'+(20+i*25)+'" r="9" fill="#2d6a4f"/><text x="18" y="'+(23.5+i*25)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">'+(i+1)+'</text><text x="34" y="'+(24+i*25)+'" font-size="10" font-weight="700" fill="#1c2620">'+t+'</text>'; });
+      s+='</g>';
+    }
+    return s+'</svg>';
+  }
+  const BEAT_TITLE=['1 · The problem','2 · The method','3 · Your goal'];
+  function renderStory(){
+    const box=$('#story'), st=STORY[R.S.id], b=R.beat||0;
+    let text='';
+    if(b===0) text='<p class="say"><b>'+st.name+'</b> <span class="small">('+st.role+')</span><br>'+st.problem+'</p>';
+    if(b===1) text='<p class="say">One round, four stations: <b>name</b> the acid and base, <b>measure</b> pH, work with a <b>weak acid and buffer</b>, and <b>titrate</b> an acid or base. About 30 minutes. Practice only: nothing is recorded.</p>';
+    if(b===2) text='<p class="say"><b>Objective:</b> a correct answer at every station.<br><b>You succeed when:</b> '+st.know+'</p>';
+    box.innerHTML='<div class="story-head"><span class="eyebrow" style="margin:0">'+BEAT_TITLE[b]+'</span><span class="dots">'+[0,1,2].map(i=>'<i class="'+(i<=b?'on':'')+'"></i>').join('')+'</span></div>'+
+      '<button type="button" class="scene" id="scene" aria-label="Next part of the story">'+sceneFor(b)+'</button>'+text+
+      '<div class="story-nav">'+(b>0?'<button type="button" class="btn ghost" id="story-back">‹ Back</button>':'<span></span>')+
+      (b<2?'<button type="button" class="btn solid" id="story-next">Tap to continue ›</button>':'<span class="small">Ready? Press <b>Continue</b> below.</span>')+'</div>';
+    const nx=$('#story-next'); if(nx) nx.addEventListener('click',storyNext);
+    $('#scene').addEventListener('click',storyNext);
+    const bk=$('#story-back'); if(bk) bk.addEventListener('click',()=>{ R.beat=Math.max(0,b-1); renderStory(); });
+    if(b===2 && !R.storyDone){ R.storyDone=true; track('lab-story-done',{scenario:R.S.id}); }
+    updatePager(); fitPage();
+  }
+  function storyNext(){ if((R.beat||0)<2){ R.beat=(R.beat||0)+1; track('lab-story-beat',{scenario:R.S.id, beat:R.beat}); renderStory(); } }
+  /* ===================== hints ===================== */
+  const hints=$('#hints');
+  $('#hints-btn').addEventListener('click',()=>{ hints.classList.add('open'); $('#hints-close').focus(); track('lab-hints',{page:page}); });
+  $('#hints-close').addEventListener('click',()=>{ hints.classList.remove('open'); $('#hints-btn').focus(); });
+  hints.addEventListener('click',e=>{ if(e.target===hints) hints.classList.remove('open'); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hints.classList.remove('open'); });
+  $('#pt-btn').addEventListener('click',()=>{ if(window.KompasPT) KompasPT.open(); });
+  /* ===================== pager: one screen at a time; wide screens show both panes side by side ===================== */
+  const SCR=[...document.querySelectorAll('.scr')];
+  let pages=[], page=0, wide=null;
+  function isWide(){ return innerWidth>=900 && innerHeight>=560; }
+  function buildPages(){
+    const w=isWide(); if(w===wide && pages.length) return; wide=w;
+    const cur=pages.length?pages[page][0]:SCR[0];
+    pages=[];
+    SCR.forEach(s=>{ const last=pages[pages.length-1];
+      if(w && last && s.dataset.pane==='b' && last[0].dataset.step===s.dataset.step) last.push(s); else pages.push([s]); });
+    page=Math.max(0,pages.findIndex(p=>p.includes(cur)));
+  }
+  const stepOf=p=>+pages[p][0].dataset.step;
+  const firstPageOfStep=k=>pages.findIndex(p=>+p[0].dataset.step===k);
+  function lastPaneOfStep(p){ const k=stepOf(p); return p+1>=pages.length || stepOf(p+1)!==k; }
+  function canLeave(p){ const k=stepOf(p); if(k===0) return !!(R&&R.storyDone); if(!lastPaneOfStep(p)) return true; return solved[k-1]; }
+  function goPage(n){
+    page=Math.max(0,Math.min(pages.length-1,n));
+    SCR.forEach(s=>{ s.classList.remove('on','half-l','half-r','single','scrolly'); s.style.setProperty('--k',1); });
+    $('#stage').classList.toggle('roomy', innerWidth>=640);
+    const P=pages[page]; P.forEach((s,i)=>{ s.classList.add('on'); if(P.length===2) s.classList.add(i?'half-r':'half-l'); else s.classList.add('single'); });
+    updatePager(); fitPage();
+    if(stepOf(page)===1 && R && !briefed.has(R.S.id)) openBrief();
+    track('lab-page',{page:STEP_NAMES[stepOf(page)]+(P.length===1&&P[0].dataset.pane?' '+P[0].dataset.pane:'')});
+  }
+  function updatePager(){
+    if(!pages.length) return;
+    const k=stepOf(page), P=pages[page], same=pages.filter(p=>stepOf(pages.indexOf(p))===k);
+    const part=(P.length===1 && same.length>1)?' ('+(same.indexOf(P)+1)+'/'+same.length+')':'';
+    $('#bar-lbl').innerHTML=(k?'<span>Station '+k+' of '+STEPS+'</span>':'')+STEP_NAMES[k]+part;
+    $('#fill').style.width=(page/(pages.length-1)*100)+'%';
+    $('#back').disabled=page===0;
+    const last=page===pages.length-1, ok=canLeave(page), nx=$('#next');
+    nx.textContent=last?(solved[STEPS-1]?'New round ↺':'Continue →'):'Continue →';
+    nx.disabled=!ok || (last && !solved[STEPS-1]);
+    nx.classList.toggle('ready', ok && k>0 && lastPaneOfStep(page) && solved[k-1]);
+    guide();
+  }
+  $('#back').addEventListener('click',()=>goPage(page-1));
+  $('#next').addEventListener('click',()=>{ if(page===pages.length-1){ if(solved[STEPS-1]){ newRound(); goPage(firstPageOfStep(1)); } return; } if(canLeave(page)) goPage(page+1); });
+  function fitPage(){
+    if(!pages.length) return;
+    pages[page].forEach(s=>{
+      s.classList.remove('scrolly'); let k=1; s.style.setProperty('--k',k);
+      const over=()=>s.scrollHeight>s.clientHeight+1;
+      let g=0; while(over() && k>0.8 && g++<10){ k=+(k-0.04).toFixed(2); s.style.setProperty('--k',k); }
+      if(over()){ s.classList.add('scrolly'); track('lab-overflow',{page:s.dataset.title, w:innerWidth, h:innerHeight}); }
+      s.dataset.k=k;
+    });
+    guide();
+  }
+  function setAppH(){ document.documentElement.style.setProperty('--app-h', innerHeight+'px'); }
+  let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>{ setAppH(); buildPages(); goPage(page); },120); });
+  /* ===================== step guide: names the next move and makes that control glow; never points at an answer ===================== */
+  const briefed=new Set(); let glowEl=null;
+  const checkMove=n=>({t:$('#m'+n).classList.contains('bad')?'Fix what the feedback says, then press Check again':'Press Check', e:$('#chk'+n)});
+  const storyMove=()=>R.storyDone?{t:'Press Continue to start the lab',e:$('#next')}:{t:'Tap the picture to read the story',e:$('#story-next')};
+  const doneMove=k=>k<STEPS?{t:'Station done. Press Continue',e:$('#next')}:{t:'Round complete. Try a new round or the next scenario',e:$('#endrow')};
+  function guide(){
+    if(!pages.length || !R) return;
+    const g=nextMove(); let t=g.t||'', e=g.e||null;
+    if(e){ const s=e.closest('.scr'); if(s && !pages[page].includes(s)){ const j=pages.findIndex(p=>p.includes(s));
+      if(j>page){ t='Next screen: '+t; e=$('#next'); } else { t='Back a screen: '+t; e=$('#back'); } } }
+    const gate=$('#gate'); gate.textContent=t; gate.classList.toggle('go',!!t);
+    if(glowEl!==e){ if(glowEl) glowEl.classList.remove('guide'); glowEl=e; if(e) e.classList.add('guide'); }
+    const sb=$('#stp-btn'), sl=g.s?'Card §'+g.s:'Card';
+    if(sb.textContent!==sl){ sb.textContent=sl; sb.classList.toggle('sec',!!g.s); sb.dataset.s=g.s||''; }
+  }
+  function openBrief(){ briefed.add(R.S.id); $('#brief-body').innerHTML=briefHTML(); $('#brief').classList.add('open'); $('#brief-go').focus(); }
+  function closeBrief(){ $('#brief').classList.remove('open'); guide(); }
+  $('#brief-go').addEventListener('click',closeBrief);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#brief').classList.contains('open')) closeBrief(); });
+  document.addEventListener('click',()=>setTimeout(guide,0));
+  function nextMove(){
+    const k=stepOf(page);
+    if(k===0) return storyMove();
+    if(solved[k-1]) return doneMove(k);
+    const els=[...document.querySelectorAll('#q'+k+'a .part, #q'+k+'b .part')];
+    for(const el of els){ const id=el.dataset.qk; if(R.st[id] && R.st[id].ok) continue;
+      if(RUNS[k]===id && R.ran[k]) continue;
+      if(R.ans[id]==null) return {t:LETTER(id)+'. '+(el.querySelector('.num-in')?'Type your answer':'Choose an answer'),e:el.querySelector('.chips')||el.querySelector('.num-in'),s:k}; }
+    if(RUNS[k] && !R.ran[k]) return {t:'Run the titration',e:$('#run'+k),s:k};
+    return Object.assign(checkMove(k),{s:k});
+  }
+  function briefHTML(){
+    return '<p class="small" style="margin:0">'+(R.S.id==='aina'?'Aina has written one answer at each station. Check it.':'A practice round: you get a practice mark at the end. Nothing is recorded.')+'</p><ol class="sop">'+
+      '<li><b>Name them.</b> Acid, base and conjugate pairs; one theory question.</li>'+
+      '<li><b>Measure pH.</b> Strong acid and base samples, and [H⁺] from a pH reading.</li>'+
+      '<li><b>Weak acid, buffer.</b> pH from K<sub>a</sub>, and a buffer’s pH (not in the final exam).</li>'+
+      '<li><b>Titrate it.</b> Predict, run, read the curve and choose an indicator.</li></ol>';
+  }
+  /* ===================== bench card ===================== */
+  function openSTP(s){
+    const d=$('#stp'); d.classList.add('open');
+    d.querySelectorAll('.stp-sec.hit').forEach(x=>x.classList.remove('hit'));
+    const sec=s?$('#stp-'+s):null;
+    if(sec){ sec.scrollIntoView({block:'start'}); sec.classList.add('hit'); } else d.querySelector('.box').scrollTop=0;
+    $('#stp-close').focus({preventScroll:true}); track('lab-card',{s:s||''});
+  }
+  function closeSTP(){ $('#stp').classList.remove('open'); $('#stp-btn').focus({preventScroll:true}); }
+  $('#stp-btn').addEventListener('click',()=>openSTP($('#stp-btn').dataset.s));
+  $('#stp-close').addEventListener('click',closeSTP);
+  $('#stp').addEventListener('click',e=>{ if(e.target.id==='stp') closeSTP(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#stp').classList.contains('open')) closeSTP(); });
+  $('#brief-stp').addEventListener('click',()=>{ closeBrief(); openSTP(''); });
+
+  /* test hook: lets the automated checks read the round (no effect for students) */
+  window.__lab={get R(){ return R; }, makeRound:makeRound, checkPart:checkPart, get solved(){ return solved; }};
+
+  setAppH(); buildPages(); newRound(); goPage(0);
+})();
+</script>
+
+</body>
+</html>
