@@ -147,7 +147,7 @@ footer{margin-top:24px;font-size:.78rem;color:var(--muted);text-align:center}
 <header>
   <div class="eyebrow">PHCH 4112 · Final exam practice</div>
   <h1>Exam <span class="ac">practice</span></h1>
-  <p>Three sections, in order. Each answer must be right before you move on. Stuck? The hints get more specific, and then point you to the explainer page to revise.</p>
+  <p>Three sections, in order. Each answer must be right before you move on. Stuck? The hints get more specific, and then point you to the explainer page to revise. Practise as often as you like.</p>
 </header>
 <div id="banner"></div>
 <div class="tabs" id="tabs"></div>
@@ -163,10 +163,9 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const track = (ev, data) => { try { window.umami && umami.track(ev, data); } catch (_) {} };
-const params = new URLSearchParams(location.search);
 
 /* ---------- who is here ---------- */
-const who = { signedIn: false, uid: null, educator: false, asStudent: false, courseId: params.get('course') || null };
+const who = { signedIn: false, uid: null, educator: false, asStudent: false };
 const gatesOff = () => who.educator && !who.asStudent;
 const saveOn = () => !who.educator;
 const LKEY = () => 'kompas.exam-practice.' + D.set + '.' + (who.uid || 'guest');
@@ -183,25 +182,9 @@ const sec2Done = () => S2.every(it => st.s2[it.id] && st.s2[it.id].done);
 const sec3Done = () => !!st.s3.done;
 const tabOpen = i => gatesOff() || i === 0 || (i === 1 && sec1Done()) || (i === 2 && sec2Done());
 
-/* ---------- saving ---------- */
-let sb = null, saveT = null;
-function save() {
-  if (!saveOn()) return;
-  try { localStorage.setItem(LKEY(), JSON.stringify(st)); } catch (_) {}
-  if (!sb || !who.uid) return;
-  clearTimeout(saveT);
-  saveT = setTimeout(saveRemote, 1200);
-}
-async function saveRemote() {
-  const byClo = {}; let s3score = null, s3max = null;
-  if (st.s3.first) { s3score = 0; s3max = 0; for (const [id, r] of Object.entries(st.s3.first)) { s3score += r.score; s3max += r.max; for (const [c, v] of Object.entries(r.byClo || {})) { byClo[c] = byClo[c] || [0, 0]; byClo[c][0] += v[0]; byClo[c][1] += v[1]; } } }
-  const row = {
-    student_id: who.uid, practice_set: D.set, course_id: who.courseId, state: st,
-    section_done: sec3Done() ? 3 : sec2Done() ? 2 : sec1Done() ? 1 : 0,
-    s3_score: s3score, s3_max: s3max, s3_by_clo: st.s3.first ? byClo : null, updated_at: new Date().toISOString(),
-  };
-  try { const { error } = await sb.from('exam_practice_progress').upsert(row, { onConflict: 'student_id,practice_set' }); if (error) console.warn('save', error.message); } catch (e) { console.warn('save', e); }
-}
+/* ---------- saving: this device only, so a refresh keeps your place. Nothing is sent to Kompas. ---------- */
+let sb = null;
+function save() { if (!saveOn()) return; try { localStorage.setItem(LKEY(), JSON.stringify(st)); } catch (_) {} }
 
 /* ---------- shared bits ---------- */
 const revUrl = r => D.rev[r[0]].url + '#page-' + r[1];
@@ -218,7 +201,6 @@ const label = it => `${it.kind} ${it.no} · ${it.clo}${it.clo2 ? ', ' + it.clo2 
 function drawBanner() {
   let h = '';
   if (who.educator) h = `<div class="banner"><b>Educator view.</b> ${who.asStudent ? 'Gates are on, like a student sees it.' : 'All gates are open.'} Nothing you do here is saved.<label><input type="checkbox" id="as-student" ${who.asStudent ? 'checked' : ''}> Try it as a student (gates on)</label></div>`;
-  else if (!who.signedIn) h = `<div class="banner warn">You are not signed in, so your progress is kept on this device only. <a href="../../../index.html">Sign in to Kompas</a> to save it to your account.</div>`;
   $('#banner').innerHTML = h;
 }
 function drawTabs() {
@@ -413,7 +395,7 @@ function renderS3() {
   if (sub) {
     const [a, b] = s3Total(s.first), byClo = {};
     for (const r of Object.values(s.first)) for (const [c, v] of Object.entries(r.byClo)) { byClo[c] = byClo[c] || [0, 0]; byClo[c][0] += v[0]; byClo[c][1] += v[1]; }
-    top = `<section class="card ${allOk ? 'done-card' : ''}"><b>First-try score: ${a} of ${b}${s.timeUp ? ' (time ran out)' : ''}.</b> This is the score that is saved.
+    top = `<section class="card ${allOk ? 'done-card' : ''}"><b>First-try score: ${a} of ${b}${s.timeUp ? ' (time ran out)' : ''}.</b>
       <div class="score">${Object.keys(byClo).sort((x, y) => parseInt(x.slice(3)) - parseInt(y.slice(3))).map(c => `<span>${c}: ${byClo[c][0]}/${byClo[c][1]}</span>`).join('')}</div>
       ${allOk ? '' : `<p style="margin:.5em 0 0">Fix the highlighted items, then tap <b>Check again</b>. Each wrong item links to the explainer page to revise.</p>`}</section>`;
   }
@@ -435,25 +417,43 @@ function renderS3() {
       ${okItem && it.marking ? `<div class="sub">Marking points</div><table>${it.marking.map(m => `<tr><td>${esc(m)}</td></tr>`).join('')}</table>` : ''}</section>`;
   }).join('');
   let bottom = '';
-  if (!sub) bottom = `${s.warn ? `<div class="msg near">${esc(s.warn)}</div>` : ''}<div class="btns"><button type="button" class="btn solid" data-s3submit>${s.confirm ? 'Tap again to submit' : 'Submit section'}</button>${s.confirm ? '<span class="hintcount">Your first-try score is saved when you submit.</span>' : ''}</div>`;
+  if (!sub) bottom = `${s.warn ? `<div class="msg near">${esc(s.warn)}</div>` : ''}<div class="btns"><button type="button" class="btn solid" data-s3submit>${s.confirm ? 'Tap again to submit' : 'Submit section'}</button>${s.confirm ? '<span class="hintcount">Your first-try score is set when you submit.</span>' : ''}</div>`;
   else if (!allOk) bottom = `<div class="btns"><button type="button" class="btn solid" data-s3submit>Check again</button></div>`;
-  else bottom = `<section class="card done-card"><h2>Self-mark your typed explanations</h2><p style="margin:0 0 6px">Tick each one where your own words made the marking point. This is saved separately and does not change your score.</p>
+  else bottom = `<section class="card done-card"><h2>Self-mark your typed explanations</h2><p style="margin:0 0 6px">Tick each one where your own words made the marking point. This does not change your score.</p>
     ${typedParts.map(([it, p, k]) => `<div class="part"><div class="plabel">MEQ ${it.no} · ${esc(p.p)}</div><p class="typed">${esc((s.ans[it.id] || {})['t' + k] || '(no explanation typed)')}</p><p style="margin:.2em 0"><b>Point:</b> ${esc(p.o[p.a])}</p><label class="selfrow"><input type="checkbox" data-self="${it.id}|${k}" ${s.self[it.id + '|' + k] ? 'checked' : ''} ${s.selfSaved ? 'disabled' : ''}> My explanation made this point</label></div>`).join('')}
-    ${s.selfSaved ? `<div class="msg good">Saved. Your written explanations made ${Object.values(s.self).filter(Boolean).length} of ${typedParts.length} points. Section 3 done.</div>` : `<div class="btns"><button type="button" class="btn solid" data-saveself>Save self-mark</button></div>`}</section>`;
+    ${s.selfSaved ? `<div class="msg good">Your written explanations made ${Object.values(s.self).filter(Boolean).length} of ${typedParts.length} points. Section 3 done.</div>` : `<div class="btns"><button type="button" class="btn solid" data-saveself>Finish</button></div>`}</section>`;
   return head + top + sec('Section A · MCQs', S3.filter(x => x.kind === 'MCQ')) + sec('Section B · MEQs', S3.filter(x => x.kind === 'MEQ')) + bottom;
+}
+
+/* ================= redo a section ================= */
+let redoArm = null;
+function redoBar(i) {
+  const any = i === 0 ? Object.keys(st.s1).length : i === 1 ? Object.keys(st.s2).length : (st.s3.startedAt || st.s3.submitted);
+  if (!any) return '';
+  return `<div class="btns" style="justify-content:flex-end;margin:-4px 0 8px"><button type="button" class="btn small" data-redo="${i}">${redoArm === i ? 'Tap again to clear this section' : 'Start this section again'}</button></div>`;
+}
+function redo(i) {
+  if (redoArm !== i) { redoArm = i; draw(); return; }
+  redoArm = null; const f = fresh();
+  if (i === 0) { st.s1 = f.s1; st.s1cur = 0; }
+  if (i === 1) { st.s2 = f.s2; st.s2cur = 0; }
+  if (i === 2) { clearInterval(tick); st.s3 = f.s3; }
+  track('ep-redo', { s: i + 1 }); save(); draw(); scrollTo({ top: 0 });
 }
 
 /* ================= draw + events ================= */
 function draw() {
   if (!tabOpen(st.tab)) st.tab = [2, 1, 0].find(tabOpen);
   drawTabs();
-  $('#panel').innerHTML = [renderS1, renderS2, renderS3][st.tab]();
+  $('#panel').innerHTML = redoBar(st.tab) + [renderS1, renderS2, renderS3][st.tab]();
   if (st.tab !== 2) clearInterval(tick);
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a[data-rev]'); if (!t) return;
   if (t.dataset.rev) { track('ep-revise', { page: t.dataset.rev }); return; }
   if (t.id === 'btn-pt') { if (window.KompasPT) KompasPT.open(); return; }
+  if (t.dataset.redo !== undefined) return redo(+t.dataset.redo);
+  if (redoArm !== null) { redoArm = null; }
   if (t.dataset.tab !== undefined) { const i = +t.dataset.tab; if (tabOpen(i)) { st.tab = i; save(); draw(); scrollTo({ top: 0 }); track('ep-section', { s: i + 1 }); } return; }
   if (t.dataset.s1item !== undefined) { st.s1cur = +t.dataset.s1item; save(); draw(); scrollTo({ top: 0 }); return; }
   if (t.dataset.s2item !== undefined) { st.s2cur = +t.dataset.s2item; save(); draw(); scrollTo({ top: 0 }); return; }
@@ -513,12 +513,7 @@ async function boot() {
         let preview = false; try { preview = !!sessionStorage.getItem('kompas.previewCourse'); } catch (_) {}
         who.educator = !!prof && prof.role === 'educator';
         if (who.educator && preview) who.asStudent = true;
-        if (!who.educator) {
-          loadLocal();
-          const { data: row } = await sb.from('exam_practice_progress').select('state, updated_at').eq('student_id', who.uid).eq('practice_set', D.set).maybeSingle();
-          if (row && row.state && row.state.v === 1) st = Object.assign(fresh(), row.state);
-          if (!who.courseId && row && row.course_id) who.courseId = row.course_id;
-        }
+        if (!who.educator) loadLocal();
       }
     }
   } catch (e) { console.warn('auth', e); }

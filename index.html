@@ -3174,7 +3174,7 @@ function renderCountdown() {
   const practiceEl = document.getElementById('countdown-practice');
   const practiceHref = hasFinal && EXAM_PRACTICE[currentCourse.code];
   practiceEl.hidden = !practiceHref;
-  if (practiceHref) practiceEl.href = practiceHref + '?course=' + encodeURIComponent(currentCourse.id);
+  if (practiceHref) practiceEl.href = practiceHref;
 }
 
 function renderAssessments() {
