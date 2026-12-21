@@ -1486,6 +1486,10 @@ window.KM_DEFS = {
   try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.max>=1) maxReached=Math.min(sv.max, document.querySelectorAll('.slide').length); }catch(_){}
   let current = 1;
   try{ const sv=JSON.parse(localStorage.getItem(PKEY)||'null'); if(sv && sv.last>=1 && sv.last<=maxReached) current=sv.last; }catch(_){}
+  /* #page-N (from Kompas exam practice revise links): open page N if this student has reached it, otherwise their furthest page; educators can open any page */
+  const HASHP=(m=>m?parseInt(m[1],10):0)((location.hash||'').match(/^#page-(\d+)$/));
+  const hashPage=()=>{ if(HASHP>=1) current=Math.max(1, isEducator ? Math.min(HASHP, document.querySelectorAll('.slide').length) : Math.min(HASHP, maxReached)); };
+  hashPage();
   const btnBack  = document.getElementById('btn-back');
   const btnNext  = document.getElementById('btn-next');
   const progFill = document.getElementById('progress-fill');
@@ -2241,7 +2245,7 @@ function lens(c,ox,oy,open,micro,o={}){if(open<=.01)return;const e=ez(cl(open)),
       isEducator=data.role==='educator' && !previewOn; document.documentElement.classList.toggle('edu',isEducator);
       if(data.role==='educator'){ saveOn=false; if(previewOn){ maxReached=1; current=1; } }
       else { PKEY='kompas.carbonyls.progress.u.'+session.user.id; loadProgress(); }
-      show(current); buildToc(); renderCertBox(); updateGate(false);
+      hashPage(); show(current); buildToc(); renderCertBox(); updateGate(false);
     }catch(_){ renderCertBox(); }
   });
 
