@@ -3234,7 +3234,10 @@ function renderStreakStat() {
 
 /* Final exam practice sets (labs/exam-practice), by course code. The "Practise for it" button on the
    Home countdown card appears only when the course has a final exam date and a practice set. */
-const EXAM_PRACTICE = { 'PHCH 4112': 'labs/exam-practice/phch4112/index.html' };
+const EXAM_PRACTICE = {
+  'PHCH 4112': 'labs/exam-practice/phch4112/index.html',
+  'PHCH 4123': 'labs/exam-practice/phch4123/index.html',
+};
 
 function renderCountdown() {
   const hasFinal = !!currentCourse.final_exam_date;
