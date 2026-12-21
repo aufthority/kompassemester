@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Final Exam Practice · PHCH 4112</title>
+<meta name="description" content="Gated final exam practice for PHCH 4112: guided steps, hints on request, and a timed exam mode.">
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  var s=document.createElement('script'); s.defer=true; s.src='https://cloud.umami.is/script.js';
+  s.setAttribute('data-website-id','f79c60f1-f9e7-4170-a979-f357ba756a18'); document.head.appendChild(s);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../../shared/periodic-table.js" defer></script>
+<script src="data.js"></script>
+<style>
+:root{--ink:#1c2620;--body:#3f4742;--muted:#636b65;--accent:#2d6a4f;--accent-dark:#1f4d39;--eyebrow:#8a5d14;--g-bg:#e9f4ee;--g-line:#cfe6d9;--rule:#e4e6e3;--red:#c0392b;--r-bg:#fbecea;--orange:#d9821f;--o-bg:#fdf3e6;--radius:10px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--body);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+b,strong{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px calc(40px + env(safe-area-inset-bottom))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px;border-bottom:1px solid var(--rule)}
+.logo{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
+.nav-right{display:flex;gap:8px}
+.pillbtn{cursor:pointer;text-decoration:none;color:var(--accent-dark);border:1px solid var(--g-line);background:var(--g-bg);font:600 .78rem 'DM Sans',sans-serif;padding:6px 11px;border-radius:100px;white-space:nowrap}
+.pts{display:none}
+@media (max-width:400px){.pts{display:inline}.ptl{display:none}.nav-right{gap:6px}.pillbtn{padding:5px 9px}}
+@media (max-width:340px){.logo{font-size:.92rem}.pillbtn{padding:4px 7px;font-size:.74rem}}
+header{padding:18px 0 4px}
+.eyebrow{color:var(--eyebrow);font-weight:700;font-size:.8rem}
+h1{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.08;color:var(--ink);margin:.15em 0 .25em;letter-spacing:-.02em}
+h1 .ac{color:var(--accent)}
+header p{margin:0;font-size:.95rem}
+.banner{margin:12px 0 0;border:1px solid var(--g-line);background:var(--g-bg);border-radius:8px;padding:9px 12px;font-size:.88rem}
+.banner.warn{border-color:#f1d4ab;background:var(--o-bg)}
+.banner label{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:var(--accent-dark)}
+.banner input{width:20px;height:20px;accent-color:var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 12px}
+.tab{border:1.5px solid var(--rule);background:#fff;border-radius:var(--radius);padding:9px 8px;text-align:left;cursor:pointer;min-height:58px}
+.tab b{display:block;font-size:.9rem}
+.tab small{color:var(--muted);font-size:.76rem;line-height:1.3;display:block}
+.tab.on{border-color:var(--accent);background:var(--g-bg)}
+.tab.done small{color:var(--accent);font-weight:700}
+.tab[disabled]{opacity:.45;cursor:not-allowed}
+.items{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.chip{flex:none;border:1.5px solid var(--rule);background:#fff;border-radius:100px;padding:6px 11px;font-size:.8rem;font-weight:600;cursor:pointer;min-height:36px;white-space:nowrap}
+.chip.on{border-color:var(--accent);background:var(--g-bg);color:var(--accent-dark)}
+.chip.ok::after{content:' ✓';color:var(--accent)}
+.chip[disabled]{opacity:.4;cursor:not-allowed}
+.card{border:1px solid var(--rule);border-radius:var(--radius);padding:14px 14px 12px;margin:0 0 12px;background:#fff}
+.qcard{border-color:var(--g-line);background:#fbfdfc}
+.meta{font-size:.76rem;color:var(--muted);font-weight:700;margin-bottom:4px}
+.stem p{margin:.25em 0;color:var(--ink)}
+.stemopts{list-style:none;padding:0;margin:.4em 0 0;display:grid;gap:3px}
+.stemopts li{color:var(--ink)}
+.stemopts b{display:inline-block;width:1.4em;color:var(--muted)}
+figure{margin:10px 0 4px}
+figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;display:block}
+h2{font-size:1rem;color:var(--ink);margin:0 0 8px;display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+h3{font-size:.95rem;color:var(--ink);margin:16px 0 8px}
+.num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem}
+.locked{opacity:.42;pointer-events:none}
+.locked .num{background:var(--muted)}
+.locknote{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+.opts{display:grid;gap:6px;margin:4px 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--rule);border-radius:8px;padding:9px 11px;background:#fff;cursor:pointer;text-align:left;min-height:44px;width:100%;line-height:1.4}
+.opt .l{font-weight:700;color:var(--muted);flex:none;width:1.2em}
+.opt.on{border-color:var(--accent);background:var(--g-bg)}
+.opt.bad{border-color:var(--red);background:var(--r-bg)}
+.opt.out{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.opt input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px;flex:none}
+.opt:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;margin:4px 0 8px}
+.row label{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--body);flex:1 1 200px}
+.fld{border:1.5px solid var(--rule);border-radius:8px;padding:9px 10px;font-size:16px;background:#fff;width:100%;min-height:44px}
+.fld.x{border-color:var(--red);background:var(--r-bg)}
+.fld.ok{border-color:var(--accent)}
+.sci{display:flex;align-items:center;gap:6px}
+.sci .fld{flex:1 1 0}
+.sci span{flex:none;font-weight:700;color:var(--ink)}
+textarea.fld{min-height:84px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.btn{background:#fff;border:1.5px solid var(--ink);border-radius:100px;color:var(--ink);font-weight:700;font-size:.88rem;padding:9px 18px;cursor:pointer;min-height:44px}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 12px;min-height:36px;font-size:.8rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.msg{border-left:4px solid;border-radius:6px;padding:8px 11px;margin:8px 0 0;font-size:.9rem}
+.msg p{margin:.15em 0}
+.msg.good{border-color:var(--accent);background:var(--g-bg)}
+.msg.near{border-color:var(--orange);background:var(--o-bg)}
+.msg.bad{border-color:var(--red);background:var(--r-bg)}
+.try{font-size:.74rem;font-weight:700;color:var(--red);margin-bottom:2px}
+.flash{animation:flash .45s ease}
+@keyframes flash{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.revise{border:1.5px solid var(--g-line);background:var(--g-bg);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.9rem}
+.revise b{display:block;margin-bottom:2px}
+.revise a{display:inline-block;color:var(--accent-dark);font-weight:700;padding:6px 0;line-height:1.4}
+.revise small{display:block;color:var(--muted)}
+.pool,.answer{display:grid;gap:6px;margin:6px 0}
+.answer{min-height:56px;border:1.5px dashed var(--g-line);border-radius:8px;padding:6px}
+.answer:empty::before{content:'Tap sentences below to build your answer';color:var(--muted);font-size:.85rem;padding:8px}
+.sent{border:1.5px solid var(--rule);border-radius:8px;padding:8px 10px;background:#fff;text-align:left;cursor:pointer;font-size:.9rem;min-height:44px;line-height:1.4}
+.answer .sent{border-color:var(--accent);background:var(--g-bg)}
+.answer .sent::before{content:attr(data-n) '. ';font-weight:700;color:var(--accent-dark)}
+.sub{font-size:.8rem;color:var(--muted);font-weight:700;margin:10px 0 3px}
+.part{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.part:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.part.wrong .plabel{color:var(--red)}
+.part.right .plabel::after{content:' ✓';color:var(--accent)}
+.plabel{font-weight:700;font-size:.88rem;color:var(--ink);margin-bottom:4px}
+.hint{border-left:4px solid var(--orange);background:var(--o-bg);border-radius:6px;padding:7px 10px;margin-top:6px;font-size:.9rem}
+.hintcount{font-size:.8rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+td,th{border-top:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--accent-dark);font-size:.78rem}
+.done-card{border-color:var(--accent);background:var(--g-bg)}
+.timer{flex-wrap:wrap;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-bottom:1px solid var(--rule);padding:8px 0;margin-bottom:10px;font-size:.88rem}
+.timer b{font-variant-numeric:tabular-nums;font-size:1.25rem}
+.timer.low b{color:var(--red)}
+.score{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.score span{border:1px solid var(--g-line);background:#fff;border-radius:100px;padding:3px 9px;font-size:.8rem}
+.selfrow{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:.88rem}
+.selfrow input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.typed{font-style:italic;margin:.2em 0;white-space:pre-wrap}
+footer{margin-top:24px;font-size:.78rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="https://www.aufthority.com">Aufthority<span>· Edu</span></a>
+  <div class="nav-right">
+    <button type="button" class="pillbtn" id="btn-pt" data-umami-event="open-periodic-table"><span class="ptl">Periodic table</span><span class="pts">Table</span></button>
+    <a class="pillbtn" id="btn-kompas" href="../../../index.html" data-umami-event="back-to-kompas">← <span class="ptl">Back to </span>Kompas</a>
+  </div>
+</nav>
+<header>
+  <div class="eyebrow">PHCH 4112 · Final exam practice</div>
+  <h1>Exam <span class="ac">practice</span></h1>
+  <p>Three sections, in order. Each answer must be right before you move on. Stuck? The hints get more specific, and then point you to the explainer page to revise. Practise as often as you like.</p>
+</header>
+<div id="banner"></div>
+<div class="tabs" id="tabs"></div>
+<main id="panel"><p>Loading…</p></main>
+<footer>Practice only: nothing here counts toward your marks. Made by Aufthority</footer>
+</div>
+
+<script>
+{
+const D = window.EP;
+const SB_URL = 'https://jtkskwopnprgmxlhppro.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0a3Nrd29wbnByZ214bGhwcHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NDU0NDQsImV4cCI6MjEwMjUyMTQ0NH0.MVvaIH6fPhzC0aRk8XIZMU1OrAZYNbsT9V1diP8fuGw';
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const track = (ev, data) => { try { window.umami && umami.track(ev, data); } catch (_) {} };
+
+/* ---------- who is here ---------- */
+const who = { signedIn: false, uid: null, educator: false, asStudent: false };
+const gatesOff = () => who.educator && !who.asStudent;
+const saveOn = () => !who.educator;
+const LKEY = () => 'kompas.exam-practice.' + D.set + '.' + (who.uid || 'guest');
+
+/* ---------- state ---------- */
+const fresh = () => ({ v: 1, tab: 0, s1: {}, s1cur: 0, s2: {}, s2cur: 0, s3: { startedAt: null, submitted: false, ans: {}, res: {}, first: null, tries: {}, self: {}, selfSaved: false, done: false } });
+let st = fresh();
+const S1 = D.s1, S2 = D.s2, S3 = D.s3;
+const s1i = id => st.s1[id] || (st.s1[id] = { solved: [], val: {} });
+const s2i = id => st.s2[id] || (st.s2[id] = { out: [], hints: {}, ans: {}, checks: 0, done: false, firstOk: null, wrong: [] });
+const s1Done = id => { const it = S1.find(x => x.id === id), s = st.s1[id]; return !!s && it.steps.every((_, i) => s.solved[i]); };
+const sec1Done = () => S1.every(it => s1Done(it.id));
+const sec2Done = () => S2.every(it => st.s2[it.id] && st.s2[it.id].done);
+const sec3Done = () => !!st.s3.done;
+const tabOpen = i => gatesOff() || i === 0 || (i === 1 && sec1Done()) || (i === 2 && sec2Done());
+
+/* ---------- saving: this device only, so a refresh keeps your place. Nothing is sent to Kompas. ---------- */
+let sb = null;
+function save() { if (!saveOn()) return; try { localStorage.setItem(LKEY(), JSON.stringify(st)); } catch (_) {} }
+
+/* ---------- shared bits ---------- */
+const revUrl = r => D.rev[r[0]].url + '#page-' + r[1];
+const revBox = r => r ? `<div class="revise"><b>Still stuck? Revise it, then come back and try again.</b><a href="${revUrl(r)}" target="_blank" rel="noopener" data-rev="${r[0]}-${r[1]}">${esc(D.rev[r[0]].name)} · page ${r[1]}: “${esc((D.pages[r[0]] || {})[r[1]] || '')}” ↗</a><small>Opens in a new tab. Your answers here stay as they are.</small></div>` : '';
+const L = 'ABCDEFG';
+const parseNum = v => { if (v == null) return NaN; const t = String(v).trim().replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); return t === '' ? NaN : Number(t); };
+const near = (x, f) => { if (!isFinite(x)) return false; const a = f.a; if (f.tol != null) return Math.abs(x - a) <= f.tol + 1e-12; const rel = f.rel ?? 0.01; return a === 0 ? Math.abs(x) < 1e-9 : Math.abs(x - a) <= Math.abs(a) * rel + 1e-12; };
+const sciVal = (m, e) => { const mm = parseNum(m), ee = parseNum(e === '' || e == null ? '0' : e); return isFinite(mm) && isFinite(ee) ? mm * Math.pow(10, ee) : NaN; };
+const words = t => (String(t || '').trim().match(/\S+/g) || []).length;
+const stemHTML = it => `<div class="stem">${it.stem.map(p => `<p>${p}</p>`).join('')}${it.opts ? `<ul class="stemopts">${it.opts.map((o, k) => `<li><b>${L[k]}.</b>${esc(o)}</li>`).join('')}</ul>` : ''}</div>${it.fig ? `<figure><img src="${it.fig}" alt="${esc(it.figAlt || '')}" loading="lazy"></figure>` : ''}`;
+const label = it => `${it.kind} ${it.no} · ${it.clo}${it.clo2 ? ', ' + it.clo2 : ''} · ${it.marks} mark${it.marks > 1 ? 's' : ''}`;
+
+/* ---------- banner + tabs ---------- */
+function drawBanner() {
+  let h = '';
+  if (who.educator) h = `<div class="banner"><b>Educator view.</b> ${who.asStudent ? 'Gates are on, like a student sees it.' : 'All gates are open.'} Nothing you do here is saved.<label><input type="checkbox" id="as-student" ${who.asStudent ? 'checked' : ''}> Try it as a student (gates on)</label></div>`;
+  $('#banner').innerHTML = h;
+}
+function drawTabs() {
+  const t = [['1 · Guided', 'Steps unlock one at a time', sec1Done()], ['2 · Hints', 'Hints only when you ask', sec2Done()], ['3 · Exam mode', '30 min · no help', sec3Done()]];
+  $('#tabs').innerHTML = t.map((x, i) => `<button class="tab ${i === st.tab ? 'on' : ''} ${x[2] ? 'done' : ''}" data-tab="${i}" ${tabOpen(i) ? '' : 'disabled'}><b>${x[0]}</b><small>${x[2] ? 'Done' : tabOpen(i) ? x[1] : 'Finish section ' + i + ' first'}</small></button>`).join('');
+}
+
+/* ================= SECTION 1 ================= */
+function s1ItemOpen(k) { if (gatesOff()) return true; return S1.slice(0, k).every(it => s1Done(it.id)); }
+function stepOpts(it, step) { return step.optsFrom === 'item' ? it.opts : step.opts; }
+function fb(v, rev) {
+  if (!v || !v.msg) return '';
+  if (v.cls === 'good') return `<div class="msg good">Correct.</div>`;
+  if (v.cls === 'near') return `<div class="msg near">${esc(v.msg)}</div>`;
+  return `<div class="msg bad flash"><div class="try">Try ${v.tries}</div><p>${esc(v.msg)}</p>${v.tries >= 2 && v.h2 ? `<p><b>Hint 2.</b> ${esc(v.h2)}</p>` : ''}</div>` + (v.tries >= 3 ? revBox(rev) : '');
+}
+function renderStep(it, step, i) {
+  const s = s1i(it.id), v = s.val[i] || {}, solved = !!s.solved[i];
+  const open = gatesOff() || i === 0 || s.solved[i - 1];
+  const fid = k => `${it.id}-${i}-${k}`;
+  const wrongK = k => v.wrong && v.wrong.includes(k) ? 'x' : solved ? 'ok' : '';
+  let body = '';
+  if (step.type === 'multi') body = `<div class="opts">${step.opts.map((o, k) => `<label class="opt"><input type="checkbox" data-k="${k}" ${v.sel && v.sel.includes(k) ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</div>`;
+  if (step.type === 'pick') body = `<div class="opts">${stepOpts(it, step).map((o, k) => `<button type="button" class="opt ${v.pick === k ? (solved ? 'on' : v.msg ? 'bad' : 'on') : ''}" data-pick="${k}">${step.letters ? `<span class="l">${L[k]}</span>` : ''}<span>${esc(o)}</span></button>`).join('')}</div>`;
+  if (step.type === 'nums') body = `<div class="row">${step.fields.map((f, k) => `<label>${esc(f.l)}<input class="fld ${wrongK(k)}" inputmode="decimal" autocomplete="off" id="${fid(k)}" data-k="${k}" value="${esc((v.n || [])[k] ?? '')}"></label>`).join('')}</div>`;
+  if (step.type === 'sci') body = `<div class="row">${step.fields.map((f, k) => `<label>${esc(f.l)}<span class="sci"><input class="fld ${wrongK(k)}" inputmode="decimal" autocomplete="off" id="${fid(k)}m" data-k="${k}" data-sci="m" value="${esc(((v.n || [])[k] || {}).m ?? '')}" placeholder="5.0"><span>× 10^</span><input class="fld ${wrongK(k)}" inputmode="text" autocomplete="off" id="${fid(k)}e" data-k="${k}" data-sci="e" value="${esc(((v.n || [])[k] || {}).e ?? '')}" placeholder="−5"></span></label>`).join('')}</div>`;
+  if (step.type === 'sel') body = `<div class="row">${step.fields.map((f, k) => `<label>${esc(f.l)}<select class="fld ${wrongK(k)}" id="${fid(k)}" data-k="${k}"><option value="">Choose…</option>${f.o.map(o => `<option ${((v.n || [])[k]) === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (step.type === 'order') {
+    const seq = v.seq || [];
+    body = `<div class="sub">Your answer</div><div class="answer">${seq.map((k, n) => `<button type="button" class="sent" data-n="${n + 1}" data-rm="${k}">${esc(step.sents[k])}</button>`).join('')}</div><div class="sub">Sentences (tap to add; tap again in your answer to remove)</div><div class="pool">${step.sents.map((t, k) => seq.includes(k) ? '' : `<button type="button" class="sent" data-add="${k}">${esc(t)}</button>`).join('')}</div>`;
+  }
+  return `<section class="card step ${open ? '' : 'locked'}" data-item="${it.id}" data-i="${i}">
+    <h2><span class="num">${i + 1}</span><span>${esc(step.q)}</span></h2>${body}
+    ${step.type !== 'pick' ? `<div class="btns"><button type="button" class="btn solid" data-check>Check</button></div>` : ''}
+    ${fb(v, step.rev || it.rev)}
+    ${open ? '' : `<p class="locknote">Answer step ${i} to unlock</p>`}</section>`;
+}
+function renderS1() {
+  if (!s1ItemOpen(st.s1cur)) st.s1cur = S1.findIndex((it, k) => !s1Done(it.id) && s1ItemOpen(k));
+  const it = S1[st.s1cur], all = s1Done(it.id);
+  const chips = `<div class="items" role="tablist">${S1.map((x, k) => `<button type="button" class="chip ${k === st.s1cur ? 'on' : ''} ${s1Done(x.id) ? 'ok' : ''}" data-s1item="${k}" ${s1ItemOpen(k) ? '' : 'disabled'}>${x.kind} ${x.no} · ${x.clo}</button>`).join('')}</div>`;
+  const next = st.s1cur < S1.length - 1;
+  return chips + `<section class="card qcard"><div class="meta">${label(it)}</div>${stemHTML(it)}</section>
+    ${it.steps.map((s, i) => renderStep(it, s, i)).join('')}
+    ${all && it.marking ? `<section class="card done-card"><h2>Marking points</h2><table>${it.marking.map(m => `<tr><td>${esc(m)}</td></tr>`).join('')}</table></section>` : ''}
+    ${all ? `<section class="card done-card"><b>${it.kind} ${it.no} done.</b><div class="btns">${next ? `<button type="button" class="btn solid" data-s1item="${st.s1cur + 1}">Next: ${S1[st.s1cur + 1].kind} ${S1[st.s1cur + 1].no}</button>` : sec1Done() ? `<button type="button" class="btn solid" data-tab="1">Go to Section 2</button>` : ''}</div></section>` : ''}`;
+}
+function relock(it, i) { const s = s1i(it.id); for (let j = i; j < it.steps.length; j++) { s.solved[j] = false; if (j > i && s.val[j]) s.val[j].msg = ''; } }
+function checkOrder(step, seq) {
+  for (const k of seq) if (step.bad && step.bad[k] != null) return step.bad[k];
+  const need = step.groups.reduce((a, g) => a + g.length, 0);
+  if (seq.length < need) return 'Your answer needs more sentences.';
+  if (seq.length > need) return 'Your answer has a sentence too many.';
+  let p = 0;
+  for (const g of step.groups) { const part = seq.slice(p, p + g.length).slice().sort().join(); if (part !== g.slice().sort().join()) return step.orderMsg || 'Check the order of your sentences.'; p += g.length; }
+  return '';
+}
+function checkStep(it, i) {
+  const step = it.steps[i], s = s1i(it.id), v = s.val[i] || (s.val[i] = {});
+  let ok = false, msg = '';
+  if (step.type === 'multi') { const sel = (v.sel || []).slice().sort(); ok = sel.join() === step.ans.slice().sort().join(); msg = ok ? '' : sel.length ? step.h1 : 'Tick at least one box.'; }
+  if (step.type === 'nums' || step.type === 'sel' || step.type === 'sci') {
+    v.wrong = []; let empty = false;
+    step.fields.forEach((f, k) => {
+      const x = (v.n || [])[k]; let good;
+      if (step.type === 'sel') { good = x === f.a; if (!x) empty = true; }
+      else if (step.type === 'nums') { good = near(parseNum(x), f); if (x == null || x === '') empty = true; }
+      else { good = near(sciVal(x && x.m, x && x.e), f); if (!x || !x.m) empty = true; }
+      if (!good) v.wrong.push(k);
+    });
+    ok = !v.wrong.length; msg = ok ? '' : empty ? 'Fill in every box first.' : step.h1;
+    if (!ok && empty) { v.msg = msg; v.cls = 'near'; draw(); return; }
+  }
+  if (step.type === 'pick') { ok = v.pick === step.ans; msg = ok ? '' : (step.why && step.why[v.pick]) || step.h1; }
+  if (step.type === 'order') { msg = checkOrder(step, v.seq || []); ok = !msg; }
+  s.solved[i] = ok; v.cls = ok ? 'good' : 'bad'; v.msg = ok ? 'Correct.' : msg;
+  if (!ok) { v.tries = (v.tries || 0) + 1; v.h2 = step.h2 || ''; v.everWrong = true; for (let j = i + 1; j < it.steps.length; j++) s.solved[j] = false; track('ep-wrong', { item: it.id, step: i + 1, tries: v.tries }); }
+  if (ok && s1Done(it.id)) track('ep-item-done', { item: it.id });
+  save(); draw();
+  if (ok) { const nx = document.querySelector(`.step[data-item="${it.id}"][data-i="${i + 1}"]`); nx && nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+
+/* ================= SECTION 2 ================= */
+function s2ItemOpen(k) { if (gatesOff()) return true; return S2.slice(0, k).every(it => st.s2[it.id] && st.s2[it.id].done); }
+function partInput(it, p, k, val, state, prefix) {
+  const id = `${prefix}-${it.id}-${k}`, cls = state === 'x' ? 'x' : state === 'ok' ? 'ok' : '';
+  const dis = state === 'ok' ? 'disabled' : '';
+  if (p.type === 'sel') return `<select class="fld ${cls}" id="${id}" data-part="${k}" ${dis}><option value="">Choose…</option>${p.o.map(o => `<option ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  if (p.type === 'num') return `<input class="fld ${cls}" id="${id}" data-part="${k}" inputmode="decimal" autocomplete="off" value="${esc(val ?? '')}" ${dis}>`;
+  if (p.type === 'sci') return `<span class="sci"><input class="fld ${cls}" id="${id}m" data-part="${k}" data-sci="m" inputmode="decimal" autocomplete="off" value="${esc((val || {}).m ?? '')}" placeholder="4.0" ${dis}><span>× 10^</span><input class="fld ${cls}" id="${id}e" data-part="${k}" data-sci="e" inputmode="text" autocomplete="off" value="${esc((val || {}).e ?? '')}" placeholder="−3" ${dis}></span>`;
+  if (p.type === 'pick') return `<div class="opts">${p.o.map((o, j) => `<button type="button" class="opt ${val === j ? (state === 'x' ? 'bad' : 'on') : ''}" data-part="${k}" data-ppick="${j}" ${dis}><span>${esc(o)}</span></button>`).join('')}</div>`;
+  return '';
+}
+const partOk = (p, val) => p.type === 'sel' ? val === p.a : p.type === 'pick' || p.type === 'typed' ? val === p.a : p.type === 'num' ? near(parseNum(val), p) : p.type === 'sci' ? near(sciVal(val && val.m, val && val.e), p) : false;
+function renderS2() {
+  if (!s2ItemOpen(st.s2cur)) st.s2cur = S2.findIndex((it, k) => !(st.s2[it.id] && st.s2[it.id].done) && s2ItemOpen(k));
+  const it = S2[st.s2cur], s = s2i(it.id);
+  const chips = `<div class="items">${S2.map((x, k) => `<button type="button" class="chip ${k === st.s2cur ? 'on' : ''} ${st.s2[x.id] && st.s2[x.id].done ? 'ok' : ''}" data-s2item="${k}" ${s2ItemOpen(k) ? '' : 'disabled'}>${x.kind} ${x.no} · ${x.clo}</button>`).join('')}</div>`;
+  let body = '';
+  if (it.kind === 'MCQ') {
+    const hn = s.hints.q || 0;
+    body = `<div class="opts">${it.opts.map((o, k) => `<button type="button" class="opt ${s.out.includes(k) ? 'out' : ''} ${s.done && k === it.ans ? 'on' : ''}" data-s2pick="${k}" ${s.out.includes(k) || s.done ? 'disabled' : ''}><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      ${s.msg ? `<div class="msg ${s.cls} ${s.cls === 'bad' ? 'flash' : ''}">${s.cls === 'bad' ? `<div class="try">Try ${s.out.length}</div>` : ''}${esc(s.msg)}</div>` : ''}
+      ${!s.done && s.out.length >= 2 ? revBox(it.rev) : ''}
+      <div class="btns">${!s.done && hn < it.hints.length ? `<button type="button" class="btn small" data-hint="q">${hn ? 'Show hint 2' : 'Show a hint'}</button>` : ''}<span class="hintcount">Hints used: ${hn} of ${it.hints.length}</span></div>
+      ${it.hints.slice(0, hn).map((h, k) => `<div class="hint"><b>Hint ${k + 1}.</b> ${esc(h)}</div>`).join('')}`;
+  } else {
+    body = it.parts.map((p, k) => {
+      const hn = s.hints[k] || 0, state = s.done ? 'ok' : s.wrong.includes(k) ? 'x' : '';
+      return `<div class="part ${s.wrong.includes(k) ? 'wrong' : ''} ${s.done ? 'right' : ''}"><div class="plabel">${esc(p.p)}</div>${partInput(it, p, k, s.ans[k], state, 's2')}
+        ${!s.done && hn < p.hints.length ? `<div class="btns"><button type="button" class="btn small" data-hint="${k}">${hn ? 'Show hint 2' : 'Hint'}</button></div>` : ''}
+        ${p.hints.slice(0, hn).map((h, j) => `<div class="hint"><b>Hint ${j + 1}.</b> ${esc(h)}</div>`).join('')}</div>`;
+    }).join('') + `${s.msg ? `<div class="msg ${s.cls} ${s.cls === 'bad' ? 'flash' : ''}">${s.cls === 'bad' ? `<div class="try">Try ${s.checks}</div>` : ''}${esc(s.msg)}</div>` : ''}
+      ${!s.done && s.checks >= 2 ? revBox(firstWrongRev(it, s)) : ''}
+      ${!s.done ? `<div class="btns"><button type="button" class="btn solid" data-s2check>Check</button></div>` : ''}`;
+  }
+  const next = st.s2cur < S2.length - 1;
+  return chips + `<section class="card qcard"><div class="meta">${label(it)}</div>${stemHTML(it.kind === 'MCQ' ? { ...it, opts: null } : it)}${body}</section>
+    ${s.done && it.marking ? `<section class="card done-card"><h2>Marking points</h2><table>${it.marking.map(m => `<tr><td>${esc(m)}</td></tr>`).join('')}</table></section>` : ''}
+    ${s.done ? `<section class="card done-card"><b>${it.kind} ${it.no} done.</b><div class="btns">${next ? `<button type="button" class="btn solid" data-s2item="${st.s2cur + 1}">Next: ${S2[st.s2cur + 1].kind} ${S2[st.s2cur + 1].no}</button>` : sec2Done() ? `<button type="button" class="btn solid" data-tab="2">Go to Section 3</button>` : ''}</div></section>` : ''}`;
+}
+const firstWrongRev = (it, s) => { for (const k of s.wrong) if (it.parts[k].rev) return it.parts[k].rev; return it.rev; };
+function s2Pick(k) {
+  const it = S2[st.s2cur], s = s2i(it.id);
+  if (k === it.ans) { s.done = true; s.cls = 'good'; s.msg = 'Correct.'; if (s.firstOk == null) s.firstOk = true; track('ep-item-done', { item: it.id }); }
+  else { s.out.push(k); s.cls = 'bad'; s.msg = it.why[k] || 'Not quite.'; if (s.firstOk == null) s.firstOk = false; track('ep-wrong', { item: it.id, tries: s.out.length }); }
+  save(); draw();
+}
+function s2Check() {
+  const it = S2[st.s2cur], s = s2i(it.id);
+  const empty = it.parts.some((p, k) => { const v = s.ans[k]; return v == null || v === '' || (p.type === 'sci' && !(v && v.m)); });
+  if (empty) { s.cls = 'near'; s.msg = 'Answer every part first.'; draw(); return; }
+  s.wrong = it.parts.map((p, k) => partOk(p, s.ans[k]) ? -1 : k).filter(k => k >= 0);
+  s.checks++;
+  if (!s.wrong.length) { s.done = true; s.cls = 'good'; s.msg = 'All parts correct.'; if (s.firstOk == null) s.firstOk = true; track('ep-item-done', { item: it.id }); }
+  else { s.cls = 'bad'; s.msg = `${s.wrong.length} part${s.wrong.length > 1 ? 's are' : ' is'} not right yet (highlighted). Tap "Hint" on a part for help.`; if (s.firstOk == null) s.firstOk = false; track('ep-wrong', { item: it.id, tries: s.checks }); }
+  save(); draw();
+}
+
+/* ================= SECTION 3 ================= */
+let tick = null;
+const timeLeft = () => st.s3.startedAt ? Math.max(0, D.timer - Math.floor((Date.now() - st.s3.startedAt) / 1000)) : D.timer;
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+function startTimer() {
+  if (st.s3.submitted) return;
+  if (!st.s3.startedAt) { st.s3.startedAt = Date.now(); save(); track('ep-s3-start'); }
+  clearInterval(tick);
+  tick = setInterval(() => {
+    const left = timeLeft(), el = $('#clock');
+    if (el && !st.s3.submitted) { el.textContent = fmt(left); el.parentElement.parentElement.classList.toggle('low', left < 300); }
+    if (left <= 0 && !st.s3.submitted) { clearInterval(tick); submit3(true); }
+  }, 1000);
+}
+function gradeItem(it) {
+  const a = st.s3.ans[it.id] || {};
+  if (it.kind === 'MCQ') { const ok = a.pick === it.ans; return { score: ok ? 1 : 0, max: 1, ok, wrong: ok ? [] : ['q'], byClo: { [it.clo]: [ok ? 1 : 0, 1] } }; }
+  const groups = {}, wrong = [], byClo = {};
+  it.parts.forEach((p, k) => {
+    const ok = partOk(p, p.type === 'typed' ? a['p' + k] : a[k]);
+    if (!ok) wrong.push(k);
+    const g = p.mark ? 'g:' + p.mark : 'k:' + k;
+    groups[g] = groups[g] || { ok: true, clo: p.clo || it.clo }; if (!ok) groups[g].ok = false;
+  });
+  let score = 0, max = 0;
+  for (const g of Object.values(groups)) { max++; if (g.ok) score++; byClo[g.clo] = byClo[g.clo] || [0, 0]; byClo[g.clo][1]++; if (g.ok) byClo[g.clo][0]++; }
+  return { score, max, ok: !wrong.length, wrong, byClo };
+}
+function submit3(timeUp) {
+  const s = st.s3;
+  if (!timeUp && !s.submitted) {
+    const short = [];
+    S3.forEach(it => (it.parts || []).forEach((p, k) => { if (p.type === 'typed' && words((s.ans[it.id] || {})['t' + k]) < 8) short.push(`MEQ ${it.no}`); }));
+    if (short.length) { s.warn = `Type your own explanation first (at least 8 words) in: ${[...new Set(short)].join(', ')}.`; draw(); return; }
+    if (!s.confirm) { s.confirm = true; s.warn = ''; draw(); return; }
+  }
+  s.confirm = false; s.warn = '';
+  const res = {}; S3.forEach(it => res[it.id] = gradeItem(it));
+  if (!s.submitted) { s.submitted = true; s.timeUp = !!timeUp; s.first = res; clearInterval(tick); track('ep-s3-submit', { score: Object.values(res).reduce((a, r) => a + r.score, 0) }); }
+  S3.forEach(it => { if (!res[it.id].ok) s.tries[it.id] = (s.tries[it.id] || 0) + 1; });
+  s.res = res;
+  save(); draw(); scrollTo({ top: 0 });
+}
+function s3Total(r) { let a = 0, b = 0; for (const x of Object.values(r)) { a += x.score; b += x.max; } return [a, b]; }
+function renderS3() {
+  const s = st.s3, sub = s.submitted, res = s.res || {};
+  if (!sub) startTimer();
+  const allOk = sub && S3.every(it => res[it.id] && res[it.id].ok);
+  const typedParts = []; S3.forEach(it => (it.parts || []).forEach((p, k) => { if (p.type === 'typed') typedParts.push([it, p, k]); }));
+  let head = `<div class="timer"><span>Exam mode · 30 marks</span><span><b id="clock">${sub ? 'Submitted' : fmt(timeLeft())}</b></span></div>`;
+  if (!sub && !s.startedAt) head += '';
+  let top = '';
+  if (sub) {
+    const [a, b] = s3Total(s.first), byClo = {};
+    for (const r of Object.values(s.first)) for (const [c, v] of Object.entries(r.byClo)) { byClo[c] = byClo[c] || [0, 0]; byClo[c][0] += v[0]; byClo[c][1] += v[1]; }
+    top = `<section class="card ${allOk ? 'done-card' : ''}"><b>First-try score: ${a} of ${b}${s.timeUp ? ' (time ran out)' : ''}.</b>
+      <div class="score">${Object.keys(byClo).sort((x, y) => parseInt(x.slice(3)) - parseInt(y.slice(3))).map(c => `<span>${c}: ${byClo[c][0]}/${byClo[c][1]}</span>`).join('')}</div>
+      ${allOk ? '' : `<p style="margin:.5em 0 0">Fix the highlighted items, then tap <b>Check again</b>. Each wrong item links to the explainer page to revise.</p>`}</section>`;
+  }
+  const sec = (title, list) => `<h3>${title}</h3>` + list.map(it => {
+    const a = s.ans[it.id] || {}, r = res[it.id], wrongItem = sub && r && !r.ok, okItem = sub && r && r.ok;
+    let body = '';
+    if (it.kind === 'MCQ') body = `<div class="opts">${it.opts.map((o, k) => `<button type="button" class="opt ${a.pick === k ? (wrongItem ? 'bad' : 'on') : ''}" data-s3pick="${it.id}|${k}" ${okItem ? 'disabled' : ''}><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+    else body = it.parts.map((p, k) => {
+      const st8 = okItem ? 'ok' : wrongItem && r.wrong.includes(k) ? 'x' : '';
+      let inner;
+      if (p.type === 'typed') inner = `<div class="sub">Step 1: type your own explanation</div><textarea class="fld" id="s3t-${it.id}-${k}" data-s3typed="${it.id}|${k}" rows="3" ${sub ? 'disabled' : ''} placeholder="Write it as you would in the exam">${esc(a['t' + k] || '')}</textarea><div class="sub">Step 2: pick the best explanation</div><div class="opts">${p.o.map((o, j) => `<button type="button" class="opt ${a['p' + k] === j ? (st8 === 'x' ? 'bad' : 'on') : ''}" data-s3part="${it.id}|${k}|${j}" ${okItem ? 'disabled' : ''}><span>${esc(o)}</span></button>`).join('')}</div>`;
+      else if (p.type === 'pick') inner = `<div class="opts">${p.o.map((o, j) => `<button type="button" class="opt ${a[k] === j ? (st8 === 'x' ? 'bad' : 'on') : ''}" data-s3part="${it.id}|${k}|${j}" ${okItem ? 'disabled' : ''}><span>${esc(o)}</span></button>`).join('')}</div>`;
+      else inner = partInput(it, p, k, a[k], st8, 's3');
+      return `<div class="part ${st8 === 'x' ? 'wrong' : ''} ${okItem ? 'right' : ''}"><div class="plabel">${esc(p.p)}</div>${inner}</div>`;
+    }).join('');
+    const tries = s.tries[it.id] || 0;
+    return `<section class="card qcard" id="q-${it.id}"><div class="meta">${label(it)}${okItem ? ' · ✓' : ''}</div>${stemHTML(it.kind === 'MCQ' ? { ...it, opts: null } : it)}${body}
+      ${wrongItem ? `<div class="msg bad flash"><div class="try">Try ${tries}</div>Not right yet. Change your answer, then tap Check again.</div>${revBox(it.rev)}` : ''}
+      ${okItem && it.marking ? `<div class="sub">Marking points</div><table>${it.marking.map(m => `<tr><td>${esc(m)}</td></tr>`).join('')}</table>` : ''}</section>`;
+  }).join('');
+  let bottom = '';
+  if (!sub) bottom = `${s.warn ? `<div class="msg near">${esc(s.warn)}</div>` : ''}<div class="btns"><button type="button" class="btn solid" data-s3submit>${s.confirm ? 'Tap again to submit' : 'Submit section'}</button>${s.confirm ? '<span class="hintcount">Your first-try score is set when you submit.</span>' : ''}</div>`;
+  else if (!allOk) bottom = `<div class="btns"><button type="button" class="btn solid" data-s3submit>Check again</button></div>`;
+  else bottom = `<section class="card done-card"><h2>Self-mark your typed explanations</h2><p style="margin:0 0 6px">Tick each one where your own words made the marking point. This does not change your score.</p>
+    ${typedParts.map(([it, p, k]) => `<div class="part"><div class="plabel">MEQ ${it.no} · ${esc(p.p)}</div><p class="typed">${esc((s.ans[it.id] || {})['t' + k] || '(no explanation typed)')}</p><p style="margin:.2em 0"><b>Point:</b> ${esc(p.o[p.a])}</p><label class="selfrow"><input type="checkbox" data-self="${it.id}|${k}" ${s.self[it.id + '|' + k] ? 'checked' : ''} ${s.selfSaved ? 'disabled' : ''}> My explanation made this point</label></div>`).join('')}
+    ${s.selfSaved ? `<div class="msg good">Your written explanations made ${Object.values(s.self).filter(Boolean).length} of ${typedParts.length} points. Section 3 done.</div>` : `<div class="btns"><button type="button" class="btn solid" data-saveself>Finish</button></div>`}</section>`;
+  return head + top + sec('Section A · MCQs', S3.filter(x => x.kind === 'MCQ')) + sec('Section B · MEQs', S3.filter(x => x.kind === 'MEQ')) + bottom;
+}
+
+/* ================= redo a section ================= */
+let redoArm = null;
+function redoBar(i) {
+  const any = i === 0 ? Object.keys(st.s1).length : i === 1 ? Object.keys(st.s2).length : (st.s3.startedAt || st.s3.submitted);
+  if (!any) return '';
+  return `<div class="btns" style="justify-content:flex-end;margin:-4px 0 8px"><button type="button" class="btn small" data-redo="${i}">${redoArm === i ? 'Tap again to clear this section' : 'Start this section again'}</button></div>`;
+}
+function redo(i) {
+  if (redoArm !== i) { redoArm = i; draw(); return; }
+  redoArm = null; const f = fresh();
+  if (i === 0) { st.s1 = f.s1; st.s1cur = 0; }
+  if (i === 1) { st.s2 = f.s2; st.s2cur = 0; }
+  if (i === 2) { clearInterval(tick); st.s3 = f.s3; }
+  track('ep-redo', { s: i + 1 }); save(); draw(); scrollTo({ top: 0 });
+}
+
+/* ================= draw + events ================= */
+function draw() {
+  if (!tabOpen(st.tab)) st.tab = [2, 1, 0].find(tabOpen);
+  drawTabs();
+  $('#panel').innerHTML = redoBar(st.tab) + [renderS1, renderS2, renderS3][st.tab]();
+  if (st.tab !== 2) clearInterval(tick);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a[data-rev]'); if (!t) return;
+  if (t.dataset.rev) { track('ep-revise', { page: t.dataset.rev }); return; }
+  if (t.id === 'btn-pt') { if (window.KompasPT) KompasPT.open(); return; }
+  if (t.dataset.redo !== undefined) return redo(+t.dataset.redo);
+  if (redoArm !== null) { redoArm = null; }
+  if (t.dataset.tab !== undefined) { const i = +t.dataset.tab; if (tabOpen(i)) { st.tab = i; save(); draw(); scrollTo({ top: 0 }); track('ep-section', { s: i + 1 }); } return; }
+  if (t.dataset.s1item !== undefined) { st.s1cur = +t.dataset.s1item; save(); draw(); scrollTo({ top: 0 }); return; }
+  if (t.dataset.s2item !== undefined) { st.s2cur = +t.dataset.s2item; save(); draw(); scrollTo({ top: 0 }); return; }
+  const card = t.closest('.step');
+  if (card) {
+    const it = S1.find(x => x.id === card.dataset.item), i = +card.dataset.i, s = s1i(it.id), v = s.val[i] || (s.val[i] = {});
+    if (t.dataset.pick !== undefined) { v.pick = +t.dataset.pick; return checkStep(it, i); }
+    if (t.dataset.add !== undefined) { (v.seq = v.seq || []).push(+t.dataset.add); relock(it, i); v.msg = ''; return draw(); }
+    if (t.dataset.rm !== undefined) { v.seq = (v.seq || []).filter(k => k !== +t.dataset.rm); relock(it, i); v.msg = ''; return draw(); }
+    if (t.hasAttribute('data-check')) return checkStep(it, i);
+    return;
+  }
+  if (t.dataset.s2pick !== undefined) return s2Pick(+t.dataset.s2pick);
+  if (t.dataset.hint !== undefined) { const it = S2[st.s2cur], s = s2i(it.id), k = t.dataset.hint; s.hints[k] = (s.hints[k] || 0) + 1; track('ep-hint', { item: it.id }); save(); return draw(); }
+  if (t.dataset.ppick !== undefined && st.tab === 1) { const it = S2[st.s2cur], s = s2i(it.id), k = +t.dataset.part; s.ans[k] = +t.dataset.ppick; s.wrong = s.wrong.filter(x => x !== k); return draw(); }
+  if (t.hasAttribute('data-s2check')) return s2Check();
+  if (t.dataset.s3pick !== undefined) { const [id, k] = t.dataset.s3pick.split('|'); (st.s3.ans[id] = st.s3.ans[id] || {}).pick = +k; st.s3.confirm = false; save(); return draw(); }
+  if (t.dataset.s3part !== undefined) { const [id, k, j] = t.dataset.s3part.split('|'); const it = S3.find(x => x.id === id), p = it.parts[+k]; const a = (st.s3.ans[id] = st.s3.ans[id] || {}); if (p.type === 'typed') a['p' + k] = +j; else a[k] = +j; st.s3.confirm = false; save(); return draw(); }
+  if (t.hasAttribute('data-s3submit')) return submit3(false);
+  if (t.hasAttribute('data-saveself')) { document.querySelectorAll('[data-self]').forEach(c => st.s3.self[c.dataset.self] = c.checked); st.s3.selfSaved = true; st.s3.done = true; track('ep-s3-done'); save(); return draw(); }
+});
+function onField(t) {
+  if (t.id === 'as-student') { who.asStudent = t.checked; st = fresh(); drawBanner(); draw(); return; }
+  const card = t.closest('.step');
+  if (card) {
+    const it = S1.find(x => x.id === card.dataset.item), i = +card.dataset.i, step = it.steps[i], s = s1i(it.id), v = s.val[i] || (s.val[i] = {});
+    if (step.type === 'multi') v.sel = [...card.querySelectorAll('input:checked')].map(x => +x.dataset.k);
+    else if (t.dataset.sci) { v.n = v.n || []; const k = +t.dataset.k; v.n[k] = v.n[k] || {}; v.n[k][t.dataset.sci] = t.value; }
+    else if (t.dataset.k !== undefined) { (v.n = v.n || [])[+t.dataset.k] = t.value; }
+    if (s.solved[i]) { relock(it, i); v.msg = ''; card.parentElement.querySelectorAll(`.step[data-item="${it.id}"]`).forEach(c => { if (+c.dataset.i > i) c.classList.add('locked'); }); t.classList.remove('ok'); }
+    return;
+  }
+  if (t.dataset.part !== undefined) {
+    const k = +t.dataset.part;
+    if (st.tab === 1) { const it = S2[st.s2cur], s = s2i(it.id); if (t.dataset.sci) { s.ans[k] = s.ans[k] || {}; s.ans[k][t.dataset.sci] = t.value; } else s.ans[k] = t.value; }
+    if (st.tab === 2) { const id = t.id.split('-').slice(1, -1).join('-'); const a = (st.s3.ans[id] = st.s3.ans[id] || {}); if (t.dataset.sci) { a[k] = a[k] || {}; a[k][t.dataset.sci] = t.value; } else a[k] = t.value; st.s3.confirm = false; }
+    return;
+  }
+  if (t.dataset.s3typed !== undefined) { const [id, k] = t.dataset.s3typed.split('|'); (st.s3.ans[id] = st.s3.ans[id] || {})['t' + k] = t.value; }
+}
+document.addEventListener('input', e => { onField(e.target); });
+document.addEventListener('change', e => { onField(e.target); if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') save(); });
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input,textarea')) save(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const c = e.target.closest('.step'); const b = c ? c.querySelector('[data-check]') : document.querySelector('[data-s2check]'); if (b) { e.preventDefault(); b.click(); } } });
+document.getElementById('btn-kompas').addEventListener('click', e => { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } });
+
+/* ================= boot ================= */
+function loadLocal() { try { const v = JSON.parse(localStorage.getItem(LKEY()) || 'null'); if (v && v.v === 1) st = Object.assign(fresh(), v); } catch (_) {} }
+async function boot() {
+  try {
+    if (window.supabase) {
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { detectSessionInUrl: false } });
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        who.signedIn = true; who.uid = session.user.id;
+        const { data: prof } = await sb.from('profiles').select('role').eq('id', who.uid).single();
+        let preview = false; try { preview = !!sessionStorage.getItem('kompas.previewCourse'); } catch (_) {}
+        who.educator = !!prof && prof.role === 'educator';
+        if (who.educator && preview) who.asStudent = true;
+        if (!who.educator) loadLocal();
+      }
+    }
+  } catch (e) { console.warn('auth', e); }
+  if (!who.signedIn) loadLocal();
+  drawBanner(); draw();
+}
+boot();
+}
+</script>
+</body>
+</html>
