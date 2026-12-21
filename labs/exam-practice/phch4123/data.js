@@ -2,7 +2,7 @@
    Built from the topics in the C51 final exam papers (Units 7–9: alcohols, carbonyl compounds,
    carboxylic acids and derivatives). Every item is a variation, never a copy.
    Section 1 steps: { q, type, ..., h1, h2, rev? }. Types: pick, multi, nums, sci, sel, order.
-   Revise links: [explainer key, page]. U9 has no explainer yet: its second value names the notes topic.
+   Revise links: [explainer key, page].
    Answers are checked in the page; they are never shown. */
 window.EP = {
   set: 'phch4123-c51',
@@ -11,11 +11,12 @@ window.EP = {
   rev: {
     AL: { name: 'Alcohols and Phenols Explainer', url: '../../alcohols/index.html' },
     CB: { name: 'Carbonyl Compounds Explainer', url: '../../carbonyls/index.html' },
-    U9: { name: 'Unit 9 lecture notes (Carboxylic acids and derivatives)' },
+    U9: { name: 'Carboxylic Acids and Derivatives Explainer', url: '../../carboxylic/index.html' },
   },
   pages: {
     AL: { 4: '1°, 2° or 3°?', 5: 'The naming rules', 6: 'Build a name, step by step', 7: 'Two or more OH, and rings', 10: 'Hydrogen bonds', 11: 'Boiling point trends', 12: 'Solubility in water', 13: 'Alcohols as acids', 17: 'Alkene + steam', 19: 'Methanol and fermentation', 25: 'Oxidation: 1°, 2°, 3°', 27: 'Stop at the aldehyde', 28: 'Dehydration to alkenes', 30: 'Ethers at 140 °C' },
     CB: { 3: 'Aldehyde or ketone?', 5: 'The naming rules', 6: 'Name an aldehyde', 7: 'C=O outranks –OH', 10: 'The polar C=O', 11: 'Boiling points', 12: 'Solubility in water', 15: 'Oxidising alcohols', 17: 'Stop at the aldehyde', 25: 'Reduction' },
+    U9: { 3: 'The family of five', 6: 'Naming the derivatives', 7: 'Name an ester', 11: 'Boiling points', 14: 'Substituent effects', 18: 'Making acyl chlorides', 20: 'Acyl chlorides react', 22: 'Esterification', 23: 'Ester hydrolysis' },
   },
 
   /* ---------------- SECTION 1: GUIDED ---------------- */
@@ -272,7 +273,7 @@ window.EP = {
         h2: 'Propanone is CH₃COCH₃: its C=O is on C2, so reduction puts the –OH on C2.' },
     ] },
 
-  { id: 'S1-E7', kind: 'MEQ', no: 7, clo: 'CLO7', marks: 3, rev: ['U9', 'Naming carboxylic acids and their derivatives'], fig: 'fig4.png', figAlt: 'Three skeletal structures. (a) A five-carbon chain ending in COOH with a methyl group on carbon 3. (b) An ester: a four-carbon acyl chain with a methyl group on carbon 3, joined through O to a methyl group. (c) An acyl chloride: C(=O)Cl attached to a carbon bearing two methyl groups.',
+  { id: 'S1-E7', kind: 'MEQ', no: 7, clo: 'CLO7', marks: 3, rev: ['U9', 6], fig: 'fig4.png', figAlt: 'Three skeletal structures. (a) A five-carbon chain ending in COOH with a methyl group on carbon 3. (b) An ester: a four-carbon acyl chain with a methyl group on carbon 3, joined through O to a methyl group. (c) An acyl chloride: C(=O)Cl attached to a carbon bearing two methyl groups.',
     stem: ['Give the IUPAC name of each of the following compounds. <b>(3 marks)</b>'],
     steps: [
       { q: 'Identify the functional group in each compound.', type: 'sel', fields: [
@@ -297,7 +298,7 @@ window.EP = {
     ],
     marking: ['(a) 3-methylpentanoic acid (1)', '(b) Methyl 3-methylbutanoate (1)', '(c) 2-methylpropanoyl chloride (1)'] },
 
-  { id: 'S1-C7', kind: 'MCQ', no: 7, clo: 'CLO7', marks: 1, rev: ['U9', 'Functional groups of acid derivatives'],
+  { id: 'S1-C7', kind: 'MCQ', no: 7, clo: 'CLO7', marks: 1, rev: ['U9', 3],
     stem: ['Identify the functional group in CH₃CH₂CH₂COCl.'],
     opts: ['Acyl chloride', 'Chloroalkane', 'Ketone', 'Ester'],
     steps: [
@@ -311,7 +312,7 @@ window.EP = {
         h2: 'R–COCl is an acyl (acid) chloride: here, butanoyl chloride.' },
     ] },
 
-  { id: 'S1-E8', kind: 'MEQ', no: 8, clo: 'CLO8', marks: 3, rev: ['U9', 'Physical properties of carboxylic acids'],
+  { id: 'S1-E8', kind: 'MEQ', no: 8, clo: 'CLO8', marks: 3, rev: ['U9', 11],
     stem: ['Propanoic acid (CH₃CH₂COOH, Mr 74) boils at 141 °C, but methyl ethanoate (CH₃COOCH₃, Mr 74) boils at 57 °C.', 'Explain this difference in boiling points. <b>(3 marks)</b>'],
     steps: [
       { q: 'Choose the strongest intermolecular force in each compound.', type: 'sel', fields: [
@@ -334,7 +335,7 @@ window.EP = {
     ],
     marking: ['Propanoic acid molecules form hydrogen bonds (O–H), pairing up as hydrogen-bonded dimers (1)', 'Methyl ethanoate has no H bonded to O, so only weaker dipole–dipole and dispersion forces act between its molecules (1)', 'More energy is needed to separate the acid molecules, so propanoic acid has the higher boiling point (1)'] },
 
-  { id: 'S1-C8', kind: 'MCQ', no: 8, clo: 'CLO8', marks: 1, rev: ['U9', 'Acid strength of carboxylic acids'],
+  { id: 'S1-C8', kind: 'MCQ', no: 8, clo: 'CLO8', marks: 1, rev: ['U9', 14],
     stem: ['Which of the following is the STRONGEST acid?'],
     opts: ['Ethanoic acid (CH₃COOH)', 'Fluoroethanoic acid (CH₂FCOOH)', 'Chloroethanoic acid (CH₂ClCOOH)', 'Bromoethanoic acid (CH₂BrCOOH)'],
     steps: [
@@ -352,7 +353,7 @@ window.EP = {
         h2: 'Use your answer to step 2.' },
     ] },
 
-  { id: 'S1-E9', kind: 'MEQ', no: 9, clo: 'CLO9', marks: 3, rev: ['U9', 'Making esters (esterification)'],
+  { id: 'S1-E9', kind: 'MEQ', no: 9, clo: 'CLO9', marks: 3, rev: ['U9', 22],
     stem: ['Propanoic acid is warmed with propan-1-ol in the presence of a catalyst.', '(a) Give the IUPAC name of the ester formed. <b>(1 mark)</b>', '(b) Name the catalyst. <b>(1 mark)</b>', '(c) This reaction is described as a condensation reaction. Explain why. <b>(1 mark)</b>'],
     steps: [
       { q: 'Which part of the ester name comes from each reactant?', type: 'sel', fields: [
@@ -372,7 +373,7 @@ window.EP = {
     ],
     marking: ['(a) Propyl propanoate (1)', '(b) Concentrated sulfuric acid (H₂SO₄) (1)', '(c) Two molecules join together and a small molecule (water) is removed (1)'] },
 
-  { id: 'S1-C9', kind: 'MCQ', no: 9, clo: 'CLO9', marks: 1, rev: ['U9', 'Making acyl chlorides'],
+  { id: 'S1-C9', kind: 'MCQ', no: 9, clo: 'CLO9', marks: 1, rev: ['U9', 18],
     stem: ['Which reagent converts butanoic acid into butanoyl chloride?'],
     opts: ['Thionyl chloride (SOCl₂)', 'Dilute hydrochloric acid', 'Chlorine gas in UV light', 'Sodium chloride solution'],
     steps: [
@@ -472,12 +473,12 @@ window.EP = {
     opts: ['Butan-2-ol', 'Butan-1-ol', 'Butanoic acid', 'But-2-ene'], ans: 0,
     why: { 1: 'Butanone’s C=O is on C2, not C1.', 2: 'NaBH₄ reduces; it does not oxidise.', 3: 'Reduction gives an alcohol, not an alkene.' },
     hints: ['Butanone is CH₃COCH₂CH₃.', 'The C=O on C2 becomes CH–OH on C2.'] },
-  { id: 'S2-C8', kind: 'MCQ', no: 8, clo: 'CLO7', marks: 1, rev: ['U9', 'Naming esters'],
+  { id: 'S2-C8', kind: 'MCQ', no: 8, clo: 'CLO7', marks: 1, rev: ['U9', 7],
     stem: ['Choose the CORRECT IUPAC name for CH₃CH₂COOCH₂CH₂CH₂CH₃.'],
     opts: ['Butyl propanoate', 'Propyl butanoate', 'Pentyl ethanoate', 'Butyl propanoic acid'], ans: 0,
     why: { 1: 'This swaps the two parts. The C=O side has three carbons.', 2: 'Count each side of the O separately: 3 carbons with C=O, 4 on the O.', 3: 'It is an ester, not an acid: there is no O–H.' },
     hints: ['Split at the single-bonded O: CH₃CH₂CO– | –O– | –CH₂CH₂CH₂CH₃.', 'The group on the O is named first (alkyl), then the C=O part (-oate).'] },
-  { id: 'S2-E7', kind: 'MEQ', no: 7, clo: 'CLO7', marks: 3, rev: ['U9', 'Naming carboxylic acids and their derivatives'],
+  { id: 'S2-E7', kind: 'MEQ', no: 7, clo: 'CLO7', marks: 3, rev: ['U9', 6],
     stem: ['Give the IUPAC name of each compound. <b>(3 marks)</b>', '(a) CH₃CH₂CH₂CONH₂', '(b) CH₃CH₂COOCH₂CH₃', '(c) (CH₃)₂CHCOOH'],
     parts: [
       { p: '(a)', type: 'sel', o: ['Butanamide', 'Butylamine', 'Propanamide', 'Butanamine'], a: 'Butanamide', hints: ['CONH₂ is an amide group.', 'Count the carbons including the C=O carbon: four.'] },
@@ -490,7 +491,7 @@ window.EP = {
     opts: ['Ethanol', 'Phenol', 'Ethanoic acid', 'Trichloroethanoic acid'], ans: 0,
     why: { 1: 'Phenol is stronger than ethanol because the ring spreads the negative charge of the phenoxide ion.', 2: 'Ethanoate ions are stabilised by the C=O, so ethanoic acid is fairly acidic.', 3: 'Three Cl atoms make this the strongest acid of the four.' },
     hints: ['Think about how well each ion left behind spreads its negative charge.', 'In the ethoxide ion, CH₃CH₂O⁻, the charge stays on one oxygen with nothing to spread it.'] },
-  { id: 'S2-E8', kind: 'MEQ', no: 8, clo: 'CLO8', marks: 3, rev: ['U9', 'Acid strength and solubility of carboxylic acids'],
+  { id: 'S2-E8', kind: 'MEQ', no: 8, clo: 'CLO8', marks: 3, rev: ['U9', 14],
     stem: ['(a) Arrange CH₃COOH, CH₂FCOOH and CHF₂COOH in order of INCREASING acid strength. <b>(1 mark)</b>', '(b) Explain your order. <b>(1 mark)</b>', '(c) Which is more soluble in water: ethanoic acid or hexanoic acid? <b>(1 mark)</b>'],
     parts: [
       { p: '(a)', type: 'sel', o: ['CH₃COOH < CH₂FCOOH < CHF₂COOH', 'CHF₂COOH < CH₂FCOOH < CH₃COOH', 'CH₂FCOOH < CH₃COOH < CHF₂COOH'], a: 'CH₃COOH < CH₂FCOOH < CHF₂COOH', hints: ['F atoms withdraw electrons.', 'More F atoms, more electron withdrawal.'] },
@@ -498,12 +499,12 @@ window.EP = {
       { p: '(c)', type: 'sel', o: ['Ethanoic acid', 'Hexanoic acid'], a: 'Ethanoic acid', hints: ['Both have one COOH group.', 'The longer non-polar chain reduces solubility.'] },
     ],
     marking: ['(a) CH₃COOH < CH₂FCOOH < CHF₂COOH (1)', '(b) F is electron-withdrawing; more F atoms spread the negative charge of the carboxylate ion more, so it forms more easily (1)', '(c) Ethanoic acid (shorter non-polar chain) (1)'] },
-  { id: 'S2-C10', kind: 'MCQ', no: 10, clo: 'CLO9', marks: 1, rev: ['U9', 'Reactions of acyl chlorides'],
+  { id: 'S2-C10', kind: 'MCQ', no: 10, clo: 'CLO9', marks: 1, rev: ['U9', 20],
     stem: ['Propanoyl chloride reacts vigorously with water. Which other product is formed besides propanoic acid?'],
     opts: ['Hydrogen chloride (HCl)', 'Chlorine (Cl₂)', 'Hydrogen (H₂)', 'Carbon dioxide (CO₂)'], ans: 0,
     why: { 1: 'The Cl leaves as a chloride with an H, not as Cl₂.', 2: 'No H₂ is formed: water supplies –OH and H.', 3: 'The carbon skeleton stays in propanoic acid; no CO₂ is released.' },
     hints: ['RCOCl + H₂O → RCOOH + ?', 'The –Cl is replaced by –OH; the leftover H and Cl join.'] },
-  { id: 'S2-E9', kind: 'MEQ', no: 9, clo: 'CLO9', marks: 3, rev: ['U9', 'Hydrolysis of esters'],
+  { id: 'S2-E9', kind: 'MEQ', no: 9, clo: 'CLO9', marks: 3, rev: ['U9', 23],
     stem: ['Ethyl methanoate, HCOOCH₂CH₃, is heated under reflux with aqueous sodium hydroxide.', '(a) Name the salt formed. <b>(1 mark)</b>', '(b) Name the alcohol formed. <b>(1 mark)</b>', '(c) Name the type of reaction. <b>(1 mark)</b>'],
     parts: [
       { p: '(a)', type: 'sel', o: ['Sodium methanoate', 'Sodium ethanoate', 'Sodium ethoxide', 'Methanoic acid'], a: 'Sodium methanoate', hints: ['The salt comes from the acid part (the C=O side).', 'HCOO– is the methanoate part.'] },
@@ -522,9 +523,9 @@ window.EP = {
   { id: 'S3-C5', kind: 'MCQ', no: 5, clo: 'CLO4', marks: 1, rev: ['CB', 3], stem: ['Which compound is a ketone?'], opts: ['CH₃CH₂CH₂CHO', 'CH₃CH₂COCH₃', 'CH₃COOCH₃', 'CH₃CH₂COOH'], ans: 1 },
   { id: 'S3-C6', kind: 'MCQ', no: 6, clo: 'CLO5', marks: 1, rev: ['CB', 15], stem: ['Which alcohol is oxidised by PCC to propanal?'], opts: ['Propan-2-ol', '2-methylpropan-2-ol', 'Propan-1-ol', 'Propane-1,2-diol'], ans: 2 },
   { id: 'S3-C7', kind: 'MCQ', no: 7, clo: 'CLO6', marks: 1, rev: ['CB', 25], stem: ['What is formed when 2-methylpropanal is reduced with NaBH₄ followed by dilute acid?'], opts: ['2-methylpropan-2-ol', '2-methylpropanoic acid', 'Butan-1-ol', '2-methylpropan-1-ol'], ans: 3 },
-  { id: 'S3-C8', kind: 'MCQ', no: 8, clo: 'CLO7', marks: 1, rev: ['U9', 'Functional groups of acid derivatives'], stem: ['Identify the functional group in CH₃CH₂COOCH₃.'], opts: ['Carboxylic acid', 'Ketone', 'Ester', 'Ether'], ans: 2 },
-  { id: 'S3-C9', kind: 'MCQ', no: 9, clo: 'CLO8', marks: 1, rev: ['U9', 'Physical properties of carboxylic acids'], stem: ['These compounds have similar molar masses. Which has the HIGHEST boiling point?'], opts: ['Pentan-1-ol (Mr 88)', 'Hexane (Mr 86)', 'Pentanal (Mr 86)', 'Butanoic acid (Mr 88)'], ans: 3 },
-  { id: 'S3-C10', kind: 'MCQ', no: 10, clo: 'CLO9', marks: 1, rev: ['U9', 'Hydrolysis of esters'], stem: ['Methyl ethanoate is heated under reflux with aqueous sodium hydroxide. What are the products?'], opts: ['Ethanoic acid and methanol', 'Sodium methanoate and ethanol', 'Sodium ethanoate and methanol', 'Methanol and ethanal'], ans: 2 },
+  { id: 'S3-C8', kind: 'MCQ', no: 8, clo: 'CLO7', marks: 1, rev: ['U9', 3], stem: ['Identify the functional group in CH₃CH₂COOCH₃.'], opts: ['Carboxylic acid', 'Ketone', 'Ester', 'Ether'], ans: 2 },
+  { id: 'S3-C9', kind: 'MCQ', no: 9, clo: 'CLO8', marks: 1, rev: ['U9', 11], stem: ['These compounds have similar molar masses. Which has the HIGHEST boiling point?'], opts: ['Pentan-1-ol (Mr 88)', 'Hexane (Mr 86)', 'Pentanal (Mr 86)', 'Butanoic acid (Mr 88)'], ans: 3 },
+  { id: 'S3-C10', kind: 'MCQ', no: 10, clo: 'CLO9', marks: 1, rev: ['U9', 23], stem: ['Methyl ethanoate is heated under reflux with aqueous sodium hydroxide. What are the products?'], opts: ['Ethanoic acid and methanol', 'Sodium methanoate and ethanol', 'Sodium ethanoate and methanol', 'Methanol and ethanal'], ans: 2 },
 
   { id: 'S3-E1', kind: 'MEQ', no: 1, clo: 'CLO1', marks: 3, rev: ['AL', 6],
     stem: ['(a) Give the IUPAC name of CH₃CH₂C(CH₃)(OH)CH₂CH₃ and classify it as a primary, secondary or tertiary alcohol. <b>(2 marks)</b>', '(b) Give the IUPAC name of HOCH₂CH(OH)CH₂CH₃. <b>(1 mark)</b>'],
@@ -570,21 +571,21 @@ window.EP = {
       { p: '(b)', type: 'sel', o: ['Primary', 'Secondary', 'Tertiary'], a: 'Secondary', rev: ['AL', 4] },
     ],
     marking: ['(a) Hexan-3-ol (1)', '(b) Secondary alcohol (1)'] },
-  { id: 'S3-E7', kind: 'MEQ', no: 7, clo: 'CLO7', marks: 2, rev: ['U9', 'Naming carboxylic acids and their derivatives'],
+  { id: 'S3-E7', kind: 'MEQ', no: 7, clo: 'CLO7', marks: 2, rev: ['U9', 6],
     stem: ['Give the IUPAC name of each compound. <b>(2 marks)</b>', '(a) CH₃CH₂CH₂COCl', '(b) CH₃COOCH₂CH₂CH₃'],
     parts: [
       { p: '(a)', type: 'sel', o: ['Butanoyl chloride', '1-chlorobutan-1-one', 'Propanoyl chloride', 'Butyl chloride'], a: 'Butanoyl chloride' },
       { p: '(b)', type: 'sel', o: ['Propyl ethanoate', 'Ethyl propanoate', 'Propyl propanoate', 'Pentanoate'], a: 'Propyl ethanoate' },
     ],
     marking: ['(a) Butanoyl chloride (1)', '(b) Propyl ethanoate (1)'] },
-  { id: 'S3-E8', kind: 'MEQ', no: 8, clo: 'CLO8', marks: 2, rev: ['U9', 'Acid strength of carboxylic acids'],
+  { id: 'S3-E8', kind: 'MEQ', no: 8, clo: 'CLO8', marks: 2, rev: ['U9', 14],
     stem: ['(a) State the strongest type of intermolecular force between ethanoic acid molecules. <b>(1 mark)</b>', '(b) Explain why trifluoroethanoic acid (CF₃COOH) is a much stronger acid than ethanoic acid (CH₃COOH). <b>(1 mark)</b>'],
     parts: [
       { p: '(a)', type: 'sel', o: ['Hydrogen bonding', 'Dipole–dipole forces', 'Dispersion forces', 'Ionic bonding'], a: 'Hydrogen bonding' },
       { p: '(b)', type: 'typed', o: ['CF₃COOH is heavier, so it loses H⁺ more easily.', 'The F atoms donate electrons to the COOH group.', 'The three F atoms withdraw electron density, spreading the negative charge of the CF₃COO⁻ ion, so H⁺ is lost more easily.', 'CF₃COOH forms more hydrogen bonds with water.'], a: 2 },
     ],
     marking: ['(a) Hydrogen bonding (hydrogen-bonded dimers) (1)', '(b) The highly electronegative F atoms withdraw electron density and stabilise the carboxylate ion, so CF₃COOH loses H⁺ more readily (1)'] },
-  { id: 'S3-E9', kind: 'MEQ', no: 9, clo: 'CLO9', marks: 2, rev: ['U9', 'Making esters (esterification)'],
+  { id: 'S3-E9', kind: 'MEQ', no: 9, clo: 'CLO9', marks: 2, rev: ['U9', 22],
     stem: ['Methanoic acid is warmed with ethanol in the presence of a catalyst.', '(a) Name the ester formed. <b>(1 mark)</b>', '(b) Name the catalyst. <b>(1 mark)</b>'],
     parts: [
       { p: '(a)', type: 'sel', o: ['Ethyl methanoate', 'Methyl ethanoate', 'Ethyl ethanoate', 'Methyl methanoate'], a: 'Ethyl methanoate' },
