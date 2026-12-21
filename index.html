@@ -252,7 +252,9 @@ button:hover .icon-flask-conical,button:focus-visible .icon-flask-conical{transf
 .home-eyebrow:empty{display:none;}
 .home-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px;}
 .home-side>*:last-child{margin-bottom:0;}
-@media(min-width:1000px){.home-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;}}
+@media(min-width:1000px){.home-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;}.home-grid.solo{grid-template-columns:minmax(0,1fr);}}
+.wp-step .wp-arrow{font-size:16px;color:var(--gold-300);}
+.wp-step.link .wp-check{border-style:dashed;}
 .waypoint-card{background:linear-gradient(160deg,var(--forest-700),var(--forest-900));border-radius:var(--radius-lg);padding:22px 20px 20px;color:var(--ivory);box-shadow:0 14px 30px rgba(16,36,28,0.22);}
 .wp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
 .wp-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300);}
@@ -2380,11 +2382,86 @@ async function loadBadgeTiers(courseId = currentCourse && currentCourse.id) {
 // database views (see "Scoring lives in the database" in the README).
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 let waypointRenderSeq = 0;
+
+// After the last dated week: 'exam' (final exam within 6 weeks) or 'ca' (CA-only course,
+// deadline = courses.ca_end_date). Null while a week is running or more weeks are to come.
+function dayStart(s) { return new Date(s + 'T00:00:00'); }
+function postSemesterPhase() {
+  if (!currentCourse || findThisWeekTopic(myTopics)) return null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  if (myTopics.some(t => t.week_start_date && dayStart(t.week_start_date) > today)) return null;
+  const daysTo = (s) => Math.round((dayStart(s) - today) / 86400000);
+  if (currentCourse.final_exam_date) {
+    const days = daysTo(currentCourse.final_exam_date);
+    return days >= 0 && days <= 42 ? { mode: 'exam', days, date: dayStart(currentCourse.final_exam_date) } : null;
+  }
+  if (currentCourse.ca_end_date) {
+    const days = daysTo(currentCourse.ca_end_date);
+    return days >= 0 ? { mode: 'ca', days, date: dayStart(currentCourse.ca_end_date) } : null;
+  }
+  return null;
+}
+
+function renderPhaseWaypoint(card, phase) {
+  const dateStr = phase.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const practiceHref = phase.mode === 'exam' && EXAM_PRACTICE[currentCourse.code];
+  const left = phase.days === 0 ? 'today' : phase.days === 1 ? '1 day left' : phase.days + ' days left';
+  let eyebrow, due, title, sub, steps, go;
+  if (phase.mode === 'exam') {
+    eyebrow = 'Exam prep'; due = 'Exam ' + dateStr;
+    title = 'Final exam prep';
+    sub = `Your weekly topics are done. ${phase.days === 0 ? 'Exam day: good luck.' : left + ': practise, then revise what you miss.'}`;
+    steps = [];
+    if (practiceHref) steps.push({ key: 'practice', label: 'Try the final exam practice' });
+    steps.push({ key: 'labs', label: 'Revise with the explainers and labs' });
+    steps.push({ key: 'note', label: 'Write a revision note' });
+    go = steps[0];
+  } else {
+    eyebrow = 'CA closing'; due = 'Due ' + dateStr;
+    title = 'Finish your remaining tests';
+    sub = `Complete any tests due this week by midnight, ${dateStr} (${left}).`;
+    steps = [{ key: 'marks', label: currentCourse.inova_url ? 'Check your marks in INOVA' : 'Check your assessments' }];
+    go = steps[0];
+  }
+  card.innerHTML = `
+    <div class="wp-top"><span class="wp-eyebrow">${eyebrow}</span><span class="wp-due">${due}</span></div>
+    <div class="wp-title">${title}</div>
+    <div class="wp-sub">${escapeHtml(sub)}</div>
+    <div class="wp-steps">${steps.length < 2 ? '' : steps.map(x => `
+      <button type="button" class="wp-step link" data-step="${x.key}">
+        <span class="wp-check"></span>
+        <span class="wp-label">${x.label}</span>
+        <span class="wp-arrow" aria-hidden="true">→</span>
+      </button>`).join('')}
+    </div>
+    <button type="button" class="wp-go" id="wp-go">${go.label} →</button>`;
+  const run = (key) => {
+    if (key === 'practice') window.location.href = practiceHref;
+    else if (key === 'labs') showView('learning');
+    else if (key === 'note') openActivityModal('notes');
+    else if (key === 'marks') {
+      if (currentCourse.inova_url) window.open(currentCourse.inova_url, '_blank', 'noopener');
+      else showView('assessments');
+    }
+  };
+  card.querySelectorAll('.wp-step').forEach(b => b.addEventListener('click', () => run(b.dataset.step)));
+  document.getElementById('wp-go').addEventListener('click', () => run(go.key));
+}
+
 async function renderWaypoint() {
   const card = document.getElementById('waypoint-card');
   if (!card || !myProfile || !currentCourse) return;
+  const grid = card.closest('.home-grid');
   const t = findThisWeekTopic(myTopics);
-  if (!t) { card.style.display = 'none'; return; }
+  if (!t) {
+    ++waypointRenderSeq; // drop any in-flight weekly render
+    const phase = postSemesterPhase();
+    if (phase) renderPhaseWaypoint(card, phase);
+    card.style.display = phase ? '' : 'none';
+    if (grid) grid.classList.toggle('solo', !phase);
+    return;
+  }
+  if (grid) grid.classList.remove('solo');
   const seq = ++waypointRenderSeq;
   const [evR, qR] = await Promise.all([
     sb.from('engagement_events').select('event_type').eq('student_id', myProfile.id).eq('topic_id', t.id).in('event_type', ['notebook_open', 'notebook_copy']),
@@ -2454,7 +2531,17 @@ function renderRouteAndEyebrow() {
   const strip = document.getElementById('route-strip');
   const t = findThisWeekTopic(myTopics);
   const now = t && t.week_number ? Number(t.week_number) : null;
-  document.getElementById('home-eyebrow').textContent = [currentCourse.code, now ? `Week ${now} of ${GUIDE_WEEK_COUNT}` : null].filter(Boolean).join(' · ');
+  const phase = now ? null : postSemesterPhase();
+  const phaseLabel = phase ? (phase.mode === 'exam' ? 'Exam prep' : 'CA closing') : null;
+  document.getElementById('home-eyebrow').textContent = [currentCourse.code, now ? `Week ${now} of ${GUIDE_WEEK_COUNT}` : phaseLabel].filter(Boolean).join(' · ');
+  if (phase) {
+    // Every week is behind them: full line, no "now" dot.
+    const dots = Array.from({ length: GUIDE_WEEK_COUNT }, () => '<span class="route-dot past"></span>').join('');
+    strip.innerHTML = `
+    <div class="route-head"><b>Your route</b><span>All ${GUIDE_WEEK_COUNT} weeks behind you</span></div>
+    <div class="route-line" role="img" aria-label="All ${GUIDE_WEEK_COUNT} weeks done"><span class="route-done" style="width:calc(100% - 10px)"></span>${dots}</div>`;
+    return;
+  }
   if (!now) { strip.innerHTML = ''; return; }
   const dots = Array.from({ length: GUIDE_WEEK_COUNT }, (_, i) => i + 1)
     .map(n => `<span class="route-dot${n < now ? ' past' : n === now ? ' now' : ''}"></span>`).join('');
